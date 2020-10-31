@@ -1,5 +1,4 @@
 <?php
-//hello from local
 session_start();
 
 function halfHourTimes( $format ) {
