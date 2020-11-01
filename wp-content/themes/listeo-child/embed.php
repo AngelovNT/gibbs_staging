@@ -21,6 +21,7 @@ parse_str($url_components['query'], $params);
 
 // Grab the user by `user_nicename`
 $author = get_user_by( 'slug', $params['a'] );
+
 $posts = get_posts( 
     array(
         'author' => $author->ID, 

@@ -280,7 +280,7 @@ else: ?>
 
                 <?php $template_loader->get_template_part( 'single-partials/single-listing','opening' );  ?>
                 <?php $template_loader->get_template_part( 'single-partials/single-listing','location' );  ?>
-                <div class="stuffPdf" style="margin-bottom: 30px;margin-top: 25px;">
+                <div class="stuffPdf" style="margin-bottom: 30px;margin-top: 10px;">
                     <h4 style="margin-bottom: 30px;">Tilleggsinformasjon</h4>
                     <hr/>
                     <div id="stuffPdfLinks">
