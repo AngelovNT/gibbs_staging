@@ -1,0 +1,4375 @@
+#, fuzzy
+msgid ""
+msgstr ""
+"Plural-Forms: nplurals=INTEGER; plural=EXPRESSION;\n"
+"Project-Id-Version: Listeo-Core - Directory Plugin by Purethemes\n"
+"POT-Creation-Date: 2020-07-02 14:14+0000\n"
+"PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
+"Last-Translator: \n"
+"Language-Team: \n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"X-Generator: Loco https://localise.biz/\n"
+"X-Poedit-Basepath: ..\n"
+"X-Poedit-Flags-xgettext: --add-comments=translators:\n"
+"X-Poedit-WPHeader: listeo-core.php\n"
+"X-Poedit-SourceCharset: UTF-8\n"
+"X-Poedit-KeywordsList: __;_e;_n:1,2;_x:1,2c;_ex:1,2c;_nx:4c,1,2;esc_attr__;"
+"esc_attr_e;esc_attr_x:1,2c;esc_html__;esc_html_e;esc_html_x:1,2c;_n_noop:1,2;"
+"_nx_noop:3c,1,2;__ngettext_noop:1,2\n"
+"X-Poedit-SearchPath-0: .\n"
+"X-Poedit-SearchPathExcluded-0: *.js\n"
+"Language: "
+
+#: listeo-core-template-functions.php:75 listeo-core-template-functions.php:363
+#: includes/class-listeo-core-meta-boxes.php:93
+#: includes/class-listeo-core-post-types.php:590
+#: templates/listing-submit-type.php:38
+msgid "Service"
+msgstr ""
+
+#: listeo-core-template-functions.php:76
+msgid "Quality of customer service and attitude to work with you"
+msgstr ""
+
+#: listeo-core-template-functions.php:79
+msgid "Value for Money"
+msgstr ""
+
+#: listeo-core-template-functions.php:80
+msgid "Overall experience received for the amount spent"
+msgstr ""
+
+#: listeo-core-template-functions.php:83
+#: includes/class-listeo-core-submit.php:378
+#: includes/class-listeo-core-meta-boxes.php:436
+#: includes/class-listeo-core-search.php:933
+#: includes/class-listeo-core-search.php:1022
+#: includes/class-listeo-core-search.php:1132
+#: includes/class-listeo-core-search.php:1168 templates/listing-preview.php:70
+#: templates/single-listing.php:190
+#: templates/single-partials/single-listing-location.php:35
+msgid "Location"
+msgstr ""
+
+#: listeo-core-template-functions.php:84
+msgid "Visibility, commute or nearby parking spots"
+msgstr ""
+
+#: listeo-core-template-functions.php:87
+msgid "Cleanliness"
+msgstr ""
+
+#: listeo-core-template-functions.php:88
+msgid "The physical condition of the business"
+msgstr ""
+
+#: listeo-core-template-functions.php:364
+#: includes/class-listeo-core-meta-boxes.php:94
+#: includes/class-listeo-core-post-types.php:593
+msgid "Rental"
+msgstr ""
+
+#: listeo-core-template-functions.php:365
+#: includes/class-listeo-core-meta-boxes.php:95
+#: includes/class-listeo-core-post-types.php:596
+#: templates/listing-submit-type.php:50
+msgid "Event"
+msgstr ""
+
+#: listeo-core-template-functions.php:380
+msgid "Daily"
+msgstr ""
+
+#: listeo-core-template-functions.php:381
+msgid "Weekly"
+msgstr ""
+
+#: listeo-core-template-functions.php:382
+msgid "Monthly"
+msgstr ""
+
+#: listeo-core-template-functions.php:383
+msgid "Yearly"
+msgstr ""
+
+#: listeo-core-template-functions.php:396
+msgid "For Sale"
+msgstr ""
+
+#: listeo-core-template-functions.php:400
+msgid "For Rent"
+msgstr ""
+
+#: listeo-core-template-functions.php:404
+msgid "Sold"
+msgstr ""
+
+#: listeo-core-template-functions.php:407
+msgid "Rented"
+msgstr ""
+
+#: listeo-core-template-functions.php:494
+msgid "Any Type"
+msgstr ""
+
+#: listeo-core-template-functions.php:582
+msgid "--Choose page--"
+msgstr ""
+
+#: listeo-core-template-functions.php:755
+msgid "Published"
+msgstr ""
+
+#: listeo-core-template-functions.php:758
+msgid "Pending Payment"
+msgstr ""
+
+#: listeo-core-template-functions.php:761
+#: templates/booking/content-user-booking.php:72
+msgid "Expired"
+msgstr ""
+
+#: listeo-core-template-functions.php:765
+msgid "Pending Approval"
+msgstr ""
+
+#: listeo-core-template-functions.php:810
+msgid "Never/not set"
+msgstr ""
+
+#: listeo-core-template-functions.php:849
+msgid "Howdy, "
+msgstr ""
+
+#: listeo-core-template-functions.php:1185
+#: includes/class-listeo-core-submit.php:2085 templates/my-account.php:126
+#: templates/search-form/submit.php:4
+msgid "Submit"
+msgstr ""
+
+#: listeo-core-template-functions.php:1187
+#: includes/class-listeo-core-submit.php:135
+#: includes/class-listeo-core-submit.php:1455
+msgid "Preview"
+msgstr ""
+
+#: listeo-core-template-functions.php:1283
+msgid "Pingback:"
+msgstr ""
+
+#: listeo-core-template-functions.php:1297
+#: includes/class-listeo-core-users.php:159 includes/class-listeo-core.php:814
+#: includes/class-listeo-core-bookings-admin.php:220
+#: templates/my-account.php:57 templates/account/login-form.php:78
+msgid "Owner"
+msgstr ""
+
+#: listeo-core-template-functions.php:1301
+#, php-format
+msgid "%1$s at %2$s"
+msgstr ""
+
+#: listeo-core-template-functions.php:1324
+#: includes/class-listeo-core-reviews.php:910
+#: includes/class-listeo-core-reviews.php:916
+msgid "Helpful Review "
+msgstr ""
+
+#: listeo-core-template-functions.php:1337
+#: listeo-core-template-functions.php:1869
+#: includes/class-listeo-core-widgets.php:692
+#: includes/class-listeo-core-bookings-calendar.php:558
+#: templates/form-fields/slots.php:5
+msgid "Monday"
+msgstr ""
+
+#: listeo-core-template-functions.php:1338
+#: listeo-core-template-functions.php:1870
+#: includes/class-listeo-core-widgets.php:693
+#: includes/class-listeo-core-bookings-calendar.php:559
+#: templates/form-fields/slots.php:6
+msgid "Tuesday"
+msgstr ""
+
+#: listeo-core-template-functions.php:1339
+#: listeo-core-template-functions.php:1871
+#: includes/class-listeo-core-widgets.php:694
+#: includes/class-listeo-core-bookings-calendar.php:560
+#: templates/form-fields/slots.php:7
+msgid "Wednesday"
+msgstr ""
+
+#: listeo-core-template-functions.php:1340
+#: listeo-core-template-functions.php:1872
+#: includes/class-listeo-core-widgets.php:695
+#: includes/class-listeo-core-bookings-calendar.php:561
+#: templates/form-fields/slots.php:8
+msgid "Thursday"
+msgstr ""
+
+#: listeo-core-template-functions.php:1341
+#: listeo-core-template-functions.php:1873
+#: includes/class-listeo-core-widgets.php:696
+#: includes/class-listeo-core-bookings-calendar.php:562
+#: templates/form-fields/slots.php:9
+msgid "Friday"
+msgstr ""
+
+#: listeo-core-template-functions.php:1342
+#: listeo-core-template-functions.php:1874
+#: includes/class-listeo-core-widgets.php:697
+#: includes/class-listeo-core-bookings-calendar.php:563
+#: templates/form-fields/slots.php:10
+msgid "Saturday"
+msgstr ""
+
+#: listeo-core-template-functions.php:1343
+#: listeo-core-template-functions.php:1348
+#: listeo-core-template-functions.php:1875
+#: includes/class-listeo-core-widgets.php:698
+#: includes/class-listeo-core-bookings-calendar.php:564
+#: templates/form-fields/slots.php:11
+msgid "Sunday"
+msgstr ""
+
+#: listeo-core-template-functions.php:1912 templates/form-fields/slots.php:47
+msgid "No slots added"
+msgstr ""
+
+#: listeo-core-template-functions.php:1928
+#: includes/class-listeo-core-meta-boxes.php:368
+msgid "Slots"
+msgstr ""
+
+#: listeo-core-template-functions.php:1947 templates/form-fields/slots.php:83
+#: templates/form-fields/slots.php:94
+msgid "am"
+msgstr ""
+
+#: listeo-core-template-functions.php:1948 templates/form-fields/slots.php:84
+#: templates/form-fields/slots.php:95
+msgid "pm"
+msgstr ""
+
+#: listeo-core-template-functions.php:1964 templates/form-fields/slots.php:101
+msgid "Add"
+msgstr ""
+
+#: listeo-core-template-functions.php:2116
+#, php-format
+msgid "\"%s\" (filetype %s) needs to be one of the following file types: %s"
+msgstr ""
+
+#: listeo-core-template-functions.php:2118
+#, php-format
+msgid "Uploaded files need to be one of the following file types: %s"
+msgstr ""
+
+#: listeo-core-template-functions.php:2223
+#: listeo-core-template-functions.php:2226
+#: includes/class-listeo-core-widgets.php:939
+#: includes/class-listeo-core-widgets.php:1048 templates/booking.php:210
+#: templates/single-partials/single-listing-pricing.php:55
+#: templates/single-partials/single-listing-pricing.php:64
+msgid "Free"
+msgstr ""
+
+#: listeo-core.php:351
+msgid "CMB2 Plugin is missing CMB2!"
+msgstr ""
+
+#: includes/class-listeo-core-bookmarks.php:43
+msgid "You've already added that post"
+msgstr ""
+
+#: includes/class-listeo-core-bookmarks.php:52
+#: includes/class-listeo-core-bookmarks.php:96
+msgid "Oops, something went wrong, please try again"
+msgstr ""
+
+#: includes/class-listeo-core-bookmarks.php:68
+msgid "Listing was bookmarked"
+msgstr ""
+
+#: includes/class-listeo-core-bookmarks.php:108
+msgid "Listing was removed from the list"
+msgstr ""
+
+#: includes/class-listeo-core-bookmarks.php:147
+msgid "You need to be signed in to manage your bookmarks."
+msgstr ""
+
+#: includes/class-listeo-core-widgets.php:225
+msgid "Display a list of featured listings on your site."
+msgstr ""
+
+#: includes/class-listeo-core-widgets.php:227
+#: includes/class-listeo-core-widgets.php:231
+msgid "Featured Properties"
+msgstr ""
+
+#: includes/class-listeo-core-widgets.php:232
+#: includes/class-listeo-core-widgets.php:459
+#: includes/class-listeo-core-widgets.php:568
+#: includes/class-listeo-core-widgets.php:650
+#: includes/class-listeo-core-widgets.php:1176
+#: includes/class-listeo-core-widgets.php:1363
+#: includes/class-listeo-core.php:356 templates/form-fields/pricing.php:36
+#: templates/form-fields/pricing.php:84
+msgid "Title"
+msgstr ""
+
+#: includes/class-listeo-core-widgets.php:240
+msgid "Number of listings to show"
+msgstr ""
+
+#: includes/class-listeo-core-widgets.php:328
+msgid "Display a Bookmarks and share buttons."
+msgstr ""
+
+#: includes/class-listeo-core-widgets.php:330
+msgid "Listeo Bookmarks & Share"
+msgstr ""
+
+#: includes/class-listeo-core-widgets.php:335
+msgid "Bookmark button"
+msgstr ""
+
+#: includes/class-listeo-core-widgets.php:340
+msgid "Share buttons"
+msgstr ""
+
+#: includes/class-listeo-core-widgets.php:382
+#: includes/class-listeo-core-users.php:302
+msgid "Bookmarked"
+msgstr ""
+
+#: includes/class-listeo-core-widgets.php:388
+#: includes/class-listeo-core-users.php:307
+msgid "Bookmarked!"
+msgstr ""
+
+#: includes/class-listeo-core-widgets.php:390
+#: includes/class-listeo-core-users.php:309
+msgid "Bookmark this listing"
+msgstr ""
+
+#: includes/class-listeo-core-widgets.php:394
+#: includes/class-listeo-core-widgets.php:397
+#: templates/content-listing-compact.php:86
+#: templates/content-listing-grid.php:90 templates/content-listing.php:111
+msgid "Login To Bookmark Items"
+msgstr ""
+
+#: includes/class-listeo-core-widgets.php:405
+#, php-format
+msgid "%s person bookmarked this place"
+msgid_plural "%s people bookmarked this place"
+msgstr[0] ""
+msgstr[1] ""
+
+#: includes/class-listeo-core-widgets.php:418
+msgid "Share"
+msgstr ""
+
+#: includes/class-listeo-core-widgets.php:419
+#: includes/class-listeo-core-meta-boxes.php:591 templates/my-account.php:101
+msgid "Twitter"
+msgstr ""
+
+#: includes/class-listeo-core-widgets.php:452
+msgid "Display a Contact form."
+msgstr ""
+
+#: includes/class-listeo-core-widgets.php:454
+msgid "Listeo Contact Widget"
+msgstr ""
+
+#: includes/class-listeo-core-widgets.php:458
+msgid "Message Vendor"
+msgstr ""
+
+#: includes/class-listeo-core-widgets.php:466
+msgid "Choose contact form"
+msgstr ""
+
+#: includes/class-listeo-core-widgets.php:524
+msgid "Please select a form"
+msgstr ""
+
+#: includes/class-listeo-core-widgets.php:561
+msgid "Display a Advanced Search Form."
+msgstr ""
+
+#: includes/class-listeo-core-widgets.php:563
+msgid "Listeo Search Form"
+msgstr ""
+
+#: includes/class-listeo-core-widgets.php:567
+msgid "Find New Home"
+msgstr ""
+
+#: includes/class-listeo-core-widgets.php:574
+msgid "Redirect to current page"
+msgstr ""
+
+#: includes/class-listeo-core-widgets.php:575
+msgid "Redirect to listings archive page"
+msgstr ""
+
+#: includes/class-listeo-core-widgets.php:577
+msgid "Choose form action"
+msgstr ""
+
+#: includes/class-listeo-core-widgets.php:615
+#: includes/class-listeo-core-widgets.php:617
+#: includes/class-listeo-core-search.php:1040
+#: templates/archive/top-buttons.php:34
+msgid "More Filters"
+msgstr ""
+
+#: includes/class-listeo-core-widgets.php:615
+#: includes/class-listeo-core-widgets.php:617
+msgid "Close Filters"
+msgstr ""
+
+#: includes/class-listeo-core-widgets.php:643
+msgid "Shows Booking Form."
+msgstr ""
+
+#: includes/class-listeo-core-widgets.php:645
+msgid "Listeo Booking Form"
+msgstr ""
+
+#: includes/class-listeo-core-widgets.php:649
+#: includes/class-listeo-core-submit.php:836
+#: includes/class-listeo-core-bookings-admin.php:15
+msgid "Booking"
+msgstr ""
+
+#: includes/class-listeo-core-widgets.php:824
+msgid "The tickets have sold out"
+msgstr ""
+
+#: includes/class-listeo-core-widgets.php:855
+#: includes/class-listeo-core-widgets.php:1005
+#: includes/class-listeo-core-payouts.php:624 templates/booking.php:141
+#: templates/account/wallet.php:79
+msgid "Date"
+msgstr ""
+
+#: includes/class-listeo-core-widgets.php:864
+msgid "Time Slots"
+msgstr ""
+
+#: includes/class-listeo-core-widgets.php:867
+msgid "No slots for this day"
+msgstr ""
+
+#: includes/class-listeo-core-widgets.php:883
+#: includes/class-listeo-core-bookings-calendar.php:577
+msgid " slots available"
+msgstr ""
+
+#: includes/class-listeo-core-widgets.php:895 templates/booking.php:145
+msgid "Time"
+msgstr ""
+
+#: includes/class-listeo-core-widgets.php:899
+msgid "End Time"
+msgstr ""
+
+#: includes/class-listeo-core-widgets.php:919
+#: includes/class-listeo-core-widgets.php:1029
+msgid "Extra Services"
+msgstr ""
+
+#: includes/class-listeo-core-widgets.php:979
+#: includes/class-listeo-core-widgets.php:983 templates/booking.php:156
+msgid "Guests"
+msgstr ""
+
+#: includes/class-listeo-core-widgets.php:1010
+#: includes/class-listeo-core-widgets.php:1014 templates/booking.php:166
+msgid "Tickets"
+msgstr ""
+
+#: includes/class-listeo-core-widgets.php:1088
+#: includes/class-listeo-core-users.php:288
+msgid "Make a Reservation"
+msgstr ""
+
+#: includes/class-listeo-core-widgets.php:1091
+msgid "Book Now"
+msgstr ""
+
+#: includes/class-listeo-core-widgets.php:1093
+#: includes/class-listeo-core-users.php:288
+msgid "Request Booking"
+msgstr ""
+
+#: includes/class-listeo-core-widgets.php:1103
+msgid "Login to Book"
+msgstr ""
+
+#: includes/class-listeo-core-widgets.php:1108
+msgid "Login To Book"
+msgstr ""
+
+#: includes/class-listeo-core-widgets.php:1131 templates/booking.php:232
+msgid "Total Cost"
+msgstr ""
+
+#: includes/class-listeo-core-widgets.php:1144
+msgid ""
+"Unfortunately this request can't be processed. Try different dates please."
+msgstr ""
+
+#: includes/class-listeo-core-widgets.php:1169
+msgid "Shows Opening Hours."
+msgstr ""
+
+#: includes/class-listeo-core-widgets.php:1171
+msgid "Listeo Opening Hours"
+msgstr ""
+
+#: includes/class-listeo-core-widgets.php:1175
+#: includes/class-listeo-core-submit.php:631
+#: includes/class-listeo-core-submit.php:645
+#: includes/class-listeo-core-meta-boxes.php:236
+msgid "Opening Hours"
+msgstr ""
+
+#: includes/class-listeo-core-widgets.php:1230
+#: templates/content-listing-compact-shortcode.php:55
+#: templates/content-listing-compact.php:50
+#: templates/content-listing-grid.php:55 templates/content-listing.php:38
+msgid "Now Open"
+msgstr ""
+
+#: includes/class-listeo-core-widgets.php:1232
+#: templates/content-listing-compact-shortcode.php:58
+#: templates/content-listing-compact.php:53
+#: templates/content-listing-grid.php:58 templates/content-listing.php:41
+msgid "Now Closed"
+msgstr ""
+
+#: includes/class-listeo-core-widgets.php:1324
+msgid "Closed"
+msgstr ""
+
+#: includes/class-listeo-core-widgets.php:1356
+msgid "Shows Listing Owner box."
+msgstr ""
+
+#: includes/class-listeo-core-widgets.php:1358
+msgid "Listeo Owner Widget"
+msgstr ""
+
+#: includes/class-listeo-core-widgets.php:1362
+msgid "Hosted By"
+msgstr ""
+
+#: includes/class-listeo-core-widgets.php:1368
+#: includes/class-listeo-core-meta-boxes.php:567
+msgid "Phone number"
+msgstr ""
+
+#: includes/class-listeo-core-widgets.php:1373
+#: includes/class-listeo-core-reviews.php:157 templates/account/login.php:161
+msgid "Email"
+msgstr ""
+
+#: includes/class-listeo-core-widgets.php:1378
+msgid "Biographical info"
+msgstr ""
+
+#: includes/class-listeo-core-widgets.php:1383
+msgid "Social Sites profiles"
+msgstr ""
+
+#: includes/class-listeo-core-widgets.php:1388
+msgid "Show Send message button"
+msgstr ""
+
+#: includes/class-listeo-core-widgets.php:1489
+#: templates/single-partials/single-listing-socials.php:66
+#, php-format
+msgid "Please %s sign %s in to see contact details."
+msgstr ""
+
+#: includes/class-listeo-core-widgets.php:1512
+#: includes/class-listeo-core-widgets.php:1522
+#: includes/class-listeo-core-widgets.php:1531
+#: templates/dashboard-bookings.php:103 templates/dashboard-bookings.php:113
+#: templates/dashboard-bookings.php:120
+#: templates/booking/content-booking.php:224
+#: templates/booking/content-user-booking.php:232
+#: templates/account/single_message.php:125
+msgid "Send Message"
+msgstr ""
+
+#: includes/class-listeo-core-widgets.php:1520
+msgid "Your message to "
+msgstr ""
+
+#: includes/class-listeo-core-settings.php:70
+#: includes/class-listeo-core-settings.php:71
+#: includes/class-listeo-core-settings.php:71
+msgid "Listeo Core Settings"
+msgstr ""
+
+#: includes/class-listeo-core-settings.php:100
+msgid "Settings"
+msgstr ""
+
+#: includes/class-listeo-core-settings.php:112
+msgid "Listing Options"
+msgstr ""
+
+#: includes/class-listeo-core-settings.php:113
+msgid "Single listing related options"
+msgstr ""
+
+#: includes/class-listeo-core-settings.php:117
+msgid "Currency"
+msgstr ""
+
+#: includes/class-listeo-core-settings.php:118
+msgid "Choose a currency."
+msgstr ""
+
+#: includes/class-listeo-core-settings.php:121
+msgid "Disable Currency Symbol"
+msgstr ""
+
+#: includes/class-listeo-core-settings.php:122
+#: includes/class-listeo-core-settings.php:169
+msgid "US Dollars"
+msgstr ""
+
+#: includes/class-listeo-core-settings.php:123
+msgid "United Arab Emirates Dirham"
+msgstr ""
+
+#: includes/class-listeo-core-settings.php:124
+msgid "Argentine Peso"
+msgstr ""
+
+#: includes/class-listeo-core-settings.php:125
+msgid "Australian Dollars"
+msgstr ""
+
+#: includes/class-listeo-core-settings.php:126
+msgid "Bangladeshi Taka"
+msgstr ""
+
+#: includes/class-listeo-core-settings.php:127
+msgid "Bahraini Dinar"
+msgstr ""
+
+#: includes/class-listeo-core-settings.php:128
+msgid "Brazilian Real"
+msgstr ""
+
+#: includes/class-listeo-core-settings.php:129
+msgid "Bulgarian Lev"
+msgstr ""
+
+#: includes/class-listeo-core-settings.php:130
+msgid "Canadian Dollars"
+msgstr ""
+
+#: includes/class-listeo-core-settings.php:131
+msgid "Chilean Peso"
+msgstr ""
+
+#: includes/class-listeo-core-settings.php:132
+msgid "Chinese Yuan"
+msgstr ""
+
+#: includes/class-listeo-core-settings.php:133
+msgid "Colombian Peso"
+msgstr ""
+
+#: includes/class-listeo-core-settings.php:134
+msgid "Czech Koruna"
+msgstr ""
+
+#: includes/class-listeo-core-settings.php:135
+msgid "Danish Krone"
+msgstr ""
+
+#: includes/class-listeo-core-settings.php:136
+msgid "Dominican Peso"
+msgstr ""
+
+#: includes/class-listeo-core-settings.php:137
+msgid "Euros"
+msgstr ""
+
+#: includes/class-listeo-core-settings.php:138
+msgid "Hong Kong Dollar"
+msgstr ""
+
+#: includes/class-listeo-core-settings.php:139
+msgid "Croatia kuna"
+msgstr ""
+
+#: includes/class-listeo-core-settings.php:140
+msgid "Hungarian Forint"
+msgstr ""
+
+#: includes/class-listeo-core-settings.php:141
+msgid "Icelandic krona"
+msgstr ""
+
+#: includes/class-listeo-core-settings.php:142
+msgid "Indonesia Rupiah"
+msgstr ""
+
+#: includes/class-listeo-core-settings.php:143
+msgid "Indian Rupee"
+msgstr ""
+
+#: includes/class-listeo-core-settings.php:144
+msgid "Nepali Rupee"
+msgstr ""
+
+#: includes/class-listeo-core-settings.php:145
+msgid "Israeli Shekel"
+msgstr ""
+
+#: includes/class-listeo-core-settings.php:146
+msgid "Japanese Yen"
+msgstr ""
+
+#: includes/class-listeo-core-settings.php:147
+msgid "Lao Kip"
+msgstr ""
+
+#: includes/class-listeo-core-settings.php:148
+msgid "South Korean Won"
+msgstr ""
+
+#: includes/class-listeo-core-settings.php:149
+msgid "Sri Lankan Rupee"
+msgstr ""
+
+#: includes/class-listeo-core-settings.php:150
+msgid "Malaysian Ringgits"
+msgstr ""
+
+#: includes/class-listeo-core-settings.php:151
+msgid "Mexican Peso"
+msgstr ""
+
+#: includes/class-listeo-core-settings.php:152
+msgid "Nigerian Naira"
+msgstr ""
+
+#: includes/class-listeo-core-settings.php:153
+msgid "Norwegian Krone"
+msgstr ""
+
+#: includes/class-listeo-core-settings.php:154
+msgid "New Zealand Dollar"
+msgstr ""
+
+#: includes/class-listeo-core-settings.php:155
+msgid "Paraguayan Guaraní"
+msgstr ""
+
+#: includes/class-listeo-core-settings.php:156
+msgid "Philippine Pesos"
+msgstr ""
+
+#: includes/class-listeo-core-settings.php:157
+msgid "Polish Zloty"
+msgstr ""
+
+#: includes/class-listeo-core-settings.php:158
+msgid "Pounds Sterling"
+msgstr ""
+
+#: includes/class-listeo-core-settings.php:159
+msgid "Romanian Leu"
+msgstr ""
+
+#: includes/class-listeo-core-settings.php:160
+msgid "Russian Ruble"
+msgstr ""
+
+#: includes/class-listeo-core-settings.php:161
+msgid "Singapore Dollar"
+msgstr ""
+
+#: includes/class-listeo-core-settings.php:162
+msgid "South African rand"
+msgstr ""
+
+#: includes/class-listeo-core-settings.php:163
+msgid "Swedish Krona"
+msgstr ""
+
+#: includes/class-listeo-core-settings.php:164
+msgid "Swiss Franc"
+msgstr ""
+
+#: includes/class-listeo-core-settings.php:165
+msgid "Taiwan New Dollars"
+msgstr ""
+
+#: includes/class-listeo-core-settings.php:166
+msgid "Thai Baht"
+msgstr ""
+
+#: includes/class-listeo-core-settings.php:167
+msgid "Turkish Lira"
+msgstr ""
+
+#: includes/class-listeo-core-settings.php:168
+msgid "Ukrainian Hryvnia"
+msgstr ""
+
+#: includes/class-listeo-core-settings.php:170
+msgid "Vietnamese Dong"
+msgstr ""
+
+#: includes/class-listeo-core-settings.php:171
+msgid "Egyptian Pound"
+msgstr ""
+
+#: includes/class-listeo-core-settings.php:172
+msgid "Zambian Kwacha"
+msgstr ""
+
+#: includes/class-listeo-core-settings.php:178
+msgid "Currency symbol postion"
+msgstr ""
+
+#: includes/class-listeo-core-settings.php:179
+msgid "After or before the price."
+msgstr ""
+
+#: includes/class-listeo-core-settings.php:186
+msgid "Google Maps API key"
+msgstr ""
+
+#: includes/class-listeo-core-settings.php:187
+msgid "Generate API key for google maps functionality."
+msgstr ""
+
+#: includes/class-listeo-core-settings.php:190
+msgid "API key"
+msgstr ""
+
+#: includes/class-listeo-core-settings.php:194
+msgid "Scale"
+msgstr ""
+
+#: includes/class-listeo-core-settings.php:195
+msgid "Choose a scale."
+msgstr ""
+
+#: includes/class-listeo-core-settings.php:198
+msgid "Square meter"
+msgstr ""
+
+#: includes/class-listeo-core-settings.php:199
+msgid "Square feet"
+msgstr ""
+
+#: includes/class-listeo-core-settings.php:308
+msgid "Plugin Settings"
+msgstr ""
+
+#: includes/class-listeo-core-settings.php:360
+msgid "Save Settings"
+msgstr ""
+
+#: includes/class-listeo-core-settings.php:391
+#: includes/class-listeo-core-settings.php:400
+#: includes/class-listeo-core.php:743 includes/class-listeo-core.php:752
+msgid "Cheatin&#8217; huh?"
+msgstr ""
+
+#: includes/class-listeo-core-submit.php:123
+msgid "Choose Type "
+msgstr ""
+
+#: includes/class-listeo-core-submit.php:129
+msgid "Submit Details"
+msgstr ""
+
+#: includes/class-listeo-core-submit.php:141
+msgid "Done"
+msgstr ""
+
+#: includes/class-listeo-core-submit.php:282
+msgid "Basic Information"
+msgstr ""
+
+#: includes/class-listeo-core-submit.php:287
+msgid "Listing Title"
+msgstr ""
+
+#: includes/class-listeo-core-submit.php:290
+msgid ""
+"Type title that will also contains an unique feature of your listing (e.g. "
+"renovated, air contidioned)"
+msgstr ""
+
+#: includes/class-listeo-core-submit.php:298
+#: includes/class-listeo-core-post-types.php:303
+msgid "Category"
+msgstr ""
+
+#: includes/class-listeo-core-submit.php:303
+msgid "This is main listings category"
+msgstr ""
+
+#: includes/class-listeo-core-submit.php:325
+#: includes/class-listeo-core-post-types.php:387
+msgid "Service Category"
+msgstr ""
+
+#: includes/class-listeo-core-submit.php:351
+#: includes/class-listeo-core-meta-boxes.php:110
+msgid "Keywords"
+msgstr ""
+
+#: includes/class-listeo-core-submit.php:353
+msgid "Maximum of 15 keywords related with your business, separated by coma"
+msgstr ""
+
+#: includes/class-listeo-core-submit.php:365
+msgid "Other Features"
+msgstr ""
+
+#: includes/class-listeo-core-submit.php:384
+#: includes/class-listeo-core-meta-boxes.php:439
+#: includes/class-listeo-core-post-types.php:569
+msgid "Address"
+msgstr ""
+
+#: includes/class-listeo-core-submit.php:395
+msgid "Friendly Address"
+msgstr ""
+
+#: includes/class-listeo-core-submit.php:400
+msgid "Human readable address, if not set, the Google address will be used"
+msgstr ""
+
+#: includes/class-listeo-core-submit.php:407
+#: includes/class-listeo-core-post-types.php:512
+#: includes/class-listeo-core-post-types.php:568
+msgid "Region"
+msgstr ""
+
+#: includes/class-listeo-core-submit.php:419
+#: includes/class-listeo-core-meta-boxes.php:456
+msgid "Longitude"
+msgstr ""
+
+#: includes/class-listeo-core-submit.php:430
+#: includes/class-listeo-core-meta-boxes.php:451
+msgid "Latitude"
+msgstr ""
+
+#: includes/class-listeo-core-submit.php:443
+#: includes/class-listeo-core-submit.php:448
+#: includes/class-listeo-core-meta-boxes.php:527
+#: templates/listing-preview.php:61 templates/single-listing.php:172
+#: templates/single-partials/single-listing-gallery-content.php:8
+msgid "Gallery"
+msgstr ""
+
+#: includes/class-listeo-core-submit.php:451
+msgid ""
+"By selecting (clicking on a photo) one of the uploaded photos you will set "
+"it as Featured Image for this listing (marked by icon with star). Drag and "
+"drop thumbnails to re-order images in gallery."
+msgstr ""
+
+#: includes/class-listeo-core-submit.php:461
+msgid "Details"
+msgstr ""
+
+#: includes/class-listeo-core-submit.php:466
+#: includes/class-listeo-core-meta-boxes.php:811
+#: includes/class-listeo-core.php:355 templates/form-fields/pricing.php:39
+#: templates/form-fields/pricing.php:85 templates/form-fields/floorplans.php:34
+#: templates/form-fields/floorplans.php:66 templates/account/my_packages.php:7
+msgid "Description"
+msgstr ""
+
+#: includes/class-listeo-core-submit.php:476
+#: includes/class-listeo-core-meta-boxes.php:667
+#: includes/class-listeo-core-meta-boxes.php:670
+#: templates/single-listing.php:186
+#: templates/single-partials/single-listing-video.php:7
+msgid "Video"
+msgstr ""
+
+#: includes/class-listeo-core-submit.php:480
+#: includes/class-listeo-core-meta-boxes.php:673
+msgid "URL to oEmbed supported service"
+msgstr ""
+
+#: includes/class-listeo-core-submit.php:486
+#: includes/class-listeo-core-users.php:668 templates/my-account.php:68
+#: templates/booking.php:59
+msgid "Phone"
+msgstr ""
+
+#: includes/class-listeo-core-submit.php:496
+#: includes/class-listeo-core-meta-boxes.php:581
+msgid "Website"
+msgstr ""
+
+#: includes/class-listeo-core-submit.php:507
+#: includes/class-listeo-core-meta-boxes.php:572 templates/my-account.php:91
+msgid "E-mail"
+msgstr ""
+
+#: includes/class-listeo-core-submit.php:518
+msgid "Enable Contact Widget"
+msgstr ""
+
+#: includes/class-listeo-core-submit.php:520
+msgid ""
+"With this option enabled listing will display Contact Form Widget that will "
+"send emails to this address"
+msgstr ""
+
+#: includes/class-listeo-core-submit.php:532
+msgid "<i class=\"fa fa-facebook-square\"></i> Facebook"
+msgstr ""
+
+#: includes/class-listeo-core-submit.php:543
+msgid "<i class=\"fa fa-twitter-square\"></i> Twitter"
+msgstr ""
+
+#: includes/class-listeo-core-submit.php:554
+msgid "<i class=\"fa fa-youtube-square\"></i> YouTube"
+msgstr ""
+
+#: includes/class-listeo-core-submit.php:565
+msgid "<i class=\"fa fa-instagram\"></i> Instagram"
+msgstr ""
+
+#: includes/class-listeo-core-submit.php:576
+msgid "<i class=\"fa fa-whatsapp\"></i> WhatsApp"
+msgstr ""
+
+#: includes/class-listeo-core-submit.php:586
+msgid "<i class=\"fa fa-skype\"></i> Skype"
+msgstr ""
+
+#: includes/class-listeo-core-submit.php:597
+msgid "Minimum Price Range"
+msgstr ""
+
+#: includes/class-listeo-core-submit.php:602
+msgid "Set only minimum price to show \"Prices starts from \" instead of range"
+msgstr ""
+
+#: includes/class-listeo-core-submit.php:612
+msgid "Maximum Price Range"
+msgstr ""
+
+#: includes/class-listeo-core-submit.php:616
+msgid "Set the maximum price for your service, used on filters in search form"
+msgstr ""
+
+#: includes/class-listeo-core-submit.php:637
+msgid "Opening Hours status"
+msgstr ""
+
+#: includes/class-listeo-core-submit.php:654
+#: includes/class-listeo-core-submit.php:662
+#: includes/class-listeo-core-submit.php:678
+#: includes/class-listeo-core-submit.php:1102
+#: includes/class-listeo-core-submit.php:1110
+#: includes/class-listeo-core-submit.php:1126
+msgid "Monday Opening Hour"
+msgstr ""
+
+#: includes/class-listeo-core-submit.php:670
+#: includes/class-listeo-core-submit.php:1118
+msgid "Tuesday Opening Hour"
+msgstr ""
+
+#: includes/class-listeo-core-submit.php:688
+#: includes/class-listeo-core-submit.php:696
+#: includes/class-listeo-core-submit.php:1135
+#: includes/class-listeo-core-submit.php:1143
+msgid "Wednesday Opening Hour"
+msgstr ""
+
+#: includes/class-listeo-core-submit.php:704
+#: includes/class-listeo-core-submit.php:713
+#: includes/class-listeo-core-submit.php:1151
+#: includes/class-listeo-core-submit.php:1160
+msgid "Thursday Opening Hour"
+msgstr ""
+
+#: includes/class-listeo-core-submit.php:722
+#: includes/class-listeo-core-submit.php:730
+#: includes/class-listeo-core-submit.php:1169
+#: includes/class-listeo-core-submit.php:1177
+msgid "Friday Opening Hour"
+msgstr ""
+
+#: includes/class-listeo-core-submit.php:739
+#: includes/class-listeo-core-submit.php:747
+#: includes/class-listeo-core-submit.php:1186
+#: includes/class-listeo-core-submit.php:1194
+msgid "saturday Opening Hour"
+msgstr ""
+
+#: includes/class-listeo-core-submit.php:755
+#: includes/class-listeo-core-submit.php:763
+#: includes/class-listeo-core-submit.php:1202
+#: includes/class-listeo-core-submit.php:1210
+msgid "sunday Opening Hour"
+msgstr ""
+
+#: includes/class-listeo-core-submit.php:771
+msgid "Listing Timezone"
+msgstr ""
+
+#: includes/class-listeo-core-submit.php:780
+#: includes/class-listeo-core-submit.php:785
+msgid "Event Date"
+msgstr ""
+
+#: includes/class-listeo-core-submit.php:786
+msgid "Select date when even will start"
+msgstr ""
+
+#: includes/class-listeo-core-submit.php:796
+msgid "Event Date End"
+msgstr ""
+
+#: includes/class-listeo-core-submit.php:797
+msgid "Select date when even will end"
+msgstr ""
+
+#: includes/class-listeo-core-submit.php:810
+msgid "Pricing & Bookable Services"
+msgstr ""
+
+#: includes/class-listeo-core-submit.php:816
+msgid "Menu status"
+msgstr ""
+
+#: includes/class-listeo-core-submit.php:822 templates/listing-preview.php:65
+#: templates/single-listing.php:179
+#: templates/single-partials/single-listing-pricing.php:29
+msgid "Pricing"
+msgstr ""
+
+#: includes/class-listeo-core-submit.php:843
+#: includes/class-listeo-core-submit.php:858
+msgid "Booking status"
+msgstr ""
+
+#: includes/class-listeo-core-submit.php:852
+msgid "Availability"
+msgstr ""
+
+#: includes/class-listeo-core-submit.php:864
+msgid "Availability Slots"
+msgstr ""
+
+#: includes/class-listeo-core-submit.php:878
+msgid "Booking prices and settings"
+msgstr ""
+
+#: includes/class-listeo-core-submit.php:884
+msgid "Available Tickets"
+msgstr ""
+
+#: includes/class-listeo-core-submit.php:885
+msgid "How many ticekts you have to offer"
+msgstr ""
+
+#: includes/class-listeo-core-submit.php:896
+#: includes/class-listeo-core-meta-boxes.php:378
+msgid "Regular Price"
+msgstr ""
+
+#: includes/class-listeo-core-submit.php:898
+msgid "Default price for booking on Monday - Friday"
+msgstr ""
+
+#: includes/class-listeo-core-submit.php:912
+#: includes/class-listeo-core-meta-boxes.php:383
+msgid "Weekend Price"
+msgstr ""
+
+#: includes/class-listeo-core-submit.php:915
+msgid "Default price for booking on weekend"
+msgstr ""
+
+#: includes/class-listeo-core-submit.php:925
+#: includes/class-listeo-core-meta-boxes.php:388
+msgid "Reservation Fee"
+msgstr ""
+
+#: includes/class-listeo-core-submit.php:929
+msgid "One time fee for booking"
+msgstr ""
+
+#: includes/class-listeo-core-submit.php:940
+#: includes/class-listeo-core-meta-boxes.php:393
+msgid "Reservation expires after"
+msgstr ""
+
+#: includes/class-listeo-core-submit.php:941
+msgid "How many hours you can wait for clients payment"
+msgstr ""
+
+#: includes/class-listeo-core-submit.php:955
+#: includes/class-listeo-core-meta-boxes.php:403
+msgid "Enable Instant Booking"
+msgstr ""
+
+#: includes/class-listeo-core-submit.php:957
+msgid "With this option enabled booking request will be immediately approved "
+msgstr ""
+
+#: includes/class-listeo-core-submit.php:967
+#: includes/class-listeo-core-meta-boxes.php:398
+msgid "Enable Price per Guest"
+msgstr ""
+
+#: includes/class-listeo-core-submit.php:969
+msgid ""
+"With this option enabled regular price and weekend price will be multiplied "
+"by number of guests to estimate total cost"
+msgstr ""
+
+#: includes/class-listeo-core-submit.php:980
+msgid "Enable End Hour time-picker"
+msgstr ""
+
+#: includes/class-listeo-core-submit.php:982
+msgid ""
+"If you are not using slots, you can allow guest to set end time for booking "
+"by enabling that option "
+msgstr ""
+
+#: includes/class-listeo-core-submit.php:994
+msgid "Minimum  stay"
+msgstr ""
+
+#: includes/class-listeo-core-submit.php:996
+msgid "Set minimum number of days for reservation"
+msgstr ""
+
+#: includes/class-listeo-core-submit.php:1007
+#: includes/class-listeo-core-meta-boxes.php:408
+msgid "Maximum number of guests"
+msgstr ""
+
+#: includes/class-listeo-core-submit.php:1009
+msgid "Set maximum number of guests per reservation"
+msgstr ""
+
+#: includes/class-listeo-core-submit.php:1024
+#: includes/class-listeo-core-meta-boxes.php:426
+msgid "Availability Calendar"
+msgstr ""
+
+#: includes/class-listeo-core-submit.php:1030
+msgid "Click day in calendar to mark it as unavailable"
+msgstr ""
+
+#: includes/class-listeo-core-submit.php:1079
+msgid "Ticket Price"
+msgstr ""
+
+#: includes/class-listeo-core-submit.php:1095
+#: includes/class-listeo-core-meta-boxes.php:174
+msgid ""
+"Hide pricing table on listing page but show bookable services in booking "
+"widget"
+msgstr ""
+
+#: includes/class-listeo-core-submit.php:1226
+msgid "Thumbnail ID"
+msgstr ""
+
+#: includes/class-listeo-core-submit.php:1301
+#, php-format
+msgid "%s is a required field"
+msgstr ""
+
+#: includes/class-listeo-core-submit.php:1315
+#, php-format
+msgid "%s is invalid"
+msgstr ""
+
+#: includes/class-listeo-core-submit.php:1486
+#: includes/class-listeo-core-submit.php:1541
+msgid "You must be signed in to post a new listing."
+msgstr ""
+
+#: includes/class-listeo-core-submit.php:1611
+#: includes/class-listeo-core-submit.php:1645 templates/listing-preview.php:109
+#: templates/listing-preview.php:111
+msgid "Submit Listing"
+msgstr ""
+
+#: includes/class-listeo-core-submit.php:1687
+#: includes/class-listeo-core-submit.php:1690
+#: includes/class-listeo-core-submit.php:1696
+msgid "Invalid Package"
+msgstr ""
+
+#: includes/class-listeo-core-submit.php:2157
+msgid "Choose a package"
+msgstr ""
+
+#: includes/class-listeo-core-submit.php:2315
+msgid "Edit Listing"
+msgstr ""
+
+#: includes/class-listeo-core-commissions.php:327
+msgid "You need to be signed in to access your wallet."
+msgstr ""
+
+#: includes/class-listeo-core-commissions.php:423
+msgid "User Balance"
+msgstr ""
+
+#: includes/class-listeo-core-commissions.php:424
+msgid "Users Balance"
+msgstr ""
+
+#: includes/class-listeo-core-commissions.php:439
+msgid "User ID"
+msgstr ""
+
+#: includes/class-listeo-core-commissions.php:440
+msgid "User Name"
+msgstr ""
+
+#: includes/class-listeo-core-commissions.php:441
+msgid "Balance to pay"
+msgstr ""
+
+#: includes/class-listeo-core-commissions.php:442
+msgid "Orders counter"
+msgstr ""
+
+#: includes/class-listeo-core-commissions.php:443
+#: includes/class-listeo-core-payouts.php:625
+#: includes/class-listeo-core-post-types.php:573
+msgid "Actions"
+msgstr ""
+
+#: includes/class-listeo-core-commissions.php:554
+msgid "Make Payout"
+msgstr ""
+
+#: includes/class-listeo-core-commissions.php:562
+msgid "No users found."
+msgstr ""
+
+#: includes/class-listeo-core-ical.php:56
+msgid "Please fill the form fields"
+msgstr ""
+
+#: includes/class-listeo-core-ical.php:69
+msgid "Please provide valid URL"
+msgstr ""
+
+#: includes/class-listeo-core-ical.php:81
+msgid ""
+"No valid iCal file recognized. Please import 'ical', 'ics', 'ifb' or "
+"'icalendar' file"
+msgstr ""
+
+#: includes/class-listeo-core-ical.php:107
+msgid "It look's like you've already calendar with that name"
+msgstr ""
+
+#: includes/class-listeo-core-ical.php:114
+msgid "It look's like you've already added that calendar URL"
+msgstr ""
+
+#: includes/class-listeo-core-ical.php:140
+#, php-format
+msgid "We've successfully imported %s event"
+msgid_plural "We've successfully imported %s events"
+msgstr[0] ""
+msgstr[1] ""
+
+#: includes/class-listeo-core-ical.php:142
+msgid "No events imported"
+msgstr ""
+
+#: includes/class-listeo-core-ical.php:160
+msgid "There was problem updating the field."
+msgstr ""
+
+#: includes/class-listeo-core-ical.php:187
+#, php-format
+msgid "We've successfully removed this calendar with %s event"
+msgid_plural "We've successfully removed this calendar with %s events"
+msgstr[0] ""
+msgstr[1] ""
+
+#: includes/class-listeo-core-ical.php:191
+msgid "Calendar was removed, no events deleted"
+msgstr ""
+
+#: includes/class-listeo-core-ical.php:217
+msgid "Events from calendars were imported"
+msgstr ""
+
+#: includes/class-listeo-core-ical.php:222
+msgid "There was error with the import, please try again"
+msgstr ""
+
+#: includes/class-listeo-core-ical.php:243 includes/class-listeo-core.php:411
+#: templates/form-fields/hours.php:36 templates/account/bookmarks.php:65
+msgid "Remove"
+msgstr ""
+
+#: includes/class-listeo-core-ical.php:248
+msgid "Import manually all calendars now"
+msgstr ""
+
+#: includes/class-listeo-core-ical.php:248
+msgid "All calendars are automaticaly refreshed every 30 minutes"
+msgstr ""
+
+#: includes/class-listeo-core-users.php:135
+msgid "<strong>ERROR</strong>: You must include a role."
+msgstr ""
+
+#: includes/class-listeo-core-users.php:154
+msgid "I want to register as"
+msgstr ""
+
+#: includes/class-listeo-core-users.php:157 includes/class-listeo-core.php:852
+#: templates/my-account.php:56 templates/account/login-form.php:73
+msgid "Guest"
+msgstr ""
+
+#: includes/class-listeo-core-users.php:193
+msgid "Sending user info, please wait..."
+msgstr ""
+
+#: includes/class-listeo-core-users.php:207
+#: includes/class-listeo-core-users.php:381
+msgid "Session token has expired, please reload the page and try again"
+msgstr ""
+
+#: includes/class-listeo-core-users.php:223
+#: includes/class-listeo-core-users.php:1272 templates/account/login.php:10
+msgid "You do have an email address, right?"
+msgstr ""
+
+#: includes/class-listeo-core-users.php:229
+#: includes/class-listeo-core-users.php:1275 templates/account/login.php:13
+msgid "You need to enter a password to login."
+msgstr ""
+
+#: includes/class-listeo-core-users.php:239
+msgid "Wrong username or password."
+msgstr ""
+
+#: includes/class-listeo-core-users.php:252
+msgid "Login successful, redirecting..."
+msgstr ""
+
+#: includes/class-listeo-core-users.php:371 templates/account/login-form.php:59
+msgid "Registration is disabled"
+msgstr ""
+
+#: includes/class-listeo-core-users.php:393
+msgid "Please fill email address"
+msgstr ""
+
+#: includes/class-listeo-core-users.php:403
+msgid "This is not valid email address"
+msgstr ""
+
+#: includes/class-listeo-core-users.php:425
+msgid "Please provide your username"
+msgstr ""
+
+#: includes/class-listeo-core-users.php:450
+msgid "Please provide password"
+msgstr ""
+
+#: includes/class-listeo-core-users.php:463
+msgid "Please accept Privacy Policy"
+msgstr ""
+
+#: includes/class-listeo-core-users.php:492
+msgid "Wrong reCAPTCHA"
+msgstr ""
+
+#: includes/class-listeo-core-users.php:500
+msgid "You forgot about reCAPTCHA"
+msgstr ""
+
+#: includes/class-listeo-core-users.php:520
+msgid "You have been successfuly registered, you will be logged in a moment."
+msgstr ""
+
+#: includes/class-listeo-core-users.php:522
+msgid ""
+"You have been successfuly registered,  you will be logged in a moment. "
+"Please check your email for the password."
+msgstr ""
+
+#: includes/class-listeo-core-users.php:526
+msgid "You have been successfuly registered, you can login now."
+msgstr ""
+
+#: includes/class-listeo-core-users.php:528
+msgid ""
+"You have been successfuly registered. Please check your email for the "
+"password."
+msgstr ""
+
+#: includes/class-listeo-core-users.php:636
+#, php-format
+msgid "%s has been deleted"
+msgstr ""
+
+#: includes/class-listeo-core-users.php:669
+msgid "Twitter "
+msgstr ""
+
+#: includes/class-listeo-core-users.php:670
+msgid "Facebook URL"
+msgstr ""
+
+#: includes/class-listeo-core-users.php:672 templates/my-account.php:108
+msgid "Linkedin"
+msgstr ""
+
+#: includes/class-listeo-core-users.php:673
+#: includes/class-listeo-core-meta-boxes.php:601 templates/my-account.php:112
+msgid "Instagram"
+msgstr ""
+
+#: includes/class-listeo-core-users.php:674
+#: includes/class-listeo-core-meta-boxes.php:596 templates/my-account.php:115
+msgid "YouTube"
+msgstr ""
+
+#: includes/class-listeo-core-users.php:675
+#: includes/class-listeo-core-meta-boxes.php:605 templates/my-account.php:121
+msgid "Skype"
+msgstr ""
+
+#: includes/class-listeo-core-users.php:676
+#: includes/class-listeo-core-meta-boxes.php:610 templates/my-account.php:118
+msgid "WhatsApp"
+msgstr ""
+
+#: includes/class-listeo-core-users.php:832
+msgid "Listeo_Core Avatar"
+msgstr ""
+
+#: includes/class-listeo-core-users.php:849
+#: includes/class-listeo-core-meta-boxes.php:972
+#: includes/class-listeo-core-meta-boxes.php:1043
+#: templates/form-fields/floorplans.php:28
+#: templates/form-fields/floorplans.php:62
+msgid "Upload Image"
+msgstr ""
+
+#: includes/class-listeo-core-users.php:850
+msgid "This avatar will be displayed instead of default one"
+msgstr ""
+
+#: includes/class-listeo-core-users.php:856
+msgid "Extra profile information"
+msgstr ""
+
+#: includes/class-listeo-core-users.php:866
+msgid "This text will be displayed below your Name on Agents list"
+msgstr ""
+
+#: includes/class-listeo-core-users.php:925 templates/account/login.php:148
+msgid "You are already signed in."
+msgstr ""
+
+#: includes/class-listeo-core-users.php:946
+msgid "Password has been changed."
+msgstr ""
+
+#: includes/class-listeo-core-users.php:952
+msgid "A confirmation link has been sent to your email address."
+msgstr ""
+
+#: includes/class-listeo-core-users.php:957
+msgid "Invalid password reset link."
+msgstr ""
+
+#: includes/class-listeo-core-users.php:970
+msgid "You need to be signed in to access your listings."
+msgstr ""
+
+#: includes/class-listeo-core-users.php:996
+msgid "You need to be signed in to manage your listings."
+msgstr ""
+
+#: includes/class-listeo-core-users.php:1029
+msgid "You need to be signed in to manage your packages."
+msgstr ""
+
+#: includes/class-listeo-core-users.php:1154
+msgid "Please set a Lost Password Page in Listeo_Core Options -> Pages"
+msgstr ""
+
+#: includes/class-listeo-core-users.php:1266
+msgid "This email is already registered"
+msgstr ""
+
+#: includes/class-listeo-core-users.php:1269
+msgid "This username already exists"
+msgstr ""
+
+#: includes/class-listeo-core-users.php:1278 templates/account/login.php:16
+msgid ""
+"We don't have any users with that email address. Maybe you used a different "
+"one when signing up?"
+msgstr ""
+
+#: includes/class-listeo-core-users.php:1284 templates/account/login.php:22
+#: templates/account/login.php:60
+#, php-format
+msgid ""
+"The password you entered wasn't quite right. <a href='%s'>Did you forget "
+"your password</a>?"
+msgstr ""
+
+#: includes/class-listeo-core-users.php:1294
+msgid "An unknown error occurred. Please try again later."
+msgstr ""
+
+#: includes/class-listeo-core-users.php:1597
+msgid "owner"
+msgstr ""
+
+#: includes/class-listeo-core-users.php:1600
+msgid "guest"
+msgstr ""
+
+#: includes/class-listeo-core-users.php:1602
+#, php-format
+msgid "New user registration on your site %s:"
+msgstr ""
+
+#: includes/class-listeo-core-users.php:1603
+#, php-format
+msgid "Username: %s"
+msgstr ""
+
+#: includes/class-listeo-core-users.php:1604
+#, php-format
+msgid "E-mail: %s"
+msgstr ""
+
+#: includes/class-listeo-core-users.php:1605
+#, php-format
+msgid "Role: %s"
+msgstr ""
+
+#: includes/class-listeo-core-users.php:1607
+#, php-format
+msgid "[%s] New User Registration"
+msgstr ""
+
+#: includes/class-listeo-core-emails.php:125
+msgid "There is new listing waiting for approval"
+msgstr ""
+
+#: includes/class-listeo-core-emails.php:128
+msgid "There is listing waiting for your approval \"{listing_name}\""
+msgstr ""
+
+#: includes/class-listeo-core-emails.php:754
+#: includes/class-listeo-core-emails.php:757
+#: templates/single-partials/single-listing-main-details.php:51
+msgid " at "
+msgstr ""
+
+#: includes/class-listeo-core-emails.php:771
+#: templates/booking/content-booking.php:128
+#: templates/booking/content-user-booking.php:128
+#, php-format
+msgid "%d Child"
+msgid_plural "%s Children"
+msgstr[0] ""
+msgstr[1] ""
+
+#: includes/class-listeo-core-emails.php:775
+#: templates/booking/content-booking.php:131
+#: templates/booking/content-user-booking.php:131
+#, php-format
+msgid "%d Guest"
+msgid_plural "%s Guests"
+msgstr[0] ""
+msgstr[1] ""
+
+#: includes/class-listeo-core-emails.php:779
+#: templates/booking/content-booking.php:134
+#: templates/booking/content-user-booking.php:134
+#, php-format
+msgid "%d Ticket"
+msgid_plural "%s Tickets"
+msgstr[0] ""
+msgstr[1] ""
+
+#: includes/class-listeo-core-meta-boxes.php:65
+msgid "Listing admin data"
+msgstr ""
+
+#: includes/class-listeo-core-meta-boxes.php:73
+msgid "Expiration date"
+msgstr ""
+
+#: includes/class-listeo-core-meta-boxes.php:82
+msgid "Listing type"
+msgstr ""
+
+#: includes/class-listeo-core-meta-boxes.php:88
+msgid "Listing Type"
+msgstr ""
+
+#: includes/class-listeo-core-meta-boxes.php:103
+msgid "Listing keywords"
+msgstr ""
+
+#: includes/class-listeo-core-meta-boxes.php:119
+msgid "Listing fields"
+msgstr ""
+
+#: includes/class-listeo-core-meta-boxes.php:162
+msgid "Menu (Pricing)"
+msgstr ""
+
+#: includes/class-listeo-core-meta-boxes.php:169
+msgid "Pricing Status"
+msgstr ""
+
+#: includes/class-listeo-core-meta-boxes.php:183
+#: includes/class-listeo-core.php:363
+msgid "Menu"
+msgstr ""
+
+#: includes/class-listeo-core-meta-boxes.php:184
+msgid "Add another Menu"
+msgstr ""
+
+#: includes/class-listeo-core-meta-boxes.php:185
+msgid "Remove Menu"
+msgstr ""
+
+#: includes/class-listeo-core-meta-boxes.php:192
+msgid "Menu Title"
+msgstr ""
+
+#: includes/class-listeo-core-meta-boxes.php:198
+msgid "Menu Items"
+msgstr ""
+
+#: includes/class-listeo-core-meta-boxes.php:212
+msgid "Opening Hours (set here in 24:00 format)"
+msgstr ""
+
+#: includes/class-listeo-core-meta-boxes.php:227
+msgid "Opening Hours Status"
+msgstr ""
+
+#: includes/class-listeo-core-meta-boxes.php:245
+msgid " Opening"
+msgstr ""
+
+#: includes/class-listeo-core-meta-boxes.php:255
+msgid "Add time"
+msgstr ""
+
+#: includes/class-listeo-core-meta-boxes.php:260
+msgid " Closing"
+msgstr ""
+
+#: includes/class-listeo-core-meta-boxes.php:282
+#: templates/single-listing.php:47
+msgid "Verified Listing"
+msgstr ""
+
+#: includes/class-listeo-core-meta-boxes.php:294
+msgid "Verified"
+msgstr ""
+
+#: includes/class-listeo-core-meta-boxes.php:297
+msgid "Tick the checkbox to mark it as Verified"
+msgstr ""
+
+#: includes/class-listeo-core-meta-boxes.php:304
+#: templates/content-listing-compact-shortcode.php:7
+msgid "Featured Listing"
+msgstr ""
+
+#: includes/class-listeo-core-meta-boxes.php:316
+#: templates/content-listing-compact-shortcode.php:12
+#: templates/content-listing-compact.php:22
+#: templates/content-listing-grid.php:24 templates/content-listing.php:12
+#: templates/listing-submit-package.php:107
+#: templates/listing-widget-content.php:8 templates/archive/top-buttons.php:117
+#: templates/search-form/sortby.php:11
+msgid "Featured"
+msgstr ""
+
+#: includes/class-listeo-core-meta-boxes.php:319
+msgid "Tick the checkbox to make it Featured"
+msgstr ""
+
+#: includes/class-listeo-core-meta-boxes.php:325
+msgid "Advanced meta data Listing"
+msgstr ""
+
+#: includes/class-listeo-core-meta-boxes.php:336
+msgid "WooCommerce Product ID"
+msgstr ""
+
+#: includes/class-listeo-core-meta-boxes.php:339
+msgid ""
+"WooCommerce Product ID. Don't change it unless you know what you are doing:)"
+msgstr ""
+
+#: includes/class-listeo-core-meta-boxes.php:346
+msgid "Booking options"
+msgstr ""
+
+#: includes/class-listeo-core-meta-boxes.php:357
+msgid "Booking Status"
+msgstr ""
+
+#: includes/class-listeo-core-meta-boxes.php:362
+msgid "Slots Status"
+msgstr ""
+
+#: includes/class-listeo-core-meta-boxes.php:373
+msgid "Event Available Tickets"
+msgstr ""
+
+#: includes/class-listeo-core-meta-boxes.php:417
+msgid "Minimum stay (in days)"
+msgstr ""
+
+#: includes/class-listeo-core-meta-boxes.php:445
+msgid "Google Maps Address"
+msgstr ""
+
+#: includes/class-listeo-core-meta-boxes.php:471
+msgid "Event fields"
+msgstr ""
+
+#: includes/class-listeo-core-meta-boxes.php:474
+msgid "Event date:"
+msgstr ""
+
+#: includes/class-listeo-core-meta-boxes.php:480
+msgid "Event end:"
+msgstr ""
+
+#: includes/class-listeo-core-meta-boxes.php:487
+msgid "Size"
+msgstr ""
+
+#: includes/class-listeo-core-meta-boxes.php:503
+msgid "Prices fields"
+msgstr ""
+
+#: includes/class-listeo-core-meta-boxes.php:506
+msgid "Minimum Price Range:"
+msgstr ""
+
+#: includes/class-listeo-core-meta-boxes.php:511
+msgid "Maximum Price Range:"
+msgstr ""
+
+#: includes/class-listeo-core-meta-boxes.php:530
+msgid "Gallery display layout"
+msgstr ""
+
+#: includes/class-listeo-core-meta-boxes.php:536
+msgid "Gallery on top"
+msgstr ""
+
+#: includes/class-listeo-core-meta-boxes.php:537
+msgid "Gallery in content"
+msgstr ""
+
+#: includes/class-listeo-core-meta-boxes.php:542
+msgid "Listing gallery"
+msgstr ""
+
+#: includes/class-listeo-core-meta-boxes.php:550
+msgid "Add or Upload Images"
+msgstr ""
+
+#: includes/class-listeo-core-meta-boxes.php:564
+msgid "Contact details"
+msgstr ""
+
+#: includes/class-listeo-core-meta-boxes.php:576
+msgid ""
+"Contact Owner Widget  (uses email above) - Add Listeo Contact Widget to "
+"Sidebar"
+msgstr ""
+
+#: includes/class-listeo-core-meta-boxes.php:586 templates/my-account.php:104
+msgid "Facebook"
+msgstr ""
+
+#: includes/class-listeo-core-meta-boxes.php:627
+msgid "Service fields"
+msgstr ""
+
+#: includes/class-listeo-core-meta-boxes.php:640
+msgid "Rental fields"
+msgstr ""
+
+#: includes/class-listeo-core-meta-boxes.php:643
+#: templates/form-fields/floorplans.php:32
+#: templates/form-fields/floorplans.php:65
+msgid "Area"
+msgstr ""
+
+#: includes/class-listeo-core-meta-boxes.php:649
+msgid "Rooms"
+msgstr ""
+
+#: includes/class-listeo-core-meta-boxes.php:688
+msgid "Custom fields"
+msgstr ""
+
+#: includes/class-listeo-core-meta-boxes.php:691
+msgid "Example field"
+msgstr ""
+
+#: includes/class-listeo-core-meta-boxes.php:694
+msgid "Example field description"
+msgstr ""
+
+#: includes/class-listeo-core-meta-boxes.php:763
+#: includes/class-listeo-core-bookings-admin.php:226
+#: includes/class-listeo-core-bookings-admin.php:363
+msgid "Price"
+msgstr ""
+
+#: includes/class-listeo-core-meta-boxes.php:773
+msgid "Bookable"
+msgstr ""
+
+#: includes/class-listeo-core-meta-boxes.php:791
+#: includes/class-listeo-core.php:412 templates/form-fields/pricing.php:50
+#: templates/form-fields/pricing.php:89
+msgid "One time fee"
+msgstr ""
+
+#: includes/class-listeo-core-meta-boxes.php:792
+#: includes/class-listeo-core.php:413 templates/form-fields/pricing.php:51
+#: templates/form-fields/pricing.php:90
+msgid "Multiply by guests"
+msgstr ""
+
+#: includes/class-listeo-core-meta-boxes.php:793
+#: includes/class-listeo-core.php:414 templates/form-fields/pricing.php:52
+#: templates/form-fields/pricing.php:91
+msgid "Multiply by days"
+msgstr ""
+
+#: includes/class-listeo-core-meta-boxes.php:794
+#: templates/form-fields/pricing.php:53 templates/form-fields/pricing.php:92
+msgid "Multiply by guests & days "
+msgstr ""
+
+#: includes/class-listeo-core-meta-boxes.php:906
+msgid "Listing Taxonomy Meta"
+msgstr ""
+
+#: includes/class-listeo-core-meta-boxes.php:943
+#: includes/class-listeo-core-meta-boxes.php:994
+msgid "Category Icon"
+msgstr ""
+
+#: includes/class-listeo-core-meta-boxes.php:966
+#: includes/class-listeo-core-meta-boxes.php:1024
+msgid "Icon will be displayed in categories grid view"
+msgstr ""
+
+#: includes/class-listeo-core-meta-boxes.php:970
+#: includes/class-listeo-core-meta-boxes.php:1029
+msgid "Category Cover"
+msgstr ""
+
+#: includes/class-listeo-core-meta-boxes.php:973
+msgid ""
+"Similar to the single jobs you can add image to the category header. It "
+"should be 1920px wide"
+msgstr ""
+
+#: includes/class-listeo-core-activities-log.php:216
+msgid " ago"
+msgstr ""
+
+#: includes/class-listeo-core-activities-log.php:222
+msgid "Someone bookmarked your "
+msgstr ""
+
+#: includes/class-listeo-core-activities-log.php:222
+#: includes/class-listeo-core-activities-log.php:228
+msgid "listing"
+msgstr ""
+
+#: includes/class-listeo-core-activities-log.php:228
+msgid "Someone unbookmarked your"
+msgstr ""
+
+#: includes/class-listeo-core-activities-log.php:234
+#: includes/class-listeo-core-activities-log.php:239
+#: includes/class-listeo-core-activities-log.php:248
+#: includes/class-listeo-core-bookings-admin.php:221
+#: includes/class-listeo-core-post-types.php:227
+msgid "Listing"
+msgstr ""
+
+#: includes/class-listeo-core-activities-log.php:234
+msgid "was updated"
+msgstr ""
+
+#: includes/class-listeo-core-activities-log.php:239
+msgid "was created."
+msgstr ""
+
+#: includes/class-listeo-core-activities-log.php:243
+#: includes/class-listeo-core-activities-log.php:255
+msgid "Your Listing"
+msgstr ""
+
+#: includes/class-listeo-core-activities-log.php:243
+msgid "was approved"
+msgstr ""
+
+#: includes/class-listeo-core-activities-log.php:248
+msgid "was removed"
+msgstr ""
+
+#: includes/class-listeo-core-activities-log.php:255
+msgid "has been approved!"
+msgstr ""
+
+#: includes/class-listeo-core-activities-log.php:262
+msgid "You have added listing"
+msgstr ""
+
+#: includes/class-listeo-core-activities-log.php:275
+msgid "left a review"
+msgstr ""
+
+#: includes/class-listeo-core-activities-log.php:275
+#: templates/account/reviews.php:120 templates/account/reviews.php:265
+msgid "on"
+msgstr ""
+
+#: includes/class-listeo-core-activities-log.php:284
+#: includes/class-listeo-core-activities-log.php:286
+msgid "You don't have any activities logged yet."
+msgstr ""
+
+#: includes/class-listeo-core-search.php:788
+#: includes/class-listeo-core-search.php:896
+#, php-format
+msgid "Category \"%s\" doesn't have any additional filters"
+msgstr ""
+
+#: includes/class-listeo-core-search.php:794
+#: includes/class-listeo-core-search.php:799
+#: includes/class-listeo-core-search.php:904
+#: includes/class-listeo-core-search.php:909
+#: templates/archive/top-buttons.php:41
+#: templates/search-form/multi-checkbox.php:4
+#: templates/search-form/multi-checkbox-row.php:3
+msgid "Vennligst velg kategori for å vise filter"
+msgstr ""
+
+#: includes/class-listeo-core-search.php:924
+#: includes/class-listeo-core-search.php:1013
+#: includes/class-listeo-core-search.php:1124
+msgid "What are you looking for?"
+msgstr ""
+
+#: includes/class-listeo-core-search.php:944
+#: templates/archive/top-buttons.php:95
+msgid "Radius around selected destination"
+msgstr ""
+
+#: includes/class-listeo-core-search.php:956
+#: includes/class-listeo-core-search.php:1176
+msgid "Check-In - Check-Out"
+msgstr ""
+
+#: includes/class-listeo-core-search.php:979
+#: includes/class-listeo-core-search.php:1140
+msgid "All Categories"
+msgstr ""
+
+#: includes/class-listeo-core-search.php:990
+#: includes/class-listeo-core-post-types.php:471
+#: includes/class-listeo-core-post-types.php:996
+#: templates/single-partials/single-listing-features.php:5
+msgid "Features"
+msgstr ""
+
+#: includes/class-listeo-core-search.php:1032
+#: includes/class-listeo-core-post-types.php:304
+msgid "Categories"
+msgstr ""
+
+#: includes/class-listeo-core-search.php:1049
+#: templates/archive/top-buttons.php:92
+msgid "Distance Radius"
+msgstr ""
+
+#: includes/class-listeo-core-search.php:1058
+#: includes/class-listeo-core-search.php:1149
+msgid "Price Filter"
+msgstr ""
+
+#: includes/class-listeo-core-search.php:1068
+msgid "Sort By"
+msgstr ""
+
+#: includes/class-listeo-core-search.php:1082
+#: includes/class-listeo-core-search.php:1458
+#: includes/class-listeo-core-search.php:1462
+#: templates/archive/keyword-search.php:11
+msgid "Search"
+msgstr ""
+
+#: includes/class-listeo-core-search.php:1210
+#: includes/class-listeo-core-search.php:1211
+msgid "Additional Features"
+msgstr ""
+
+#: includes/class-listeo-core-search.php:1352
+msgid "Disable Radius"
+msgstr ""
+
+#: includes/class-listeo-core-search.php:1352
+msgid "Enable Radius"
+msgstr ""
+
+#: includes/class-listeo-core-search.php:1376
+#: includes/class-listeo-core-search.php:1438
+#: includes/class-listeo-core-search.php:1438
+#: templates/archive/top-buttons.php:97 templates/search-form/slider.php:81
+msgid "Disable"
+msgstr ""
+
+#: includes/class-listeo-core-search.php:1376
+#: includes/class-listeo-core-search.php:1438
+#: templates/archive/top-buttons.php:97 templates/search-form/slider.php:81
+#: templates/search-form/slider.php:81
+msgid "Enable"
+msgstr ""
+
+#: includes/class-listeo-core-search.php:1378
+#: includes/class-listeo-core-search.php:1440
+msgid "Close"
+msgstr ""
+
+#: includes/class-listeo-core-search.php:1381
+#: includes/class-listeo-core-search.php:1443
+#: includes/class-listeo-core.php:357 templates/archive/top-buttons.php:81
+#: templates/archive/top-buttons.php:98
+msgid "Apply"
+msgstr ""
+
+#: includes/class-listeo-core-listing.php:530
+#: includes/class-listeo-core-listing.php:542
+msgid "Starts from "
+msgstr ""
+
+#: includes/class-listeo-core-listing.php:532
+#: includes/class-listeo-core-listing.php:544
+msgid "Up to "
+msgstr ""
+
+#: includes/class-listeo-core-calendar.php:110
+msgid "SUN"
+msgstr ""
+
+#: includes/class-listeo-core-calendar.php:111
+msgid "MON"
+msgstr ""
+
+#: includes/class-listeo-core-calendar.php:112
+msgid "TUE"
+msgstr ""
+
+#: includes/class-listeo-core-calendar.php:113
+msgid "WED"
+msgstr ""
+
+#: includes/class-listeo-core-calendar.php:114
+msgid "THU"
+msgstr ""
+
+#: includes/class-listeo-core-calendar.php:115
+msgid "FRI"
+msgstr ""
+
+#: includes/class-listeo-core-calendar.php:116
+msgid "SAT"
+msgstr ""
+
+#: includes/class-listeo-core-calendar.php:169
+#: includes/class-listeo-core-calendar.php:207
+msgid "Price for day"
+msgstr ""
+
+#: includes/class-listeo-core-calendar.php:170
+#: includes/class-listeo-core-calendar.php:208
+msgid "Set price"
+msgstr ""
+
+#: includes/class-listeo-core.php:339
+msgid "Drop files here to upload"
+msgstr ""
+
+#: includes/class-listeo-core.php:340
+msgid "Your browser does not support drag'n'drop file uploads."
+msgstr ""
+
+#: includes/class-listeo-core.php:341
+msgid ""
+"Please use the fallback form below to upload your files like in the olden "
+"days."
+msgstr ""
+
+#: includes/class-listeo-core.php:342
+msgid "File is too big ({{filesize}}MiB). Max filesize: {{maxFilesize}}MiB."
+msgstr ""
+
+#: includes/class-listeo-core.php:343
+msgid "You can't upload files of this type."
+msgstr ""
+
+#: includes/class-listeo-core.php:344
+msgid "Server responded with {{statusCode}} code."
+msgstr ""
+
+#: includes/class-listeo-core.php:345
+msgid "Cancel upload"
+msgstr ""
+
+#: includes/class-listeo-core.php:346
+msgid "Are you sure you want to cancel this upload?"
+msgstr ""
+
+#: includes/class-listeo-core.php:347 templates/form-fields/file.php:23
+#: templates/form-fields/file.php:26
+msgid "Remove file"
+msgstr ""
+
+#: includes/class-listeo-core.php:348
+msgid "You can not upload any more files."
+msgstr ""
+
+#: includes/class-listeo-core.php:349
+msgid "Are you sure?"
+msgstr ""
+
+#: includes/class-listeo-core.php:353
+msgid "Set price for this date"
+msgstr ""
+
+#: includes/class-listeo-core.php:354 templates/form-fields/pricing.php:42
+#: templates/form-fields/pricing.php:86
+msgid "Price (optional)"
+msgstr ""
+
+#: includes/class-listeo-core.php:358 templates/archive/top-buttons.php:80
+#: templates/booking/content-booking.php:239
+#: templates/booking/content-user-booking.php:251
+msgid "Cancel"
+msgstr ""
+
+#: includes/class-listeo-core.php:359
+msgid "Clear"
+msgstr ""
+
+#: includes/class-listeo-core.php:360
+msgid "From"
+msgstr ""
+
+#: includes/class-listeo-core.php:361
+msgid "To"
+msgstr ""
+
+#: includes/class-listeo-core.php:362
+msgid "Custom"
+msgstr ""
+
+#: includes/class-listeo-core.php:364 templates/form-fields/pricing.php:45
+#: templates/form-fields/pricing.php:86
+msgid "Click to make this item bookable in booking widget"
+msgstr ""
+
+#: includes/class-listeo-core.php:365
+msgid "Today"
+msgstr ""
+
+#: includes/class-listeo-core.php:366
+msgid "Yesterday"
+msgstr ""
+
+#: includes/class-listeo-core.php:367
+msgid "Last 7 Days"
+msgstr ""
+
+#: includes/class-listeo-core.php:368
+msgid "Last 30 Days"
+msgstr ""
+
+#: includes/class-listeo-core.php:369
+msgid "This Month"
+msgstr ""
+
+#: includes/class-listeo-core.php:370
+msgid "Last Month"
+msgstr ""
+
+#: includes/class-listeo-core.php:378
+msgid "reviews"
+msgstr ""
+
+#: includes/class-listeo-core.php:379
+msgid "Not rated yet"
+msgstr ""
+
+#: includes/class-listeo-core.php:380 templates/form-fields/pricing.php:24
+msgid "Category Title"
+msgstr ""
+
+#: includes/class-listeo-core.php:381
+msgctxt "Short for Sunday"
+msgid "Su"
+msgstr ""
+
+#: includes/class-listeo-core.php:382
+msgctxt "Short for Monday"
+msgid "Mo"
+msgstr ""
+
+#: includes/class-listeo-core.php:383
+msgctxt "Short for Tuesday"
+msgid "Tu"
+msgstr ""
+
+#: includes/class-listeo-core.php:384
+msgctxt "Short for Wednesday"
+msgid "We"
+msgstr ""
+
+#: includes/class-listeo-core.php:385
+msgctxt "Short for Thursday"
+msgid "Th"
+msgstr ""
+
+#: includes/class-listeo-core.php:386
+msgctxt "Short for Friday"
+msgid "Fr"
+msgstr ""
+
+#: includes/class-listeo-core.php:387
+msgctxt "Short for Saturday"
+msgid "Sa"
+msgstr ""
+
+#: includes/class-listeo-core.php:394
+msgid "No results match"
+msgstr ""
+
+#: includes/class-listeo-core.php:395
+msgid "Select an Option"
+msgstr ""
+
+#: includes/class-listeo-core.php:396
+msgid "Select Some Options "
+msgstr ""
+
+#: includes/class-listeo-core.php:397
+msgid "January"
+msgstr ""
+
+#: includes/class-listeo-core.php:398
+msgid "February"
+msgstr ""
+
+#: includes/class-listeo-core.php:399
+msgid "March"
+msgstr ""
+
+#: includes/class-listeo-core.php:400
+msgid "April"
+msgstr ""
+
+#: includes/class-listeo-core.php:401
+msgid "May"
+msgstr ""
+
+#: includes/class-listeo-core.php:402
+msgid "June"
+msgstr ""
+
+#: includes/class-listeo-core.php:403
+msgid "July"
+msgstr ""
+
+#: includes/class-listeo-core.php:404
+msgid "August"
+msgstr ""
+
+#: includes/class-listeo-core.php:405
+msgid "September"
+msgstr ""
+
+#: includes/class-listeo-core.php:406
+msgid "October"
+msgstr ""
+
+#: includes/class-listeo-core.php:407
+msgid "November"
+msgstr ""
+
+#: includes/class-listeo-core.php:408
+msgid "December"
+msgstr ""
+
+#: includes/class-listeo-core.php:409 templates/form-fields/hours.php:41
+#: templates/form-fields/hours.php:57
+msgid "Opening Time"
+msgstr ""
+
+#: includes/class-listeo-core.php:410 templates/form-fields/hours.php:47
+#: templates/form-fields/hours.php:61
+msgid "Closing Time"
+msgstr ""
+
+#: includes/class-listeo-core.php:415
+msgid "Multiply by guest & days"
+msgstr ""
+
+#: includes/class-listeo-core.php:416 templates/form-fields/pricing.php:58
+#: templates/form-fields/pricing.php:96
+msgid "Quantity Buttons"
+msgstr ""
+
+#: includes/class-listeo-core.php:539
+msgid "Single listing sidebar"
+msgstr ""
+
+#: includes/class-listeo-core.php:541 includes/class-listeo-core.php:551
+msgid "Add widgets here."
+msgstr ""
+
+#: includes/class-listeo-core.php:549
+msgid "Listings sidebar"
+msgstr ""
+
+#: includes/class-listeo-core.php:697
+msgid "Check here how to do it."
+msgstr ""
+
+#: includes/class-listeo-core-bookings-admin.php:16
+#: templates/account/logged_section.php:58
+msgid "Bookings"
+msgstr ""
+
+#: includes/class-listeo-core-bookings-admin.php:116
+msgid "No bookings avaliable."
+msgstr ""
+
+#: includes/class-listeo-core-bookings-admin.php:151
+#: includes/class-listeo-core-bookings-admin.php:160
+msgid "iCal import"
+msgstr ""
+
+#: includes/class-listeo-core-bookings-admin.php:164
+#: includes/class-listeo-core-post-types.php:238
+#: templates/form-fields/floorplans.php:25
+#: templates/form-fields/floorplans.php:59
+#: templates/account/my_listings.php:168 templates/account/my_listings.php:175
+msgid "Edit"
+msgstr ""
+
+#: includes/class-listeo-core-bookings-admin.php:165
+#: includes/class-listeo-core-bookings-admin.php:201
+#: templates/booking/content-booking.php:243
+#: templates/booking/content-user-booking.php:248
+#: templates/account/my_listings.php:186
+msgid "Delete"
+msgstr ""
+
+#: includes/class-listeo-core-bookings-admin.php:218
+#: includes/class-listeo-core-payouts.php:618
+msgid "ID"
+msgstr ""
+
+#: includes/class-listeo-core-bookings-admin.php:219
+msgid "Client"
+msgstr ""
+
+#: includes/class-listeo-core-bookings-admin.php:222
+msgid "Start date"
+msgstr ""
+
+#: includes/class-listeo-core-bookings-admin.php:223
+msgid "End date"
+msgstr ""
+
+#: includes/class-listeo-core-bookings-admin.php:224
+#: includes/class-listeo-core-post-types.php:567
+msgid "Type"
+msgstr ""
+
+#: includes/class-listeo-core-bookings-admin.php:225
+msgid "Created"
+msgstr ""
+
+#: includes/class-listeo-core-bookings-admin.php:227
+msgid "Action"
+msgstr ""
+
+#: includes/class-listeo-core-bookings-admin.php:302
+msgid "Error while updating"
+msgstr ""
+
+#: includes/class-listeo-core-bookings-admin.php:318
+msgid "User id"
+msgstr ""
+
+#: includes/class-listeo-core-bookings-admin.php:323
+msgid "Owner id"
+msgstr ""
+
+#: includes/class-listeo-core-bookings-admin.php:328
+msgid "Listing id"
+msgstr ""
+
+#: includes/class-listeo-core-bookings-admin.php:333
+msgid "Date start"
+msgstr ""
+
+#: includes/class-listeo-core-bookings-admin.php:338
+msgid "Date end"
+msgstr ""
+
+#: includes/class-listeo-core-bookings-admin.php:343
+msgid "Order id"
+msgstr ""
+
+#: includes/class-listeo-core-bookings-admin.php:348
+msgid "Status"
+msgstr ""
+
+#: includes/class-listeo-core-bookings-admin.php:353
+msgid "Created date"
+msgstr ""
+
+#: includes/class-listeo-core-bookings-admin.php:358
+msgid "Expiring date"
+msgstr ""
+
+#: includes/class-listeo-core-bookings-admin.php:370
+#: templates/account/wallet.php:150 templates/account/my_listings.php:137
+msgid "Save"
+msgstr ""
+
+#: includes/class-listeo-core-bookings-admin.php:459
+msgid "Manage Bookings"
+msgstr ""
+
+#: includes/class-listeo-core-bookings-admin.php:486
+msgid "Bookings per page"
+msgstr ""
+
+#: includes/class-listeo-core-payouts.php:31
+#: includes/class-listeo-core-payouts.php:32
+msgid "Commissions"
+msgstr ""
+
+#: includes/class-listeo-core-payouts.php:103
+msgid "Payout was created."
+msgstr ""
+
+#: includes/class-listeo-core-payouts.php:114
+#: includes/class-listeo-core-payouts.php:327
+msgid "Payment for"
+msgstr ""
+
+#: includes/class-listeo-core-payouts.php:115
+msgid "Payment date"
+msgstr ""
+
+#: includes/class-listeo-core-payouts.php:116
+msgid "Payment amount"
+msgstr ""
+
+#: includes/class-listeo-core-payouts.php:117
+#: includes/class-listeo-core-payouts.php:622
+msgid "Payment method"
+msgstr ""
+
+#: includes/class-listeo-core-payouts.php:118
+msgid "Payment details"
+msgstr ""
+
+#: includes/class-listeo-core-payouts.php:193
+msgid "New Payment for"
+msgstr ""
+
+#: includes/class-listeo-core-payouts.php:619
+msgid "User"
+msgstr ""
+
+#: includes/class-listeo-core-payouts.php:621
+msgid "Orders number"
+msgstr ""
+
+#: includes/class-listeo-core-payouts.php:623
+msgid "Amount"
+msgstr ""
+
+#: includes/class-listeo-core-payouts.php:732
+msgid "View Details"
+msgstr ""
+
+#: includes/class-listeo-core-payouts.php:742
+msgid "No payouts set."
+msgstr ""
+
+#: includes/class-listeo-core-reviews.php:139
+#: includes/class-listeo-core-reviews.php:211
+msgid "Add Photos"
+msgstr ""
+
+#: includes/class-listeo-core-reviews.php:152
+#: templates/account/my_listings.php:132
+msgid "Name"
+msgstr ""
+
+#: includes/class-listeo-core-reviews.php:175
+msgid ""
+"Save my name, email, and website in this browser for the next time I comment."
+msgstr ""
+
+#: includes/class-listeo-core-reviews.php:333
+msgid "Rating"
+msgstr ""
+
+#: includes/class-listeo-core-reviews.php:341
+msgid "General Rating"
+msgstr ""
+
+#: includes/class-listeo-core-reviews.php:422
+msgid "No Rating Submitted"
+msgstr ""
+
+#: includes/class-listeo-core-reviews.php:434
+msgid "You need to be signed in to manage your reviews."
+msgstr ""
+
+#: includes/class-listeo-core-reviews.php:630
+msgid ""
+"<strong>ERROR:</strong> The uploaded file exceeds the upload_max_filesize "
+"directive in php.ini."
+msgstr ""
+
+#: includes/class-listeo-core-reviews.php:632
+msgid ""
+"<strong>ERROR:</strong> The uploaded file exceeds the MAX_FILE_SIZE "
+"directive that was specified in the HTML form."
+msgstr ""
+
+#: includes/class-listeo-core-reviews.php:634
+msgid ""
+"<strong>ERROR:</strong> The uploaded file was only partially uploaded. "
+"Please try again later."
+msgstr ""
+
+#: includes/class-listeo-core-reviews.php:636
+msgid "<strong>ERROR:</strong> Missing a temporary folder."
+msgstr ""
+
+#: includes/class-listeo-core-reviews.php:638
+msgid "<strong>ERROR:</strong> Failed to write file to disk."
+msgstr ""
+
+#: includes/class-listeo-core-reviews.php:640
+msgid "<strong>ERROR:</strong> A PHP extension stopped the file upload."
+msgstr ""
+
+#: includes/class-listeo-core-reviews.php:694
+msgid "You don't have any reviews for "
+msgstr ""
+
+#: includes/class-listeo-core-reviews.php:743 templates/account/reviews.php:60
+#: templates/account/reviews.php:154
+msgid "Edit your reply"
+msgstr ""
+
+#: includes/class-listeo-core-reviews.php:746 templates/account/reviews.php:157
+msgid "Reply to this review"
+msgstr ""
+
+#: includes/class-listeo-core-reviews.php:900
+msgid "You already voted "
+msgstr ""
+
+#: includes/class-listeo-core-post-types.php:149
+msgctxt "Post type archive slug - resave permalinks after changing this"
+msgid "listings"
+msgstr ""
+
+#: includes/class-listeo-core-post-types.php:164
+msgctxt "Job permalink - resave permalinks after changing this"
+msgid "listing"
+msgstr ""
+
+#: includes/class-listeo-core-post-types.php:165
+msgctxt "Listing category slug - resave permalinks after changing this"
+msgid "listing-category"
+msgstr ""
+
+#: includes/class-listeo-core-post-types.php:226
+#: includes/class-listeo-core-post-types.php:234
+msgid "Listings"
+msgstr ""
+
+#: includes/class-listeo-core-post-types.php:235
+#: includes/class-listeo-core-post-types.php:323
+#: includes/class-listeo-core-post-types.php:365
+#: includes/class-listeo-core-post-types.php:406
+#: includes/class-listeo-core-post-types.php:447
+#: includes/class-listeo-core-post-types.php:489
+#: includes/class-listeo-core-post-types.php:531
+#, php-format
+msgid "All %s"
+msgstr ""
+
+#: includes/class-listeo-core-post-types.php:236
+msgid "Add New"
+msgstr ""
+
+#: includes/class-listeo-core-post-types.php:237
+#, php-format
+msgid "Add %s"
+msgstr ""
+
+#: includes/class-listeo-core-post-types.php:239
+#: includes/class-listeo-core-post-types.php:326
+#: includes/class-listeo-core-post-types.php:368
+#: includes/class-listeo-core-post-types.php:409
+#: includes/class-listeo-core-post-types.php:450
+#: includes/class-listeo-core-post-types.php:492
+#: includes/class-listeo-core-post-types.php:534
+#, php-format
+msgid "Edit %s"
+msgstr ""
+
+#: includes/class-listeo-core-post-types.php:240
+#, php-format
+msgid "New %s"
+msgstr ""
+
+#: includes/class-listeo-core-post-types.php:241
+#: includes/class-listeo-core-post-types.php:242
+#, php-format
+msgid "View %s"
+msgstr ""
+
+#: includes/class-listeo-core-post-types.php:243
+#: includes/class-listeo-core-post-types.php:322
+#: includes/class-listeo-core-post-types.php:364
+#: includes/class-listeo-core-post-types.php:405
+#: includes/class-listeo-core-post-types.php:446
+#: includes/class-listeo-core-post-types.php:488
+#: includes/class-listeo-core-post-types.php:530
+#, php-format
+msgid "Search %s"
+msgstr ""
+
+#: includes/class-listeo-core-post-types.php:244
+#, php-format
+msgid "No %s found"
+msgstr ""
+
+#: includes/class-listeo-core-post-types.php:245
+#, php-format
+msgid "No %s found in trash"
+msgstr ""
+
+#: includes/class-listeo-core-post-types.php:246
+#: includes/class-listeo-core-post-types.php:324
+#: includes/class-listeo-core-post-types.php:366
+#: includes/class-listeo-core-post-types.php:407
+#: includes/class-listeo-core-post-types.php:448
+#: includes/class-listeo-core-post-types.php:490
+#: includes/class-listeo-core-post-types.php:532
+#, php-format
+msgid "Parent %s"
+msgstr ""
+
+#: includes/class-listeo-core-post-types.php:248
+#, php-format
+msgid "This is where you can create and manage %s."
+msgstr ""
+
+#: includes/class-listeo-core-post-types.php:273
+msgctxt "post status"
+msgid "Preview"
+msgstr ""
+
+#: includes/class-listeo-core-post-types.php:278
+#, php-format
+msgid "Preview <span class=\"count\">(%s)</span>"
+msgid_plural "Preview <span class=\"count\">(%s)</span>"
+msgstr[0] ""
+msgstr[1] ""
+
+#: includes/class-listeo-core-post-types.php:282
+msgctxt "post status"
+msgid "Expired"
+msgstr ""
+
+#: includes/class-listeo-core-post-types.php:288
+#, php-format
+msgid "Expired <span class=\"count\">(%s)</span>"
+msgid_plural "Expired <span class=\"count\">(%s)</span>"
+msgstr[0] ""
+msgstr[1] ""
+
+#: includes/class-listeo-core-post-types.php:292
+msgctxt "post status"
+msgid "Pending Payment"
+msgstr ""
+
+#: includes/class-listeo-core-post-types.php:297
+#, php-format
+msgid "Pending Payment <span class=\"count\">(%s)</span>"
+msgid_plural "Pending Payment <span class=\"count\">(%s)</span>"
+msgstr[0] ""
+msgstr[1] ""
+
+#: includes/class-listeo-core-post-types.php:325
+#: includes/class-listeo-core-post-types.php:367
+#: includes/class-listeo-core-post-types.php:408
+#: includes/class-listeo-core-post-types.php:449
+#: includes/class-listeo-core-post-types.php:491
+#: includes/class-listeo-core-post-types.php:533
+#, php-format
+msgid "Parent %s:"
+msgstr ""
+
+#: includes/class-listeo-core-post-types.php:327
+#: includes/class-listeo-core-post-types.php:369
+#: includes/class-listeo-core-post-types.php:410
+#: includes/class-listeo-core-post-types.php:451
+#: includes/class-listeo-core-post-types.php:493
+#: includes/class-listeo-core-post-types.php:535
+#, php-format
+msgid "Update %s"
+msgstr ""
+
+#: includes/class-listeo-core-post-types.php:328
+#: includes/class-listeo-core-post-types.php:370
+#: includes/class-listeo-core-post-types.php:411
+#: includes/class-listeo-core-post-types.php:452
+#: includes/class-listeo-core-post-types.php:494
+#: includes/class-listeo-core-post-types.php:536
+#, php-format
+msgid "Add New %s"
+msgstr ""
+
+#: includes/class-listeo-core-post-types.php:329
+#: includes/class-listeo-core-post-types.php:371
+#: includes/class-listeo-core-post-types.php:412
+#: includes/class-listeo-core-post-types.php:453
+#: includes/class-listeo-core-post-types.php:495
+#: includes/class-listeo-core-post-types.php:537
+#, php-format
+msgid "New %s Name"
+msgstr ""
+
+#: includes/class-listeo-core-post-types.php:346
+msgid "Event Category"
+msgstr ""
+
+#: includes/class-listeo-core-post-types.php:347
+msgid "Events Categories"
+msgstr ""
+
+#: includes/class-listeo-core-post-types.php:349
+msgctxt "Event Category slug - resave permalinks after changing this"
+msgid "events-category"
+msgstr ""
+
+#: includes/class-listeo-core-post-types.php:388
+msgid "Service Categories"
+msgstr ""
+
+#: includes/class-listeo-core-post-types.php:390
+msgctxt "Service Category slug - resave permalinks after changing this"
+msgid "service-category"
+msgstr ""
+
+#: includes/class-listeo-core-post-types.php:428
+msgid "Rental Category"
+msgstr ""
+
+#: includes/class-listeo-core-post-types.php:429
+msgid "Rentals Categories"
+msgstr ""
+
+#: includes/class-listeo-core-post-types.php:431
+msgctxt "Rental Category slug - resave permalinks after changing this"
+msgid "rental-category"
+msgstr ""
+
+#: includes/class-listeo-core-post-types.php:470
+msgid "Feature"
+msgstr ""
+
+#: includes/class-listeo-core-post-types.php:473
+msgctxt "Feature slug - resave permalinks after changing this"
+msgid "listing-feature"
+msgstr ""
+
+#: includes/class-listeo-core-post-types.php:513
+msgid "Regions"
+msgstr ""
+
+#: includes/class-listeo-core-post-types.php:515
+msgctxt "Region slug - resave permalinks after changing this"
+msgid "region"
+msgstr ""
+
+#: includes/class-listeo-core-post-types.php:570
+msgid "Posted"
+msgstr ""
+
+#: includes/class-listeo-core-post-types.php:571
+msgid "Expires"
+msgstr ""
+
+#: includes/class-listeo-core-post-types.php:572
+msgid "Featured?"
+msgstr ""
+
+#: includes/class-listeo-core-post-types.php:626
+msgid "M j, Y"
+msgstr ""
+
+#: includes/class-listeo-core-post-types.php:627
+msgid "by a guest"
+msgstr ""
+
+#: includes/class-listeo-core-post-types.php:627
+#, php-format
+msgid "by %s"
+msgstr ""
+
+#: includes/class-listeo-core-post-types.php:638
+#: templates/booking/content-booking.php:247
+msgid "Approve"
+msgstr ""
+
+#: includes/class-listeo-core-post-types.php:859
+#, php-format
+msgid "Approve %s"
+msgstr ""
+
+#: includes/class-listeo-core-post-types.php:860
+#, php-format
+msgid "%s approved"
+msgstr ""
+
+#: includes/class-listeo-core-post-types.php:864
+#, php-format
+msgid "Expire %s"
+msgstr ""
+
+#: includes/class-listeo-core-post-types.php:865
+#, php-format
+msgid "%s expired"
+msgstr ""
+
+#: includes/class-listeo-core-post-types.php:965
+msgid "Icon"
+msgstr ""
+
+#: includes/class-listeo-core-messages.php:158
+#: includes/class-listeo-core-messages.php:197
+msgid "Your message was successfully sent"
+msgstr ""
+
+#: includes/class-listeo-core-messages.php:161
+#: includes/class-listeo-core-messages.php:200
+msgid "Message couldn't be send"
+msgstr ""
+
+#: includes/class-listeo-core-messages.php:175
+msgid "Empty message"
+msgstr ""
+
+#: includes/class-listeo-core-messages.php:183
+msgid "Whoops, we have a problem"
+msgstr ""
+
+#: includes/class-listeo-core-messages.php:329
+msgid "Reservation for "
+msgstr ""
+
+#: includes/class-listeo-core-messages.php:452
+msgid "You need to be signed in to manage your messages."
+msgstr ""
+
+#: includes/class-listeo-core-messages.php:479
+msgid "Conversation was removed"
+msgstr ""
+
+#: includes/class-listeo-core-messages.php:481
+msgid "Conversation couldn't be removed."
+msgstr ""
+
+#: includes/class-listeo-core-bookings-calendar.php:933
+msgid "Order is cancelled."
+msgstr ""
+
+#: includes/class-listeo-core-bookings-calendar.php:1005
+#: includes/class-listeo-core-bookings-calendar.php:1201
+msgid "owner reservations"
+msgstr ""
+
+#: includes/class-listeo-core-bookings-calendar.php:1229
+msgid "You shouldn't be here :)"
+msgstr ""
+
+#: includes/class-listeo-core-bookings-calendar.php:1313
+msgid "Sorry, it looks like you've already made that reservation"
+msgstr ""
+
+#: includes/class-listeo-core-bookings-calendar.php:1427
+msgid "Unfortunately those dates are not available anymore."
+msgstr ""
+
+#: includes/class-listeo-core-bookings-calendar.php:1541
+msgid "Those dates are not available."
+msgstr ""
+
+#: includes/class-listeo-core-bookings-calendar.php:1553
+msgid ""
+"We have some technical problem, please try again later or contact "
+"administrator."
+msgstr ""
+
+#: includes/class-listeo-core-bookings-calendar.php:1561
+msgid "Your booking is waiting for confirmation."
+msgstr ""
+
+#: includes/class-listeo-core-bookings-calendar.php:1567
+msgid "We are waiting for your payment."
+msgstr ""
+
+#: includes/class-listeo-core-bookings-calendar.php:1574
+msgid "Your booking was cancelled"
+msgstr ""
+
+#: includes/class-wc-product-listing-booking.php:13
+msgid "Listing Booking"
+msgstr ""
+
+#: includes/class-wc-product-listing-booking.php:94
+#: includes/paid-listings/class-wc-product-listing-package.php:98
+msgid "Add to cart"
+msgstr ""
+
+#: includes/class-wc-product-listing-booking.php:94
+#: includes/paid-listings/class-wc-product-listing-package.php:98
+msgid "Read More"
+msgstr ""
+
+#: templates/compare-listings.php:12
+msgid "No listings to compare"
+msgstr ""
+
+#: templates/compare-listings.php:13
+msgid "Looks like you haven't add anything to compare yet!"
+msgstr ""
+
+#: templates/compare-listings.php:25
+msgid "Check Other Properties"
+msgstr ""
+
+#: templates/listing-sign-in.php:2
+msgid "Don't Have an Account?"
+msgstr ""
+
+#: templates/listing-sign-in.php:3
+msgid ""
+"If you don't have an account please register using form below. A password "
+"will be automatically emailed to you."
+msgstr ""
+
+#: templates/compare-side.php:22
+msgid "Compare Properties"
+msgstr ""
+
+#: templates/compare-side.php:24
+msgid "You can compare only 4 listings"
+msgstr ""
+
+#: templates/compare-side.php:77
+msgid "Compare"
+msgstr ""
+
+#: templates/compare-side.php:79
+msgid "Reset"
+msgstr ""
+
+#: templates/booking-success.php:12
+msgid "Oops, we have some problem."
+msgstr ""
+
+#: templates/booking-success.php:19
+msgid "Thank you for your booking!"
+msgstr ""
+
+#: templates/booking-success.php:25
+msgid "Pay now"
+msgstr ""
+
+#: templates/booking-success.php:31
+msgid "Go to My Bookings"
+msgstr ""
+
+#: templates/my-account.php:10
+msgid "Your profile has been updated."
+msgstr ""
+
+#: templates/my-account.php:16
+msgid "You must be logged in to edit your profile."
+msgstr ""
+
+#: templates/my-account.php:25
+msgid "Profile Details"
+msgstr ""
+
+#: templates/my-account.php:35
+msgid "Your Avatar"
+msgstr ""
+
+#: templates/my-account.php:44
+msgid "Upload Avatar"
+msgstr ""
+
+#: templates/my-account.php:54
+msgid "Change your role"
+msgstr ""
+
+#: templates/my-account.php:62 templates/booking.php:40
+#: templates/account/login-form.php:105 templates/account/login.php:167
+msgid "First Name"
+msgstr ""
+
+#: templates/my-account.php:65 templates/booking.php:45
+#: templates/account/login-form.php:111 templates/account/login.php:173
+msgid "Last Name"
+msgstr ""
+
+#: templates/my-account.php:76
+msgid "The Email you entered is not valid or empty. Please try again."
+msgstr ""
+
+#: templates/my-account.php:79
+msgid "This email is already used by another user, please try a different one."
+msgstr ""
+
+#: templates/my-account.php:94
+msgid "About me"
+msgstr ""
+
+#: templates/my-account.php:126 templates/my-account.php:198
+#: templates/listing-preview.php:111 templates/account/change_password.php:49
+msgid "Save Changes"
+msgstr ""
+
+#: templates/my-account.php:144 templates/account/navigation.php:64
+#: templates/account/change_password.php:7
+msgid "Change Password"
+msgstr ""
+
+#: templates/my-account.php:152 templates/account/change_password.php:58
+msgid "Your password should be at least 12 random characters long to be safe"
+msgstr ""
+
+#: templates/my-account.php:157 templates/account/change_password.php:9
+msgid "Your password has been updated."
+msgstr ""
+
+#: templates/my-account.php:165 templates/account/change_password.php:17
+msgid "Your current password does not match. Please retry."
+msgstr ""
+
+#: templates/my-account.php:168 templates/account/change_password.php:20
+msgid "The passwords do not match. Please retry.."
+msgstr ""
+
+#: templates/my-account.php:171 templates/account/change_password.php:23
+msgid "A bit short as a password, don't you think?"
+msgstr ""
+
+#: templates/my-account.php:174 templates/account/change_password.php:26
+msgid "Password may not contain the character \"\\\" (backslash)."
+msgstr ""
+
+#: templates/my-account.php:177 templates/account/change_password.php:29
+msgid "An error occurred while updating your profile. Please retry."
+msgstr ""
+
+#: templates/my-account.php:189 templates/account/change_password.php:40
+msgid "Current Password"
+msgstr ""
+
+#: templates/my-account.php:192 templates/account/change_password.php:43
+msgid "New Password"
+msgstr ""
+
+#: templates/my-account.php:195 templates/account/change_password.php:46
+msgid "Confirm New Password"
+msgstr ""
+
+#: templates/my-account.php:211
+msgid "Delete Your Account"
+msgstr ""
+
+#: templates/dashboard-bookings.php:29 templates/archive/top-buttons.php:110
+#: templates/search-form/sortby.php:4
+msgid "Default order"
+msgstr ""
+
+#: templates/dashboard-bookings.php:30
+msgid "All Statuses"
+msgstr ""
+
+#: templates/dashboard-bookings.php:31 templates/booking/content-booking.php:36
+#: templates/booking/content-user-booking.php:25
+msgid "Unpaid"
+msgstr ""
+
+#: templates/dashboard-bookings.php:32 templates/booking/content-booking.php:49
+#: templates/booking/content-user-booking.php:36
+msgid "Paid"
+msgstr ""
+
+#: templates/dashboard-bookings.php:46 templates/account/reviews.php:31
+msgid "All Listings"
+msgstr ""
+
+#: templates/dashboard-bookings.php:58
+msgid "Pick a Date"
+msgstr ""
+
+#: templates/dashboard-bookings.php:71
+msgid "Your Bookings"
+msgstr ""
+
+#: templates/dashboard-bookings.php:71
+msgid "Booking Requests"
+msgstr ""
+
+#: templates/dashboard-bookings.php:76
+msgid "We haven't found any bookings for that criteria"
+msgstr ""
+
+#: templates/dashboard-bookings.php:80
+msgid "You don't have any bookings yet"
+msgstr ""
+
+#: templates/dashboard-bookings.php:111
+msgid "Your message"
+msgstr ""
+
+#: templates/listing-submit.php:9
+msgid "You can't edit that listing"
+msgstr ""
+
+#: templates/listing-submit.php:57
+msgid "You are currently editing:"
+msgstr ""
+
+#: templates/listing-submit.php:63
+#, php-format
+msgid "You are editing an existing listing. %s"
+msgstr ""
+
+#: templates/listing-submit.php:63
+msgid "Add A New Listing"
+msgstr ""
+
+#: templates/listing-submit.php:94
+msgid ""
+"By default booking widget in your listing has time picker. Enable this "
+"section to configure time slots."
+msgstr ""
+
+#: templates/listing-submit.php:97
+msgid "Click date in calendar to mark the day as unavailable."
+msgstr ""
+
+#: templates/listing-submit.php:127
+msgid ""
+"By turning on switch on the right, you'll enable booking feature, it will "
+"add Booking widget on your listing. You'll see more configuration settings "
+"below."
+msgstr ""
+
+#: templates/content-listing-grid.php:105 templates/listing-preview.php:53
+#: templates/content-listing.php:63 templates/single-listing.php:146
+#: templates/account/bookmarks.php:58 templates/account/my_listings.php:94
+#, php-format
+msgid "%s review"
+msgid_plural "%s reviews"
+msgstr[0] ""
+msgstr[1] ""
+
+#: templates/content-listing-grid.php:111
+msgid "No reviews yet"
+msgstr ""
+
+#: templates/listing-preview.php:1
+msgid "Notice!"
+msgstr ""
+
+#: templates/listing-preview.php:1
+msgid ""
+"This is preview of listing you've submitted, please confirm or edit your "
+"submission using buttons at the end of that page."
+msgstr ""
+
+#: templates/listing-preview.php:60 templates/single-listing.php:171
+msgid "Overview"
+msgstr ""
+
+#: templates/listing-preview.php:107
+msgid "Edit listing"
+msgstr ""
+
+#: templates/listing-submitted.php:4
+msgid "Thanks for your submission!"
+msgstr ""
+
+#: templates/listing-submitted.php:9
+msgid "Your listing has been published."
+msgstr ""
+
+#: templates/listing-submitted.php:12
+msgid ""
+"Your listing has been saved and is pending payment. It will be published "
+"once the order is completed"
+msgstr ""
+
+#: templates/listing-submitted.php:16
+msgid "Your listing has been saved and is awaiting admin approval"
+msgstr ""
+
+#: templates/listing-submitted.php:19
+msgid "Your changes have been saved."
+msgstr ""
+
+#: templates/listing-submitted.php:24
+msgid "View &rarr;"
+msgstr ""
+
+#: templates/listing-submit-package.php:39
+msgid "Choose your Package"
+msgstr ""
+
+#: templates/listing-submit-package.php:50 templates/account/my_packages.php:19
+#: templates/account/dashboard.php:114
+#, php-format
+msgid "You have %1$s listings posted out of %2$d"
+msgid_plural "You have %1$s listings posted out of %2$d"
+msgstr[0] ""
+msgstr[1] ""
+
+#: templates/listing-submit-package.php:52 templates/account/my_packages.php:21
+#: templates/account/dashboard.php:116
+#, php-format
+msgid "You have %s listings posted"
+msgid_plural "You have %s listings posted"
+msgstr[0] ""
+msgstr[1] ""
+
+#: templates/listing-submit-package.php:56 templates/account/my_packages.php:25
+#: templates/account/dashboard.php:120
+#, php-format
+msgid "listed for %s day"
+msgid_plural "listed for %s days"
+msgstr[0] ""
+msgstr[1] ""
+
+#: templates/listing-submit-package.php:74
+msgid "Or Purchase New Package"
+msgstr ""
+
+#: templates/listing-submit-package.php:76
+msgid "Choose Package"
+msgstr ""
+
+#: templates/listing-submit-package.php:124
+msgid "Unlimited number of listings"
+msgstr ""
+
+#: templates/listing-submit-package.php:128
+msgid "This plan includes "
+msgstr ""
+
+#: templates/listing-submit-package.php:128
+#, php-format
+msgid "%d listing"
+msgid_plural "%s listings"
+msgstr[0] ""
+msgstr[1] ""
+
+#: templates/listing-submit-package.php:134
+msgid "Listings are visible "
+msgstr ""
+
+#: templates/listing-submit-package.php:134
+#, php-format
+msgid "for %s day"
+msgid_plural "for %s days"
+msgstr[0] ""
+msgstr[1] ""
+
+#: templates/listing-submit-package.php:138
+msgid "Unlimited availability of listings"
+msgstr ""
+
+#: templates/listing-submit-package.php:150
+msgid "Buy this package"
+msgstr ""
+
+#: templates/listing-submit-package.php:150
+msgid "Choose this package"
+msgstr ""
+
+#: templates/listing-submit-package.php:162
+msgid "No packages found"
+msgstr ""
+
+#: templates/booking.php:31
+msgid "Personal Details"
+msgstr ""
+
+#: templates/booking.php:51
+msgid "E-Mail Address"
+msgstr ""
+
+#: templates/booking.php:68
+msgid "Street Address"
+msgstr ""
+
+#: templates/booking.php:75
+msgid "Postcode/ZIP"
+msgstr ""
+
+#: templates/booking.php:81
+msgid "Town"
+msgstr ""
+
+#: templates/booking.php:87
+msgid "Country"
+msgstr ""
+
+#: templates/booking.php:94
+msgid "Message"
+msgstr ""
+
+#: templates/booking.php:95
+msgid "Your short message to the listing owner (optional)"
+msgstr ""
+
+#: templates/booking.php:104
+msgid "Confirm"
+msgstr ""
+
+#: templates/booking.php:104 templates/booking.php:106
+msgid "Confirm and Book"
+msgstr ""
+
+#: templates/booking.php:106
+msgid "Confirm and Pay"
+msgstr ""
+
+#: templates/booking.php:132
+msgid "Booking Summary"
+msgstr ""
+
+#: templates/booking.php:172
+msgid "Additional Services"
+msgstr ""
+
+#: templates/archive-listing.php:32
+msgid "Enable or disable scrolling on map"
+msgstr ""
+
+#: templates/archive-listing.php:32 templates/archive/map.php:24
+msgid "Enable Scrolling"
+msgstr ""
+
+#: templates/listing-submit-type.php:27
+msgid "Choose Listing Type"
+msgstr ""
+
+#: templates/listing-submit-type.php:44
+msgid "Rent"
+msgstr ""
+
+#: templates/single-listing.php:46
+msgid "Listing has been verified and belongs to the business owner or manager."
+msgstr ""
+
+#: templates/single-listing.php:52
+msgid "Click to claim this listing."
+msgstr ""
+
+#: templates/single-listing.php:56
+msgid "Not verified. Claim this listing!"
+msgstr ""
+
+#: templates/single-listing.php:199 templates/account/logged_section.php:36
+msgid "Reviews"
+msgstr ""
+
+#: templates/single-listing.php:201
+#: templates/single-partials/single-listing-reviews.php:176
+msgid "Add Review"
+msgstr ""
+
+#: includes/paid-listings/class-listeo-core-paid-listings-cart.php:118
+#: includes/paid-listings/class-listeo-core-paid-listings-cart.php:137
+#: includes/paid-listings/class-listeo-core-paid-listings-cart.php:155
+msgid "Listing title"
+msgstr ""
+
+#: includes/paid-listings/class-listeo-core-paid-listings.php:63
+msgid "Listing limit"
+msgstr ""
+
+#: includes/paid-listings/class-listeo-core-paid-listings.php:64
+msgid "The number of listings a user can post with this package."
+msgstr ""
+
+#: includes/paid-listings/class-listeo-core-paid-listings.php:66
+msgid "Unlimited"
+msgstr ""
+
+#: includes/paid-listings/class-listeo-core-paid-listings.php:77
+msgid "Listing duration"
+msgstr ""
+
+#: includes/paid-listings/class-listeo-core-paid-listings.php:78
+msgid "The number of days that the listing will be active."
+msgstr ""
+
+#: includes/paid-listings/class-listeo-core-paid-listings.php:91
+msgid "Feature Listing?"
+msgstr ""
+
+#: includes/paid-listings/class-listeo-core-paid-listings.php:92
+msgid "Feature this listing - it will have a badge and sticky status."
+msgstr ""
+
+#: includes/paid-listings/class-listeo-core-paid-listings-orders.php:108
+#, php-format
+msgid ""
+"<strong>%s</strong> has been submitted successfully and will be visible once "
+"approved."
+msgstr ""
+
+#: includes/paid-listings/class-listeo-core-paid-listings-orders.php:112
+#, php-format
+msgid ""
+"<strong>%s</strong> has been submitted successfully and will be visible once "
+"payment has been confirmed."
+msgstr ""
+
+#: includes/paid-listings/class-listeo-core-paid-listings-orders.php:115
+#, php-format
+msgid "<strong>%s</strong> has been submitted successfully."
+msgstr ""
+
+#: templates/form-fields/pricing.php:71 templates/form-fields/pricing.php:103
+msgid "Add Item"
+msgstr ""
+
+#: templates/form-fields/pricing.php:72 templates/form-fields/pricing.php:104
+msgid "Add Category"
+msgstr ""
+
+#: templates/form-fields/hours.php:26
+msgid "Clear Time"
+msgstr ""
+
+#: templates/form-fields/hours.php:27
+msgid "Add More"
+msgstr ""
+
+#: templates/form-fields/text.php:31 templates/search-form/location.php:16
+msgid "Find My Location"
+msgstr ""
+
+#: templates/form-fields/text.php:32
+msgid "type and click here"
+msgstr ""
+
+#: templates/form-fields/text.php:33 templates/search-form/location.php:17
+msgid "type and hit enter"
+msgstr ""
+
+#: templates/form-fields/floorplans.php:30
+#: templates/form-fields/floorplans.php:64
+msgid "Floorplan Title"
+msgstr ""
+
+#: templates/form-fields/floorplans.php:75
+msgid "Add Floorplan"
+msgstr ""
+
+#: templates/form-fields/term-select.php:35
+msgid "Choose "
+msgstr ""
+
+#: templates/form-fields/term-checkboxes.php:24
+msgid "Please choose category to display available features"
+msgstr ""
+
+#: templates/form-fields/av_calendar.php:31
+#: templates/form-fields/av_calendar.php:47
+msgid "Add Dates"
+msgstr ""
+
+#: templates/form-fields/files.php:32
+msgid "Click here or drop files to upload"
+msgstr ""
+
+#: templates/archive/keyword-search.php:10
+msgid "Enter address e.g. street, city and state or zip"
+msgstr ""
+
+#: templates/archive/top-buttons.php:111 templates/search-form/sortby.php:5
+msgid "Default Order"
+msgstr ""
+
+#: templates/archive/top-buttons.php:112 templates/search-form/sortby.php:6
+msgid "Highest Rated"
+msgstr ""
+
+#: templates/archive/top-buttons.php:113 templates/search-form/sortby.php:7
+msgid "Most Reviewed"
+msgstr ""
+
+#: templates/archive/top-buttons.php:114 templates/search-form/sortby.php:8
+msgid "Newest Listings"
+msgstr ""
+
+#: templates/archive/top-buttons.php:115 templates/search-form/sortby.php:9
+msgid "Oldest Listings"
+msgstr ""
+
+#: templates/archive/top-buttons.php:118 templates/search-form/sortby.php:12
+msgid "Most Views"
+msgstr ""
+
+#: templates/archive/top-buttons.php:119 templates/search-form/sortby.php:13
+msgid "Random"
+msgstr ""
+
+#: templates/archive/no-found.php:4
+msgid "Nothing found"
+msgstr ""
+
+#: templates/archive/no-found.php:5
+msgid ""
+"We&rsquo;re sorry but we do not have any listings matching your search, try "
+"to change you search settings"
+msgstr ""
+
+#: templates/archive/titlebar.php:26
+#, php-format
+msgid ""
+"We've found <em class=\"count_listings\">%s</em> <em class=\"count_text\">"
+"listing</em> for you"
+msgid_plural ""
+"We've found <em class=\"count_listings\">%s</em> <em class=\"count_text\">"
+"listings</em> for you"
+msgstr[0] ""
+msgstr[1] ""
+
+#: templates/search-form/double-input.php:18
+#: templates/search-form/double-input.php:20
+msgid "Min"
+msgstr ""
+
+#: templates/search-form/double-input.php:33
+#: templates/search-form/double-input.php:35
+msgid "Max"
+msgstr ""
+
+#: templates/search-form/slider.php:78
+msgid "Select min and max price range"
+msgstr ""
+
+#: templates/booking/content-booking.php:26
+msgid "Pending"
+msgstr ""
+
+#: templates/booking/content-booking.php:33
+#: templates/booking/content-booking.php:47
+#: templates/booking/content-user-booking.php:23
+#: templates/booking/content-user-booking.php:34
+msgid "Approved"
+msgstr ""
+
+#: templates/booking/content-booking.php:59
+#: templates/booking/content-user-booking.php:45
+msgid "Canceled"
+msgstr ""
+
+#: templates/booking/content-booking.php:82
+#: templates/booking/content-user-booking.php:86
+msgid "Booking Date:"
+msgstr ""
+
+#: templates/booking/content-booking.php:92
+#: templates/booking/content-booking.php:102
+#: templates/booking/content-booking.php:217
+#: templates/booking/content-user-booking.php:96
+#: templates/booking/content-user-booking.php:105
+#: templates/booking/content-user-booking.php:225
+msgid "at"
+msgstr ""
+
+#: templates/booking/content-booking.php:124
+#: templates/booking/content-user-booking.php:124
+msgid "Booking Details:"
+msgstr ""
+
+#: templates/booking/content-booking.php:147
+#: templates/booking/content-user-booking.php:159
+msgid "Price:"
+msgstr ""
+
+#: templates/booking/content-booking.php:160
+#: templates/booking/content-user-booking.php:171
+msgid "Client:"
+msgstr ""
+
+#: templates/booking/content-booking.php:176
+#: templates/booking/content-user-booking.php:185
+msgid "Address:"
+msgstr ""
+
+#: templates/booking/content-booking.php:197
+#: templates/booking/content-user-booking.php:206
+msgid "Extra Services:"
+msgstr ""
+
+#: templates/booking/content-booking.php:203
+#: templates/booking/content-user-booking.php:212
+msgid "Message:"
+msgstr ""
+
+#: templates/booking/content-booking.php:210
+msgid "Request sent:"
+msgstr ""
+
+#: templates/booking/content-booking.php:231
+msgid "Confirm Payment"
+msgstr ""
+
+#: templates/booking/content-booking.php:235
+msgid "Reject"
+msgstr ""
+
+#: templates/booking/content-user-booking.php:16
+msgid "Waiting for owner confirmation"
+msgstr ""
+
+#: templates/booking/content-user-booking.php:144
+msgid "Booking Location:"
+msgstr ""
+
+#: templates/booking/content-user-booking.php:218
+msgid "Booking requested on:"
+msgstr ""
+
+#: templates/booking/content-user-booking.php:244
+msgid "Pay"
+msgstr ""
+
+#: templates/account/reset_password.php:25
+msgid "New password"
+msgstr ""
+
+#: templates/account/reset_password.php:29
+msgid "Repeat new password"
+msgstr ""
+
+#: templates/account/reset_password.php:37
+#: templates/account/lost_password.php:34
+msgid "Reset Password"
+msgstr ""
+
+#: templates/account/login-form.php:3 templates/account/login.php:98
+msgid "Log In"
+msgstr ""
+
+#: templates/account/login-form.php:4 templates/account/login-form.php:144
+#: templates/account/login.php:99 templates/account/login.php:187
+msgid "Register"
+msgstr ""
+
+#: templates/account/login-form.php:24
+msgid "Username/Email"
+msgstr ""
+
+#: templates/account/login-form.php:32 templates/account/login-form.php:96
+#: templates/account/login.php:128
+msgid "Password"
+msgstr ""
+
+#: templates/account/login-form.php:35 templates/account/login.php:138
+msgid "Lost Your Password?"
+msgstr ""
+
+#: templates/account/login-form.php:41
+msgid "Login"
+msgstr ""
+
+#: templates/account/login-form.php:44 templates/account/login.php:135
+msgid "Remember Me"
+msgstr ""
+
+#: templates/account/login-form.php:87 templates/account/login.php:122
+msgid "Username"
+msgstr ""
+
+#: templates/account/login-form.php:119
+msgid "Email Address"
+msgstr ""
+
+#: templates/account/login-form.php:124 templates/account/login.php:178
+msgid ""
+"Note: Your password will be generated automatically and sent to your email "
+"address."
+msgstr ""
+
+#: templates/account/login-form.php:138
+msgid "I agree to the"
+msgstr ""
+
+#: templates/account/login-form.php:138
+msgid "Privacy Policy"
+msgstr ""
+
+#: templates/account/login-form.php:156 templates/account/login-form.php:164
+msgid "Sign In with Social Network"
+msgstr ""
+
+#: templates/account/reviews.php:39
+msgid "Visitor Reviews"
+msgstr ""
+
+#: templates/account/reviews.php:44
+msgid "Reply to review"
+msgstr ""
+
+#: templates/account/reviews.php:51 templates/account/reviews.php:67
+#: templates/account/reviews.php:221
+msgid "Reply"
+msgstr ""
+
+#: templates/account/reviews.php:106
+msgid "You don't have any reviews"
+msgstr ""
+
+#: templates/account/reviews.php:201
+msgid "Your Reviews"
+msgstr ""
+
+#: templates/account/reviews.php:205 templates/account/reviews.php:302
+msgid "Edit your review"
+msgstr ""
+
+#: templates/account/reviews.php:252
+msgid "You haven't reviewed anything"
+msgstr ""
+
+#: templates/account/reviews.php:264
+msgid "Your review"
+msgstr ""
+
+#: templates/account/single_message.php:20
+msgid "This message does not exists."
+msgstr ""
+
+#: templates/account/single_message.php:44
+msgid "Delete Conversation"
+msgstr ""
+
+#: templates/account/single_message.php:82 templates/account/messages.php:47
+msgid "Unread"
+msgstr ""
+
+#: templates/account/single_message.php:122
+msgid "Your Message"
+msgstr ""
+
+#: templates/account/single_message.php:136
+msgid "It's not your converstation!"
+msgstr ""
+
+#: templates/account/login.php:41
+msgid "The email address you entered is not valid."
+msgstr ""
+
+#: templates/account/login.php:44
+msgid "An account exists with this email address."
+msgstr ""
+
+#: templates/account/login.php:47 templates/account/login.php:150
+msgid "Registering new users is currently not allowed."
+msgstr ""
+
+#: templates/account/login.php:50
+msgid "Please check reCAPTCHA checbox to register."
+msgstr ""
+
+#: templates/account/login.php:53
+msgid "You're a bot, aren't you?."
+msgstr ""
+
+#: templates/account/login.php:56
+msgid "You have forgot about password."
+msgstr ""
+
+#: templates/account/login.php:83
+#, php-format
+msgid ""
+"You have successfully registered to <strong>%s</strong>. We have emailed "
+"your password to the email address you entered."
+msgstr ""
+
+#: templates/account/login.php:132 templates/account/logged_section.php:79
+#: templates/account/logged_section.php:82
+msgid "Sign In"
+msgstr ""
+
+#: templates/account/wallet.php:35
+msgid "Withdrawable Balance"
+msgstr ""
+
+#: templates/account/wallet.php:42
+msgid "Total Earnings"
+msgstr ""
+
+#: templates/account/wallet.php:50
+msgid "Total Orders"
+msgstr ""
+
+#: templates/account/wallet.php:60
+msgid "Earnings"
+msgstr ""
+
+#: templates/account/wallet.php:60 templates/account/wallet.php:76
+msgid "Fee"
+msgstr ""
+
+#: templates/account/wallet.php:73
+msgid "Processed"
+msgstr ""
+
+#: templates/account/wallet.php:77
+msgid "Your Earning"
+msgstr ""
+
+#: templates/account/wallet.php:78
+msgid "Order"
+msgstr ""
+
+#: templates/account/wallet.php:87
+msgid "You don't have any earnings yet"
+msgstr ""
+
+#: templates/account/wallet.php:100
+msgid "Payout Method"
+msgstr ""
+
+#: templates/account/wallet.php:110 templates/account/wallet.php:170
+msgid "PayPal"
+msgstr ""
+
+#: templates/account/wallet.php:117
+msgid "PayPal Email"
+msgstr ""
+
+#: templates/account/wallet.php:129 templates/account/wallet.php:170
+msgid "Bank Transfer"
+msgstr ""
+
+#: templates/account/wallet.php:136
+msgid "Add following bank transfer details:"
+msgstr ""
+
+#: templates/account/wallet.php:136
+msgid "account"
+msgstr ""
+
+#: templates/account/wallet.php:136
+msgid "holders name & address, account number, bank name, IBAN, BIC/SWIFT"
+msgstr ""
+
+#: templates/account/wallet.php:138
+msgid "Bank Transfer Details"
+msgstr ""
+
+#: templates/account/wallet.php:161
+msgid "Payout History"
+msgstr ""
+
+#: templates/account/wallet.php:161
+msgid "Set Payout Method"
+msgstr ""
+
+#: templates/account/wallet.php:180
+msgid "You don't have any payouts yet."
+msgstr ""
+
+#: templates/account/messages.php:11
+msgid "Inbox"
+msgstr ""
+
+#: templates/account/messages.php:60
+msgid "You don't have any messages yet"
+msgstr ""
+
+#: templates/account/bookmarks.php:13 templates/account/navigation.php:23
+msgid "Bookmarked Listings"
+msgstr ""
+
+#: templates/account/bookmarks.php:76
+msgid "No bookmarks!"
+msgstr ""
+
+#: templates/account/bookmarks.php:76
+msgid "You haven't saved anything yet!"
+msgstr ""
+
+#: templates/account/bookmarks.php:98
+msgid "You don't have any bookmarks yet."
+msgstr ""
+
+#: templates/account/navigation.php:13
+msgid "Manage Account"
+msgstr ""
+
+#: templates/account/navigation.php:17 templates/account/logged_section.php:64
+msgid "My Profile"
+msgstr ""
+
+#: templates/account/navigation.php:29
+msgid "Manage Listings"
+msgstr ""
+
+#: templates/account/navigation.php:35
+msgid "My Properties"
+msgstr ""
+
+#: templates/account/navigation.php:44 templates/account/my_packages.php:40
+#: templates/account/my_listings.php:29 templates/account/my_listings.php:243
+msgid "Submit New Listing"
+msgstr ""
+
+#: templates/account/navigation.php:53
+msgid "My Packages"
+msgstr ""
+
+#: templates/account/navigation.php:68
+msgid "Log Out"
+msgstr ""
+
+#: templates/account/my_packages.php:6
+msgid "Package name"
+msgstr ""
+
+#: templates/account/my_packages.php:37
+#, php-format
+msgid ""
+"You haven't bought any packages yet, you can do it while <a href=\"%s\">"
+"adding a listing</a> or by visiting <a href=\"%s\">shop</a>"
+msgstr ""
+
+#: templates/account/my_packages.php:43
+msgid "Purchase New Package"
+msgstr ""
+
+#: templates/account/dashboard.php:29 templates/account/my_listings.php:42
+#: templates/account/my_listings.php:52
+msgid "Active Listings"
+msgstr ""
+
+#: templates/account/dashboard.php:41
+msgid "Total Views"
+msgstr ""
+
+#: templates/account/dashboard.php:65
+msgid "Total Reviews"
+msgstr ""
+
+#: templates/account/dashboard.php:78
+msgid "Times Bookmarked"
+msgstr ""
+
+#: templates/account/dashboard.php:91
+msgid "Recent Activities"
+msgstr ""
+
+#: templates/account/dashboard.php:92
+msgid "Clear All"
+msgstr ""
+
+#: templates/account/dashboard.php:100
+msgid "Your Listing Packages"
+msgstr ""
+
+#: templates/account/dashboard.php:130
+msgid "You don't have any listing packages yet."
+msgstr ""
+
+#: templates/account/owner_only.php:4
+msgid ""
+"Sorry, you can't view this page as Guest, register Owner account to get "
+"access."
+msgstr ""
+
+#: templates/account/my_listings.php:27
+#, php-format
+msgid ""
+"You haven't submitted any listings yet, you can add your first one <a "
+"href=\"%s\">below</a>"
+msgstr ""
+
+#: templates/account/my_listings.php:32
+msgid "You don't have any listings here"
+msgstr ""
+
+#: templates/account/my_listings.php:45
+msgid "Pending Listings"
+msgstr ""
+
+#: templates/account/my_listings.php:48
+msgid "Expired Listings"
+msgstr ""
+
+#: templates/account/my_listings.php:85
+msgid "Expiring: "
+msgstr ""
+
+#: templates/account/my_listings.php:104
+#, php-format
+msgid "iCal file for %s"
+msgstr ""
+
+#: templates/account/my_listings.php:128
+msgid "Import New Calendar"
+msgstr ""
+
+#: templates/account/my_listings.php:135
+msgid "URL to .ical, .ics, .ifb or .icalendar file"
+msgstr ""
+
+#: templates/account/my_listings.php:151
+msgid "iCal"
+msgstr ""
+
+#: templates/account/my_listings.php:154
+msgid "iCal Export"
+msgstr ""
+
+#: templates/account/my_listings.php:157
+msgid "iCal Import"
+msgstr ""
+
+#: templates/account/my_listings.php:169
+msgid "Hide"
+msgstr ""
+
+#: templates/account/my_listings.php:181
+msgid "Renew"
+msgstr ""
+
+#: templates/account/lost_password.php:28
+msgid "Email Address:"
+msgstr ""
+
+#: templates/account/logged_section.php:17
+msgid "My Account"
+msgstr ""
+
+#: templates/account/logged_section.php:21
+msgid "My Bookings"
+msgstr ""
+
+#: templates/account/logged_section.php:26
+msgid "Dashboard"
+msgstr ""
+
+#: templates/account/logged_section.php:31
+msgid "My Listings"
+msgstr ""
+
+#: templates/account/logged_section.php:42
+msgid "Bookmarks"
+msgstr ""
+
+#: templates/account/logged_section.php:47
+msgid "Messages"
+msgstr ""
+
+#: templates/account/logged_section.php:69
+msgid "Logout"
+msgstr ""
+
+#: templates/account/logged_section.php:93
+#: templates/account/logged_section.php:103
+msgid "Add Listing"
+msgstr ""
+
+#: templates/account/logged_section.php:97
+msgid "Browse Listings"
+msgstr ""
+
+#: templates/emails/footer.php:20
+msgid "Have a question?"
+msgstr ""
+
+#: templates/single-partials/single-listing-pricing.php:77
+msgid "Show More"
+msgstr ""
+
+#: templates/single-partials/single-listing-pricing.php:77
+msgid "Show Less"
+msgstr ""
+
+#: templates/single-partials/single-listing-related.php:28
+msgid "Similar Properties"
+msgstr ""
+
+#: templates/single-partials/single-listing-location.php:39
+msgid "Street View"
+msgstr ""
+
+#: templates/single-partials/single-listing-location.php:40
+msgid "Get Direction"
+msgstr ""
+
+#: templates/single-partials/single-listing-socials.php:59
+msgid "Visit website"
+msgstr ""
+
+#: templates/single-partials/single-listing-reviews.php:20
+#, php-format
+msgctxt "comments title"
+msgid "Review %1$s"
+msgid_plural "Reviews %1$s"
+msgstr[0] ""
+msgstr[1] ""
+
+#: templates/single-partials/single-listing-reviews.php:30
+msgid "out of 5.0"
+msgstr ""
+
+#: templates/single-partials/single-listing-reviews.php:81
+msgid "Older Comments"
+msgstr ""
+
+#: templates/single-partials/single-listing-reviews.php:98
+msgid "Reviews are closed."
+msgstr ""
+
+#: templates/single-partials/single-listing-reviews.php:112
+msgid "You can't review listings as an owner"
+msgstr ""
+
+#: templates/single-partials/single-listing-reviews.php:141
+msgid ""
+"You've already reviewed this listing, your review is waiting for approval."
+msgstr ""
+
+#: templates/single-partials/single-listing-reviews.php:144
+msgid "Thank you for your review."
+msgstr ""
+
+#: templates/single-partials/single-listing-reviews.php:161
+msgid "Only guests who have booked can leave a review."
+msgstr ""
+
+#: templates/single-partials/single-listing-reviews.php:179
+msgid "Please check reCAPTCHA checbox to post your review"
+msgstr ""
+
+#: templates/single-partials/single-listing-main-details.php:89
+msgid "Download"
+msgstr ""
+
+#. Name of the plugin
+msgid "Listeo-Core - Directory Plugin by Purethemes"
+msgstr ""
+
+#. Description of the plugin
+msgid "Directory & Listings Plugin from Purethemes.net"
+msgstr ""
+
+#. URI of the plugin
+#. Author URI of the plugin
+msgid "http://www.purethemes.net/"
+msgstr ""
+
+#. Author of the plugin
+msgid "Purethemes.net"
+msgstr ""

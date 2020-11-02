@@ -1,0 +1,1117 @@
+#, fuzzy
+msgid ""
+msgstr ""
+"Plural-Forms: nplurals=INTEGER; plural=EXPRESSION;\n"
+"Project-Id-Version: Labinator Cleaner & Reset Center\n"
+"POT-Creation-Date: 2020-09-18 14:34+0800\n"
+"PO-Revision-Date: 2019-10-19 17:13+0800\n"
+"Last-Translator: \n"
+"Language-Team: \n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"X-Generator: Poedit 2.4.1\n"
+"X-Poedit-Basepath: ..\n"
+"X-Poedit-Flags-xgettext: --add-comments=translators:\n"
+"X-Poedit-WPHeader: labinator-cleaner-reset-center.php\n"
+"X-Poedit-SourceCharset: UTF-8\n"
+"X-Poedit-KeywordsList: __;_e;_n:1,2;_x:1,2c;_ex:1,2c;_nx:4c,1,2;esc_attr__;"
+"esc_attr_e;esc_attr_x:1,2c;esc_html__;esc_html_e;esc_html_x:1,2c;_n_noop:1,2;"
+"_nx_noop:3c,1,2;__ngettext_noop:1,2\n"
+"X-Poedit-SearchPath-0: .\n"
+"X-Poedit-SearchPathExcluded-0: *.min.js\n"
+
+#: admin/class-lab-arc-admin.php:34
+msgid "Labinator Cleaner Center"
+msgstr ""
+
+#: admin/class-lab-arc-admin.php:37 admin/partials/lab-arc-db-cleaner.php:51
+msgid "Labinator Advanced Database Cleaner"
+msgstr ""
+
+#: admin/class-lab-arc-admin.php:37
+msgid "Database Cleaner"
+msgstr ""
+
+#: admin/class-lab-arc-admin.php:42
+#: admin/partials/lab_arc_add_speed_optimizer.php:18
+msgid "Labinator Speed Optimizer"
+msgstr ""
+
+#: admin/class-lab-arc-admin.php:42
+msgid "Speed Optimizer"
+msgstr ""
+
+#: admin/class-lab-arc-admin.php:47 admin/partials/lab-arc-quick-config.php:27
+msgid "Labinator Quick Configurations"
+msgstr ""
+
+#: admin/class-lab-arc-admin.php:47
+msgid "Quick Configurations"
+msgstr ""
+
+#: admin/class-lab-arc-admin.php:52
+msgid "Labinator Blank Content Creator"
+msgstr ""
+
+#: admin/class-lab-arc-admin.php:52
+msgid "Adding Blank Content"
+msgstr ""
+
+#: admin/class-lab-arc-admin.php:57 admin/partials/lab-arc-bulk-del-op.php:61
+msgid "Labinator Bulk Delete Operations"
+msgstr ""
+
+#: admin/class-lab-arc-admin.php:57
+msgid "Delete Operations"
+msgstr ""
+
+#: admin/class-lab-arc-admin.php:62 admin/partials/lab-arc-adv-db-reset.php:23
+msgid "Labinator Advanced Database Reset"
+msgstr ""
+
+#: admin/class-lab-arc-admin.php:62
+msgid "Database Reset"
+msgstr ""
+
+#: admin/functions.php:79
+#, php-format
+msgid "No feed available, please visit the <a href='%s'>homepage</a>!"
+msgstr ""
+
+#: admin/functions.php:126
+msgid "Sorry, you do not have permission to make REST API requests."
+msgstr ""
+
+#: admin/functions.php:234 admin/functions.php:327 admin/functions.php:332
+msgid "Comments are disabled."
+msgstr ""
+
+#: admin/functions.php:507 admin/functions.php:525
+msgid "Labinator Warning"
+msgstr ""
+
+#: admin/functions.php:508
+msgid ""
+"WP_POST_REVISIONS is already enabled somewhere else on your site. We suggest "
+"only enabling this feature in one place."
+msgstr ""
+
+#: admin/functions.php:526
+msgid ""
+"AUTOSAVE_INTERVAL is already enabled somewhere else on your site. We suggest "
+"only enabling this feature in one place."
+msgstr ""
+
+#: admin/functions.php:774 admin/functions.php:787 admin/functions.php:814
+msgid "This has been disabled."
+msgstr ""
+
+#: admin/partials/lab-arc-add-blnk-cntnt.php:12
+#: admin/partials/lab-arc-adv-db-reset.php:18
+#: admin/partials/lab-arc-bulk-del-op.php:56
+#: admin/partials/lab-arc-quick-config.php:22
+#: admin/partials/lab_arc_add_speed_optimizer.php:13
+msgid "The action has been performed successfully!"
+msgstr ""
+
+#: admin/partials/lab-arc-add-blnk-cntnt.php:17
+msgid "Labinator Add Blank Content"
+msgstr ""
+
+#: admin/partials/lab-arc-add-blnk-cntnt.php:28
+msgid "Create Multiple Categories"
+msgstr ""
+
+#: admin/partials/lab-arc-add-blnk-cntnt.php:33
+msgid "Please put Categories name seperated by commas(,)"
+msgstr ""
+
+#: admin/partials/lab-arc-add-blnk-cntnt.php:44
+msgid "Create Multiple Pages"
+msgstr ""
+
+#: admin/partials/lab-arc-add-blnk-cntnt.php:49
+msgid "Please put Pages name seperated by commas(,)"
+msgstr ""
+
+#: admin/partials/lab-arc-add-blnk-cntnt.php:60
+msgid "Create Multiple Posts"
+msgstr ""
+
+#: admin/partials/lab-arc-add-blnk-cntnt.php:65
+msgid "Please put Posts name seperated by commas(,)"
+msgstr ""
+
+#: admin/partials/lab-arc-add-blnk-cntnt.php:70
+msgid "Create All"
+msgstr ""
+
+#: admin/partials/lab-arc-adv-db-reset.php:26
+#: admin/partials/lab-arc-bulk-del-op.php:64
+#: admin/partials/lab-arc-db-cleaner.php:54
+msgid "Important Note:"
+msgstr ""
+
+#: admin/partials/lab-arc-adv-db-reset.php:29
+#: admin/partials/lab-arc-bulk-del-op.php:67
+#: admin/partials/lab-arc-db-cleaner.php:57
+msgid ""
+"You are always advised to fully backup your website and database before you "
+"select any option.<br />Please check the options carefully and don't proceed "
+"with any operation unless you know precisely what you are doing."
+msgstr ""
+
+#: admin/partials/lab-arc-adv-db-reset.php:35
+msgid "This database reset operation will do the following:"
+msgstr ""
+
+#: admin/partials/lab-arc-adv-db-reset.php:37
+msgid ""
+"This reset operation makes a fresh installation of your WordPress. "
+"Therefore, any data in your database will be lost completely including all "
+"your content, pages, and posts."
+msgstr ""
+
+#: admin/partials/lab-arc-adv-db-reset.php:38
+msgid ""
+"This reset operation does not delete or modify any of your plugins/themes "
+"files or server files."
+msgstr ""
+
+#: admin/partials/lab-arc-adv-db-reset.php:39
+msgid ""
+"All your plugins will be deactivated except this one. You might need to "
+"reactivate them manually after this operation."
+msgstr ""
+
+#: admin/partials/lab-arc-adv-db-reset.php:40
+msgid ""
+"The current admin user will be recreated with its current password. All "
+"other users and administrators will be deleted."
+msgstr ""
+
+#: admin/partials/lab-arc-adv-db-reset.php:41
+msgid ""
+"After the completion of the reset operation, you will be redirected to the "
+"WordPress login page."
+msgstr ""
+
+#: admin/partials/lab-arc-adv-db-reset.php:50
+msgid "Table"
+msgstr ""
+
+#: admin/partials/lab-arc-adv-db-reset.php:51
+msgid "Operation to be performed"
+msgstr ""
+
+#: admin/partials/lab-arc-adv-db-reset.php:62
+msgid "Reset"
+msgstr ""
+
+#: admin/partials/lab-arc-adv-db-reset.php:64
+msgid "Delete"
+msgstr ""
+
+#: admin/partials/lab-arc-adv-db-reset.php:72
+msgid "Reset All"
+msgstr ""
+
+#: admin/partials/lab-arc-adv-db-reset.php:76
+msgid "Reset Database"
+msgstr ""
+
+#: admin/partials/lab-arc-adv-db-reset.php:79
+msgid ""
+"Click the green button if you want to reset your database to the default "
+"installation. This option deletes all your customizations and content of "
+"wordpress. Click the red button to terminate the action."
+msgstr ""
+
+#: admin/partials/lab-arc-adv-db-reset.php:84
+msgid "No, Cancel the Operation"
+msgstr ""
+
+#: admin/partials/lab-arc-adv-db-reset.php:85
+msgid "Yes, Reset Everything"
+msgstr ""
+
+#: admin/partials/lab-arc-bulk-del-op.php:79
+msgid "Bulk Delete Operations"
+msgstr ""
+
+#: admin/partials/lab-arc-bulk-del-op.php:80
+msgid "Number of Entries"
+msgstr ""
+
+#: admin/partials/lab-arc-bulk-del-op.php:91
+msgid "Delete all pages"
+msgstr ""
+
+#: admin/partials/lab-arc-bulk-del-op.php:101
+msgid "Delete all posts"
+msgstr ""
+
+#: admin/partials/lab-arc-bulk-del-op.php:111
+msgid "Delete all categories"
+msgstr ""
+
+#: admin/partials/lab-arc-bulk-del-op.php:121
+msgid "Delete all tags"
+msgstr ""
+
+#: admin/partials/lab-arc-bulk-del-op.php:131
+msgid "Delete all comments"
+msgstr ""
+
+#: admin/partials/lab-arc-bulk-del-op.php:141
+msgid "Delete all attachments and uploads"
+msgstr ""
+
+#: admin/partials/lab-arc-bulk-del-op.php:150
+msgid "Delete all sidebar widgets"
+msgstr ""
+
+#: admin/partials/lab-arc-bulk-del-op.php:159
+msgid "Delete all menus and their associated entries or links"
+msgstr ""
+
+#: admin/partials/lab-arc-bulk-del-op.php:174
+#: admin/partials/lab-arc-bulk-del-op.php:192
+msgid "Delete all "
+msgstr ""
+
+#: admin/partials/lab-arc-bulk-del-op.php:204
+msgid ""
+"Delete all themes except the current active one and the default WordPress "
+"themes"
+msgstr ""
+
+#: admin/partials/lab-arc-bulk-del-op.php:213
+msgid ""
+"Deactivate all plugins except the (Labinator Cleaner & Reset Center) plugin"
+msgstr ""
+
+#: admin/partials/lab-arc-bulk-del-op.php:225
+msgid "Delete All Selections"
+msgstr ""
+
+#: admin/partials/lab-arc-db-cleaner.php:62
+#: admin/partials/lab-arc-db-cleaner.php:70
+msgid "Clean Posts"
+msgstr ""
+
+#: admin/partials/lab-arc-db-cleaner.php:63
+#: admin/partials/lab-arc-db-cleaner.php:221
+msgid "Clean Comments"
+msgstr ""
+
+#: admin/partials/lab-arc-db-cleaner.php:64
+#: admin/partials/lab-arc-db-cleaner.php:350
+msgid "Clean User Meta"
+msgstr ""
+
+#: admin/partials/lab-arc-db-cleaner.php:65
+msgid "Clean Terms"
+msgstr ""
+
+#: admin/partials/lab-arc-db-cleaner.php:66
+#: admin/partials/lab-arc-db-cleaner.php:521
+msgid "Clean Options"
+msgstr ""
+
+#: admin/partials/lab-arc-db-cleaner.php:67
+#: admin/partials/lab-arc-db-cleaner.php:562
+msgid "Clean Database"
+msgstr ""
+
+#: admin/partials/lab-arc-db-cleaner.php:71
+#, php-format
+msgid ""
+"There are a total of <strong class=\"attention\"><span class=\"lab-arc-db-"
+"clean-type-posts\">%1$s</span> Posts</strong> and <strong class=\"attention"
+"\"><span class=\"lab-arc-db-clean-type-postmeta\">%2$s</span> Post Meta</"
+"strong>."
+msgstr ""
+
+#: admin/partials/lab-arc-db-cleaner.php:76
+#: admin/partials/lab-arc-db-cleaner.php:97
+#: admin/partials/lab-arc-db-cleaner.php:119
+#: admin/partials/lab-arc-db-cleaner.php:141
+#: admin/partials/lab-arc-db-cleaner.php:163
+#: admin/partials/lab-arc-db-cleaner.php:185
+#: admin/partials/lab-arc-db-cleaner.php:207
+#: admin/partials/lab-arc-db-cleaner.php:227
+#: admin/partials/lab-arc-db-cleaner.php:248
+#: admin/partials/lab-arc-db-cleaner.php:270
+#: admin/partials/lab-arc-db-cleaner.php:292
+#: admin/partials/lab-arc-db-cleaner.php:314
+#: admin/partials/lab-arc-db-cleaner.php:336
+#: admin/partials/lab-arc-db-cleaner.php:356
+#: admin/partials/lab-arc-db-cleaner.php:377
+#: admin/partials/lab-arc-db-cleaner.php:399
+#: admin/partials/lab-arc-db-cleaner.php:419
+#: admin/partials/lab-arc-db-cleaner.php:440
+#: admin/partials/lab-arc-db-cleaner.php:462
+#: admin/partials/lab-arc-db-cleaner.php:484
+#: admin/partials/lab-arc-db-cleaner.php:507
+#: admin/partials/lab-arc-db-cleaner.php:527
+#: admin/partials/lab-arc-db-cleaner.php:548
+#: admin/partials/lab-arc-db-cleaner.php:568
+#: admin/partials/lab-arc-db-cleaner.php:589
+msgid "Details"
+msgstr ""
+
+#: admin/partials/lab-arc-db-cleaner.php:77
+#: admin/partials/lab-arc-db-cleaner.php:228
+#: admin/partials/lab-arc-db-cleaner.php:357
+#: admin/partials/lab-arc-db-cleaner.php:420
+#: admin/partials/lab-arc-db-cleaner.php:528
+#: admin/partials/lab-arc-db-cleaner.php:569
+msgid "Count"
+msgstr ""
+
+#: admin/partials/lab-arc-db-cleaner.php:78
+#: admin/partials/lab-arc-db-cleaner.php:229
+#: admin/partials/lab-arc-db-cleaner.php:358
+#: admin/partials/lab-arc-db-cleaner.php:421
+#: admin/partials/lab-arc-db-cleaner.php:529
+#: admin/partials/lab-arc-db-cleaner.php:570
+msgid "% Of"
+msgstr ""
+
+#: admin/partials/lab-arc-db-cleaner.php:79
+#: admin/partials/lab-arc-db-cleaner.php:230
+#: admin/partials/lab-arc-db-cleaner.php:359
+#: admin/partials/lab-arc-db-cleaner.php:422
+#: admin/partials/lab-arc-db-cleaner.php:530
+#: admin/partials/lab-arc-db-cleaner.php:571
+msgid "Action"
+msgstr ""
+
+#: admin/partials/lab-arc-db-cleaner.php:85
+msgid "Revisions"
+msgstr ""
+
+#: admin/partials/lab-arc-db-cleaner.php:96
+#: admin/partials/lab-arc-db-cleaner.php:118
+#: admin/partials/lab-arc-db-cleaner.php:140
+#: admin/partials/lab-arc-db-cleaner.php:162
+#: admin/partials/lab-arc-db-cleaner.php:184
+#: admin/partials/lab-arc-db-cleaner.php:206
+#: admin/partials/lab-arc-db-cleaner.php:247
+#: admin/partials/lab-arc-db-cleaner.php:269
+#: admin/partials/lab-arc-db-cleaner.php:291
+#: admin/partials/lab-arc-db-cleaner.php:313
+#: admin/partials/lab-arc-db-cleaner.php:335
+#: admin/partials/lab-arc-db-cleaner.php:376
+#: admin/partials/lab-arc-db-cleaner.php:398
+#: admin/partials/lab-arc-db-cleaner.php:439
+#: admin/partials/lab-arc-db-cleaner.php:461
+#: admin/partials/lab-arc-db-cleaner.php:483
+#: admin/partials/lab-arc-db-cleaner.php:506
+#: admin/partials/lab-arc-db-cleaner.php:547
+#: admin/partials/lab-arc-db-cleaner.php:588
+#: partials/class-lab-arc-scripts.php:104
+msgid "Clean"
+msgstr ""
+
+#: admin/partials/lab-arc-db-cleaner.php:100
+#: admin/partials/lab-arc-db-cleaner.php:122
+#: admin/partials/lab-arc-db-cleaner.php:144
+#: admin/partials/lab-arc-db-cleaner.php:166
+#: admin/partials/lab-arc-db-cleaner.php:188
+#: admin/partials/lab-arc-db-cleaner.php:210
+#: admin/partials/lab-arc-db-cleaner.php:251
+#: admin/partials/lab-arc-db-cleaner.php:273
+#: admin/partials/lab-arc-db-cleaner.php:295
+#: admin/partials/lab-arc-db-cleaner.php:317
+#: admin/partials/lab-arc-db-cleaner.php:339
+#: admin/partials/lab-arc-db-cleaner.php:380
+#: admin/partials/lab-arc-db-cleaner.php:402
+#: admin/partials/lab-arc-db-cleaner.php:443
+#: admin/partials/lab-arc-db-cleaner.php:465
+#: admin/partials/lab-arc-db-cleaner.php:487
+#: admin/partials/lab-arc-db-cleaner.php:510
+#: admin/partials/lab-arc-db-cleaner.php:551
+#: admin/partials/lab-arc-db-cleaner.php:584
+#: admin/partials/lab-arc-db-cleaner.php:592
+#: partials/class-lab-arc-scripts.php:106
+msgid "N/A"
+msgstr ""
+
+#: admin/partials/lab-arc-db-cleaner.php:107
+msgid "Auto Drafts"
+msgstr ""
+
+#: admin/partials/lab-arc-db-cleaner.php:129
+msgid "Deleted Posts"
+msgstr ""
+
+#: admin/partials/lab-arc-db-cleaner.php:151
+msgid "Orphaned Post Meta"
+msgstr ""
+
+#: admin/partials/lab-arc-db-cleaner.php:173
+msgid "Duplicated Post Meta"
+msgstr ""
+
+#: admin/partials/lab-arc-db-cleaner.php:195
+msgid "oEmbed Caches In Post Meta"
+msgstr ""
+
+#: admin/partials/lab-arc-db-cleaner.php:222
+#, php-format
+msgid ""
+"There are a total of <strong class=\"attention\"><span class=\"lab-arc-db-"
+"clean-type-comments\">%1$s</span> Comments</strong> and <strong class="
+"\"attention\"><span class=\"lab-arc-db-clean-type-commentmeta\">%2$s</span> "
+"Comment Meta</strong>."
+msgstr ""
+
+#: admin/partials/lab-arc-db-cleaner.php:236
+msgid "Unapproved Comments"
+msgstr ""
+
+#: admin/partials/lab-arc-db-cleaner.php:258
+msgid "Spammed Comments"
+msgstr ""
+
+#: admin/partials/lab-arc-db-cleaner.php:280
+msgid "Deleted Comments"
+msgstr ""
+
+#: admin/partials/lab-arc-db-cleaner.php:302
+msgid "Orphaned Comment Meta"
+msgstr ""
+
+#: admin/partials/lab-arc-db-cleaner.php:324
+msgid "Duplicated Comment Meta"
+msgstr ""
+
+#: admin/partials/lab-arc-db-cleaner.php:351
+#, php-format
+msgid ""
+"There are a total of <strong class=\"attention\"><span class=\"lab-arc-db-"
+"clean-type-users\">%1$s</span> Users</strong> and <strong class=\"attention"
+"\"><span class=\"lab-arc-db-clean-type-usermeta\">%2$s</span> User Meta</"
+"strong>."
+msgstr ""
+
+#: admin/partials/lab-arc-db-cleaner.php:365
+msgid "Orphaned User Meta"
+msgstr ""
+
+#: admin/partials/lab-arc-db-cleaner.php:387
+msgid "Duplicated User Meta"
+msgstr ""
+
+#: admin/partials/lab-arc-db-cleaner.php:413
+msgid "Clean Term"
+msgstr ""
+
+#: admin/partials/lab-arc-db-cleaner.php:414
+#, php-format
+msgid ""
+"There are a total of <strong class=\"attention \"><span class=\"lab-arc-db-"
+"clean-type-terms\">%1$s</span> Terms</strong>, <strong class=\"attention "
+"\"><span class=\"lab-arc-db-clean-type-termmeta\">%2$s</span> Term Meta</"
+"strong>, <strong class=\"attention\"><span class=\"lab-arc-db-clean-type-"
+"term_taxonomy\">%3$s</span> Term Taxonomy</strong> and <strong class="
+"\"attention\"><span class=\"lab-arc-db-clean-type-term_relationships\">%4$s</"
+"span> Term Relationships</strong>."
+msgstr ""
+
+#: admin/partials/lab-arc-db-cleaner.php:428
+msgid "Orphaned Term Meta"
+msgstr ""
+
+#: admin/partials/lab-arc-db-cleaner.php:450
+msgid "Duplicated Term Meta"
+msgstr ""
+
+#: admin/partials/lab-arc-db-cleaner.php:472
+msgid "Orphaned Term Relationship"
+msgstr ""
+
+#: admin/partials/lab-arc-db-cleaner.php:494
+msgid "Unused Terms"
+msgstr ""
+
+#: admin/partials/lab-arc-db-cleaner.php:495
+msgid ""
+"Note that some unused terms might belong to draft posts that have not been "
+"published yet. Only clean this when you do not have any draft posts."
+msgstr ""
+
+#: admin/partials/lab-arc-db-cleaner.php:522
+#, php-format
+msgid ""
+"There are a total of <strong class=\"attention\"><span class=\"lab-arc-db-"
+"clean-type-options\">%s</span> Options</strong>."
+msgstr ""
+
+#: admin/partials/lab-arc-db-cleaner.php:536
+msgid "Transient Options"
+msgstr ""
+
+#: admin/partials/lab-arc-db-cleaner.php:563
+#, php-format
+msgid ""
+"There are a total of <strong class=\"attention\"><span class=\"lab-arc-db-"
+"clean-type-tables\">%s</span> Tables</strong>."
+msgstr ""
+
+#: admin/partials/lab-arc-db-cleaner.php:577
+msgid "Optimize Tables"
+msgstr ""
+
+#: admin/partials/lab-arc-db-cleaner.php:604
+msgid "All-In-One Cleaner Option"
+msgstr ""
+
+#: admin/partials/lab-arc-db-cleaner.php:608
+msgid ""
+"The \"Clean All\" button will delete all the entries that require cleaning. "
+"Please check all the tabs above before proceeding."
+msgstr ""
+
+#: admin/partials/lab-arc-db-cleaner.php:613
+#: partials/class-lab-arc-scripts.php:105
+msgid "Clean All"
+msgstr ""
+
+#: admin/partials/lab-arc-quick-config.php:29
+msgid "Notes:"
+msgstr ""
+
+#: admin/partials/lab-arc-quick-config.php:31
+#, php-format
+msgid ""
+"Note 1: For changing the value of the avatar to another value, you can check "
+"the settings page at: <a target=\"_blank\" href=\"%s\">%s</a>"
+msgstr ""
+
+#: admin/partials/lab-arc-quick-config.php:32
+#, php-format
+msgid ""
+"Note 2: For advanced changes to the permalinks, please access the full "
+"settings page at: <a target=\"_blank\" href=\"%s\">%s</a>"
+msgstr ""
+
+#: admin/partials/lab-arc-quick-config.php:45
+msgid "Name Of Configuration"
+msgstr ""
+
+#: admin/partials/lab-arc-quick-config.php:46
+msgid "Current Value"
+msgstr ""
+
+#: admin/partials/lab-arc-quick-config.php:57
+msgid "Set the permalinks to \"/post-name/\""
+msgstr ""
+
+#: admin/partials/lab-arc-quick-config.php:62
+msgid "Day and Name"
+msgstr ""
+
+#: admin/partials/lab-arc-quick-config.php:64
+msgid "Month and Name"
+msgstr ""
+
+#: admin/partials/lab-arc-quick-config.php:66
+msgid "Numeric"
+msgstr ""
+
+#: admin/partials/lab-arc-quick-config.php:68
+msgid "Post Name"
+msgstr ""
+
+#: admin/partials/lab-arc-quick-config.php:70
+msgid "Plain"
+msgstr ""
+
+#: admin/partials/lab-arc-quick-config.php:72
+msgid "Custom Structure"
+msgstr ""
+
+#: admin/partials/lab-arc-quick-config.php:85
+msgid "Stop people from posting comments on new articles"
+msgstr ""
+
+#: admin/partials/lab-arc-quick-config.php:97
+msgid "Disable all attempts to notify any blogs linked to from the article"
+msgstr ""
+
+#: admin/partials/lab-arc-quick-config.php:107
+msgid ""
+"Disable all link notifications from other blogs (pingbacks and trackbacks) "
+"on new articles"
+msgstr ""
+
+#: admin/partials/lab-arc-quick-config.php:119
+msgid "Set the default avatar to the \"Gravatar logo\""
+msgstr ""
+
+#: admin/partials/lab-arc-quick-config.php:124
+msgid "Mystery Person"
+msgstr ""
+
+#: admin/partials/lab-arc-quick-config.php:126
+msgid "Blank"
+msgstr ""
+
+#: admin/partials/lab-arc-quick-config.php:128
+msgid "Gravatar"
+msgstr ""
+
+#: admin/partials/lab-arc-quick-config.php:130
+msgid "Identicon (Generated)"
+msgstr ""
+
+#: admin/partials/lab-arc-quick-config.php:132
+msgid "Wavatar (Generated)"
+msgstr ""
+
+#: admin/partials/lab-arc-quick-config.php:134
+msgid "MonsterID (Generated)"
+msgstr ""
+
+#: admin/partials/lab-arc-quick-config.php:136
+msgid "Retro (Generated)"
+msgstr ""
+
+#: admin/partials/lab-arc-quick-config.php:151
+msgid "Save All"
+msgstr ""
+
+#: admin/settings.php:9
+msgid "Speed Optimizer Options"
+msgstr ""
+
+#: admin/settings.php:14
+msgid "Disable Emojis"
+msgstr ""
+
+#: admin/settings.php:20
+msgid "Removes WordPress Emojis JavaScript file (wp-emoji-release.min.js)."
+msgstr ""
+
+#: admin/settings.php:27
+msgid "Disable Embeds"
+msgstr ""
+
+#: admin/settings.php:33
+msgid "Removes WordPress Embed JavaScript file (wp-embed.min.js)."
+msgstr ""
+
+#: admin/settings.php:40
+msgid "Remove Query Strings"
+msgstr ""
+
+#: admin/settings.php:46
+msgid "Remove query strings from static resources (CSS, JS)."
+msgstr ""
+
+#: admin/settings.php:53
+msgid "Disable XML-RPC"
+msgstr ""
+
+#: admin/settings.php:59
+msgid "Disables WordPress XML-RPC functionality."
+msgstr ""
+
+#: admin/settings.php:66
+msgid "Remove jQuery Migrate"
+msgstr ""
+
+#: admin/settings.php:72
+msgid "Removes jQuery Migrate JavaScript file (jquery-migrate.min.js)."
+msgstr ""
+
+#: admin/settings.php:79
+msgid "Hide WP Version"
+msgstr ""
+
+#: admin/settings.php:85
+msgid "Removes WordPress version meta tag."
+msgstr ""
+
+#: admin/settings.php:92
+msgid "Remove wlwmanifest Link"
+msgstr ""
+
+#: admin/settings.php:98
+msgid "Remove wlwmanifest (Windows Live Writer) link tag."
+msgstr ""
+
+#: admin/settings.php:105
+msgid "Remove RSD Link"
+msgstr ""
+
+#: admin/settings.php:111
+msgid "Remove RSD (Real Simple Discovery) link tag."
+msgstr ""
+
+#: admin/settings.php:118
+msgid "Remove Shortlink"
+msgstr ""
+
+#: admin/settings.php:124
+msgid "Remove Shortlink link tag."
+msgstr ""
+
+#: admin/settings.php:131
+msgid "Disable RSS Feeds"
+msgstr ""
+
+#: admin/settings.php:137
+msgid "Disable WordPress generated RSS feeds and 301 redirect URL to parent."
+msgstr ""
+
+#: admin/settings.php:144
+msgid "Remove RSS Feed Links"
+msgstr ""
+
+#: admin/settings.php:150
+msgid "Disable WordPress generated RSS feed link tags."
+msgstr ""
+
+#: admin/settings.php:158
+msgid "Disable REST API"
+msgstr ""
+
+#: admin/settings.php:166
+msgid "Default (Enabled)"
+msgstr ""
+
+#: admin/settings.php:167
+msgid "Disable for Non-Admins"
+msgstr ""
+
+#: admin/settings.php:168
+msgid "Disable When Logged Out"
+msgstr ""
+
+#: admin/settings.php:170
+msgid ""
+"Disables REST API requests and displays an error message if the requester "
+"doesn't have permission."
+msgstr ""
+
+#: admin/settings.php:177
+msgid "Remove REST API Links"
+msgstr ""
+
+#: admin/settings.php:183
+msgid ""
+"Removes REST API link tag from the front end and the REST API header link "
+"from page requests."
+msgstr ""
+
+#: admin/settings.php:190
+msgid "Disable Dashicons"
+msgstr ""
+
+#: admin/settings.php:196
+msgid "Disables dashicons on the front end when not logged in."
+msgstr ""
+
+#: admin/settings.php:203
+msgid "Disable Google Maps"
+msgstr ""
+
+#: admin/settings.php:209
+msgid ""
+"Removes any instances of Google Maps being loaded across your entire site."
+msgstr ""
+
+#: admin/settings.php:216
+msgid "Disable Google Fonts"
+msgstr ""
+
+#: admin/settings.php:222
+msgid ""
+"Removes any instances of Google Fonts being loaded across your entire site."
+msgstr ""
+
+#: admin/settings.php:229
+msgid "Disable Password Strength Meter"
+msgstr ""
+
+#: admin/settings.php:235
+msgid ""
+"Removes WordPress and WooCommerce Password Strength Meter scripts from non "
+"essential pages."
+msgstr ""
+
+#: admin/settings.php:242
+msgid "Disable Comments"
+msgstr ""
+
+#: admin/settings.php:248
+msgid "Disables WordPress comments across your entire site."
+msgstr ""
+
+#: admin/settings.php:255
+msgid "Remove Comment URLs"
+msgstr ""
+
+#: admin/settings.php:261
+msgid ""
+"Removes the WordPress comment author link and website field from blog posts."
+msgstr ""
+
+#: admin/settings.php:268
+msgid "Disable Heartbeat"
+msgstr ""
+
+#: admin/settings.php:276 admin/settings.php:295 admin/settings.php:315
+#: admin/settings.php:343
+msgid "Default"
+msgstr ""
+
+#: admin/settings.php:277
+msgid "Disable Everywhere"
+msgstr ""
+
+#: admin/settings.php:278
+msgid "Only Allow When Editing Posts/Pages"
+msgstr ""
+
+#: admin/settings.php:280
+msgid ""
+"Disable WordPress Heartbeat everywhere or in certain areas (used for auto "
+"saving and revision tracking)."
+msgstr ""
+
+#: admin/settings.php:287
+msgid "Control Heartbeat Frequency"
+msgstr ""
+
+#: admin/settings.php:295 admin/settings.php:296 admin/settings.php:297
+#: admin/settings.php:298
+#, php-format
+msgid "%s Seconds"
+msgstr ""
+
+#: admin/settings.php:300
+msgid "Controls how often the WordPress Heartbeat API is allowed to run."
+msgstr ""
+
+#: admin/settings.php:307
+msgid "Limit Post Revisions"
+msgstr ""
+
+#: admin/settings.php:316
+msgid "Disable Post Revisions"
+msgstr ""
+
+#: admin/settings.php:328
+msgid ""
+"Limits the maximum amount of revisions that are allowed for posts and pages."
+msgstr ""
+
+#: admin/settings.php:335
+msgid "Autosave Interval"
+msgstr ""
+
+#: admin/settings.php:343
+msgid "1 Minute"
+msgstr ""
+
+#: admin/settings.php:344 admin/settings.php:345 admin/settings.php:346
+#: admin/settings.php:347
+#, php-format
+msgid "%s Minutes"
+msgstr ""
+
+#: admin/settings.php:349
+msgid ""
+"Controls how often WordPress will auto save posts and pages while editing."
+msgstr ""
+
+#: admin/settings.php:356
+msgid "Change Login URL"
+msgstr ""
+
+#: admin/settings.php:364
+msgid ""
+"When set, this will change your WordPress login URL (slug) to the provided "
+"string and will block wp-admin and wp-login endpoints from being directly "
+"accessed."
+msgstr ""
+
+#: admin/settings.php:374
+msgid "Disable Scripts"
+msgstr ""
+
+#: admin/settings.php:380
+msgid ""
+"Disables WooCommerce scripts and styles except on product, cart, and "
+"checkout pages."
+msgstr ""
+
+#: admin/settings.php:387
+msgid "Disable Cart Fragmentation"
+msgstr ""
+
+#: admin/settings.php:393
+msgid "Completely disables WooCommerce cart fragmentation script."
+msgstr ""
+
+#: admin/settings.php:400
+msgid "Disable Status Meta Box"
+msgstr ""
+
+#: admin/settings.php:406
+msgid "Disables WooCommerce status meta box from the WP Admin Dashboard."
+msgstr ""
+
+#: admin/settings.php:413
+msgid "Disable Widgets"
+msgstr ""
+
+#: admin/settings.php:419
+msgid "Disables all WooCommerce widgets."
+msgstr ""
+
+#: admin/settings.php:469
+msgid "Select which performance options you would like to enable."
+msgstr ""
+
+#: admin/settings.php:474
+msgid "Disable specific elements of WooCommerce."
+msgstr ""
+
+#: admin/settings.php:569
+msgid "View Documentation"
+msgstr ""
+
+#: partials/class-lab-arc-model.php:392
+#, php-format
+msgid "%s Revisions Processed"
+msgstr ""
+
+#: partials/class-lab-arc-model.php:402
+#, php-format
+msgid "%s Auto Drafts Processed"
+msgstr ""
+
+#: partials/class-lab-arc-model.php:412
+#, php-format
+msgid "%s Deleted Posts Processed"
+msgstr ""
+
+#: partials/class-lab-arc-model.php:422
+#, php-format
+msgid "%s Unapproved Comments Processed"
+msgstr ""
+
+#: partials/class-lab-arc-model.php:432
+#, php-format
+msgid "%s Spam Comments Processed"
+msgstr ""
+
+#: partials/class-lab-arc-model.php:442
+#, php-format
+msgid "%s Trash Comments Processed"
+msgstr ""
+
+#: partials/class-lab-arc-model.php:456
+#, php-format
+msgid "%s Transient Options Processed"
+msgstr ""
+
+#: partials/class-lab-arc-model.php:471
+#, php-format
+msgid "%s Orphaned Post Meta Processed"
+msgstr ""
+
+#: partials/class-lab-arc-model.php:486
+#, php-format
+msgid "%s Orphaned Comment Meta Processed"
+msgstr ""
+
+#: partials/class-lab-arc-model.php:501
+#, php-format
+msgid "%s Orphaned User Meta Processed"
+msgstr ""
+
+#: partials/class-lab-arc-model.php:516
+#, php-format
+msgid "%s Orphaned Term Meta Processed"
+msgstr ""
+
+#: partials/class-lab-arc-model.php:529
+#, php-format
+msgid "%s Orphaned Term Relationships Processed"
+msgstr ""
+
+#: partials/class-lab-arc-model.php:549
+#, php-format
+msgid "%s Unused Terms Processed"
+msgstr ""
+
+#: partials/class-lab-arc-model.php:561
+#, php-format
+msgid "%s Duplicated Post Meta Processed"
+msgstr ""
+
+#: partials/class-lab-arc-model.php:573
+#, php-format
+msgid "%s Duplicated Comment Meta Processed"
+msgstr ""
+
+#: partials/class-lab-arc-model.php:585
+#, php-format
+msgid "%s Duplicated User Meta Processed"
+msgstr ""
+
+#: partials/class-lab-arc-model.php:597
+#, php-format
+msgid "%s Duplicated Term Meta Processed"
+msgstr ""
+
+#: partials/class-lab-arc-model.php:605
+#, php-format
+msgid "%s Tables Processed"
+msgstr ""
+
+#: partials/class-lab-arc-model.php:620
+#, php-format
+msgid "%s oEmbed Caches In Post Meta Processed"
+msgstr ""
+
+#: partials/class-lab-arc-scripts.php:102
+msgid "Cleaning..."
+msgstr ""
+
+#: partials/class-lab-arc-scripts.php:103
+msgid "Deleting..."
+msgstr ""
+
+#: partials/class-lab-arc-scripts.php:107
+msgid "Cleaning is in progress. Do you want to cancel the process?"
+msgstr ""
+
+#. Plugin Name of the plugin/theme
+msgid "Labinator Cleaner & Reset Center"
+msgstr ""
+
+#. Plugin URI of the plugin/theme
+msgid ""
+"https://labinator.com/wordpress-marketplace/plugins/cleaner-reset-center/"
+msgstr ""
+
+#. Description of the plugin/theme
+msgid "Allows you to clean, optimize, and reset your WordPress website."
+msgstr ""
+
+#. Author of the plugin/theme
+msgid "Labinator"
+msgstr ""
+
+#. Author URI of the plugin/theme
+msgid "https://labinator.com/"
+msgstr ""
