@@ -2,6 +2,15 @@
 
 class ExtendedSearch extends Listeo_Core_Search {
 
+    public function __construct() {
+
+        add_shortcode( 'listeo_search_form', array($this, 'output_search_form'), 8);
+
+        add_action( 'wp_ajax_nopriv_listeo_get_features_from_category', array( $this, 'ajax_get_features_from_category' ), 9 );
+        add_action( 'wp_ajax_listeo_get_features_from_category', array( $this, 'ajax_get_features_from_category' ), 9 );
+
+    }
+
     public function output_search_form( $atts = array() ){
 
         extract( $atts = shortcode_atts( apply_filters( 'listeo_core_output_defaults', array(
@@ -287,6 +296,93 @@ class ExtendedSearch extends Listeo_Core_Search {
         $output = ob_get_clean();
         echo $output;
 
+    }
+
+    public function ajax_get_features_from_category(){
+
+        $categories  = (isset($_REQUEST['cat_ids'])) ? $_REQUEST['cat_ids'] : '' ;
+
+        $panel  =  (isset($_REQUEST['panel'])) ? $_REQUEST['panel'] : '' ;
+        $success = true;
+        ob_start();
+        
+        if($categories){
+            $features = array();
+            
+            foreach ($categories as $category) {
+                if(is_numeric($category)) {
+                    $cat_object = get_term_by('id', $category, 'listing_category');
+                } else {
+                    $cat_object = get_term_by('slug', $category, 'listing_category');
+                }
+                if($cat_object){
+                    $features_temp = get_term_meta($cat_object->term_id,'listeo_taxonomy_multicheck',true);
+                    if($features_temp) {
+                        $features = array_merge($features,$features_temp);
+                    }
+                    $features = array_unique($features);
+
+                }
+            }
+
+
+            if($features){
+                if($panel != 'false'){ ?>
+                    <div class="panel-checkboxes-container">
+                    <?php
+                        $groups = array_chunk($features, 4, true);
+
+                        foreach ($groups as $group) { ?>
+
+                            <?php foreach ($group as $feature) {
+                                $feature_obj = get_term_by('slug', $feature, 'listing_feature');
+                                if( !$feature_obj ){
+                                    continue;
+                                }
+                                ?>
+                                <div class="panel-checkbox-wrap">
+                                    <input form="listeo_core-search-form" id="<?php echo esc_html($feature) ?>" value="<?php echo esc_html($feature) ?>" type="checkbox" name="tax-listing_feature[<?php echo esc_html($feature); ?>]">
+                                    <label for="<?php echo esc_html($feature) ?>"><?php echo $feature_obj->name; ?></label>
+                                </div>
+                            <?php } ?>
+
+
+                        <?php } ?>
+
+                    </div>
+                <?php } else {
+
+                    foreach ($features as $feature) {
+                        $feature_obj = get_term_by('slug', $feature, 'listing_feature');
+                        if( !$feature_obj ){
+                            continue;
+                        }?>
+                        <input form="listeo_core-search-form" id="<?php echo esc_html($feature) ?>" value="<?php echo esc_html($feature) ?>" type="checkbox" name="tax-listing_feature[<?php echo esc_html($feature); ?>]">
+                        <label for="<?php echo esc_html($feature) ?>"><?php echo $feature_obj->name; ?></label>
+                    <?php }
+                }
+            } else {
+                if( $cat_object && isset($cat_object->name)) {
+                    $success = false; ?>
+                <div class="notification notice <?php if($panel){ echo "col-md-12"; } ?>">
+                    <p>
+                    <?php printf( __( 'Category "%s" doesn\'t have any additional filters', 'listeo_core' ), $cat_object->name )  ?>
+
+                    </p>
+                </div>
+                <?php } else {
+                    $success = false; ?>
+                <div class="notification warning"><p><?php esc_html_e('Please choose category to display filters','listeo_core') ?></p> </div>
+            <?php }
+                }
+            } else {
+            $success = false; ?>
+            <div class="notification warning"><p><?php esc_html_e('Please choose category to display filters','listeo_core') ?></p> </div>
+        <?php }
+
+        $result['output'] = ob_get_clean();
+        $result['success'] = $success;
+        wp_send_json($result);
     }
 
 }
