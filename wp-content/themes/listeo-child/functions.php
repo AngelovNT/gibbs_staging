@@ -1,6 +1,6 @@
 <?php
 session_start();
-
+//dev
 function halfHourTimes( $format ) {
     $formatter = function ($time) use( $format ){
         return date($format, $time);
