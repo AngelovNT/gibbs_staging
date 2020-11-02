@@ -1164,8 +1164,8 @@ function repeated_booking(){
             // Chrome 1 - 79
             var isChrome = !!window.chrome && (!!window.chrome.webstore || !!window.chrome.runtime);
 
-            if(isFirefox || isChrome || isSafari ){
-                jQuery('#userAgentMessage').hide();
+            if( !isFirefox && !isChrome && !isSafari ){
+                jQuery('#userAgentMessage').show();
             }
         });
     </script>
