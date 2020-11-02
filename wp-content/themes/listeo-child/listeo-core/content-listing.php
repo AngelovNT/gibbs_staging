@@ -123,7 +123,7 @@ $listing_type = get_post_meta( $post->ID,'_listing_type',true ); ?>
                             </div>
                         <?php } if(isset(get_post_custom_values($key = '_coronares')[0])){ ?>
                             <div class="col-md-6 listing-small-badge" style="padding: 0">
-                                <img style="width: 22px;height: 22px;" src="https://www.gibbs.no/wp-content/uploads/2020/10/coronares5.svg" alt="coronares">
+                                <img style="width: 22px;height: 22px;" src="https://www.gibbs.no/wp-content/uploads/2020/10/coronares2.png" alt="coronares">
                                 <span style="font-size: 12px"><?php echo get_post_custom_values($key = '_coronares')[0] ?> - korona kapasitet</span>
                             </div>
                         <?php } ?>

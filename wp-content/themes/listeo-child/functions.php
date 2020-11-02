@@ -1364,3 +1364,232 @@ function add_icons(){
     </script>
     <?php
 }
+
+add_action('wp_ajax_insert_repeat_booking', 'insert_repeat_booking');
+function insert_repeat_booking(){
+
+    $_user_id = get_current_user_id();
+
+    $data = $_POST['value'];
+
+    $error = false;
+
+    $services = (isset($data['services'])) ? $data['services'] : false ;
+    $comment_services = false;
+    if(!empty($services)){
+        $currency_abbr = get_option( 'listeo_currency' );
+        $currency_postion = get_option( 'listeo_currency_postion' );
+        $currency_symbol = Listeo_Core_Listing::get_currency_symbol($currency_abbr);
+        //$comment_services = '<ul>';
+        $comment_services = array();
+        $bookable_services = listeo_get_bookable_services( $data['listing_id'] );
+
+        $firstDay = new DateTime( $data['date_start'] );
+        $lastDay = new DateTime( $data['date_start'] . '23:59:59') ;
+
+        $days_between = $lastDay->diff($firstDay)->format("%a");
+        $days_count = ($days_between == 0) ? 1 : $days_between ;
+
+        //since 1.3 change comment_service to json
+        $countable = array_column($services,'value');
+        if(isset($data['adults'])){
+            $guests = $data['adults'];
+        } else if(isset($data['tickets'])){
+            $guests = $data['tickets'];
+        } else {
+            $guests = 1;
+        }
+        $i = 0;
+        foreach ($bookable_services as $key => $service) {
+
+            if(in_array(sanitize_title($service['name']),array_column($services,'service'))) {
+                //$services_price += (float) preg_replace("/[^0-9\.]/", '', $service['price']);
+                $comment_services[] =  array(
+                    'service' => $service,
+                    'guests' => $guests,
+                    'days' => $days_count,
+                    'countable' =>  $countable[$i],
+                    'price' => listeo_calculate_service_price($service, $data['adults'], $totalDays, $countable[$i] )
+                );
+
+                $i++;
+            }
+
+
+        }
+
+
+    }
+    $listing_meta = get_post_meta ( $data['listing_id'], '', true );
+    // detect if website was refreshed
+    $instant_booking = get_post_meta(  $data['listing_id'], '_instant_booking', true );
+
+
+    set_transient( 'listeo_last_booking'.$_user_id, $data['listing_id'] . ' ' . $data['date_start']. ' ' . $data['date_end'], 60 * 15 );
+
+    // because we have to be sure about listing type
+    $listing_meta = get_post_meta ( $data['listing_id'], '', true );
+
+    $listing_owner = get_post_field( 'post_author', $data['listing_id'] );
+
+    $billing_address_1 = (isset($_POST['billing_address_1'])) ? $_POST['billing_address_1'] : false ;
+    $billing_postcode = (isset($_POST['billing_postcode'])) ? $_POST['billing_postcode'] : false ;
+    $billing_city = (isset($_POST['billing_city'])) ? $_POST['billing_city'] : false ;
+    $billing_country = (isset($_POST['billing_country'])) ? $_POST['billing_country'] : false ;
+
+
+    switch ( $listing_meta['_listing_type'][0] )
+    {
+        case 'service' :
+
+            $status = apply_filters( 'listeo_service_default_status', 'waiting');
+            if($instant_booking == 'check_on' || $instant_booking == 'on') { $status = 'confirmed'; }
+            // time picker booking
+            if ( ! isset( $data['slot'] ) )
+            {
+                $count_per_guest = get_post_meta($data['listing_id'], "_count_per_guest" , true );
+                //check count_per_guest
+
+                if($count_per_guest){
+
+                    $multiply = 1;
+                    if(isset($data['adults'])) $multiply = $data['adults'];
+
+                    $price = Listeo_Core_Bookings_Calendar :: calculate_price( $data['listing_id'], $data['date_start'], $data['date_end'], $multiply , $services  );
+                } else {
+                    $price = Listeo_Core_Bookings_Calendar :: calculate_price( $data['listing_id'], $data['date_start'], $data['date_end'] ,1, $services );
+                }
+
+                $hour_end = ( isset($data['_hour_end']) && !empty($data['_hour_end']) ) ? $data['_hour_end'] : $data['_hour'] ;
+
+                $booking_id = Listeo_Core_Bookings_Calendar :: insert_booking ( array (
+                    'owner_id' => $listing_owner,
+                    'listing_id' => $data['listing_id'],
+                    'date_start' => $data['date_start'] . ' ' . $data['_hour'] . ':00',
+                    'date_end' => $data['date_end'] . ' ' . $hour_end . ':00',
+                    'comment' =>  json_encode ( array( 'first_name' => $_POST['firstname'],
+                        'last_name' => $_POST['lastname'],
+                        'email' => $_POST['email'],
+                        'phone' => $_POST['phone'],
+                        'adults' => $data['adults'],
+                        'message'       => $_POST['message'],
+                        'service'       => $comment_services,
+                        'billing_address_1' => $billing_address_1,
+                        'billing_postcode'  => $billing_postcode,
+                        'billing_city'      => $billing_city,
+                        'billing_country'   => $billing_country
+
+                    )),
+                    'type' =>  'reservation',
+                    'price' => $price,
+                ));
+
+                $changed_status = Listeo_Core_Bookings_Calendar :: set_booking_status ( $booking_id, $status );
+
+            } else {
+
+                // here when we have enabled slots
+
+                $free_places = Listeo_Core_Bookings_Calendar :: count_free_places( $data['listing_id'], $data['date_start'], $data['date_end'], $data['slot'] );
+
+                if ( $free_places > 0 )
+                {
+
+                    $slot = json_decode( wp_unslash($data['slot']) );
+
+                    // converent hours to mysql format
+                    $hours = explode( ' - ', $slot[0] );
+                    $hour_start = date( "H:i:s", strtotime( $hours[0] ) );
+                    $hour_end = date( "H:i:s", strtotime( $hours[1] ) );
+
+                    $count_per_guest = get_post_meta($data['listing_id'], "_count_per_guest" , true );
+                    //check count_per_guest
+                    $services = (isset($data['services'])) ? $data['services'] : false ;
+                    if($count_per_guest){
+
+                        $multiply = 1;
+                        if(isset($data['adults'])) $multiply = $data['adults'];
+
+                        $price = Listeo_Core_Bookings_Calendar :: calculate_price( $data['listing_id'], $data['date_start'], $data['date_end'], $multiply, $services  );
+                    } else {
+                        $price = Listeo_Core_Bookings_Calendar :: calculate_price( $data['listing_id'], $data['date_start'], $data['date_end'], 1, $services );
+                    }
+
+                    $booking_id = Listeo_Core_Bookings_Calendar :: insert_booking ( array (
+                        'owner_id' => $listing_owner,
+                        'listing_id' => $data['listing_id'],
+                        'date_start' => $data['date_start'] . ' ' . $hour_start,
+                        'date_end' => $data['date_end'] . ' ' . $hour_end,
+                        'comment' =>  json_encode ( array( 'first_name' => $_POST['firstname'],
+                            'last_name' => $_POST['lastname'],
+                            'email' => $_POST['email'],
+                            'phone' => $_POST['phone'],
+                            //'childrens' => $data['childrens'],
+                            'adults' => $data['adults'],
+                            'message'       => $_POST['message'],
+                            'service'       => $comment_services,
+                            'billing_address_1' => $billing_address_1,
+                            'billing_postcode'  => $billing_postcode,
+                            'billing_city'      => $billing_city,
+                            'billing_country'   => $billing_country
+
+                        )),
+                        'type' =>  'reservation',
+                        'price' => $price,
+                    ));
+
+
+                    $status = apply_filters( 'listeo_service_slots_default_status', 'waiting');
+                    if($instant_booking == 'check_on' || $instant_booking == 'on') { $status = 'confirmed'; }
+
+                    $changed_status = Listeo_Core_Bookings_Calendar :: set_booking_status ( $booking_id, $status );
+
+                } else
+                {
+
+                    $error = true;
+                    $message = __('Those dates are not available.', 'listeo_core');
+
+                }
+
+            }
+
+            break;
+    }
+
+    // when we have database problem with statuses
+    if ( ! isset($changed_status) )
+    {
+        $message = __( 'We have some technical problem, please try again later or contact administrator.', 'listeo_core' );
+        $error = true;
+    }
+
+    switch ( $status )  {
+
+        case 'waiting' :
+
+            $message = esc_html__( 'Your booking is waiting for confirmation.', 'listeo_core' );
+
+            break;
+
+        case 'confirmed' :
+
+            $message = esc_html__( 'We are waiting for your payment.', 'listeo_core' );
+
+            break;
+
+
+        case 'cancelled' :
+
+            $message = esc_html__( 'Your booking was cancelled', 'listeo_core' );
+
+            break;
+    }
+
+    if(isset($booking_id)){
+        $booking_data =  Listeo_Core_Bookings_Calendar :: get_booking($booking_id);
+        $order_id = $booking_data['order_id'];
+        $order_id = (isset($booking_data['order_id'])) ? $booking_data['order_id'] : false ;
+    }
+
+}

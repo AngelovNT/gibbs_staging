@@ -300,6 +300,8 @@ foreach ( (array) $gallery as $attachment_id => $attachment_url )
                     ($instant_booking == 'on') ? esc_html_e('Confirm and Pay', 'listeo_core') : esc_html_e('Confirm and Book', 'listeo_core') ;
                 }
                 ?></span></a>
+        <a class="button booking1-confirmation-btn margin-top-20"><div class="loadingspinner"></div><span class="book-now-text">
+				Try Here</span></a>
     <p style="<?php if(!isMobile()){?> width: 27%; <?php } ?> text-align: center;">Du blir ikke belastet ennå</p>
     </div>
 
@@ -348,7 +350,7 @@ foreach ( (array) $gallery as $attachment_id => $attachment_url )
 
                 <?php if ( isset( $data->adults ) || isset( $data->childrens ) ) { ?>
                     <li id='booking-confirmation-summary-guests'>
-                        <?php 
+                        <?php
                             $ar = json_encode(get_the_terms($data->listing_id, 'listing_category'));
 							$category_id = substr($ar, 12);
                             $category_id = substr($category_id, 0, strpos($category_id, ","));
@@ -1134,5 +1136,64 @@ $_SESSION['status'] = 'waiting';
 
     });
     <?php endif; ?>
+
+    jQuery('.booking-confirmation-btn').on('click',function(){
+
+        let informations = <?php echo wp_unslash(htmlspecialchars_decode($_POST['value'])) ?>;
+        let firstName = jQuery("input[name='firstname']").val();
+        let lastName = jQuery("input[name='lastname']").val();
+        let message = jQuery("textarea[name='message']").val();
+        let billing_address_1 = jQuery("input[name='billing_address_1']").val();
+        let billing_postcode = jQuery("input[name='billing_postcode']").val();
+        let billing_city = jQuery("input[name='billing_city']").val();
+        let billing_country = jQuery("input[name='billing_country']").val();
+
+        let allDates = [];
+        if(jQuery('#repeatOptions input').is(':checked')){
+            if(jQuery('#availableDates ul li').length && jQuery('#availableDates ul li input:checked').length){
+                jQuery('#availableDates ul li input:checked').each(function(){
+                    allDates.push(jQuery(this).val());
+                });
+            }
+        }
+
+        let counter = 0;
+        while (counter < allDates.length){
+
+            if(allDates[counter].includes('-')){
+                res = allDates[counter].split(' ');
+                informations.date_start = res[0];
+                informations.date_end = res[2];
+            }else {
+                informations.date_start = allDates[counter];
+                informations.date_end = allDates[counter];
+            }
+
+            ajax_data = {
+                'action': 'insert_repeat_booking',
+                'value': informations,
+                'firstname': firstName,
+                'lastname': lastName,
+                'message': message,
+                'billing_address_1': billing_address_1,
+                'billing_postcode': billing_postcode,
+                'billing_city': billing_city,
+                'billing_country': billing_country
+            };
+
+            jQuery.ajax({
+                type: 'POST', dataType: 'json',
+                url: listeo.ajaxurl,
+                data: ajax_data,
+
+                success: function(data){
+                    console.log('repeated success');
+                }
+
+            });
+            counter++;
+        }
+
+    });
 
 </script>

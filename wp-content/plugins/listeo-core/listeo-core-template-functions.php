@@ -1851,6 +1851,8 @@ function listeo_get_geo_data($post){
             $result = $wpdb->get_results("SELECT * FROM `" . $wpdb->prefix . "bookings_calendar` WHERE NOT comment = 'owner reservations' AND (`bookings_author` = '$user_id') AND (`type` = 'reservation') AND (`status` = '$status')", "ARRAY_A");
         }elseif($status == 'attention'){
             $result = $wpdb->get_results("SELECT * FROM `" . $wpdb->prefix . "bookings_calendar` WHERE NOT comment = 'owner reservations' AND (`bookings_author` = '$user_id') AND (`type` = 'reservation') AND (`status` = '$status')", "ARRAY_A");
+        }elseif($status == 'confirmed'){
+            $result = $wpdb->get_results("SELECT * FROM `" . $wpdb->prefix . "bookings_calendar` WHERE NOT comment = 'owner reservations' AND (`bookings_author` = '$user_id') AND (`type` = 'reservation') AND (`status` = '$status') AND (`expiring` > NOW())", "ARRAY_A");
         }else
             $result = $wpdb->get_results("SELECT * FROM `" . $wpdb->prefix . "bookings_calendar` WHERE NOT comment = 'owner reservations' AND (`bookings_author` = '$user_id') AND (`type` = 'reservation') AND (`status` = '$status')", "ARRAY_A");
         return $wpdb->num_rows;

@@ -716,6 +716,23 @@ class Listeo_Core_Bookings_Calendar {
         $result['html'] = ob_get_clean();
         wp_send_json_success( $result );
 
+        if (isset($_SERVER['HTTPS']) && $_SERVER['HTTPS'] === 'on') {
+            $url = "https://";
+            $urlCompare = "https://";
+        }else {
+            $url = "http://";
+            $urlCompare = "http://";
+        }
+        // Append the host(domain name, ip) to the URL.
+        $url .= $_SERVER['HTTP_HOST'];
+        $urlCompare .= $_SERVER['HTTP_HOST'];
+        // Append the requested resource location to the URL
+        $url .= $_SERVER['REQUEST_URI'];
+        $urlCompare .= "/?status=waiting";
+        if($url == $urlCompare) {
+            header("Location: " . $url);
+        }
+
     }
 
 
@@ -788,7 +805,7 @@ class Listeo_Core_Bookings_Calendar {
             // this is status when listing waiting for approval by owner
             case 'waiting' :
 
-                if($startDate = '1970-01-01 00:00:00'){
+                if($startDate == '1970-01-01 00:00:00'){
                     $update_values['status'] = 'attention';
                 }else{
                     $update_values['status'] = 'waiting';
@@ -1231,7 +1248,7 @@ class Listeo_Core_Bookings_Calendar {
         }
 
         $if_equipment = get_post_meta ( $listing_id, '_category', true);
-        $number_of_guests = 1;
+        $number_of_guests = $multiply;
 
         if($if_equipment == 'utstr'){
             if(isset($_POST['adults'])) $number_of_guests = $_POST['adults'];
@@ -1475,15 +1492,15 @@ class Listeo_Core_Bookings_Calendar {
 
         if(!isset($_POST['value'])){
             global $wpdb;
+            $_listing_id = intval($_SESSION['_listingid']);
             $post_author_id = get_post_field( 'post_author', $post_id );
-            $idd = $wpdb->get_results("SELECT post_author FROM wp_posts WHERE ID = 954 ");
+            $idd = $wpdb->get_results("SELECT post_author FROM wp_posts WHERE ID = $_listing_id ");
             $idd = json_encode($idd);
             $str = $idd;
             $str = strstr($str, ':');
             $str2 = substr($str, 2);
             $str2 = substr($str2, 0, -3);
             $_owner_id = intval($str2);
-            $_listing_id = intval($_SESSION['_listingid']);
             $dsa = array(
                 'bookings_author' => get_current_user_id(),
                 'owner_id' => $_owner_id,

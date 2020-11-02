@@ -41,7 +41,8 @@ if ($url == $currentUrl) :
             <?php
                 $count_pending = listeo_count_my_bookings_with_status($user_id, 'waiting');
                 $count_pending1 = listeo_count_my_bookings_with_status($user_id,'attention');
-                $sum_counter = $count_pending + $count_pending1;
+                $count_unpaid = listeo_count_my_bookings_with_status($user_id,'confirmed');
+                $sum_counter = $count_pending + $count_pending1 + $count_unpaid;
                 if (isset($sum_counter)): ?><span class="nav-tag <?php if ($isCurrentPageWithUrlParam == "waiting") echo "active" ?>"><?php echo esc_html($sum_counter); ?></span>
             <?php endif; ?>
         </a>

@@ -166,7 +166,7 @@ else: ?>
                             <h3 class="listing-desc-headline margin-top-70 margin-bottom-30">Kapasitet</h3>
                             <div class="row" style="padding: 10px 0px 10px 0px;">
                                 <?php if(isset(get_post_custom_values($key = '_standing')[0])){ ?>
-                                    <div class="col-md-3 standing" style="text-align:center;">
+                                    <div class="col-md-3 col-xs-3 standing" style="text-align:center;">
                                         <img style="width: 15px;" src="https://www.gibbs.no/wp-content/uploads/2020/10/standing.svg" alt="standing">
                                         <h5>Maks kapasitet</h5>
                                         <h5><?php echo get_post_custom_values($key = '_standing')[0]; ?></h5>
@@ -175,7 +175,7 @@ else: ?>
                                 <?php } ?>
 
                                 <?php if(isset(get_post_custom_values($key = '_classroom')[0])){ ?>
-                                    <div class="col-md-3 classroom" style="text-align:center;">
+                                    <div class="col-md-3 col-xs-3 classroom" style="text-align:center;">
                                         <img style="width: 30px;" src="https://www.gibbs.no/wp-content/uploads/2020/10/classroom.svg" alt="classroom">
                                         <h5>Klasserom</h5>
                                         <h5><?php echo get_post_custom_values($key = '_classroom')[0]; ?></h5>
@@ -184,7 +184,7 @@ else: ?>
                                 <?php } ?>
 
                                 <?php if(isset(get_post_custom_values($key = '_banquet')[0])){ ?>
-                                    <div class="col-md-3 banquet" style="text-align:center;">
+                                    <div class="col-md-3 col-xs-3 banquet" style="text-align:center;">
                                         <img style="width: 30px;" src="https://www.gibbs.no/wp-content/uploads/2020/10/banquet.svg" alt="banquet">
                                         <h5>Banquet</h5>
                                         <h5><?php echo get_post_custom_values($key = '_banquet')[0]; ?></h5>
@@ -193,7 +193,7 @@ else: ?>
                                 <?php } ?>
 
                                 <?php if(isset(get_post_custom_values($key = '_coronares')[0])){ ?>
-                                    <div class="col-md-3 coronares" style="text-align:center;">
+                                    <div class="col-md-3 col-xs-3 coronares" style="text-align:center;">
                                         <img style="width: 30px;" src="https://www.gibbs.no/wp-content/uploads/2020/10/coronares5.svg" alt="coronares5">
                                         <h5>Korona plass</h5>
                                         <h5><?php echo get_post_custom_values($key = '_coronares')[0]; ?></h5>
@@ -207,7 +207,7 @@ else: ?>
                             </div>
                             <div class="row" style="padding: 10px 0px 10px 0px;">
                                 <?php if(isset(get_post_custom_values($key = '_captest')[0])){ ?>
-                                    <div class="col-md-3 sitting" style="text-align:center;">
+                                    <div class="col-md-3 col-xs-3 sitting" style="text-align:center;">
                                         <img style="width: 20px;" src="https://www.gibbs.no/wp-content/uploads/2020/10/sitting.svg" alt="sitting">
                                         <h5>Sittende</h5>
                                         <h5><?php echo get_post_custom_values($key = '_captest')[0]; ?></h5>
@@ -216,7 +216,7 @@ else: ?>
                                 <?php } ?>
 
                                 <?php if(isset(get_post_custom_values($key = '_theatre')[0])){ ?>
-                                    <div class="col-md-3 theatre" style="text-align:center;">
+                                    <div class="col-md-3 col-xs-3 theatre" style="text-align:center;">
                                         <img style="width: 30px;" src="https://www.gibbs.no/wp-content/uploads/2020/10/theatre.svg" alt="theatre">
                                         <h5>Teater</h5>
                                         <h5><?php echo get_post_custom_values($key = '_theatre')[0]; ?></h5>
@@ -225,7 +225,7 @@ else: ?>
                                 <?php } ?>
 
                                 <?php if(isset(get_post_custom_values($key = '_horseshoe')[0])){ ?>
-                                    <div class="col-md-3 horseshoe" style="text-align:center;">
+                                    <div class="col-md-3 col-xs-3 horseshoe" style="text-align:center;">
                                         <img style="width: 30px;" src="https://www.gibbs.no/wp-content/uploads/2020/10/horseshoe.svg" alt="horseshoe">
                                         <h5>Banquet</h5>
                                         <h5><?php echo get_post_custom_values($key = '_horseshoe')[0]; ?></h5>
@@ -234,7 +234,7 @@ else: ?>
                                 <?php } ?>
 
                                 <?php if(isset(get_post_custom_values($key = '_squarefeet')[0])){ ?>
-                                    <div class="col-md-3 squarefeet" style="text-align:center;">
+                                    <div class="col-md-3 col-xs-3 squarefeet" style="text-align:center;">
                                         <img style="width: 30px;" src="https://www.gibbs.no/wp-content/uploads/2020/10/kvm.svg" alt="squarefeet">
                                         <h5>Areal</h5>
                                         <h5><?php echo get_post_custom_values($key = '_squarefeet')[0]; ?></h5>
@@ -280,7 +280,7 @@ else: ?>
 
                 <?php $template_loader->get_template_part( 'single-partials/single-listing','opening' );  ?>
                 <?php $template_loader->get_template_part( 'single-partials/single-listing','location' );  ?>
-                <div class="stuffPdf" style="margin-bottom: 30px;margin-top: 10px;">
+                <div class="stuffPdf" style="margin-bottom: 30px;margin-top: 25px;">
                     <h4 style="margin-bottom: 30px;">Tilleggsinformasjon</h4>
                     <hr/>
                     <div id="stuffPdfLinks">

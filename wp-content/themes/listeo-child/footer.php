@@ -158,7 +158,9 @@ $sticky = apply_filters('listeo_sticky_footer_filter',$sticky);
 		}
         $count_pending = listeo_count_my_bookings_with_status($user_id, 'waiting');
         $count_pending1 = listeo_count_my_bookings_with_status($user_id,'attention');
-        $sendte_sum_counter = $count_pending + $count_pending1;
+        $count_unpaid = listeo_count_my_bookings_with_status($user_id,'confirmed');
+
+        $sendte_sum_counter = $count_pending + $count_pending1 + $count_unpaid;
 
         $count_pending = listeo_count_bookings($user_id, 'waiting');
         $count_pending1 = listeo_count_bookings($user_id,'attention');
