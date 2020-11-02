@@ -169,19 +169,31 @@ foreach ( (array) $gallery as $attachment_id => $attachment_url )
         <h4>Repeat booking</h4>
         <div id="repeatOptions" style="display:inline">
             <div class="row">
-                <input class="col-lg-2 repeat" id="option1" type="radio" name="repeat" value="option1"/>
-                <label class="col-lg-6" for="option1">First option</label>
+                <label class="col-md-5" for="option1">Repeat every week to select date
+                    <input style="margin: revert;" class="col-lg-2 repeat" id="option1" type="radio" name="repeat" value="option1"/>
+                </label>
+                <label class="col-md-4" for="option2">Repeat every other week
+                    <input style="margin: revert;" class="col-lg-2 repeat" id="option2" type="radio" name="repeat" value="option2"/>
+                </label>
+                <label class="col-md-3" for="option3">Repea once a month
+                    <input style="margin: revert;" class="col-lg-2 repeat" id="option3" type="radio" name="repeat" value="option3"/>
+                </label>
             </div>
 
-            <div class="row">
-                <input class="col-lg-2 repeat" id="option2" type="radio" name="repeat" value="option1"/>
-                <label class="col-lg-6" for="option2">Second option</label>
-            </div>
-
-            <div class="row">
-                <input class="col-lg-2 repeat" id="option3" type="radio" name="repeat" value="option1"/>
-                <label class="col-lg-6" for="option3">Third option</label>
-            </div>
+<!--            <div class="row">-->
+<!--                <input class="col-lg-2 repeat" id="option1" type="radio" name="repeat" value="option1"/>-->
+<!--                <label class="col-lg-6" for="option1">Repeat every week to select date</label>-->
+<!--            </div>-->
+<!---->
+<!--            <div class="row">-->
+<!--                <input class="col-lg-2 repeat" id="option2" type="radio" name="repeat" value="option1"/>-->
+<!--                <label class="col-lg-6" for="option2">Repeat every other week</label>-->
+<!--            </div>-->
+<!---->
+<!--            <div class="row">-->
+<!--                <input class="col-lg-2 repeat" id="option3" type="radio" name="repeat" value="option1"/>-->
+<!--                <label class="col-lg-6" for="option3">Repeat once a month</label>-->
+<!--            </div>-->
         </div>
 
         <!-- second part -->
@@ -195,13 +207,13 @@ foreach ( (array) $gallery as $attachment_id => $attachment_url )
                         </div>
 
                         <div class="col-md-4" style="text-align: right; display:none;">
-                            <a id="repeatBookingButtonMultiplyDaysOne" class="button">Check Availability M One</a>
+                            <a id="repeatBookingButtonMultiplyDaysOne" class="button">Check Availability</a>
                         </div>
                         <div class="col-md-4" style="text-align: right; display:none;">
-                            <a id="repeatBookingButtonMultiplyDaysTwo" class="button">Check Availability M Two</a>
+                            <a id="repeatBookingButtonMultiplyDaysTwo" class="button">Check Availability</a>
                         </div>
                         <div class="col-md-4" style="text-align: right; display:none;">
-                            <a id="repeatBookingButtonMultiplyDaysThree" class="button">Check Availability M Thre</a>
+                            <a id="repeatBookingButtonMultiplyDaysThree" class="button">Check Availability</a>
                         </div>
                     </div>
                 </div>
@@ -272,13 +284,13 @@ foreach ( (array) $gallery as $attachment_id => $attachment_url )
                 </div>
                 <div class="secondRepeatdButtons">
                     <div class="col-md-4" style="text-align: right; display:none;">
-                        <a id="repeatBookingButton" class="button">Check Availability One</a>
+                        <a id="repeatBookingButton" class="button">Check Availability</a>
                     </div>
                     <div class="col-md-4" style="text-align: right;display:none;">
-                        <a id="repeatBookingButtonOptionTwo" class="button">Check Availability Two</a>
+                        <a id="repeatBookingButtonOptionTwo" class="button">Check Availability</a>
                     </div>
                     <div class="col-md-4" style="text-align: right;display:none;">
-                        <a id="repeatBookingButtonOptionThree" class="button">Check Availability Three</a>
+                        <a id="repeatBookingButtonOptionThree" class="button">Check Availability</a>
                     </div>
                 </div>
             </div>
@@ -300,8 +312,6 @@ foreach ( (array) $gallery as $attachment_id => $attachment_url )
                     ($instant_booking == 'on') ? esc_html_e('Confirm and Pay', 'listeo_core') : esc_html_e('Confirm and Book', 'listeo_core') ;
                 }
                 ?></span></a>
-        <a class="button booking1-confirmation-btn margin-top-20"><div class="loadingspinner"></div><span class="book-now-text">
-				Try Here</span></a>
     <p style="<?php if(!isMobile()){?> width: 27%; <?php } ?> text-align: center;">Du blir ikke belastet ennå</p>
     </div>
 
