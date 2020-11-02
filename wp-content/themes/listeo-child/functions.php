@@ -1593,3 +1593,45 @@ function insert_repeat_booking(){
     }
 
 }
+
+function get_the_term_list_ids_string_format( $post_id, $taxonomy, $before = '', $sep = '', $after = '' ) {
+    $terms = get_the_terms( $post_id, $taxonomy );
+
+    if ( is_wp_error( $terms ) ) {
+        return $terms;
+    }
+
+    if ( empty( $terms ) ) {
+        return false;
+    }
+
+    $termsIds = "";
+    foreach ( $terms as $term ) {
+        $termsIds .= $term->term_id.",";
+    }
+
+    return $termsIds;
+}
+
+add_action( 'wp_head', 'features_bug' );
+function features_bug(){
+    ?>
+    <script>
+        jQuery(document).ready(function(){
+            if(jQuery('.dashboard-content').is('#post-73')){
+                let features_ids = [];
+                let features = "<?php echo get_the_term_list_ids_string_format( $_GET['listing_id'], 'listing_feature' ) ?>";
+                features_ids = features.split(",");
+                window.onload = function() {
+                    if (jQuery('.listeo_core-term-checklist-listing_feature input:checked').length != (features_ids.length - 1)) {
+                        for (let i = 0; i < features_ids.length - 1; i++) {
+                            if(!jQuery(`.listeo_core-term-checklist-listing_feature input[value='${features_ids[i]}']`).is(':checked'))
+                                jQuery(`.listeo_core-term-checklist-listing_feature input[value='${features_ids[i]}']`).prop('checked','checked');
+                        }
+                    }
+                }
+            }
+        });
+    </script>
+    <?php
+}
