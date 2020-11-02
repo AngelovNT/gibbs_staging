@@ -185,7 +185,7 @@ switch ($data->status) {
 							$ar = json_encode(get_the_terms($data->listing_id, 'listing_category'));
 							$category_id = substr($ar, 12);
 							$category_id = substr($category_id, 0, strpos($category_id, ","));
-							if($category_id == '164' || $category_id == '165' || $category_id == '297' || $category_id == '314' || $category_id == '82'){
+							if($category_id == '164' || $category_id == '165' || $category_id == '297' || $category_id == '314' || $category_id == '82' || $category_id == '244' || $category_id == '245' || $category_id == '246' || $category_id == '247' || $category_id == '249' || $category_id == '250' || $category_id == '251' || $category_id == '253' || $category_id == '254' || $category_id == '158'){
 								printf( _n( '%d Antall gjester', '%s Antall gjester', $details->adults, 'listeo_core' ), $details->adults );
 							}else{
 								printf( _n( '%d Antall', '%s Antall', $details->adults, 'listeo_core' ), $details->adults );
@@ -199,6 +199,10 @@ switch ($data->status) {
 				</div>	
 				<?php } ?>	
 				
+
+
+
+
 				<?php
 				$currency_abbr = get_option( 'listeo_currency' );
 				$currency_postion = get_option( 'listeo_currency_postion' );

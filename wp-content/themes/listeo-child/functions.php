@@ -974,12 +974,12 @@ function if_category(){
                 if(jQuery('.notification.closeable.error.listing-manager-error p').text() == 'Fra pris er et obligatorisk felt'){
                     jQuery('.notification.closeable.error.listing-manager-error p').text('Timepris er obligatorisk felt. Hvis du ikke operer med timepris, legg inn dagsprisen i det Timepris feltet. Der etter skriv i feltet «Minimum timer som kan leies» 24')
                 }
-
+                
                 jQuery('.form-field-_category-container').hide();
                 jQuery('.form-field-listing_category-container #firstLv option').each(function(){
                     var val = jQuery(this).val();
                     //category is lokaler
-                    if(val == 314 || val == 82 || val == 297 || val == 164 || val == 165 || val == -1){
+                    if(val == 314 || val == 82 || val == 297 || val == 164 || val == 165 || val == -1 || val == 244 || val == 245 || val == 246 || val == 247 || val == 249 || val == 250 || val == 251 || val == 253 || val == 254 || val == 158){
                         jQuery('#_category').val('lokaler');
                         jQuery('.kapasitet').show();
                         //Add listing (only venue)
@@ -997,7 +997,7 @@ function if_category(){
                         jQuery('.label-_friendly_address').html('Hvor leverer du til?<i class="tip" data-tip-content="Skriv hvor du leverer dine tjenester. Eksempel 1: Leverer til Hele Norge. Eksempel 2: Leverer kun til Østfold."><div class="tip-content">Skriv hvor du leverer dine tjenester. Eksempel 1: Leverer til Hele Norge. Eksempel 2: Leverer kun til Østfold.</div></i>')
                     }
                     //category is lokaler or utstyr
-                    if(val == 314 || val == 82 || val == 297 || val == 164 || val == 165 || val == 166 || val == 305 || val == 169 || val == 173 || val == 168 || val == 171 || val == 172 || val == 223 || val == -1){
+                    if(val == 314 || val == 82 || val == 297 || val == 164 || val == 165 || val == 166 || val == 305 || val == 169 || val == 173 || val == 168 || val == 171 || val == 172 || val == 223 || val == -1 || val == 244 || val == 245 || val == 246 || val == 247 || val == 249 || val == 250 || val == 251 || val == 253 || val == 254 || val == 158){
                         if(jQuery('.booking').css('display') == 'none'){
                             jQuery('.details').show();
                         }else if(jQuery("#_booking_status").is(':checked') == false){
