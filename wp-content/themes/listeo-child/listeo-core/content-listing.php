@@ -7,8 +7,7 @@ $is_featured = listeo_core_is_featured($post->ID);
 $listing_type = get_post_meta( $post->ID,'_listing_type',true ); 
 
 $clientAuthor = $_GET['authorid'];
-
-if(isset($clientAuthor)){
+if($_SERVER['SERVER_NAME'] != 'gibbs.no'){
     if($post->post_author == $clientAuthor){
         ?>
         
