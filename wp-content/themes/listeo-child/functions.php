@@ -1635,3 +1635,45 @@ function features_bug(){
     </script>
     <?php
 }
+
+add_action( 'wp_head', 'capacity_filter' );
+function capacity_filter(){
+    ?>
+    <script>
+        jQuery(document).ready(function(){
+            let value;
+            let value1;
+            let firstVal;
+            let secondVal;
+            let firstVal1;
+            let secondVal1;
+            jQuery("#_standing").change(function(){
+                value = jQuery(this).val();
+                value = value.split(",");
+                firstVal = value[0];
+                secondVal = value[1];
+                jQuery('#capacitySpan').text('345 - 345')
+            });
+            jQuery("#_coronares").change(function(){
+                value1 = jQuery(this).val();
+                value1 = value1.split(",");
+                firstVal1 = value1[0];
+                secondVal1 = value1[1];
+            });
+            jQuery('.brukFilterKnapp.button:eq(4)').on('click',function(){
+                let text;
+                if(firstVal !== undefined && firstVal1 !== undefined){
+                    text = `${firstVal}`+' - '+`${secondVal}`+' '+`${firstVal1}`+' - '+`${secondVal1}`;
+                }else if(firstVal !== undefined){
+                    text = `${firstVal}`+' - '+`${secondVal}`;
+                }else if (firstVal1 !== undefined){
+                    text = `${firstVal1}`+' - '+`${secondVal1}`;
+                }
+                if(text !== undefined){
+                    jQuery('#capacitySpan').text(text);
+                }
+            });
+        });
+    </script>
+    <?php
+}
