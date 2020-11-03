@@ -4,7 +4,10 @@ $template_loader = new Listeo_Core_Template_Loader;
 
 $is_featured = listeo_core_is_featured($post->ID);
 
-$listing_type = get_post_meta( $post->ID,'_listing_type',true ); ?>
+$listing_type = get_post_meta( $post->ID,'_listing_type',true ); 
+
+if($post->post_author == 1){
+?>
 
 <!-- Listing Item -->
 
@@ -196,6 +199,6 @@ $listing_type = get_post_meta( $post->ID,'_listing_type',true ); ?>
         </div>
         </a>
 	</div>
-</div>
 
 <!-- Listing Item / End -->
+                <?php }?>
