@@ -974,12 +974,12 @@ function if_category(){
                 if(jQuery('.notification.closeable.error.listing-manager-error p').text() == 'Fra pris er et obligatorisk felt'){
                     jQuery('.notification.closeable.error.listing-manager-error p').text('Timepris er obligatorisk felt. Hvis du ikke operer med timepris, legg inn dagsprisen i det Timepris feltet. Der etter skriv i feltet «Minimum timer som kan leies» 24')
                 }
-
+                
                 jQuery('.form-field-_category-container').hide();
                 jQuery('.form-field-listing_category-container #firstLv option').each(function(){
                     var val = jQuery(this).val();
                     //category is lokaler
-                    if(val == 314 || val == 82 || val == 297 || val == 164 || val == 165 || val == -1){
+                    if(val == 314 || val == 82 || val == 297 || val == 164 || val == 165 || val == -1 || val == 244 || val == 245 || val == 246 || val == 247 || val == 249 || val == 250 || val == 251 || val == 253 || val == 254 || val == 158){
                         jQuery('#_category').val('lokaler');
                         jQuery('.kapasitet').show();
                         //Add listing (only venue)
@@ -997,7 +997,7 @@ function if_category(){
                         jQuery('.label-_friendly_address').html('Hvor leverer du til?<i class="tip" data-tip-content="Skriv hvor du leverer dine tjenester. Eksempel 1: Leverer til Hele Norge. Eksempel 2: Leverer kun til Østfold."><div class="tip-content">Skriv hvor du leverer dine tjenester. Eksempel 1: Leverer til Hele Norge. Eksempel 2: Leverer kun til Østfold.</div></i>')
                     }
                     //category is lokaler or utstyr
-                    if(val == 314 || val == 82 || val == 297 || val == 164 || val == 165 || val == 166 || val == 305 || val == 169 || val == 173 || val == 168 || val == 171 || val == 172 || val == 223 || val == -1){
+                    if(val == 314 || val == 82 || val == 297 || val == 164 || val == 165 || val == 166 || val == 305 || val == 169 || val == 173 || val == 168 || val == 171 || val == 172 || val == 223 || val == -1 || val == 244 || val == 245 || val == 246 || val == 247 || val == 249 || val == 250 || val == 251 || val == 253 || val == 254 || val == 158){
                         if(jQuery('.booking').css('display') == 'none'){
                             jQuery('.details').show();
                         }else if(jQuery("#_booking_status").is(':checked') == false){
@@ -1164,8 +1164,8 @@ function repeated_booking(){
             // Chrome 1 - 79
             var isChrome = !!window.chrome && (!!window.chrome.webstore || !!window.chrome.runtime);
 
-            if(isFirefox || isChrome || isSafari ){
-                jQuery('#userAgentMessage').hide();
+            if( !isFirefox && !isChrome && !isSafari ){
+                jQuery('#userAgentMessage').show();
             }
         });
     </script>
@@ -1592,4 +1592,88 @@ function insert_repeat_booking(){
         $order_id = (isset($booking_data['order_id'])) ? $booking_data['order_id'] : false ;
     }
 
+}
+
+function get_the_term_list_ids_string_format( $post_id, $taxonomy, $before = '', $sep = '', $after = '' ) {
+    $terms = get_the_terms( $post_id, $taxonomy );
+
+    if ( is_wp_error( $terms ) ) {
+        return $terms;
+    }
+
+    if ( empty( $terms ) ) {
+        return false;
+    }
+
+    $termsIds = "";
+    foreach ( $terms as $term ) {
+        $termsIds .= $term->term_id.",";
+    }
+
+    return $termsIds;
+}
+
+add_action( 'wp_head', 'features_bug' );
+function features_bug(){
+    ?>
+    <script>
+        jQuery(document).ready(function(){
+            if(jQuery('.dashboard-content').is('#post-73')){
+                let features_ids = [];
+                let features = "<?php echo get_the_term_list_ids_string_format( $_GET['listing_id'], 'listing_feature' ) ?>";
+                features_ids = features.split(",");
+                window.onload = function() {
+                    if (jQuery('.listeo_core-term-checklist-listing_feature input:checked').length != (features_ids.length - 1)) {
+                        for (let i = 0; i < features_ids.length - 1; i++) {
+                            if(!jQuery(`.listeo_core-term-checklist-listing_feature input[value='${features_ids[i]}']`).is(':checked'))
+                                jQuery(`.listeo_core-term-checklist-listing_feature input[value='${features_ids[i]}']`).prop('checked','checked');
+                        }
+                    }
+                }
+            }
+        });
+    </script>
+    <?php
+}
+
+add_action( 'wp_head', 'capacity_filter' );
+function capacity_filter(){
+    ?>
+    <script>
+        jQuery(document).ready(function(){
+            let value;
+            let value1;
+            let firstVal;
+            let secondVal;
+            let firstVal1;
+            let secondVal1;
+            jQuery("#_standing").change(function(){
+                value = jQuery(this).val();
+                value = value.split(",");
+                firstVal = value[0];
+                secondVal = value[1];
+                jQuery('#capacitySpan').text('345 - 345')
+            });
+            jQuery("#_coronares").change(function(){
+                value1 = jQuery(this).val();
+                value1 = value1.split(",");
+                firstVal1 = value1[0];
+                secondVal1 = value1[1];
+            });
+            jQuery('.brukFilterKnapp.button:eq(4)').on('click',function(){
+                let text;
+                if(firstVal !== undefined && firstVal1 !== undefined){
+                    text = `${firstVal}`+' - '+`${secondVal}`+' '+`${firstVal1}`+' - '+`${secondVal1}`;
+                }else if(firstVal !== undefined){
+                    text = `${firstVal}`+' - '+`${secondVal}`;
+                }else if (firstVal1 !== undefined){
+                    text = `${firstVal1}`+' - '+`${secondVal1}`;
+                }
+                if(text !== undefined){
+                    jQuery('#capacitySpan').text(text);
+                }
+            });
+        });
+    </script>
+    <?php
 }

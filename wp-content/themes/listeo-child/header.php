@@ -93,7 +93,7 @@ $sticky = apply_filters('listeo_sticky_header_filter',$sticky);
 <!-- Header Container
 ================================================== -->
 <header id="header-container" class="<?php echo esc_attr(($sticky == true || $sticky == 1) ? "sticky-header" : ''); ?> <?php echo esc_attr($header_layout); ?>">
-<h3 id="userAgentMessage" style="text-align:center; padding-bottom:10px;">For å få best mulig opplevelse av nettsiden, anbefaler vi å bruke Google Chrome, Safari eller Firefox.<i id="headerCloseButton" class="fa fa-times-circle" style="color:#008474;margin-left: 20px" aria-hidden="true"></i></h3>
+<h3 id="userAgentMessage" style="display:none;text-align:center; padding-bottom:10px;">For å få best mulig opplevelse av nettsiden, anbefaler vi å bruke Google Chrome, Safari eller Firefox.<i id="headerCloseButton" class="fa fa-times-circle" style="color:#008474;margin-left: 20px" aria-hidden="true"></i></h3>
 <div class="popup" style="display:none; box-shadow: grey 71px 31px 10000px 600px; position:fixed; z-index:1000; width:auto; height:auto; background:white; top: 30%; left: 35%">
             <div class="row" style="background: #F7F7F7;">
                 <div class="col-xs-6 col-md-11" style=" font-size: 20px;padding: 20px; color: black;">
