@@ -223,7 +223,7 @@ class ExtendedSearch extends Listeo_Core_Search {
                             <div class="panel-dropdown <?php if( $value['type'] == 'multi-checkbox-row') { echo "wide"; } if($value['type'] == 'radius') { echo 'radius-dropdown'; } ?> " id="<?php echo esc_attr( $value['name']); ?>-panel">
                                 <a href="#"><?php
                                 if($value['name'] === '_standing'){
-                                    ?><i style="font-style: normal;color: #008474;"class="fas fa-users"></i> <?php echo 'Kapasitet';
+                                    ?><i style="font-style: normal;color: #008474;"class="fas fa-users"></i> <?php echo 'Kapasitet:';
                                 }else{
                                     echo esc_html($value['placeholder']); 
                                 }
@@ -232,7 +232,8 @@ class ExtendedSearch extends Listeo_Core_Search {
                                 if($value['name'] !== '_standing'){
                                     ?><i class="fa fa-times" onclick="clearFiltersFor('#<?php echo esc_attr( $value['name']); ?>-panel')" ></i></a><?php
                                 }else{
-                                    ?><i style='visibility:hidden;padding: 0px;float: right;' class="fa fa-times capacityDisable" ></i></a><?php
+                                    ?><span class="greenThenWhite" id="capacitySpan" style="color:#008474"></span>
+                                    <i style='visibility:hidden;padding: 6px;font-weight: bold;float: right;' class="fa fa-times capacityDisable" ></i></a><?php
                                 }
                                ?>
                                
