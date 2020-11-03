@@ -232,7 +232,7 @@ class ExtendedSearch extends Listeo_Core_Search {
                                 if($value['name'] !== '_standing'){
                                     ?><i class="fa fa-times" onclick="clearFiltersFor('#<?php echo esc_attr( $value['name']); ?>-panel')" ></i></a><?php
                                 }else{
-                                    ?><i style='visibility:hidden;padding: 0px;float: right;' class="fa fa-times capacityDisable" ></i></a><?php
+                                    ?><i style='visibility:hidden;padding: 6px;font-weight: bold;float: right;' class="fa fa-times capacityDisable" ></i></a><?php
                                 }
                                ?>
                                
