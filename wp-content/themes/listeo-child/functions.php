@@ -1343,6 +1343,29 @@ function get_url(){
     <?php
 }
 
+
+//show capacity only on lokaler 
+add_action( 'wp_head', 'show_cap' );
+function show_cap(){
+    ?>
+    <script>
+        jQuery(document).ready(function(){
+            var url = window.location.href;
+            let a = url.split('/');
+            a.pop();
+            var last = a[a.length - 1]
+            console.log(last + ' = last ');
+            if(last != 'lokaler-uteomrader'){
+                console.log('remove capacity');
+                jQuery('#_standing-panel').remove();
+            }
+        });
+
+
+    </script>
+    <?php
+}
+
 // add icons to add-listing
 add_action( 'wp_head', 'add_icons' );
 function add_icons(){
