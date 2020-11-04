@@ -207,8 +207,6 @@ if($_SERVER['SERVER_NAME'] != 'gibbs.no'){
                             <?php }
     }else{
         ?>
-         ?>
-            
             <!-- Listing Item -->
             
                 <div class="col-lg-12 col-md-12">
