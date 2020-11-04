@@ -443,3 +443,8 @@ ul#listOfAvailableDates {
 .greenThenWhite{
     margin-left: 5px;
 }
+
+.coronares i div.tip-content{
+    min-width: 100px;
+    max-width: 100px;
+}
