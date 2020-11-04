@@ -1354,9 +1354,7 @@ function show_cap(){
             let a = url.split('/');
             a.pop();
             var last = a[a.length - 1]
-            console.log(last + ' = last ');
             if(last != 'lokaler-uteomrader'){
-                console.log('remove capacity');
                 jQuery('#_standing-panel').remove();
             }
         });
