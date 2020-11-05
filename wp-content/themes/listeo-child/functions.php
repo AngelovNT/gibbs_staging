@@ -1701,3 +1701,28 @@ function capacity_filter(){
     </script>
     <?php
 }
+
+//embed redirect button
+add_action( 'wp_head', 'embed_redirect_button' );
+function embed_redirect_button(){
+    ?>
+    <script>
+        jQuery(document).ready(function(){
+            var url = window.location.hostname;
+
+            if(url != 'www.gibbs.no' && url != 'www.staging44.gibbs.no' && url != 'localhost'){
+                jQuery('.book-now').hide();
+                jQuery('.book-now-notloggedin').hide();
+
+                // var r = `<a onclick="window.open('${window.location.href}')" class="button fullwidth margin-top-5"><span>Redirect</span></a>`;
+                // var a = jQuery('.book-now-notloggedin');
+                // a.parentNode.replaceChild(mySpan, a);
+                jQuery('#booking-widget-anchor').append(`<a onclick="window.open('${window.location.href}')" class="button fullwidth margin-top-5"><span>Redirect</span></a>`);
+                
+            }      
+        });
+
+
+    </script>
+    <?php
+}
