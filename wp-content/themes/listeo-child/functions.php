@@ -1718,7 +1718,7 @@ function embed_redirect_button(){
                 // var a = jQuery('.book-now-notloggedin');
                 // a.parentNode.replaceChild(mySpan, a);
                 jQuery('#booking-widget-anchor').append(`<a onclick="window.open('${window.location.href}')" class="button fullwidth margin-top-5"><span>Redirect</span></a>`);
-                
+                console.log('append btn ');
             }      
         });
 
