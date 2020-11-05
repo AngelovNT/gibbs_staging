@@ -1710,7 +1710,7 @@ function embed_redirect_button(){
         jQuery(document).ready(function(){
             var url = window.location.hostname;
 
-            if(url != 'www.gibbs.no' && url != 'www.staging44.gibbs.no' && url != 'localhost'){
+            if(url != 'www.gibbs.no' || url != 'www.staging44.gibbs.no' || url != 'localhost'){
                 jQuery('.book-now').hide();
                 jQuery('.book-now-notloggedin').hide();
 
