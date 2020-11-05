@@ -1644,18 +1644,24 @@ function features_bug(){
                 let features = "<?php echo get_the_term_list_ids_string_format( $_GET['listing_id'], 'listing_feature' ) ?>";
                 features_ids = features.split(",");
                 console.log("cekirani od stranata " + jQuery('.listeo_core-term-checklist-listing_feature input:checked').length);
-                console.log("cekirani od php " + features_ids.length - 1);
+                console.log("cekirani od php " + (features_ids.length-1));
                 window.onload = function() {
-                    if (jQuery('.listeo_core-term-checklist-listing_feature input:checked').length != (features_ids.length - 1)) {
-                        console.log("Ako gi nema treba tuka da ulava");
-                        for (let i = 0; i < features_ids.length - 1; i++) {
-                            console.log("pocnuva foro da vrte");
-                            if(!jQuery(`.listeo_core-term-checklist-listing_feature input[value='${features_ids[i]}']`).is(':checked')) {
-                                console.log("cekiraj go ovaj "+${features_ids[i]});
-                                jQuery(`.listeo_core-term-checklist-listing_feature input[value='${features_ids[i]}']`).prop('checked', 'checked');
+                    setTimeout(function(){
+                        if (jQuery('.listeo_core-term-checklist-listing_feature input:checked').length != (features_ids.length - 1)) {
+                            console.log("cekirani od stranata " + jQuery('.listeo_core-term-checklist-listing_feature input:checked').length);
+                            console.log("cekirani od php " + (features_ids.length-1));
+                            console.log("Ako gi nema treba tuka da ulava");
+                            for (let i = 0; i < features_ids.length - 1; i++) {
+                                console.log("pocnuva foro da vrte");
+                                if(!jQuery(`.listeo_core-term-checklist-listing_feature input[value='${features_ids[i]}']`).is(':checked')) {
+                                    console.log(`cekiraj go ovaj - ${features_ids[i]}`);
+                                    jQuery(`.listeo_core-term-checklist-listing_feature input[value='${features_ids[i]}']`).prop('checked', 'checked');
+                                }
                             }
+                        }else{
+                            console.log('Nema so da cekas cekirani se');
                         }
-                    }
+                    }, 5000);
                 }
             }
         });
