@@ -1719,6 +1719,9 @@ function embed_redirect_button(){
                 // a.parentNode.replaceChild(mySpan, a);
                 jQuery('#booking-widget-anchor').append(`<a onclick="window.open('${window.location.href}')" class="button fullwidth margin-top-5"><span>Redirect</span></a>`);
                 console.log('append btn ');
+            }else{
+                console.log('on gibbs live or dev ');
+
             }      
         });
 
