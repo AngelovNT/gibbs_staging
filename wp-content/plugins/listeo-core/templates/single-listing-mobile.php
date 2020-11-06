@@ -162,7 +162,7 @@ else: ?>
                     ){ ?>
 
 
-                        <div id="listing-capacity-list" class="listing-section capacity">
+                        <div id="listing-capacity-list" class="listing-section capacity" style="width: 97%;">
                             <h3 class="listing-desc-headline margin-top-70 margin-bottom-30">Kapasitet</h3>
                             <div class="row" style="padding: 10px 0px 10px 0px;">
                                 <?php if(isset(get_post_custom_values($key = '_standing')[0])){ ?>
