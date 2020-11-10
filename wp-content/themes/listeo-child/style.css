@@ -177,6 +177,23 @@ Template:  listeo
     }
 }
 
+@media (min-width: 768px) and (max-width: 900px) {
+    #widget_booking_listings-2 table tbody tr td{
+        width:90px !important;
+    }
+
+    #widget_booking_listings-2 table tbody tr th{
+        width:90px !important;
+    }
+    #widget_booking_listings-2 table{
+        position: relative;
+        right: 23px;
+    }
+    .fratil{
+        display:none !important;
+    }
+}
+
 @media only screen and (min-width: 2560px){
 
     .listing-slider {
@@ -442,4 +459,9 @@ ul#listOfAvailableDates {
 
 .greenThenWhite{
     margin-left: 5px;
+}
+
+.coronares i div.tip-content{
+    min-width: 100px;
+    max-width: 100px;
 }

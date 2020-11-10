@@ -1343,6 +1343,27 @@ function get_url(){
     <?php
 }
 
+
+//show capacity only on lokaler 
+add_action( 'wp_head', 'show_cap' );
+function show_cap(){
+    ?>
+    <script>
+        jQuery(document).ready(function(){
+            var url = window.location.href;
+            let a = url.split('/');
+            a.pop();
+            var last = a[a.length - 1]
+            if(last != 'lokaler-uteomrader'){
+                jQuery('#_standing-panel').remove();
+            }
+        });
+
+
+    </script>
+    <?php
+}
+
 // add icons to add-listing
 add_action( 'wp_head', 'add_icons' );
 function add_icons(){
@@ -1623,12 +1644,15 @@ function features_bug(){
                 let features = "<?php echo get_the_term_list_ids_string_format( $_GET['listing_id'], 'listing_feature' ) ?>";
                 features_ids = features.split(",");
                 window.onload = function() {
-                    if (jQuery('.listeo_core-term-checklist-listing_feature input:checked').length != (features_ids.length - 1)) {
-                        for (let i = 0; i < features_ids.length - 1; i++) {
-                            if(!jQuery(`.listeo_core-term-checklist-listing_feature input[value='${features_ids[i]}']`).is(':checked'))
-                                jQuery(`.listeo_core-term-checklist-listing_feature input[value='${features_ids[i]}']`).prop('checked','checked');
+                    setTimeout(function(){
+                        if (jQuery('.listeo_core-term-checklist-listing_feature input:checked').length != (features_ids.length - 1)) {
+                            for (let i = 0; i < features_ids.length - 1; i++) {
+                                if(!jQuery(`.listeo_core-term-checklist-listing_feature input[value='${features_ids[i]}']`).is(':checked')) {
+                                    jQuery(`.listeo_core-term-checklist-listing_feature input[value='${features_ids[i]}']`).prop('checked', 'checked');
+                                }
+                            }
                         }
-                    }
+                    }, 3000);
                 }
             }
         });
@@ -1674,6 +1698,35 @@ function capacity_filter(){
                 }
             });
         });
+    </script>
+    <?php
+}
+
+//embed redirect button
+add_action( 'wp_head', 'embed_redirect_button' );
+function embed_redirect_button(){
+    ?>
+    <script>
+        jQuery(document).ready(function(){
+            var url = window.location.hostname;
+
+            if(url == 'www.gibbs.no' || url == 'www.staging44.gibbs.no'){
+                console.log('on gibbs live or dev ');
+
+            
+            }else{
+                jQuery('.book-now').hide();
+                jQuery('.book-now-notloggedin').hide();
+
+                // var r = `<a onclick="window.open('${window.location.href}')" class="button fullwidth margin-top-5"><span>Redirect</span></a>`;
+                // var a = jQuery('.book-now-notloggedin');
+                // a.parentNode.replaceChild(mySpan, a);
+                jQuery('#booking-widget-anchor').append(`<a onclick="window.open('${window.location.href}')" class="button fullwidth margin-top-5"><span>Redirect</span></a>`);
+                console.log('append btn, not live ');
+            }      
+        });
+
+
     </script>
     <?php
 }
