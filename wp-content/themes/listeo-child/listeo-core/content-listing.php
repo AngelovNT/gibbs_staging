@@ -121,19 +121,22 @@ if($_SERVER['SERVER_NAME'] != 'gibbs.no'){
                                     <div class="listing-small-badge pricing-badge"><i class="fa fa-<?php echo esc_attr(get_option('listeo_price_filter_icon','tag')); ?>"></i><?php echo get_the_listing_price_range(); ?></div>
                                 <?php endif; ?>
                                 <?php if(isset(get_post_custom_values($key = '_coronares')[0]) || isset(get_post_custom_values($key = '_standing')[0])){ ?>
-                                <div class="row" style="margin: 5px 0 5px 0px">
-                                    <?php if(isset(get_post_custom_values($key = '_standing')[0])){?>
-                                        <div class="col-md-6 listing-small-badge" style="padding-right: 0;">
-                                            <i style="font-style: normal;color: white;background: #008474" class="fa fa-users"></i>
-                                            <span style="font-size: 12px"><?php echo get_post_custom_values($key = '_standing')[0] ?> - maks kapasitet</span>
-                                        </div>
-                                    <?php } if(isset(get_post_custom_values($key = '_coronares')[0])){ ?>
-                                        <div class="col-md-6 listing-small-badge" style="padding: 0">
-                                            <img style="width: 22px;height: 22px;" src="https://www.gibbs.no/wp-content/uploads/2020/10/coronares2.png" alt="coronares">
-                                            <span style="font-size: 12px"><?php echo get_post_custom_values($key = '_coronares')[0] ?> - korona kapasitet</span>
-                                        </div>
-                                    <?php } ?>
-                                </div>
+                                    <div class="row" style="margin: 5px 0 5px 0px">
+                                        <?php if(isset(get_post_custom_values($key = '_standing')[0])){?>
+                                            <div class="col-md-9 col-xs-7 listing-small-badge" style="padding-right: 0;">
+                                                <i style="font-style: normal;color: white;background: #008474" class="fa fa-users"></i>
+                                                <span id="capacityBadgeText" style="font-size: 12px"><?php echo get_post_custom_values($key = '_standing')[0] ?> - maks kapasitet</span>
+                                            </div>
+                                        <?php } ?>
+                                    </div>
+                                    <div class="row" style="margin: 5px 0 5px 0px">
+                                        <?php if(isset(get_post_custom_values($key = '_coronares')[0])){ ?>
+                                            <div class="col-md-9 col-xs-7 listing-small-badge" style="padding: 0">
+                                                <img style="width: 22px;height: 22px;padding-left: 2px;" src="https://www.gibbs.no/wp-content/uploads/2020/10/coronares2.png" alt="coronares">
+                                                <span style="font-size: 12px;padding-left: 5px;"><?php echo get_post_custom_values($key = '_coronares')[0] ?> - korona kapasitet</span>
+                                            </div>
+                                        <?php } ?>
+                                    </div>
                                 <?php } ?>
                                 <?php
             
@@ -319,14 +322,17 @@ if($_SERVER['SERVER_NAME'] != 'gibbs.no'){
                             <?php if(isset(get_post_custom_values($key = '_coronares')[0]) || isset(get_post_custom_values($key = '_standing')[0])){ ?>
                             <div class="row" style="margin: 5px 0 5px 0px">
                                 <?php if(isset(get_post_custom_values($key = '_standing')[0])){?>
-                                    <div class="col-md-6 listing-small-badge" style="padding-right: 0;">
+                                    <div class="col-md-9 col-xs-7 listing-small-badge" style="padding-right: 0;">
                                         <i style="font-style: normal;color: white;background: #008474" class="fa fa-users"></i>
-                                        <span style="font-size: 12px"><?php echo get_post_custom_values($key = '_standing')[0] ?> - maks kapasitet</span>
+                                        <span id="capacityBadgeText" style="font-size: 12px"><?php echo get_post_custom_values($key = '_standing')[0] ?> - maks kapasitet</span>
                                     </div>
-                                <?php } if(isset(get_post_custom_values($key = '_coronares')[0])){ ?>
-                                    <div class="col-md-6 listing-small-badge" style="padding: 0">
-                                        <img style="width: 22px;height: 22px;" src="https://www.gibbs.no/wp-content/uploads/2020/10/coronares2.png" alt="coronares">
-                                        <span style="font-size: 12px"><?php echo get_post_custom_values($key = '_coronares')[0] ?> - korona kapasitet</span>
+                                <?php } ?>
+                            </div>
+                            <div class="row" style="margin: 5px 0 5px 0px">
+                                <?php if(isset(get_post_custom_values($key = '_coronares')[0])){ ?>
+                                    <div class="col-md-9 col-xs-7 listing-small-badge" style="padding: 0">
+                                        <img style="width: 22px;height: 22px;padding-left: 2px;" src="https://www.gibbs.no/wp-content/uploads/2020/10/coronares2.png" alt="coronares">
+                                        <span style="font-size: 12px;padding-left: 5px;"><?php echo get_post_custom_values($key = '_coronares')[0] ?> - korona kapasitet</span>
                                     </div>
                                 <?php } ?>
                             </div>
@@ -506,24 +512,28 @@ if($_SERVER['SERVER_NAME'] != 'gibbs.no'){
             <?php if($listing_type  == 'event' || get_the_listing_price_range() ) : ?>
 
             <div class="listing-list-small-badges-container" style="width: 120%">
+                <h3>Te go rabote</h3>
             <?php  endif; ?>
                 <?php if(get_the_listing_price_range()): ?>
                     <div class="listing-small-badge pricing-badge"><i class="fa fa-<?php echo esc_attr(get_option('listeo_price_filter_icon','tag')); ?>"></i><?php echo get_the_listing_price_range(); ?></div>
                 <?php endif; ?>
                 <?php if(isset(get_post_custom_values($key = '_coronares')[0]) || isset(get_post_custom_values($key = '_standing')[0])){ ?>
-                <div class="row" style="margin: 5px 0 5px 0px">
-                    <?php if(isset(get_post_custom_values($key = '_standing')[0])){?>
-                        <div class="col-md-6 listing-small-badge" style="padding-right: 0;">
-                            <i style="font-style: normal;color: white;background: #008474" class="fa fa-users"></i>
-                            <span style="font-size: 12px"><?php echo get_post_custom_values($key = '_standing')[0] ?> - maks kapasitet</span>
-                        </div>
-                    <?php } if(isset(get_post_custom_values($key = '_coronares')[0])){ ?>
-                        <div class="col-md-6 listing-small-badge" style="padding: 0">
-                            <img style="width: 22px;height: 22px;" src="https://www.gibbs.no/wp-content/uploads/2020/10/coronares2.png" alt="coronares">
-                            <span style="font-size: 12px"><?php echo get_post_custom_values($key = '_coronares')[0] ?> - korona kapasitet</span>
-                        </div>
-                    <?php } ?>
-                </div>
+                    <div class="row" style="margin: 5px 0 5px 0px">
+                        <?php if(isset(get_post_custom_values($key = '_standing')[0])){?>
+                            <div class="col-md-9 col-xs-7 listing-small-badge" style="padding-right: 0;">
+                                <i style="font-style: normal;color: white;background: #008474" class="fa fa-users"></i>
+                                <span id="capacityBadgeText" style="font-size: 12px"><?php echo get_post_custom_values($key = '_standing')[0] ?> - maks kapasitet</span>
+                            </div>
+                        <?php } ?>
+                    </div>
+                    <div class="row" style="margin: 5px 0 5px 0px">
+                        <?php if(isset(get_post_custom_values($key = '_coronares')[0])){ ?>
+                            <div class="col-md-9 col-xs-7 listing-small-badge" style="padding: 0">
+                                <img style="width: 22px;height: 22px;padding-left: 2px;" src="https://www.gibbs.no/wp-content/uploads/2020/10/coronares2.png" alt="coronares">
+                                <span style="font-size: 12px;padding-left: 5px;"><?php echo get_post_custom_values($key = '_coronares')[0] ?> - korona kapasitet</span>
+                            </div>
+                        <?php } ?>
+                    </div>
                 <?php } ?>
                 <?php
 
