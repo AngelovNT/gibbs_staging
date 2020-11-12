@@ -1187,23 +1187,29 @@ function repeated_booking()
                 }
             });
 
-            //Change browser message
-            // Firefox 1.0+
-            var isFirefox = typeof InstallTrigger !== 'undefined';
+            let currUrl = window.location.href;
+            let url = window.location.hostname;
+            if (currUrl == url) {
+                //Change browser message
+                // Firefox 1.0+
+                var isFirefox = typeof InstallTrigger !== 'undefined';
 
-            // Safari 3.0+ "[object HTMLElementConstructor]"
-            var isSafari = /constructor/i.test(window.HTMLElement) || (function (p) { return p.toString() === "[object SafariRemoteNotification]"; })(!window['safari'] || (typeof safari !== 'undefined' && safari.pushNotification));
+                // Safari 3.0+ "[object HTMLElementConstructor]"
+                var isSafari = /constructor/i.test(window.HTMLElement) || (function (p) {
+                    return p.toString() === "[object SafariRemoteNotification]";
+                })(!window['safari'] || (typeof safari !== 'undefined' && safari.pushNotification));
 
-            // Chrome 1 - 79
-            var isChrome = !!window.chrome && (!!window.chrome.webstore || !!window.chrome.runtime);
+                // Chrome 1 - 79
+                var isChrome = !!window.chrome && (!!window.chrome.webstore || !!window.chrome.runtime);
 
-            // Opera 8.0+
-            var isOpera = (!!window.opr && !!opr.addons) || !!window.opera || navigator.userAgent.indexOf(' OPR/') >= 0;
+                // Opera 8.0+
+                var isOpera = (!!window.opr && !!opr.addons) || !!window.opera || navigator.userAgent.indexOf(' OPR/') >= 0;
 
-            if(isOpera){
-                jQuery('#userAgentMessage').show();
-            }else if( !isFirefox && !isChrome && !isSafari ){
-                jQuery('#userAgentMessage').show();
+                if (isOpera) {
+                    jQuery('#userAgentMessage').show();
+                } else if (!isFirefox && !isChrome && !isSafari) {
+                    jQuery('#userAgentMessage').show();
+                }
             }
         });
     </script>
