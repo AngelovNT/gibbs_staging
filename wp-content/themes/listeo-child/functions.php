@@ -1757,7 +1757,7 @@ function embed_redirect_button()
                 // var r = `<a onclick="window.open('${window.location.href}')" class="button fullwidth margin-top-5"><span>Redirect</span></a>`;
                 // var a = jQuery('.book-now-notloggedin');
                 // a.parentNode.replaceChild(mySpan, a);
-                jQuery('#booking-widget-anchor').append(`<a onclick="window.open('${window.location.href}')" class="button fullwidth margin-top-5"><span>Redirect</span></a>`);
+                jQuery('#booking-widget-anchor').append(`<a onclick="window.open('https://gibbs.no${window.location.pathname}')" class="button fullwidth margin-top-5"><span>Redirect</span></a>`);
             }else{
                 console.log('we are on live site  ');
 
