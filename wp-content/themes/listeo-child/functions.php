@@ -1188,7 +1188,7 @@ function repeated_booking()
             });
 
             let currUrl = window.location.href;
-            let url = window.location.hostname;
+            let url = window.location.protocol+"//"+ window.location.hostname+"/";
             if (currUrl == url) {
                 //Change browser message
                 // Firefox 1.0+
