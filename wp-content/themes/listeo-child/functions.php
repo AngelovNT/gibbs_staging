@@ -1750,20 +1750,18 @@ function embed_redirect_button()
         jQuery(document).ready(function(){
             var url = window.location.hostname;
 
-            if(url == 'www.gibbs.no' || url == 'www.staging44.gibbs.no'){
-                console.log('on gibbs live or dev ');
-
-
-            }else{
+            if(url == 'www.staging44.gibbs.no'){
+                console.log('HIDE BTN AND APPEND NEW ONE ');
                 jQuery('.book-now').hide();
                 jQuery('.book-now-notloggedin').hide();
-
                 // var r = `<a onclick="window.open('${window.location.href}')" class="button fullwidth margin-top-5"><span>Redirect</span></a>`;
                 // var a = jQuery('.book-now-notloggedin');
                 // a.parentNode.replaceChild(mySpan, a);
                 jQuery('#booking-widget-anchor').append(`<a onclick="window.open('${window.location.href}')" class="button fullwidth margin-top-5"><span>Redirect</span></a>`);
-                console.log('append btn, not live ');
-            }
+            }else{
+                console.log('we are on live site  ');
+
+            }      
         });
 
 
