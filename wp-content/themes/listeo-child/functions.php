@@ -1164,7 +1164,12 @@ function repeated_booking(){
             // Chrome 1 - 79
             var isChrome = !!window.chrome && (!!window.chrome.webstore || !!window.chrome.runtime);
 
-            if( !isFirefox && !isChrome && !isSafari ){
+            // Opera 8.0+
+            var isOpera = (!!window.opr && !!opr.addons) || !!window.opera || navigator.userAgent.indexOf(' OPR/') >= 0;
+
+            if(isOpera){
+                jQuery('#userAgentMessage').show();
+            }else if( !isFirefox && !isChrome && !isSafari ){
                 jQuery('#userAgentMessage').show();
             }
         });
