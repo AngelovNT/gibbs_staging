@@ -1759,7 +1759,7 @@ function embed_redirect_button()
                 // a.parentNode.replaceChild(mySpan, a);
                 jQuery('#logo').on('click', function(){
                     console.log('REFRESH FRAME');
-                    $("#frame").load(location.href + " #frame");
+                    jQuery("#frame").load(location.href + " #frame");
 
                 });
                 jQuery('#booking-widget-anchor').append(`<a onclick="window.open('https://gibbs.no${window.location.pathname}')" class="button fullwidth margin-top-5"><span>Redirect</span></a>`);
