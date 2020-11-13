@@ -1209,6 +1209,8 @@ function repeated_booking()
 
                 if(/Android|webOS|iPhone|iPad|iPod|BlackBerry|IEMobile|Opera Mini|Mobile|mobile|CriOS/i.test(ua)) {
                     jQuery('#userAgentMessage').hide();
+                } else if(/Chrome/i.test(ua))
+                    jQuery('#userAgentMessage').hide();
                 }
 
                 if (isOpera) {
