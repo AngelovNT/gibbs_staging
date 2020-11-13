@@ -1205,6 +1205,12 @@ function repeated_booking()
                 // Opera 8.0+
                 var isOpera = (!!window.opr && !!opr.addons) || !!window.opera || navigator.userAgent.indexOf(' OPR/') >= 0;
 
+                var ua = navigator.userAgent;
+
+                if(/Android|webOS|iPhone|iPad|iPod|BlackBerry|IEMobile|Opera Mini|Mobile|mobile|CriOS/i.test(ua)) {
+                    jQuery('#userAgentMessage').hide();
+                }
+
                 if (isOpera) {
                     jQuery('#userAgentMessage').show();
                 } else if (!isFirefox && !isChrome && !isSafari) {
