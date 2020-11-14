@@ -1761,28 +1761,27 @@ function embed_redirect_button()
 {
     ?>
     <script>
-        jQuery(document).ready(function(){
-            var url = window.location.hostname;
+        // jQuery(document).ready(function(){
+        //     var url = window.location.hostname;
 
-            if(url == 'www.staging44.gibbs.no'){
-                console.log('HIDE BTN AND APPEND NEW ONE ');
-                jQuery('.book-now').hide();
-                jQuery('.book-now-notloggedin').hide();
-                // var r = `<a onclick="window.open('${window.location.href}')" class="button fullwidth margin-top-5"><span>Redirect</span></a>`;
-                // var a = jQuery('.book-now-notloggedin');
-                // a.parentNode.replaceChild(mySpan, a);
-                // var reloadUrl = jQuery("iframe").attr('data-src');
-                jQuery('#logo').removeAttr('href')
-                jQuery('#logo').on('click',function(){
-                    console.log('clicked on lokgo ');
-                    window.location.reload();
-                });
-                jQuery('#booking-widget-anchor').append(`<a onclick="window.open('https://gibbs.no${window.location.pathname}')" class="button fullwidth margin-top-5"><span>Redirect</span></a>`);
-            }else{
-                console.log('we are on live site  ');
+        //     if(url == 'www.staging44.gibbs.no'){
+        //         console.log('HIDE BTN AND APPEND NEW ONE ');
+        //         jQuery('.book-now').hide();
+        //         jQuery('.book-now-notloggedin').hide();
+        //         // var r = `<a onclick="window.open('${window.location.href}')" class="button fullwidth margin-top-5"><span>Redirect</span></a>`;
+        //         // var a = jQuery('.book-now-notloggedin');
+        //         // a.parentNode.replaceChild(mySpan, a);
+        //         // var reloadUrl = jQuery("iframe").attr('data-src');
+        //         jQuery('#logo').on('click',function(){
+        //             console.log('clicked on lokgo ');
+        //             window.location.reload();
+        //         });
+        //         jQuery('#booking-widget-anchor').append(`<a onclick="window.open('https://gibbs.no${window.location.pathname}')" class="button fullwidth margin-top-5"><span>Redirect</span></a>`);
+        //     }else{
+        //         console.log('we are on live site  ');
 
-            }      
-        });
+        //     }      
+        // });
 
 
     </script>
