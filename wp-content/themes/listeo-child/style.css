@@ -218,6 +218,16 @@ Template:  listeo
     }
 }
 
+/* Media Query for widget */
+@media (min-width: 900px) and (max-width: 1250px){
+    .tabela tbody td{
+        width: 12% !important;
+    }
+    .tabela tbody th{
+        width: 12% !important;
+    }
+}
+
 .tabela tbody tr td {
     border : 2px solid #C0C3C3;
 }
