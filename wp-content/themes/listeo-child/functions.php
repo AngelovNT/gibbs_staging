@@ -1772,7 +1772,7 @@ function embed_redirect_button()
                 // var a = jQuery('.book-now-notloggedin');
                 // a.parentNode.replaceChild(mySpan, a);
                 var reloadUrl = window.location.href;
-                jQuery('#logo').removeAttr('href')
+                jQuery('#logo').removeAttr('href');
 
                 jQuery('#logo').on('click',function(){
                     console.log('clicked on lokgo ');
