@@ -1208,14 +1208,18 @@ function repeated_booking()
                 var ua = navigator.userAgent;
 
                 if(/Android|webOS|iPhone|iPad|iPod|BlackBerry|IEMobile|Opera Mini|Mobile|mobile|CriOS/i.test(ua)) {
+                    console.log("Ulava prv if");
                     jQuery('#userAgentMessage').hide();
                 } else if(/Chrome/i.test(ua)){
+                    console.log("vtor prv if");
                     jQuery('#userAgentMessage').hide();
                 }
 
                 if (isOpera) {
+                    console.log("opera if");
                     jQuery('#userAgentMessage').show();
                 } else if (!isFirefox && !isChrome && !isSafari) {
+                    console.log("ne e firefox chrome safari");
                     jQuery('#userAgentMessage').show();
                 }
             }
