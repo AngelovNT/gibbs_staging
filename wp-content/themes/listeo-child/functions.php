@@ -1771,7 +1771,6 @@ function embed_redirect_button()
             if(url == 'www.staging44.gibbs.no'){
                 jQuery('.main-nav').hide();
                 jQuery('#menu-new-main-menu-1').parent().hide()
-                console.log('HIDE FOOTE11111R ');
                 jQuery('.book-now').hide();
                 jQuery('.book-now-notloggedin').hide();
                 var ur = window.location.pathname;
