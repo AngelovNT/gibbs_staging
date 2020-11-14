@@ -1765,18 +1765,13 @@ function embed_redirect_button()
             var url = window.location.hostname;
 
             if(url == 'www.staging44.gibbs.no'){
-                console.log('HIDE BTN AND APPEND NEW ONE ');
                 jQuery('.book-now').hide();
                 jQuery('.book-now-notloggedin').hide();
-                // var r = `<a onclick="window.open('${window.location.href}')" class="button fullwidth margin-top-5"><span>Redirect</span></a>`;
-                // var a = jQuery('.book-now-notloggedin');
-                // a.parentNode.replaceChild(mySpan, a);
                 var reloadUrl = window.location.href;
                 jQuery('#logo a').removeAttr('href');
-
                 jQuery('#logo').on('click',function(){
-                    console.log('clicked on lokgo ');
                     console.log(reloadUrl);
+                    window.open(`${reloadUrl}`);
                 });
                 jQuery('#booking-widget-anchor').append(`<a onclick="window.open('https://gibbs.no${window.location.pathname}')" class="button fullwidth margin-top-5"><span>Redirect</span></a>`);
             }else{
