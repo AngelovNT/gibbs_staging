@@ -1771,7 +1771,7 @@ function embed_redirect_button()
                 // var r = `<a onclick="window.open('${window.location.href}')" class="button fullwidth margin-top-5"><span>Redirect</span></a>`;
                 // var a = jQuery('.book-now-notloggedin');
                 // a.parentNode.replaceChild(mySpan, a);
-                var reloadUrl = jQuery("iframe").attr('data-src');
+                var reloadUrl = window.location.href;
                 jQuery('#logo').on('click',function(){
                     console.log('clicked on lokgo ');
                     console.log(reloadUrl);
