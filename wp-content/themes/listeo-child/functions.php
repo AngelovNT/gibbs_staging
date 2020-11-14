@@ -1189,7 +1189,7 @@ function repeated_booking()
 
             let currUrl = window.location.href;
             let url = window.location.protocol+"//"+ window.location.hostname+"/";
-            if (currUrl == url) {
+            if (currUrl === url) {
                 //Change browser message
                 // Firefox 1.0+
                 var isFirefox = typeof InstallTrigger !== 'undefined';
@@ -1207,9 +1207,9 @@ function repeated_booking()
 
                 var ua = navigator.userAgent;
 
-                if(/Android|webOS|iPhone|iPad|iPod|BlackBerry|IEMobile|Opera Mini|Mobile|mobile|CriOS/i.test(ua)) {
+                if(/Android|webOS|iPhone|iPad|iPod|BlackBerry|IEMobile|Opera Mini|Mobile|mobile|CriOS/i.test(ua)){
                     jQuery('#userAgentMessage').hide();
-                } else if(/Chrome/i.test(ua))
+                }else if(/Chrome/i.test(ua)){
                     jQuery('#userAgentMessage').hide();
                 }
 
