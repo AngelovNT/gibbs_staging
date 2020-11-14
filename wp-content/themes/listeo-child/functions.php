@@ -1772,10 +1772,10 @@ function embed_redirect_button()
                 // var a = jQuery('.book-now-notloggedin');
                 // a.parentNode.replaceChild(mySpan, a);
                 // var reloadUrl = jQuery("iframe").attr('data-src');
-                jQuery('#logo a').on('click',function(){
-                    console.log('clicked on lokgo he he ');
-                    window.location.reload();
-                });
+                // jQuery('#logo').on('click',function(){
+                //     console.log('clicked on lokgo he he ');
+                //     window.location.reload();
+                // });
                 jQuery('#booking-widget-anchor').append(`<a onclick="window.open('https://gibbs.no${window.location.pathname}')" class="button fullwidth margin-top-5"><span>Redirect</span></a>`);
             }else{
                 console.log('we are on live site  ');
