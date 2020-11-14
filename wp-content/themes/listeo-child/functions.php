@@ -1767,7 +1767,12 @@ function embed_redirect_button()
             if(url == 'www.staging44.gibbs.no'){
                 jQuery('.book-now').hide();
                 jQuery('.book-now-notloggedin').hide();
-                var reloadUrl = window.location.href;
+                var ur = window.location.pathname;
+                var reloadUrl;
+                if(ur == '/listings/'){
+                    reloadUrl = window.location.href;
+                }
+                
                 jQuery('#logo a').removeAttr('href');
                 jQuery('#logo').on('click',function(){
                     console.log(reloadUrl);
