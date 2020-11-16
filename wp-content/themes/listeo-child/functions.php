@@ -1796,3 +1796,18 @@ function embed_redirect_button()
     </script>
     <?php
 }
+
+add_action('wp_ajax_check_reservation_availability', 'check_reservation_availability');
+function check_reservation_availability()
+{
+
+    global $wpdb;
+    $listing_id = $_POST['listingId'];
+    $date = $_POST['date'];
+    $hour = explode(':',$_POST['hour']);
+    $hourInteger = intval($hour[0]);
+
+    $results = $wpdb->get_results("SELECT ID FROM `" . $wpdb->prefix . "bookings_calendar` WHERE `listing_id` = '$listing_id' AND DATE_FORMAT(`date_start`,'%m/%d/%Y') >= '$date' AND DATE_FORMAT(`date_end`,'%m/%d/%Y') <= '$date' AND DATE_FORMAT(`date_start`,'%H') <= '$hourInteger' AND DATE_FORMAT(`date_end`,'%H') > '$hourInteger'");
+
+    wp_send_json(['reservations' => $results]);
+}

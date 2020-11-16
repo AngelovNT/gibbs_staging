@@ -475,3 +475,53 @@ ul#listOfAvailableDates {
     min-width: 100px;
     max-width: 100px;
 }
+
+.check-availability-table{
+    width: 100%;
+}
+
+/* Check availability table */
+
+/* THEAD */
+.check-availability-table thead .firstArrow input{
+    background: #F9F9F9;
+    color:black;
+    margin: auto;
+    padding: inherit;
+}
+.check-availability-table thead .secondArrow input{
+    background: #F9F9F9;
+    width: 70%;
+    color:black;
+    margin: auto;
+    padding: inherit;
+}
+.check-availability-table thead #displayMonth{
+    color: black;
+    font-size: x-large;
+}
+
+.check-availability-table thead #daysNames th{
+    padding-top: 2%;
+    text-align: center;
+    color: black;
+}
+
+.check-availability-table thead #dateNumbers th{
+    text-align: center;
+    color: black;
+    padding-bottom: 9px;
+}
+/* THEAD END */
+
+/* TBODY */
+.check-availability-table tbody th{
+    color: black;
+    width: 9%;
+}
+
+.check-availability-table tbody td{
+    width: 13%;
+}
+
+/* TBODY END */

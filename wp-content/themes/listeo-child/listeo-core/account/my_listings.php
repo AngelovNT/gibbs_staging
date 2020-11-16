@@ -123,7 +123,7 @@ $max_num_pages = $data->ids->max_num_pages;
                                 </div>
                                 <div class="buttons-to-right">
                                     <?php if($listing->post_status == "publish"): ?>
-                                        <a href="http://kamil.co.com/listing/gibbs-gymsal-demo/" class="button gray"><i class="fa fa-calendar-check-o" aria-hidden="true">   <span style="font-weight: bold;">Check Availability</span></i></a>
+                                        <a href="<?php echo get_permalink($listing->ID) ?>?check_availability=1" class="button gray"><i class="fa fa-calendar-check-o" aria-hidden="true">   <span style="font-weight: bold;">Check Availability</span></i></a>
                                     <?php endif; ?>
                                     <?php if(get_option('listeo_ical_page')): ?>
                                         <div class="ical-dropdown-btn">
