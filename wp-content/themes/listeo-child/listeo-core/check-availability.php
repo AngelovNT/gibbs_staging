@@ -93,7 +93,7 @@ $days_list = array(
                         $post_link = get_permalink() . "?check_availability=1";
                         if($actual_link == $post_link){
                     ?>
-                        <option selected="selected" data-address="<?php echo $post_link; ?>?check_availability=1"><?php the_title(); ?></option>
+                        <option selected="selected" data-address="<?php echo $post_link; ?>"><?php the_title(); ?></option>
                     <?php }else{ ?>
                         <option data-address="<?php echo $post_link ?>"><?php the_title(); ?></option>
                     <?php }

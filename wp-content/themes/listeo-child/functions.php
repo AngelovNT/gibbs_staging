@@ -1807,7 +1807,21 @@ function check_reservation_availability()
     $hour = explode(':',$_POST['hour']);
     $hourInteger = intval($hour[0]);
 
-    $results = $wpdb->get_results("SELECT ID FROM `" . $wpdb->prefix . "bookings_calendar` WHERE `listing_id` = '$listing_id' AND DATE_FORMAT(`date_start`,'%m/%d/%Y') >= '$date' AND DATE_FORMAT(`date_end`,'%m/%d/%Y') <= '$date' AND DATE_FORMAT(`date_start`,'%H') <= '$hourInteger' AND DATE_FORMAT(`date_end`,'%H') > '$hourInteger'");
+    $results = $wpdb->get_results("SELECT ID FROM `" . $wpdb->prefix . "bookings_calendar` WHERE `listing_id` =  '$listing_id' AND DATE_FORMAT(`date_start`,'%m/%d/%Y') >= '$date' AND DATE_FORMAT(`date_end`,'%m/%d/%Y') <= '$date' AND DATE_FORMAT(`date_start`,'%H')<=$hourInteger AND DATE_FORMAT(`date_end`,'%H')>$hourInteger");
 
     wp_send_json(['reservations' => $results]);
+}
+
+add_action('wp_head', 'change_check_availability_listing');
+function change_check_availability_listing(){
+    ?>
+    <script>
+        jQuery(document).ready(function(){
+            jQuery('select#selectPost').on('change',function(){
+                let url = jQuery(this).children("option:selected").attr('data-address');
+                window.open(url,"_self");
+            });
+        });
+    </script>
+    <?php
 }
