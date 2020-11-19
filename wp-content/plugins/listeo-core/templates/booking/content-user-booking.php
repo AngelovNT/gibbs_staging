@@ -84,6 +84,7 @@ if(isset($data->order_id) && !empty($data->order_id) && $data->status == 'confir
 }
 
 ?>
+
 <li class="user-booking <?php echo implode(' ',$class); ?>" id="booking-list-<?php echo esc_attr($data->ID);?>">
 	<div class="list-box-listing bookings">
 		<div class="list-box-listing-img"><?php echo get_avatar($data->bookings_author, '70') ?></div>
@@ -315,6 +316,17 @@ if(isset($data->order_id) && !empty($data->order_id) && $data->status == 'confir
 		if(isset($payment_url) && !empty($payment_url) && !get_option('listeo_disable_payments') ) :
 			if($order_status != 'completed') : ?>
 			<a href="<?php echo esc_url($payment_url) ?>" class="button green pay"><i class="sl sl-icon-check"></i> <?php esc_html_e('Pay', 'listeo_core'); ?></a>
+			<?php 
+			$invoice = get_post_meta($data->listing_id,'_invoice', true); 
+			if($invoice = 'on'){
+				?>
+				<a class="button green pay-invoice "><i class="sl sl-icon-check"></i> <?php esc_html_e('Pay with invoice', 'listeo_core'); ?></a>
+				
+
+				<?php
+			}
+			
+			?>
 		<?php endif; 
 		endif; ?>
 		<?php if(isset($show_delete) && $show_delete == true) : ?>
@@ -355,5 +367,8 @@ if(isset($data->order_id) && !empty($data->order_id) && $data->status == 'confir
                 jQuery(this).find('.approvebtn').css('display','');
             }
         }
-    });
+	});
+
+	
+	
 </script>
