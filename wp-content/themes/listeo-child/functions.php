@@ -351,6 +351,28 @@ function db_update_test()
 }
 add_action('wp_ajax_db_update_test', 'db_update_test', 10);
 
+//invoice person/company 
+function invoice_radio_button()
+{
+    $user_id = wp_get_current_user();
+
+    $name = $_POST['name'];
+    $address = $_POST['address'];
+    $number = $_POST['number'];
+    $type = $_POST['type'];
+    if($type == 'person'){
+        update_user_meta( intval($user_id), 'personal_number', $number );
+        update_user_meta( intval($user_id), 'billing_first_name', $name );
+    }else{
+        update_user_meta( intval($user_id), 'company_number', $number );
+        update_user_meta( intval($user_id), 'billing_company', $name );
+    }
+    update_user_meta( intval($user_id), 'billing_address_1', $address );
+    update_user_meta( intval($user_id), 'cptype', $type );
+    wp_die();
+}
+add_action('wp_ajax_invoice_radio_button', 'invoice_radio_button', 10);
+
 add_action('wp_head', 'some_js');
 function some_js()
 {
@@ -1854,3 +1876,52 @@ function get_html_single_reservation()
     $html = ob_get_clean();
     wp_send_json(['data' => $html]);
 }
+
+//add aditional field in user profile
+add_action( 'show_user_profile', 'extra_user_profile_fields' );
+add_action( 'edit_user_profile', 'extra_user_profile_fields' );
+
+function extra_user_profile_fields( $user ) { ?>
+    <h3><?php _e("Personal/Company number", "blank"); ?></h3>
+
+    <table class="form-table">
+    <tr>
+        <th><label for="personal_number"><?php _e("Personal number"); ?></label></th>
+        <td>
+            <input type="text" name="personal_number" id="personal_number" value="<?php echo esc_attr( get_the_author_meta( 'personal_number', $user->ID ) ); ?>" class="regular-text" /><br />
+            <span class="description"><?php _e("Please enter your personal number."); ?></span>
+        </td>
+    </tr>
+    <tr>    
+        <th><label for="company_number"><?php _e("Company number"); ?></label></th>
+        <td>
+            <input type="text" name="company_number" id="company_number" value="<?php echo esc_attr( get_the_author_meta( 'company_number', $user->ID ) ); ?>" class="regular-text" /><br />
+            <span class="description"><?php _e("Please enter your company number."); ?></span>
+        </td>
+    </tr>
+    <tr>
+        <td style="pointer-events:none;">
+            <input type="text" name="cptype" id="cptype" value="<?php echo esc_attr( get_the_author_meta( 'cptype', $user->ID ) ); ?>" class="regular-text" /><br />
+        </td>
+    </tr>
+    </table>
+<?php }
+
+//save aditional field in DB
+add_action( 'personal_options_update', 'save_extra_user_profile_fields' );
+add_action( 'edit_user_profile_update', 'save_extra_user_profile_fields' );
+
+function save_extra_user_profile_fields( $user_id ) {
+    if ( !current_user_can( 'edit_user', $user_id ) ) { 
+        return false; 
+    }
+    update_user_meta( $user_id, 'personal_number', $_POST['personal_number'] );
+    update_user_meta( $user_id, 'company_number', $_POST['company_number'] );
+    update_user_meta( $user_id, 'cptype', $_POST['cptype'] );
+
+}
+
+
+//download invoice
+
+

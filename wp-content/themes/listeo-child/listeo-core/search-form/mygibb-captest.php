@@ -44,8 +44,6 @@ if(!empty($coronaresmax)){
 
 <div class="row capacityClass " >
 	<!-- Range Slider -->
-				
-		
 	<div class="range-slider-container col-md-12 <?php if($flag_enabled1) { echo 'no-to-disable'; } ?>">
 		<span class="range-slider-headline">Maks kapasitet </span>
 		<input  id="_standing"  name="_standing"  class="bootstrap-range-slider" type="text" value="" data-slider-currency="s" data-slider-min="<?php echo $standingmin;?>" data-slider-max="<?php echo $standingmax;?>" data-slider-step="1" data-slider-value="[<?php echo $standingmin.','.$standingmax;?>]"/>
@@ -58,8 +56,4 @@ if(!empty($coronaresmax)){
 		<input  id="_coronares"  name="_coronares"  class="bootstrap-range-slider" type="text" value="" data-slider-currency="s" data-slider-min="<?php echo $coronaresmin;?>" data-slider-max="<?php echo $coronaresmax;?>" data-slider-step="1" data-slider-value="[<?php echo $coronaresmin.','.$coronaresmax;?>]"/>
     </div>
 	<span class="slider-disable hidden" data-disable="<?php esc_html_e('Disable','listeo_core');?><?php echo esc_html($data->placeholder) ?> " data-enable="<?php esc_html_e('Enable','listeo_core');?> <?php echo esc_html($data->placeholder) ?> "><?php esc_html_e('Enable','listeo_core');?> <?php echo esc_html($data->placeholder) ?></span>
-
-	
-
-	
 </div>
