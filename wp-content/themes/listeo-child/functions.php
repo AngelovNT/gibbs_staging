@@ -1806,10 +1806,26 @@ function check_reservation_availability()
     $date = $_POST['date'];
     $hour = explode(':',$_POST['hour']);
     $hourInteger = intval($hour[0]);
+    $datesArray = [];
 
-    $results = $wpdb->get_results("SELECT ID FROM `" . $wpdb->prefix . "bookings_calendar` WHERE `listing_id` =  '$listing_id' AND DATE_FORMAT(`date_start`,'%m/%d/%Y') >= '$date' AND DATE_FORMAT(`date_end`,'%m/%d/%Y') <= '$date' AND DATE_FORMAT(`date_start`,'%H')<=$hourInteger AND DATE_FORMAT(`date_end`,'%H')>$hourInteger");
+    $results = $wpdb->get_results("SELECT `ID`, `date_start`, `date_end` FROM `" . $wpdb->prefix . "bookings_calendar` WHERE `listing_id` =  '$listing_id' AND DATE_FORMAT(`date_start`,'%m/%d/%Y') <= '$date' AND DATE_FORMAT(`date_end`,'%m/%d/%Y') >= '$date'");
 
-    wp_send_json(['reservations' => $results]);
+    foreach ($results as $result){
+
+        $start = explode(" ",$result->date_start);
+        $end = explode(" ",$result->date_end);
+        $firstHour = explode(":",$start[1]);
+        $secondHour = explode(":",$end[1]);
+        if($start == $end){
+            if($firstHour[0] <= $hourInteger && $secondHour[0] > $hourInteger){
+                array_push($datesArray,$result);
+            }
+        }else if($firstHour[0] <= $hourInteger){
+            array_push($datesArray,$result);
+        }
+    }
+
+    wp_send_json(['reservations' => $datesArray]);
 }
 
 add_action('wp_head', 'change_check_availability_listing');
@@ -1824,4 +1840,17 @@ function change_check_availability_listing(){
         });
     </script>
     <?php
+}
+
+add_action('wp_ajax_get_html_single_reservation', 'get_html_single_reservation');
+function get_html_single_reservation()
+{
+    $template_loader = new Listeo_Core_Template_Loader;
+    $booking_id = $_POST['bookingId'];
+    $data = Listeo_Core_Bookings_Calendar::get_booking($booking_id);
+    $html = "";
+    ob_start();
+    $template_loader->set_template_data( $data )->get_template_part( 'single-reservation' );
+    $html = ob_get_clean();
+    wp_send_json(['data' => $html]);
 }

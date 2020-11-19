@@ -33,6 +33,36 @@ $days_list = array(
 
 ?>
 <div class="container">
+
+    <div id="reservationPopup" style="visibility: hidden;border-radius: 5px;position:fixed; z-index:1000; width:auto; height:auto; background:white; top: 40%; left: 38%">
+        <div class="row" style="padding: 15px 40px;">
+            <span>List of reservations</span>
+            <i class="fa fa-times listOfReservationCloseBtn" style="float:right;padding: 6px;" aria-hidden="true"></i>
+        </div>
+        <div class="row" style="text-align: center">
+            <div class="col-lg-4">
+                <h5>ID</h5>
+            </div>
+            <div class="col-lg-4">
+                <h5>START TIME</h5>
+            </div>
+            <div class="col-lg-4">
+                <h5>END TIME</h5>
+            </div>
+        </div>
+        <div class="row">
+            <ul id="listOfReservations" style="list-style: none;text-align: center;">
+            </ul>
+        </div>
+    </div>
+    <div id="singleReservationPopup" style="visibility: hidden;border-radius: 5px;position:fixed; z-index:1000; width:auto; height:auto; background:white; top: 20%; left: 30%">
+        <div class="row" style="padding: 0px 40px;">
+            <i class="fa fa-times listOfReservationCloseBtn" style="float:right;padding: 6px;" aria-hidden="true"></i>
+        </div>
+        <ul id="singleReservation" style="list-style: none;padding: 0px;">
+
+        </ul>
+    </div>
     <div class="col-lg-12" style="display:none;">
         <div class="panel-dropdown time-slots-dropdown">
             <a href="#" placeholder="<?php esc_html_e('Time Slots','listeo_core') ?>"><?php esc_html_e('Time Slots','listeo_core') ?></a>
@@ -653,8 +683,6 @@ $days_list = array(
                             jQuery(this).parent().css("pointer-events", 'none');
                             jQuery(this).parent().css("opacity", '0');
                             jQuery(this).parent().parent().parent().css("background", '#9BA1A3');
-                            jQuery(this).parent().parent().parent().css("border-bottom-color", '#9BA1A3');
-
                         } else {
                             jQuery(this).parent().css("opacity", '1');
                         }
@@ -694,6 +722,7 @@ $days_list = array(
         formatirana = null;
         let nextDate = new Date();
         var asdf = new Date();
+
         jQuery('.nextbtn').click(function () {
             loading(500);
             jQuery('#divtoshow').hide();
@@ -828,7 +857,6 @@ $days_list = array(
                                 jQuery(this).parent().css("pointer-events", 'none');
                                 jQuery(this).parent().css("opacity", '0');
                                 jQuery(this).parent().parent().parent().css("background", '#9BA1A3');
-                                jQuery(this).parent().parent().parent().css("border-bottom-color", '#9BA1A3');
                             } else {
                                 jQuery(this).parent().css("opacity", '1');
                             }
@@ -853,7 +881,6 @@ $days_list = array(
                 var a = jQuery(this).css("background-color");
                 if (a == 'rgb(0, 132, 116)') {
                     jQuery(this).parent().parent().css('background', `white`);
-                    jQuery(this).parent().parent().css('border-bottom-color', `#C0C3C3`);
                 }
             });
 
@@ -862,15 +889,13 @@ $days_list = array(
                     var a = jQuery(this).css("background-color");
                     if (a == 'rgb(255, 153, 0)') {
                         jQuery(this).parent().parent().css('background', `#FF9900`);
-                        jQuery(this).parent().parent().css('border-bottom-color', `#FF9900`);
                     }
                     if (a == 'rgb(218, 105, 122)') {
                         jQuery(this).parent().parent().css('background', `#da697a`);
-                        jQuery(this).parent().parent().css('border-bottom-color', `#da697a`);
                     }
                 });
             }, 500);
-
+            jQuery(".check-availability-table tr td").css("border", "1px solid black");
         });
 
         jQuery('.previousbtn').click(function () {
@@ -995,7 +1020,6 @@ $days_list = array(
                 var a = jQuery(this).css("background-color");
                 if (a == 'rgb(0, 132, 116)') {
                     jQuery(this).parent().parent().css('background', `white`);
-                    jQuery(this).parent().parent().css('border-bottom-color', `#C0C3C3`);
                 }
             });
 
@@ -1008,7 +1032,6 @@ $days_list = array(
                                 jQuery(this).parent().css("pointer-events", 'none');
                                 jQuery(this).parent().css("opacity", '0');
                                 jQuery(this).parent().parent().parent().css("background", '#9BA1A3');
-                                jQuery(this).parent().parent().parent().css("border-bottom-color", '#9BA1A3');
                             } else {
                                 jQuery(this).parent().css("opacity", '1');
                             }
@@ -1034,26 +1057,20 @@ $days_list = array(
 
                     if (a == 'rgb(255, 153, 0)') {
                         jQuery(this).parent().parent().css('background', `#FF9900`);
-                        jQuery(this).parent().parent().css('border-bottom-color', `#FF9900`);
                     }
                     if (a == 'rgb(218, 105, 122)') {
                         jQuery(this).parent().parent().css('background', `#da697a`);
-                        jQuery(this).parent().parent().css('border-bottom-color', `#da697a`);
                     }
                     if (a == 'rgb(255, 255, 255)' && b == 'rgb(255, 153, 0)') {
                         jQuery(this).parent().parent().css('background', `white`);
-                        jQuery(this).parent().parent().css('border-bottom-color', `#C0C3C3`);
                     }
                     if (a == 'rgb(255, 255, 255)' && b == 'rgb(218, 105, 122)') {
                         jQuery(this).parent().parent().css('background', `white`);
-                        jQuery(this).parent().parent().css('border-bottom-color', `#C0C3C3`);
                     }
                 })
             }, 500);
-
-
+            jQuery(".check-availability-table tr td").css("border", "1px solid black");
         });
-
 
         jQuery(".check-availability-table tr td").css("border", "1px solid black");
 
@@ -1118,7 +1135,6 @@ $days_list = array(
                                     jQuery(this).parent().css("background", `${color}`);
                                     jQuery(this).parent().parent().parent().css("background", `${color}`);
                                     if (clickable) {
-                                        jQuery(this).parent().css('pointer-events', 'none');
                                         jQuery(this).parent().addClass('booked');
                                     }
                                 }
@@ -1131,7 +1147,6 @@ $days_list = array(
                                     jQuery(this).parent().css("background", `${color}`);
                                     jQuery(this).parent().parent().parent().css("background", `${color}`);
                                     if (clickable) {
-                                        jQuery(this).parent().css('pointer-events', 'none');
                                         jQuery(this).parent().addClass('booked');
                                     }
 
@@ -1150,7 +1165,6 @@ $days_list = array(
                                 jQuery(this).parent().css("background", `${color}`);
                                 jQuery(this).parent().parent().parent().css("background", `${color}`);
                                 if (clickable) {
-                                    jQuery(this).parent().css('pointer-events', 'none');
                                     jQuery(this).parent().addClass('booked');
                                 }
                             }
@@ -1163,7 +1177,6 @@ $days_list = array(
                                 jQuery(this).parent().css("background", `${color}`);
                                 jQuery(this).parent().parent().parent().css("background", `${color}`);
                                 if (clickable) {
-                                    jQuery(this).parent().css('pointer-events', 'none');
                                     jQuery(this).parent().addClass('booked');
                                 }
                             }
@@ -1194,7 +1207,6 @@ $days_list = array(
                             jQuery(this).parent().css("background", `${color}`);
                             jQuery(this).parent().parent().parent().css("background", `${color}`);
                             if (clickable) {
-                                jQuery(this).parent().css('pointer-events', 'none');
                                 jQuery(this).parent().addClass('booked');
                             }
                         }
@@ -1237,7 +1249,6 @@ $days_list = array(
                                     jQuery(this).parent().css("background", `${color}`);
                                     jQuery(this).parent().parent().parent().css("background", `${color}`);
                                     if (clickable) {
-                                        jQuery(this).parent().css('pointer-events', 'none');
                                         jQuery(this).parent().addClass('booked');
                                     }
                                 }
@@ -1273,7 +1284,6 @@ $days_list = array(
                                     jQuery(this).parent().css("background", `${color}`);
                                     jQuery(this).parent().parent().parent().css("background", `${color}`);
                                     if (clickable) {
-                                        jQuery(this).parent().css('pointer-events', 'none');
                                         jQuery(this).parent().addClass('booked');
                                     }
                                 }
@@ -1300,7 +1310,6 @@ $days_list = array(
                                     jQuery(this).parent().css("background", `${color}`);
                                     jQuery(this).parent().parent().parent().css("background", `${color}`);
                                     if (clickable) {
-                                        jQuery(this).parent().css('pointer-events', 'none');
                                         jQuery(this).parent().addClass('booked');
                                     }
                                 }
@@ -1321,7 +1330,6 @@ $days_list = array(
                             jQuery(this).parent().css("background", `${color}`);
                             jQuery(this).parent().parent().parent().css("background", `${color}`);
                             if (clickable) {
-                                jQuery(this).parent().css('pointer-events', 'none');
                                 jQuery(this).parent().addClass('booked');
                             }
                         }
@@ -1329,7 +1337,6 @@ $days_list = array(
                 });
             }
         }
-
         jQuery("td").each(function () {
             if (jQuery(this).hasClass('available') == false) {
                 jQuery(this).css('background', '#9BA1A3');
@@ -1344,21 +1351,56 @@ get_footer();
 
 ?>
 <script>
+    jQuery('.listOfReservationCloseBtn').on('click',function (){
+        jQuery(this).parent().parent().css('visibility','hidden');
+    });
+
     jQuery('.check-availability-table tbody td label').on('click',function(){
 
-        let listingId = <?php echo $post_info->ID; ?>;
-        let date = jQuery(this).find('.tests').attr('date');
-        let hour = jQuery(this).find('.tests').text();
-        console.log(listingId);
-        console.log(date);
-        console.log(hour);
+        if (jQuery(this).css('background-color') != 'rgba(0, 132, 116, 0.08)') {
+            jQuery('#listOfReservations').empty();
+            let listingId = <?php echo $post_info->ID; ?>;
+            let date = jQuery(this).find('.tests').attr('date');
+            let hour = jQuery(this).find('.tests').text();
 
+            ajax_data = {
+                'action': 'check_reservation_availability',
+                'listingId': listingId,
+                'date': date,
+                'hour': hour
+            };
+
+            jQuery.ajax({
+                type: 'POST', dataType: 'json',
+                url: listeo.ajaxurl,
+                data: ajax_data,
+
+                success: function (data) {
+
+                    let reservations = data.reservations;
+
+                    reservations.forEach(element => {
+                        let option = `<li class="clickLiTag" style="padding:0;width: 500px;height: 28px;"><div id="bookingId" class="col-lg-4">#${element.ID}</div><div class="col-lg-4">${element.date_start}</div><div class="col-lg-4">${element.date_end}</div></li>`;
+                        jQuery('#listOfReservations').append(option);
+                    })
+
+                    jQuery('#reservationPopup').css('visibility', 'visible');
+                }
+
+            });
+        }
+    });
+
+    jQuery('#reservationPopup ul#listOfReservations').on('click','li',function (){
+
+        jQuery('#reservationPopup').css('visibility','hidden');
+
+        let bookingId = jQuery(this).find('#bookingId').text();
+        bookingId = bookingId.substring(1);
 
         ajax_data = {
-            'action': 'check_reservation_availability',
-            'listingId': listingId,
-            'date': date,
-            'hour': hour
+            'action': 'get_html_single_reservation',
+            'bookingId': bookingId
         };
 
         jQuery.ajax({
@@ -1367,10 +1409,49 @@ get_footer();
             data: ajax_data,
 
             success: function (data) {
-                console.log('repeated success');
+                jQuery('#singleReservation').empty();
+                let x = data.data;
+                jQuery('#singleReservation').append(x);
+                jQuery('#singleReservationPopup').css('visibility','visible');
             }
 
         });
+
     });
 
+</script>
+
+<script>
+    jQuery(document).on('click','.reject, .cancel',function(e) {
+        e.preventDefault();
+        if (window.confirm(listeo_core.areyousure)) {
+            var $this = jQuery(this);
+            $this.parents('li').addClass('loading');
+            var status = 'confirmed';
+            if ( jQuery(this).hasClass('reject' ) ) status = 'cancelled';
+            if ( jQuery(this).hasClass('cancel' ) ) status = 'cancelled';
+
+            // preparing data for ajax
+            var ajax_data = {
+                'action': 'listeo_bookings_manage',
+                'booking_id' : jQuery(this).data('booking_id'),
+                'status' : status,
+                //'nonce': nonce
+            };
+            $.ajax({
+                type: 'POST', dataType: 'json',
+                url: listeo.ajaxurl,
+                data: ajax_data,
+
+                success: function(data){
+
+                    // display loader class
+                    $this.parents('li').removeClass('loading');
+
+                    listeo_bookings_manage();
+
+                }
+            });
+        }
+    });
 </script>
