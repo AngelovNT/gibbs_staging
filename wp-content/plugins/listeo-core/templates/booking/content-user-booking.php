@@ -320,7 +320,10 @@ if(isset($data->order_id) && !empty($data->order_id) && $data->status == 'confir
 			$invoice = get_post_meta($data->listing_id,'_invoice', true); 
 			if($invoice = 'on'){
 				?>
-				<a class="button green pay-invoice "><i class="sl sl-icon-check"></i> <?php esc_html_e('Pay with invoice', 'listeo_core'); ?></a>
+				<a href="<?php 
+						$pdf_url = wp_nonce_url( admin_url( 'admin-ajax.php?action=generate_wpo_wcpdf&template_type=invoice&order_ids=' . $order->get_id() . '&my-account'), 'generate_wpo_wcpdf' );
+						$text = esc_attr($pdf_url);
+						echo $text;?>" class="button green pay-invoice "><i class="sl sl-icon-check"></i> <?php esc_html_e('Download invoice ', 'listeo_core'); ?></a>
 				
 
 				<?php
