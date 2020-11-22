@@ -33,7 +33,44 @@ $days_list = array(
 
 ?>
 <div class="container">
-
+    <div id="singleNewOffer" style="z-index:1000; width:auto; height:auto; background:white; margin:auto;position:fixed; top: 30%;left:35%">
+        <div class="row" style="background: #F7F7F7;">
+            <div class="col-xs-6 col-md-11" style=" font-size: 20px;padding: 20px; color: black;">
+                <span>Send melding</span>
+            </div>
+            <div class="col-xs-6 col-md-1" style="font-size: 20px;padding: 20px 20px 20px 0;">
+                <i class="fa fa-times closePopupNewOffer" aria-hidden="true" style="padding: 6px; border-radius: 20px;"></i>
+            </div>
+        </div>
+        <div class="row" style="padding: 15px 15px 5px 15px;background: white;">
+            <div class="col-xs-6 col-md-6" style="padding:20px; text-align: center;">
+                <input id="_startDate" type="datetime-local" min='<?php echo date("Y-m-d") . "T00:00"; ?>' />
+            </div>
+            <div class="col-xs-6 col-md-6" style="padding:20px; text-align: center;">
+                <input id="_endDate" type="datetime-local" min='<?php echo date("Y-m-d") . "T00:00"; ?>'/>
+            </div>
+        </div>
+        <div class="row" style="padding: 15px 15px 5px 15px;background: white;" >
+            <div class="col-xs-12 col-md-12">
+                <div style=" padding: 0; ">
+                    <textarea class="_message1" style="height: 25px;margin: 1px;" placeholder="Din melding"></textarea>
+                </div>
+            </div>
+        </div>
+        <div class="row" style="background: white;">
+            <div class="col-xs-6 col-md-6" style="padding:20px; text-align: center;">
+                <div class="col-xs-5 col-md-5" style="padding: 0; text-align: center;">
+                        <span style="font-size: 13px;">Ny pris<span/>
+                </div>
+                <div class="col-xs-7 col-md-7" style=" padding: 0; ">
+                    <input class="_price1" type="number" style="height: 25px;margin: 1px;"/>
+                </div>
+            </div>
+            <div class="col-xs-6 col-md-6" style = "padding: 20px; text-align: center;">
+                <a  class="button gray singleOffer"><i class="fa fa-paper-plane"></i> Gi nytt tilbud</a>
+            </div>
+        </div>
+    </div>
     <div id="reservationPopup" style="visibility: hidden;border-radius: 5px;position:fixed; z-index:1000; width:auto; height:auto; background:white; top: 40%; left: 38%">
         <div class="row" style="padding: 15px 40px;">
             <span>List of reservations</span>
@@ -55,7 +92,7 @@ $days_list = array(
             </ul>
         </div>
     </div>
-    <div id="singleReservationPopup" style="visibility: hidden;border-radius: 5px;position:fixed; z-index:1000; width:auto; height:auto; background:white; top: 20%; left: 30%">
+    <div id="singleReservationPopup" style="visibility: hidden;border-radius: 5px;position:fixed; z-index:1000; width:auto; height:auto; background:white; top: 20%; left: 38%">
         <div class="row" style="padding: 0px 40px;">
             <i class="fa fa-times listOfReservationCloseBtn" style="float:right;padding: 6px;" aria-hidden="true"></i>
         </div>
@@ -119,6 +156,7 @@ $days_list = array(
                     $author_query = array('posts_per_page' => '-1','author' => $current_user->ID);
                     $author_posts = new WP_Query($author_query);
                     while($author_posts->have_posts()) : $author_posts->the_post();
+                        if(get_post_meta( $post->ID , '_booking_status',true) == 'on'){
                         $actual_link = (isset($_SERVER['HTTPS']) && $_SERVER['HTTPS'] === 'on' ? "https" : "http") . "://$_SERVER[HTTP_HOST]$_SERVER[REQUEST_URI]";
                         $post_link = get_permalink() . "?check_availability=1";
                         if($actual_link == $post_link){
@@ -126,7 +164,7 @@ $days_list = array(
                         <option selected="selected" data-address="<?php echo $post_link; ?>"><?php the_title(); ?></option>
                     <?php }else{ ?>
                         <option data-address="<?php echo $post_link ?>"><?php the_title(); ?></option>
-                    <?php }
+                    <?php } }
                     endwhile;
                 ?>
             </select>
@@ -1344,6 +1382,26 @@ $days_list = array(
         });
 
     </script>
+    <div id="small-dialog" style="display:none;position: fixed;left: 38%;z-index: 100;">
+        <div class="small-dialog-header">
+            <h3 style="display: inline-block"><?php esc_html_e('Send Message', 'listeo_core'); ?></h3>
+            <i class="fa fa-times listOfReservationCloseBtn" style="float: right"></i>
+        </div>
+        <div class="message-reply margin-top-0">
+            <form action="" id="send-message-from-widget" data-booking_id="">
+					<textarea
+                            data-recipient=""
+                            data-referral=""
+                            required
+                            cols="40" id="contact-message" name="message" rows="3" placeholder="<?php esc_attr_e('Your message','listeo_core'); // echo $owner_data->first_name; ?>"></textarea>
+                <button class="button">
+                    <i class="fa fa-circle-o-notch fa-spin" aria-hidden="true"></i><?php esc_html_e('Send Message', 'listeo_core'); ?></button>
+                <div class="notification closeable success margin-top-20"></div>
+
+            </form>
+
+        </div>
+    </div>
 </div>
 
 <?php
@@ -1353,6 +1411,10 @@ get_footer();
 <script>
     jQuery('.listOfReservationCloseBtn').on('click',function (){
         jQuery(this).parent().parent().css('visibility','hidden');
+    });
+
+    jQuery('.closePopupNewOffer').on('click',function (){
+        jQuery('#singleNewOffer').hide();
     });
 
     jQuery('.check-availability-table tbody td label').on('click',function(){
@@ -1419,9 +1481,57 @@ get_footer();
 
     });
 
+    jQuery(document).on('click','.giveOffer',function(){
+        jQuery('#singleReservationPopup').css('visibility','hidden');
+        let msg = jQuery('.singleMessageText p').text();
+        let price = jQuery('#priceHiddenInput').val();
+        jQuery('._message1').val(msg);
+        jQuery('._price1').val(price);
+        jQuery('#singleNewOffer').show();
+
+    });
 </script>
 
 <script>
+    jQuery(document).on('click', '.booking-message', function(e) {
+        jQuery('#singleReservationPopup').css('visibility','hidden');
+        jQuery('#small-dialog').show();
+    });
+
+    jQuery('.singleOffer').on('click', function(){
+
+        let bookingId = jQuery('#bookingId').text();
+        bookingId = bookingId.substring(1);
+        let startDate = jQuery('#_startDate').val();
+        let endDate = jQuery('#_endDate').val();
+        let msg = jQuery('._message1').val();
+        let price = jQuery('._price1').val();
+        let comment = {"message":`${msg}`,"billing_address_1":'true'};
+        console.log("bookingId: "+bookingId + " startDate: "+startDate+" endDate: "+endDate , " msg: "+msg, " price: "+price," comment: "+comment);
+
+        // ajax_data = {
+        //     'action': 'new_offer',
+        //     'data_id': bookingId,
+        //     'comment' : comment,
+        //     'price' : price
+        // };
+        // jQuery.ajax({
+        //     type: 'POST', dataType: 'json',
+        //     url: listeo.ajaxurl,
+        //     data: ajax_data,
+        //
+        //     success: function(data){
+        //         jQuery('.popup').hide();
+        //     },
+        //     error: function (xhr, ajaxOptions, thrownError) {
+        //         alert(xhr.status);
+        //         alert(thrownError);
+        //     }
+        //
+        // });
+
+    });
+
     jQuery(document).on('click','.reject, .cancel',function(e) {
         e.preventDefault();
         if (window.confirm(listeo_core.areyousure)) {
@@ -1438,20 +1548,103 @@ get_footer();
                 'status' : status,
                 //'nonce': nonce
             };
-            $.ajax({
+            jQuery.ajax({
                 type: 'POST', dataType: 'json',
                 url: listeo.ajaxurl,
                 data: ajax_data,
 
                 success: function(data){
-
                     // display loader class
                     $this.parents('li').removeClass('loading');
-
-                    listeo_bookings_manage();
-
+                    jQuery('#singleReservationPopup').css('visibility','hidden');
                 }
             });
         }
     });
+
+    jQuery(document).on('click','.delete',function(e) {
+        e.preventDefault();
+        if (window.confirm(listeo_core.areyousure)) {
+            var $this = jQuery(this);
+            $this.parents('li').addClass('loading');
+            var status = 'deleted';
+
+            // preparing data for ajax
+            var ajax_data = {
+                'action': 'listeo_bookings_manage',
+                'booking_id' : jQuery(this).data('booking_id'),
+                'status' : status,
+                //'nonce': nonce
+            };
+            jQuery.ajax({
+                type: 'POST', dataType: 'json',
+                url: listeo.ajaxurl,
+                data: ajax_data,
+
+                success: function(data){
+                    // display loader class
+                    $this.parents('li').removeClass('loading');
+                    jQuery('#singleReservationPopup').css('visibility','hidden');
+                }
+            });
+        }
+    });
+
+    jQuery(document).on('click','.approve',function(e) {
+        e.preventDefault();
+        var $this = jQuery(this);
+        $this.parents('li').addClass('loading');
+        var status = 'confirmed';
+        if ( jQuery(this).hasClass('reject' ) ) status = 'cancelled';
+        if ( jQuery(this).hasClass('cancel' ) ) status = 'cancelled';
+
+        // preparing data for ajax
+        var ajax_data = {
+            'action': 'listeo_bookings_manage',
+            'booking_id' : jQuery(this).data('booking_id'),
+            'status' : status,
+            //'nonce': nonce
+        };
+        jQuery.ajax({
+            type: 'POST', dataType: 'json',
+            url: listeo.ajaxurl,
+            data: ajax_data,
+
+            success: function(data){
+                // display loader class
+                $this.parents('li').removeClass('loading');
+                jQuery('#singleReservationPopup').css('visibility','hidden');
+            }
+        });
+
+    });
+
+    jQuery(document).on('click','.mark-as-paid',function(e) {
+        e.preventDefault();
+        var $this = jQuery(this);
+        $this.parents('li').addClass('loading');
+        var status = 'paid';
+
+        // preparing data for ajax
+        var ajax_data = {
+            'action': 'listeo_bookings_manage',
+            'booking_id' : jQuery(this).data('booking_id'),
+            'status' : status,
+            //'nonce': nonce
+        };
+        jQuery.ajax({
+            type: 'POST', dataType: 'json',
+            url: listeo.ajaxurl,
+            data: ajax_data,
+
+            success: function(data){
+                // display loader class
+                $this.parents('li').removeClass('loading');
+                jQuery('#singleReservationPopup').css('visibility','hidden');
+            }
+        });
+
+    });
+
+
 </script>

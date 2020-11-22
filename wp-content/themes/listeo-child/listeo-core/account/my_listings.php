@@ -122,9 +122,10 @@ $max_num_pages = $data->ids->max_num_pages;
                                     </div>
                                 </div>
                                 <div class="buttons-to-right">
-                                    <?php if($listing->post_status == "publish"): ?>
-                                        <a href="<?php echo get_permalink($listing->ID) ?>?check_availability=1" class="button gray"><i class="fa fa-calendar-check-o" aria-hidden="true">   <span style="font-weight: bold;">Check Availability</span></i></a>
-                                    <?php endif; ?>
+<!--                                    --><?php //if($listing->post_status == "publish"):
+//                                        if(get_post_meta( $listing->ID , '_booking_status',true) == 'on'): ?>
+<!--                                        <a href="--><?php //echo get_permalink($listing->ID) ?><!--?check_availability=1" class="button gray"><i class="fa fa-calendar-check-o" aria-hidden="true">   <span style="font-weight: bold;">Check Availability</span></i></a>-->
+<!--                                    --><?php //endif; endif;?>
                                     <?php if(get_option('listeo_ical_page')): ?>
                                         <div class="ical-dropdown-btn">
                                             <?php esc_html_e('iCal','listeo_core') ?>
@@ -138,7 +139,6 @@ $max_num_pages = $data->ids->max_num_pages;
                                             </ul>
                                         </div>
                                     <?php endif; ?>
-
                                     <?php
                                     $actions = array();
 

@@ -312,7 +312,7 @@ function new_offer()
         'price' => $_POST['price'],
 
     ]);
-    wp_die();
+
 }
 add_action('wp_ajax_new_offer', 'new_offer', 10);
 
@@ -1854,3 +1854,4 @@ function get_html_single_reservation()
     $html = ob_get_clean();
     wp_send_json(['data' => $html]);
 }
+
