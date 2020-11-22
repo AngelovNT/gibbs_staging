@@ -33,7 +33,7 @@ $days_list = array(
 
 ?>
 <div class="container">
-    <div id="singleNewOffer" style="z-index:1000; width:auto; height:auto; background:white; margin:auto;position:fixed; top: 30%;left:35%">
+    <div id="singleNewOffer" style="display:none;z-index:1000; width:auto; height:auto; background:white; margin:auto;position:fixed; top: 30%;left:35%">
         <div class="row" style="background: #F7F7F7;">
             <div class="col-xs-6 col-md-11" style=" font-size: 20px;padding: 20px; color: black;">
                 <span>Send melding</span>
@@ -450,938 +450,16 @@ $days_list = array(
             </tr>
             </tbody>
         </table>
+        <div class="row col-lg-12 margin-top-25">
+            <div class="row text-center" style="font-size:18px;">
+                <div class="col-md-3" style="padding: 0;"><span style="height: 14px;width: 14px;background-color: #1D9781;border-radius: 50%;display: inline-block;"></span><span> Valgt</span></div>
+                <div class="col-md-2" style="padding: 0;"><span style="height: 14px;width: 14px;background-color: #DA697A;border-radius: 50%;display: inline-block;"></span><span> Booket</span></div>
+                <div class="col-md-2" style="padding: 0;"><span style="height: 14px;width: 14px;background-color: #FF9900;border-radius: 50%;display: inline-block;"></span><span> Venter</span></div>
+                <div class="col-md-2" style="padding: 0;"><span style="border: black 1px solid;height: 14px;width: 14px;background-color: #FFFFFF;border-radius: 50%;display: inline-block;"></span><span> Tilgjengelig</span></div>
+                <div class="col-md-3" style="padding: 0;"><span style="height: 14px;width: 14px;background-color: #C1C1C1;border-radius: 50%;display: inline-block;"></span><span> Utilgjengelig</span></div>
+            </div>
+        </div>
     </div>
-    <script type="text/javascript">
-        //get Week function
-
-        Date.prototype.getWeek = function () {
-            var date = new Date(this.getTime());
-            date.setHours(0, 0, 0, 0);
-            date.setDate(date.getDate() + 3 - (date.getDay() + 6) % 7);
-            var week1 = new Date(date.getFullYear(), 0, 4);
-            return 1 + Math.round(((date.getTime() - week1.getTime()) / 86400000
-                - 3 + (week1.getDay() + 6) % 7) / 7);
-        }
-
-        function startOfWeek(date) {
-            var diff = date.getDate() - date.getDay() + (date.getDay() === 0 ? -6 : 1);
-            return new Date(date.setDate(diff));
-        }
-
-        function endOfWeek(date) {
-            var lastday = date.getDate() - (date.getDay() - 1) + 6;
-            return new Date(date.setDate(lastday));
-        }
-
-        function loading(seconds) {
-            jQuery('.timer-loader').show();
-            jQuery('.check-availability-table').css('opacity', '0.1');
-            setTimeout(function () {
-                jQuery('.timer-loader').hide();
-                jQuery('.check-availability-table').css('opacity', '1');
-            }, seconds);
-        }
-
-        window.mobileCheck = function () {
-            let check = false;
-            (function (a) {
-                if (/(android|bb\d+|meego).+mobile|avantgo|bada\/|blackberry|blazer|compal|elaine|fennec|hiptop|iemobile|ip(hone|od)|iris|kindle|lge |maemo|midp|mmp|mobile.+firefox|netfront|opera m(ob|in)i|palm( os)?|phone|p(ixi|re)\/|plucker|pocket|psp|series(4|6)0|symbian|treo|up\.(browser|link)|vodafone|wap|windows ce|xda|xiino/i.test(a) || /1207|6310|6590|3gso|4thp|50[1-6]i|770s|802s|a wa|abac|ac(er|oo|s\-)|ai(ko|rn)|al(av|ca|co)|amoi|an(ex|ny|yw)|aptu|ar(ch|go)|as(te|us)|attw|au(di|\-m|r |s )|avan|be(ck|ll|nq)|bi(lb|rd)|bl(ac|az)|br(e|v)w|bumb|bw\-(n|u)|c55\/|capi|ccwa|cdm\-|cell|chtm|cldc|cmd\-|co(mp|nd)|craw|da(it|ll|ng)|dbte|dc\-s|devi|dica|dmob|do(c|p)o|ds(12|\-d)|el(49|ai)|em(l2|ul)|er(ic|k0)|esl8|ez([4-7]0|os|wa|ze)|fetc|fly(\-|_)|g1 u|g560|gene|gf\-5|g\-mo|go(\.w|od)|gr(ad|un)|haie|hcit|hd\-(m|p|t)|hei\-|hi(pt|ta)|hp( i|ip)|hs\-c|ht(c(\-| |_|a|g|p|s|t)|tp)|hu(aw|tc)|i\-(20|go|ma)|i230|iac( |\-|\/)|ibro|idea|ig01|ikom|im1k|inno|ipaq|iris|ja(t|v)a|jbro|jemu|jigs|kddi|keji|kgt( |\/)|klon|kpt |kwc\-|kyo(c|k)|le(no|xi)|lg( g|\/(k|l|u)|50|54|\-[a-w])|libw|lynx|m1\-w|m3ga|m50\/|ma(te|ui|xo)|mc(01|21|ca)|m\-cr|me(rc|ri)|mi(o8|oa|ts)|mmef|mo(01|02|bi|de|do|t(\-| |o|v)|zz)|mt(50|p1|v )|mwbp|mywa|n10[0-2]|n20[2-3]|n30(0|2)|n50(0|2|5)|n7(0(0|1)|10)|ne((c|m)\-|on|tf|wf|wg|wt)|nok(6|i)|nzph|o2im|op(ti|wv)|oran|owg1|p800|pan(a|d|t)|pdxg|pg(13|\-([1-8]|c))|phil|pire|pl(ay|uc)|pn\-2|po(ck|rt|se)|prox|psio|pt\-g|qa\-a|qc(07|12|21|32|60|\-[2-7]|i\-)|qtek|r380|r600|raks|rim9|ro(ve|zo)|s55\/|sa(ge|ma|mm|ms|ny|va)|sc(01|h\-|oo|p\-)|sdk\/|se(c(\-|0|1)|47|mc|nd|ri)|sgh\-|shar|sie(\-|m)|sk\-0|sl(45|id)|sm(al|ar|b3|it|t5)|so(ft|ny)|sp(01|h\-|v\-|v )|sy(01|mb)|t2(18|50)|t6(00|10|18)|ta(gt|lk)|tcl\-|tdg\-|tel(i|m)|tim\-|t\-mo|to(pl|sh)|ts(70|m\-|m3|m5)|tx\-9|up(\.b|g1|si)|utst|v400|v750|veri|vi(rg|te)|vk(40|5[0-3]|\-v)|vm40|voda|vulc|vx(52|53|60|61|70|80|81|83|85|98)|w3c(\-| )|webc|whit|wi(g |nc|nw)|wmlb|wonu|x700|yas\-|your|zeto|zte\-/i.test(a.substr(0, 4))) check = true;
-            })(navigator.userAgent || navigator.vendor || window.opera);
-            return check;
-        };
-
-        <?php
-        global $wpdb;
-        $id = $post_info->ID;
-        $_currDate = date("m/d/Y");
-        $results = $wpdb->get_results("SELECT * FROM ptn_r WHERE listing_id = $id");
-        $waiting = array();
-        $approved = array();
-        $rejected = array();
-        $_currDate = date("m/d/Y");
-        foreach ($results as $item) {
-            $date_startconverted = date($item->date_start);
-            if ($item->status == 'waiting' || $item->status == 'attention') {
-                if ($_currDate < $date_startconverted) {
-                    $waiting[] = "{$item -> date_start}|{$item -> date_end}|{$item -> hour_start}|{$item -> hour_end}";
-                }
-            } elseif ($item->status == 'approved') {
-                if ($_currDate < $date_startconverted) {
-                    $approved[] = "{$item -> date_start}|{$item -> date_end}|{$item -> hour_start}|{$item -> hour_end}";
-                }
-            } else {
-                if ($_currDate < $date_startconverted) {
-                    $rejected[] = "{$item -> date_start}|{$item -> date_end}|{$item -> hour_start}|{$item -> hour_end}";
-                }
-            }
-        }
-        $waitingLength = count($waiting);
-        $approvedLength = count($approved);
-        $rejectedLength = count($rejected);
-        ?>
-
-        var month = new Array();
-        month[0] = "Jan";
-        month[1] = "Feb";
-        month[2] = "Mar";
-        month[3] = "Apr";
-        month[4] = "Mai";
-        month[5] = "Jun";
-        month[6] = "Jul";
-        month[7] = "Aug";
-        month[8] = "Sep";
-        month[9] = "Okt";
-        month[10] = "Nov";
-        month[11] = "Des";
-
-        var waitingLength = '<?php echo $waitingLength;?>';
-        var waiting = '<?php echo json_encode($waiting);?>';
-        var approvedLength = '<?php echo $approvedLength;?>';
-        var approved = '<?php echo json_encode($approved);?>';
-        var rejectedLength = '<?php echo $rejectedLength;?>';
-        var rejected = '<?php echo json_encode($rejected);?>';
-        waiting = waiting.slice(0, -1);
-        waiting = waiting.substr(1);
-        waiting = waiting.split(",");
-
-        approved = approved.slice(0, -1);
-        approved = approved.substr(1);
-        approved = approved.split(",");
-
-        rejected = rejected.slice(0, -1);
-        rejected = rejected.substr(1);
-        rejected = rejected.split(",");
-
-        jQuery('.check-availability-table').css('opacity', '0.1');
-        var cou = 0;
-        var firstinput;
-        var secondinput;
-        var v = jQuery('.btn1').val();
-        var ifSunday = new Date();
-
-        window.setTimeout(function () {
-            jQuery('#slot').val(v);
-            jQuery('.check-availability-table').css('opacity', '1');
-            goToNextWeek = false;
-            goToNextWeek2 = false;
-            if (ifSunday.getDay() == 0) {
-                window.setTimeout(function () {
-                    jQuery('.nextbtn').click();
-                    var goToNextWeek = false;
-                    var goToNextWeek2 = false;
-                }, 2000)
-            }
-        }, 3000);
-
-        var goToNextWeek = false;
-        var goToNextWeek2 = false;
-
-        var day;
-        let dayArray = [];
-        var time;
-        var availableSlots;
-        var timeFrom;
-        var timeTo;
-        let days = ["mon", "tue", "wed", "thu", "fri", "sat", "sun"];
-        let timeFromAr = [];
-        let timeToAr = [];
-
-        <?php foreach( $slots as $day => $day_slots) {
-        if (empty($day_slots)) continue;?>
-        <?php foreach( $day_slots as $number => $slot) {
-        $slot = explode('|', $slot); ?>
-        day = "<?php echo $day; ?>";
-        dayArray.push(day);
-        time = "<?php echo $slot[0]; ?>";
-        availableSlots = "<?php echo $slot[1]; esc_html_e(' slots available', 'listeo_core') ?>";
-        timeFrom = time.substring(0, 2);
-        timeTo = time.substring(time.indexOf("-") + 2);
-        timeTo = timeTo.substring(0, timeTo.indexOf(":"));
-
-        var tf = parseInt(timeFrom);
-        if (tf < 10) {
-            timeFrom = time.substring(1, 2);
-        } else {
-            timeFrom = time.substring(0, 2);
-        }
-
-        var limit = parseInt(timeTo);
-        timeFromAr.push(timeFrom);
-        if (limit == 0) {
-            limit = 23;
-        }
-        timeToAr.push(limit);
-
-        for (var i = timeFrom; i <= limit; i++) {
-            if (jQuery(`.check-availability-table .${day}`).hasClass(i + days[day])) {
-                jQuery(`.check-availability-table .${i}${days[day]}`).addClass('available');
-                jQuery(`.check-availability-table .${i}${days[day]}`).css('background', 'white');
-            }
-        }
-
-        <?php } ?>
-        <?php } ?>
-
-        var smallest = Math.min.apply(null, timeFromAr);
-        var biggest = Math.max.apply(null, timeToAr);
-
-        for (var s = 0; s < smallest; s++) {
-            jQuery(`.check-availability-table tr.${s}`).hide();
-        }
-        for (var s = biggest + 1; s <= 24; s++) {
-            jQuery(`.check-availability-table tr.${s}`).hide();
-        }
-
-        //append last hour
-        if (biggest == 23) {
-            jQuery(`.${biggest} .halfright`).append(`<span class="halfbottom" style="color:black;">24:00</span>`);
-        } else if (biggest > 9) {
-            jQuery(`.${biggest} .halfright`).append(`<span class="halfbottom" style="color:black;">${biggest + 1}:00</span>`);
-
-        } else {
-            jQuery(`.${biggest} .halfright`).append(`<span class="halfbottom" style="color:black;">0${biggest + 1}:00</span>`);
-        }
-        //css for 2nd last
-        if (biggest < 23) {
-            jQuery(`.${biggest} .halfright .halfright1`).css('left', '20.5px');
-        }
-
-        let indexesAr = [];
-        var as = 0;
-        for (var i = smallest; i <= biggest; i++) {
-            indexesAr[i] = as;
-            as++;
-        }
-
-        var dateOver = new Date();
-        jQuery('#monthOver').html(`${dateOver.getWeek()}`);
-
-        var startDateOver = new Date();
-        startDateOver = startOfWeek(startDateOver);
-        var endDateOver = new Date();
-        endDateOver = endOfWeek(endDateOver);
-
-        // DISPLAY MONTH
-        jQuery('#displayMonth').attr('colspan', '4');
-        jQuery('#displayMonth').html(`${startDateOver.getDate()}. ${month[startDateOver.getMonth()]} - ${endDateOver.getDate()}. ${month[endDateOver.getMonth()]}`);
-        jQuery('#displayMonth').css("text-align", "center");
-
-        var a = startOfWeek(dateOver);
-        for (let z = 0; z < 7; z++) {
-            jQuery(`#dateOverHours${z}`).html(`${a.getDate()}`);
-            jQuery(`#dateOverHours${z}`).attr('over-date', `${a}`);
-            a = new Date(a.setDate(a.getDate() + 1));
-        }
-
-        var curr = new Date; // get current date
-        var asdf = new Date();
-        var first = curr.getDate() - curr.getDay() + 1; // First day is the day of the month - the day of the week
-        var last = first + 6; // last day is the first day + 6
-        var firstday = new Date(curr.setDate(first)).toUTCString();
-        var lastday = new Date(curr.setDate(last)).toUTCString();
-        var a;
-        var additionalSlot;
-        var notG;
-        for (var g = 0; g < timeFromAr.length; g++) {
-            notG = parseInt(dayArray[g]);
-            var slot = jQuery(`.time-slot:eq(${g})`);
-            if (notG == 6) {
-                asdf = new Date();
-            }
-            let xxx = new Date(jQuery('#dateOverHours0').attr('over-date'));
-            firstday = new Date(xxx.setDate(xxx.getDate() + notG));
-            const f2 = "MM/DD/YYYY";
-            firstday = moment(firstday).format(f2);
-            for (var i = timeFromAr[g]; i <= timeToAr[g]; i++) {
-
-                a = slot.clone();
-                additionalSlot = slot.clone();
-                a.find(".tests").parent().attr("for", `${g}|${i}`);
-                a.find(".tests").addClass(`${i}:00`);
-                a.find(".tests").html(`${i}:00`);
-                a.find("input").attr("id", `${g}|${i}`);
-                a.find(".tests").attr("date", `${firstday}`);
-                a.appendTo(`.check-availability-table .${i}${days[notG]}`);
-            }
-        }
-        additionalSlot.appendTo('.additionalSlot');
-        additionalSlot.find(".tests").addClass(`11:00`);
-        additionalSlot.find(".tests").html(`11:00`);
-        additionalSlot.find('.tests').attr("date", "08/12/2022");
-
-        var currentDate = new Date();
-        var getD = currentDate.getDay();
-
-        for (var b = 0; b < 7; b++) {
-            for (var i = 0; i < 24; i++) {
-                jQuery(`.${b}.${i}${days[b]} .tests`).filter(function () {
-                    if (jQuery(this).text() === `${i}:00`) {
-                        var atrdate = new Date(jQuery(this).attr('date'));
-                        if (atrdate < currentDate) {
-                            jQuery(this).parent().css("pointer-events", 'none');
-                            jQuery(this).parent().css("opacity", '0');
-                            jQuery(this).parent().parent().parent().css("background", '#9BA1A3');
-                        } else {
-                            jQuery(this).parent().css("opacity", '1');
-                        }
-                    }
-                });
-            }
-        }
-
-        //Here start new task for slots
-        var supportDate = new Date();
-
-        switch (supportDate.getDay()) {
-            case 0:
-                supportDate = new Date(supportDate.setDate(supportDate.getDate() - 6));
-                break;
-            case 1:
-                supportDate = new Date(supportDate.setDate(supportDate.getDate()));
-                break;
-            case 2:
-                supportDate = new Date(supportDate.setDate(supportDate.getDate() - 1));
-                break;
-            case 3:
-                supportDate = new Date(supportDate.setDate(supportDate.getDate() - 2));
-                break;
-            case 4:
-                supportDate = new Date(supportDate.setDate(supportDate.getDate() - 3));
-                break;
-            case 5:
-                supportDate = new Date(supportDate.setDate(supportDate.getDate() - 4));
-                break;
-            case 6:
-                supportDate = new Date(supportDate.setDate(supportDate.getDate() - 5));
-                break;
-        }
-
-        const f2 = "MM/DD/YYYY";
-        formatirana = null;
-        let nextDate = new Date();
-        var asdf = new Date();
-
-        jQuery('.nextbtn').click(function () {
-            loading(500);
-            jQuery('#divtoshow').hide();
-            jQuery('.available .time-slot label').each(function () {
-                var a = jQuery(this).css("background-color");
-                if (a == 'rgb(0, 132, 116)') {
-                    jQuery('.timenotifi').show();
-                    jQuery('.timeSpan').hide();
-                    jQuery('.fratil').show();
-                } else {
-                    if (jQuery('.endDate').length > 0) {
-                        jQuery('.timenotifi').hide();
-                        if (jQuery('.bsf-left h4').is(':visible')) {
-                            jQuery('.timeSpan').hide();
-                        } else {
-                            jQuery('.timeSpan').show();
-                        }
-                    }
-                    jQuery('.fratil').hide();
-                }
-            });
-            if (goToNextWeek) {
-                goToNextWeek2 = true;
-            }
-            goToNextWeek = false;
-            switch (nextDate.getDay()) {
-                case 0:
-                    nextDate = new Date(nextDate.setDate(nextDate.getDate() + 1));
-                    break;
-                case 1:
-                    nextDate = new Date(nextDate.setDate(nextDate.getDate() + 7));
-                    break;
-                case 2:
-                    nextDate = new Date(nextDate.setDate(nextDate.getDate() + 6));
-                    break;
-                case 3:
-                    nextDate = new Date(nextDate.setDate(nextDate.getDate() + 5));
-                    break;
-                case 4:
-                    nextDate = new Date(nextDate.setDate(nextDate.getDate() + 4));
-                    break;
-                case 5:
-                    nextDate = new Date(nextDate.setDate(nextDate.getDate() + 3));
-                    break;
-                case 6:
-                    nextDate = new Date(nextDate.setDate(nextDate.getDate() + 2));
-                    break;
-            }
-
-
-            jQuery('#monthOver').html(`${nextDate.getWeek()}`);
-
-            var overHourDate = nextDate;
-            for (let z = 0; z < 7; z++) {
-                jQuery(`#dateOverHours${z}`).html(`${overHourDate.getDate()}`);
-                jQuery(`#dateOverHours${z}`).attr('over-date', `${overHourDate}`);
-                overHourDate = new Date(overHourDate.setDate(overHourDate.getDate() + 1));
-            }
-
-            let slotIte = 1;
-            let slot = null;
-            let trId = 3;
-            let next = new Date(nextDate.setDate(nextDate.getDate() - 1));
-
-            var asdedas = nextDate;
-            var curr = nextDate; // get current date
-            var a;
-            var notG;
-            for (var g = 0; g < timeFromAr.length; g++) {
-                notG = parseInt(dayArray[g]);
-                firstday = new Date(asdedas.setDate(curr.getDate() + notG));
-                const f2 = "MM/DD/YYYY";
-                firstday = moment(firstday).format(f2);
-                for (var i = timeFromAr[g]; i <= timeToAr[g]; i++) {
-                    var slot1 = jQuery(`.${g}.${i}${days[g]} .tests`);
-                    a = slot1;
-                    a.attr("date", `${firstday}`);
-                }
-                asdedas.setDate(curr.getDate() - notG);
-            }
-
-
-            jQuery('.time-slot label').css('background', 'white');
-            jQuery('.time-slot label').css('pointer-events', '');
-            jQuery('.time-slot label').removeClass('booked');
-            jQuery('table tr td.available').css("background", 'white');
-            jQuery('table tr td.available').css("border-bottom-color", '#C0C3C3');
-
-            for (var i = 0; i < waitingLength; i++) {
-                var startDate = waiting[i][0];
-                var endDate = waiting[i][1];
-                var startHour = waiting[i][2];
-                var endHour = waiting[i][3];
-                if (startDate === endDate) {
-                    paintOneRow(startDate, startHour, endHour, color = '#FF9900', false);
-                } else if (startDate < endDate) {
-                    paintMoreRows(startDate, endDate, startHour, endHour, color = '#FF9900', false);
-                }
-            }
-            for (var i = 0; i < approvedLength; i++) {
-                var startDate = approved[i][0];
-                var endDate = approved[i][1];
-                var startHour = approved[i][2];
-                var endHour = approved[i][3];
-                if (startDate === endDate) {
-                    paintOneRow(startDate, startHour, endHour, color = '#DA697A', true);
-                } else if (startDate < endDate) {
-                    paintMoreRows(startDate, endDate, startHour, endHour, color = '#DA697A', true);
-                }
-            }
-            for (var i = 0; i < rejectedLength; i++) {
-                var startDate = rejected[i][0];
-                var endDate = rejected[i][1];
-                var startHour = rejected[i][2];
-                var endHour = rejected[i][3];
-                if (startDate === endDate) {
-                    paintOneRow(startDate, startHour, endHour, color = 'white', false);
-                } else if (startDate < endDate) {
-                    paintMoreRows(startDate, endDate, startHour, endHour, color = 'white', false);
-                }
-            }
-
-            var currentDate = new Date();
-            var getD = currentDate.getDay();
-
-            for (var b = 0; b < 7; b++) {
-                for (var i = 0; i < 24; i++) {
-                    jQuery(`.${b}.${i}${days[b]} .tests`).filter(function () {
-                        if (jQuery(this).text() === `${i}:00`) {
-                            var atrdate = new Date(jQuery(this).attr('date'));
-                            if (atrdate < currentDate) {
-                                jQuery(this).parent().css("pointer-events", 'none');
-                                jQuery(this).parent().css("opacity", '0');
-                                jQuery(this).parent().parent().parent().css("background", '#9BA1A3');
-                            } else {
-                                jQuery(this).parent().css("opacity", '1');
-                            }
-                        }
-                    });
-                }
-            }
-
-
-            //DISPLAY MONTHS
-            var _nextDate = nextDate;
-            var _startDateOver = startOfWeek(_nextDate);
-            var _endDateOver = endOfWeek(_nextDate);
-
-            jQuery('#displayMonth').attr('colspan', '4');
-            jQuery('#displayMonth').html(`${_startDateOver.getDate()}. ${month[_startDateOver.getMonth()]} - ${_endDateOver.getDate()}. ${month[_endDateOver.getMonth()]}`);
-            jQuery('#displayMonth').css("text-align", "center");
-            //END
-
-            //White after bgColor green
-            jQuery('.available .time-slot label').each(function () {
-                var a = jQuery(this).css("background-color");
-                if (a == 'rgb(0, 132, 116)') {
-                    jQuery(this).parent().parent().css('background', `white`);
-                }
-            });
-
-            setTimeout(() => {
-                jQuery('.available .time-slot label').each(function () {
-                    var a = jQuery(this).css("background-color");
-                    if (a == 'rgb(255, 153, 0)') {
-                        jQuery(this).parent().parent().css('background', `#FF9900`);
-                    }
-                    if (a == 'rgb(218, 105, 122)') {
-                        jQuery(this).parent().parent().css('background', `#da697a`);
-                    }
-                });
-            }, 500);
-            jQuery(".check-availability-table tr td").css("border", "1px solid black");
-        });
-
-        jQuery('.previousbtn').click(function () {
-            loading(500);
-            jQuery('#divtoshow').hide();
-            jQuery('.available .time-slot label').each(function () {
-                var a = jQuery(this).css("background-color");
-                if (a == 'rgb(0, 132, 116)') {
-                    jQuery('.timenotifi').show();
-                    jQuery('.timeSpan').hide();
-                    jQuery('.fratil').show();
-                } else {
-                    if (jQuery('.endDate').length > 0) {
-                        jQuery('.timenotifi').hide();
-                        if (jQuery('.bsf-left h4').is(':visible')) {
-                            jQuery('.timeSpan').hide();
-                        } else {
-                            jQuery('.timeSpan').show();
-                        }
-                    }
-                    jQuery('.fratil').hide();
-                }
-            });
-            goToNextWeek2 = false;
-            switch (nextDate.getDay()) {
-                case 0:
-                    nextDate = new Date(nextDate.setDate(nextDate.getDate() - 7));
-                    break;
-                case 1:
-                    nextDate = new Date(nextDate.setDate(nextDate.getDate() - 1));
-                    break;
-                case 2:
-                    nextDate = new Date(nextDate.setDate(nextDate.getDate() - 2));
-                    break;
-                case 3:
-                    nextDate = new Date(nextDate.setDate(nextDate.getDate() - 3));
-                    break;
-                case 4:
-                    nextDate = new Date(nextDate.setDate(nextDate.getDate() - 4));
-                    break;
-                case 5:
-                    nextDate = new Date(nextDate.setDate(nextDate.getDate() - 5));
-                    break;
-                case 6:
-                    nextDate = new Date(nextDate.setDate(nextDate.getDate() - 6));
-                    break;
-            }
-
-            jQuery('#monthOver').html(`${nextDate.getWeek()}`);
-
-            let overHourDate = nextDate;
-            for (let z = 6; z > -1; z--) {
-                jQuery(`#dateOverHours${z}`).html(`${overHourDate.getDate()}`);
-                overHourDate = new Date(overHourDate.setDate(overHourDate.getDate() - 1));
-            }
-
-            let slotIte = 1;
-            let slot = null;
-            let trId = 3;
-            let next = new Date(nextDate.setDate(nextDate.getDate() + 1));
-
-            var asdedas = nextDate;
-            var curr = nextDate; // get current date
-            startOfWeek(nextDate);
-            var a;
-            var notG;
-            for (var g = 0; g < timeFromAr.length; g++) {
-                notG = parseInt(dayArray[g]);
-                firstday = new Date(asdedas.setDate(curr.getDate() + notG));
-                const f2 = "MM/DD/YYYY";
-                firstday = moment(firstday).format(f2);
-                for (var i = timeFromAr[g]; i <= timeToAr[g]; i++) {
-                    var slot1 = jQuery(`.${g}.${i}${days[g]} .tests`);
-                    a = slot1;
-                    a.attr("date", `${firstday}`);
-                }
-                asdedas.setDate(curr.getDate() - notG);
-            }
-
-            jQuery('.time-slot label').css('background', 'white');
-            jQuery('.time-slot label').css('pointer-events', '');
-            jQuery('.time-slot label').removeClass('booked');
-            for (var i = 0; i < waitingLength; i++) {
-
-                var startDate = waiting[i][0];
-                var endDate = waiting[i][1];
-                var startHour = waiting[i][2];
-                var endHour = waiting[i][3];
-                if (startDate === endDate) {
-                    paintOneRow(startDate, startHour, endHour, color = '#FF9900', false);
-                } else if (startDate < endDate) {
-                    paintMoreRows(startDate, endDate, startHour, endHour, color = '#FF9900', false);
-                }
-            }
-            for (var i = 0; i < approvedLength; i++) {
-
-                var startDate = approved[i][0];
-                var endDate = approved[i][1];
-                var startHour = approved[i][2];
-                var endHour = approved[i][3];
-                if (startDate === endDate) {
-                    paintOneRow(startDate, startHour, endHour, color = '#DA697A', true);
-                } else if (startDate < endDate) {
-                    paintMoreRows(startDate, endDate, startHour, endHour, color = '#DA697A', true);
-                }
-            }
-            for (var i = 0; i < rejectedLength; i++) {
-
-                var startDate = rejected[i][0];
-                var endDate = rejected[i][1];
-                var startHour = rejected[i][2];
-                var endHour = rejected[i][3];
-                if (startDate === endDate) {
-                    paintOneRow(startDate, startHour, endHour, color = 'white', false);
-                } else if (startDate < endDate) {
-                    paintMoreRows(startDate, endDate, startHour, endHour, color = 'white', false);
-                }
-            }
-
-            var currentDate = new Date();
-            jQuery('.available .time-slot label').each(function () {
-                var a = jQuery(this).css("background-color");
-                if (a == 'rgb(0, 132, 116)') {
-                    jQuery(this).parent().parent().css('background', `white`);
-                }
-            });
-
-            for (var b = 0; b < 7; b++) {
-                for (var i = 0; i < 24; i++) {
-                    jQuery(`.${b}.${i}${days[b]} .tests`).filter(function () {
-                        if (jQuery(this).text() === `${i}:00`) {
-                            var atrdate = new Date(jQuery(this).attr('date'));
-                            if (atrdate < currentDate) {
-                                jQuery(this).parent().css("pointer-events", 'none');
-                                jQuery(this).parent().css("opacity", '0');
-                                jQuery(this).parent().parent().parent().css("background", '#9BA1A3');
-                            } else {
-                                jQuery(this).parent().css("opacity", '1');
-                            }
-                        }
-                    });
-                }
-            }
-
-            //OVER MONTHS
-            var _overDate = nextDate;
-            var __startDateOver = startOfWeek(_overDate);
-            var __endDateOver = endOfWeek(_overDate);
-
-            jQuery('#displayMonth').attr('colspan', '4');
-            jQuery('#displayMonth').html(`${__startDateOver.getDate()}. ${month[__startDateOver.getMonth()]} - ${__endDateOver.getDate()}. ${month[__endDateOver.getMonth()]}`);
-            jQuery('#displayMonth').css("text-align", "center");
-            //END
-
-            setTimeout(() => {
-                jQuery('.available .time-slot label').each(function () {
-                    var a = jQuery(this).css("background-color");
-                    var b = jQuery(this).parent().parent().css("background-color");
-
-                    if (a == 'rgb(255, 153, 0)') {
-                        jQuery(this).parent().parent().css('background', `#FF9900`);
-                    }
-                    if (a == 'rgb(218, 105, 122)') {
-                        jQuery(this).parent().parent().css('background', `#da697a`);
-                    }
-                    if (a == 'rgb(255, 255, 255)' && b == 'rgb(255, 153, 0)') {
-                        jQuery(this).parent().parent().css('background', `white`);
-                    }
-                    if (a == 'rgb(255, 255, 255)' && b == 'rgb(218, 105, 122)') {
-                        jQuery(this).parent().parent().css('background', `white`);
-                    }
-                })
-            }, 500);
-            jQuery(".check-availability-table tr td").css("border", "1px solid black");
-        });
-
-        jQuery(".check-availability-table tr td").css("border", "1px solid black");
-
-
-        for (var i = 0; i < waitingLength; i++) {
-            waiting[i] = waiting[i].slice(0, -1);
-            waiting[i] = waiting[i].substr(1);
-            waiting[i] = waiting[i].split("|");
-            var startDate = waiting[i][0];
-            var endDate = waiting[i][1];
-            var startHour = waiting[i][2];
-            var endHour = waiting[i][3];
-            if (startDate === endDate) {
-                paintOneRow(startDate, startHour, endHour, color = '#FF9900', false);
-            } else if (startDate < endDate) {
-                paintMoreRows(startDate, endDate, startHour, endHour, color = '#FF9900', false);
-            }
-        }
-
-        for (var i = 0; i < approvedLength; i++) {
-            approved[i] = approved[i].slice(0, -1);
-            approved[i] = approved[i].substr(1);
-            approved[i] = approved[i].split("|");
-            var startDate = approved[i][0];
-            var endDate = approved[i][1];
-            var startHour = approved[i][2];
-            var endHour = approved[i][3];
-            if (startDate === endDate) {
-                paintOneRow(startDate, startHour, endHour, color = '#DA697A', true);
-            } else if (startDate < endDate) {
-                paintMoreRows(startDate, endDate, startHour, endHour, color = '#DA697A', true);
-            }
-        }
-
-        for (var i = 0; i < rejectedLength; i++) {
-            rejected[i] = rejected[i].slice(0, -1);
-            rejected[i] = rejected[i].substr(1);
-            rejected[i] = rejected[i].split("|");
-            var startDate = rejected[i][0];
-            var endDate = rejected[i][1];
-            var startHour = rejected[i][2];
-            var endHour = rejected[i][3];
-            if (startDate === endDate) {
-                paintOneRow(startDate, startHour, endHour, color = 'white', false);
-            } else if (startDate < endDate) {
-                paintMoreRows(startDate, endDate, startHour, endHour, color = 'white', false);
-            }
-        }
-
-
-        function paintOneRow(startDate, startHour, endHour, color, clickable) {
-            let nextHour = parseInt(startHour);
-            startHour = parseInt(startHour);
-            endHour = parseInt(endHour);
-            if (startHour < endHour) {
-                while (nextHour < endHour) {
-                    firstPropDay = new Date(moment(startDate).format('MM/DD/YYYY'));
-                    if (firstPropDay.getDay() == 0) {
-                        jQuery(`.6 .tests`).filter(function () {
-                            if (jQuery(this).attr('date') == startDate) {
-                                if (jQuery(this).text() == `${nextHour}:00`) {
-                                    jQuery(this).parent().css("background", `${color}`);
-                                    jQuery(this).parent().parent().parent().css("background", `${color}`);
-                                    if (clickable) {
-                                        jQuery(this).parent().addClass('booked');
-                                    }
-                                }
-                            }
-                        });
-                    } else {
-                        jQuery(`.${firstPropDay.getDay() - 1} .tests`).filter(function () {
-                            if (jQuery(this).attr('date') == startDate) {
-                                if (jQuery(this).text() == `${nextHour}:00`) {
-                                    jQuery(this).parent().css("background", `${color}`);
-                                    jQuery(this).parent().parent().parent().css("background", `${color}`);
-                                    if (clickable) {
-                                        jQuery(this).parent().addClass('booked');
-                                    }
-
-                                }
-                            }
-                        });
-                    }
-                    nextHour++;
-                }
-            } else if (startHour == endHour) {
-                firstPropDay = new Date(moment(startDate).format('MM/DD/YYYY'));
-                if (firstPropDay.getDay() == 0) {
-                    jQuery(`.6 .tests`).filter(function () {
-                        if (jQuery(this).attr('date') == startDate) {
-                            if (jQuery(this).text() == `${startHour}:00`) {
-                                jQuery(this).parent().css("background", `${color}`);
-                                jQuery(this).parent().parent().parent().css("background", `${color}`);
-                                if (clickable) {
-                                    jQuery(this).parent().addClass('booked');
-                                }
-                            }
-                        }
-                    });
-                } else {
-                    jQuery(`.${firstPropDay.getDay() - 1} .tests`).filter(function () {
-                        if (jQuery(this).attr('date') == startDate) {
-                            if (jQuery(this).text() == `${startHour}:00`) {
-                                jQuery(this).parent().css("background", `${color}`);
-                                jQuery(this).parent().parent().parent().css("background", `${color}`);
-                                if (clickable) {
-                                    jQuery(this).parent().addClass('booked');
-                                }
-                            }
-                        }
-                    });
-                }
-            }
-
-
-        }
-
-        function paintMoreRows(startDate, endDate, startHour, endHour, color, clickable) {
-            let nextHour = parseInt(startHour);
-            startHour = parseInt(startHour);
-            endHour = parseInt(endHour);
-
-            var firstPropDay = new Date(moment(startDate).format('MM/DD/YYYY'));
-            var secondPropDay = new Date(moment(endDate).format('MM/DD/YYYY'));
-
-            var _stdt = firstPropDay.getWeek();
-            var _endt = secondPropDay.getWeek();
-
-
-            while (nextHour < 24) {
-                jQuery(`.${firstPropDay.getDay() - 1} .tests`).filter(function () {
-                    if (jQuery(this).attr('date') == startDate) {
-                        if (jQuery(this).text() == `${nextHour}:00`) {
-                            jQuery(this).parent().css("background", `${color}`);
-                            jQuery(this).parent().parent().parent().css("background", `${color}`);
-                            if (clickable) {
-                                jQuery(this).parent().addClass('booked');
-                            }
-                        }
-                    }
-                });
-                nextHour++;
-            }
-
-            let preEndDay;
-            if (secondPropDay.getDay() == 0) {
-                preEndDay = 6;
-            } else {
-                preEndDay = secondPropDay.getDay() - 1;
-            }
-
-            if (_stdt == _endt) {
-                let preEndDay;
-                if (secondPropDay.getDay() == 0) {
-                    preEndDay = 6;
-                } else {
-                    preEndDay = secondPropDay.getDay() - 1;
-                }
-
-                let fpd = firstPropDay;
-
-                for (let y = firstPropDay.getDay(); y < preEndDay; y++) {
-                    let dddd = new Date();
-                    dddd = moment(fpd).format('MM/DD/YYYY');
-                    let pom = 0;
-
-                    while (pom < 24) {
-                        jQuery(`.${y}.${pom}${days[y]} .tests`).filter(function () {
-                            let thiss = jQuery(this).attr('date');
-                            var increased = new Date(dddd);
-                            increased.setDate(increased.getDate() + 1);
-                            increased = moment(increased).format('MM/DD/YYYY');
-
-                            if (jQuery(this).attr('date') == increased) {
-                                if (jQuery(this).text() === `${pom}:00`) {
-                                    jQuery(this).parent().css("background", `${color}`);
-                                    jQuery(this).parent().parent().parent().css("background", `${color}`);
-                                    if (clickable) {
-                                        jQuery(this).parent().addClass('booked');
-                                    }
-                                }
-                            }
-                        });
-                        pom++;
-                    }
-                    fpd = new Date(fpd.setDate(fpd.getDate() + 1));
-                }
-            } else {
-                let preEndDay;
-                if (secondPropDay.getDay() == 0) {
-                    preEndDay = 6;
-                } else {
-                    preEndDay = secondPropDay.getDay() - 1;
-                }
-
-                let fpd = firstPropDay;
-                for (let y = firstPropDay.getDay(); y < 7; y++) {
-                    let dddd = new Date();
-                    dddd = moment(fpd).format('MM/DD/YYYY');
-                    let pom = 0;
-
-                    while (pom < 24) {
-                        jQuery(`.${y}.${pom}${days[y]} .tests`).filter(function () {
-                            let thiss = jQuery(this).attr('date');
-                            var increased = new Date(dddd);
-                            increased.setDate(increased.getDate() + 1);
-                            increased = moment(increased).format('MM/DD/YYYY');
-
-                            if (jQuery(this).attr('date') == increased) {
-                                if (jQuery(this).text() === `${pom}:00`) {
-                                    jQuery(this).parent().css("background", `${color}`);
-                                    jQuery(this).parent().parent().parent().css("background", `${color}`);
-                                    if (clickable) {
-                                        jQuery(this).parent().addClass('booked');
-                                    }
-                                }
-                            }
-                        });
-                        pom++;
-                    }
-                    fpd = new Date(fpd.setDate(fpd.getDate() + 1));
-                }
-
-                for (let y = 0; y < preEndDay; y++) {
-                    let dddd = new Date();
-                    dddd = moment(fpd).format('MM/DD/YYYY');
-                    let pom = 0;
-                    while (pom < 24) {
-                        jQuery(`.${y}.${pom}${days[y]} .tests`).filter(function () {
-                            let thiss = jQuery(this).attr('date');
-                            var increased = new Date(dddd);
-                            increased.setDate(increased.getDate() + 1);
-                            increased = moment(increased).format('MM/DD/YYYY');
-
-                            if (jQuery(this).attr('date') == increased) {
-                                if (jQuery(this).text() === `${pom}:00`) {
-                                    jQuery(this).parent().css("background", `${color}`);
-                                    jQuery(this).parent().parent().parent().css("background", `${color}`);
-                                    if (clickable) {
-                                        jQuery(this).parent().addClass('booked');
-                                    }
-                                }
-                            }
-                        });
-                        pom++;
-                    }
-                    fpd = new Date(fpd.setDate(fpd.getDate() + 1));
-                }
-            }
-
-            nextHour = 0;
-            while (nextHour < endHour - 1) {
-                nextHour++;
-                jQuery(`.${preEndDay} .tests`).filter(function () {
-                    if (jQuery(this).attr('date') == endDate) {
-                        if (jQuery(this).text() == `${nextHour}:00`) {
-                            jQuery(this).parent().css("background", `${color}`);
-                            jQuery(this).parent().parent().parent().css("background", `${color}`);
-                            if (clickable) {
-                                jQuery(this).parent().addClass('booked');
-                            }
-                        }
-                    }
-                });
-            }
-        }
-        jQuery("td").each(function () {
-            if (jQuery(this).hasClass('available') == false) {
-                jQuery(this).css('background', '#9BA1A3');
-            }
-        });
-
-    </script>
     <div id="small-dialog" style="display:none;position: fixed;left: 38%;z-index: 100;">
         <div class="small-dialog-header">
             <h3 style="display: inline-block"><?php esc_html_e('Send Message', 'listeo_core'); ?></h3>
@@ -1408,6 +486,938 @@ $days_list = array(
 get_footer();
 
 ?>
+<script type="text/javascript">
+    //get Week function
+
+    Date.prototype.getWeek = function () {
+        var date = new Date(this.getTime());
+        date.setHours(0, 0, 0, 0);
+        date.setDate(date.getDate() + 3 - (date.getDay() + 6) % 7);
+        var week1 = new Date(date.getFullYear(), 0, 4);
+        return 1 + Math.round(((date.getTime() - week1.getTime()) / 86400000
+            - 3 + (week1.getDay() + 6) % 7) / 7);
+    }
+
+    function startOfWeek(date) {
+        var diff = date.getDate() - date.getDay() + (date.getDay() === 0 ? -6 : 1);
+        return new Date(date.setDate(diff));
+    }
+
+    function endOfWeek(date) {
+        var lastday = date.getDate() - (date.getDay() - 1) + 6;
+        return new Date(date.setDate(lastday));
+    }
+
+    function loading(seconds) {
+        jQuery('.timer-loader').show();
+        jQuery('.check-availability-table').css('opacity', '0.1');
+        setTimeout(function () {
+            jQuery('.timer-loader').hide();
+            jQuery('.check-availability-table').css('opacity', '1');
+        }, seconds);
+    }
+
+    window.mobileCheck = function () {
+        let check = false;
+        (function (a) {
+            if (/(android|bb\d+|meego).+mobile|avantgo|bada\/|blackberry|blazer|compal|elaine|fennec|hiptop|iemobile|ip(hone|od)|iris|kindle|lge |maemo|midp|mmp|mobile.+firefox|netfront|opera m(ob|in)i|palm( os)?|phone|p(ixi|re)\/|plucker|pocket|psp|series(4|6)0|symbian|treo|up\.(browser|link)|vodafone|wap|windows ce|xda|xiino/i.test(a) || /1207|6310|6590|3gso|4thp|50[1-6]i|770s|802s|a wa|abac|ac(er|oo|s\-)|ai(ko|rn)|al(av|ca|co)|amoi|an(ex|ny|yw)|aptu|ar(ch|go)|as(te|us)|attw|au(di|\-m|r |s )|avan|be(ck|ll|nq)|bi(lb|rd)|bl(ac|az)|br(e|v)w|bumb|bw\-(n|u)|c55\/|capi|ccwa|cdm\-|cell|chtm|cldc|cmd\-|co(mp|nd)|craw|da(it|ll|ng)|dbte|dc\-s|devi|dica|dmob|do(c|p)o|ds(12|\-d)|el(49|ai)|em(l2|ul)|er(ic|k0)|esl8|ez([4-7]0|os|wa|ze)|fetc|fly(\-|_)|g1 u|g560|gene|gf\-5|g\-mo|go(\.w|od)|gr(ad|un)|haie|hcit|hd\-(m|p|t)|hei\-|hi(pt|ta)|hp( i|ip)|hs\-c|ht(c(\-| |_|a|g|p|s|t)|tp)|hu(aw|tc)|i\-(20|go|ma)|i230|iac( |\-|\/)|ibro|idea|ig01|ikom|im1k|inno|ipaq|iris|ja(t|v)a|jbro|jemu|jigs|kddi|keji|kgt( |\/)|klon|kpt |kwc\-|kyo(c|k)|le(no|xi)|lg( g|\/(k|l|u)|50|54|\-[a-w])|libw|lynx|m1\-w|m3ga|m50\/|ma(te|ui|xo)|mc(01|21|ca)|m\-cr|me(rc|ri)|mi(o8|oa|ts)|mmef|mo(01|02|bi|de|do|t(\-| |o|v)|zz)|mt(50|p1|v )|mwbp|mywa|n10[0-2]|n20[2-3]|n30(0|2)|n50(0|2|5)|n7(0(0|1)|10)|ne((c|m)\-|on|tf|wf|wg|wt)|nok(6|i)|nzph|o2im|op(ti|wv)|oran|owg1|p800|pan(a|d|t)|pdxg|pg(13|\-([1-8]|c))|phil|pire|pl(ay|uc)|pn\-2|po(ck|rt|se)|prox|psio|pt\-g|qa\-a|qc(07|12|21|32|60|\-[2-7]|i\-)|qtek|r380|r600|raks|rim9|ro(ve|zo)|s55\/|sa(ge|ma|mm|ms|ny|va)|sc(01|h\-|oo|p\-)|sdk\/|se(c(\-|0|1)|47|mc|nd|ri)|sgh\-|shar|sie(\-|m)|sk\-0|sl(45|id)|sm(al|ar|b3|it|t5)|so(ft|ny)|sp(01|h\-|v\-|v )|sy(01|mb)|t2(18|50)|t6(00|10|18)|ta(gt|lk)|tcl\-|tdg\-|tel(i|m)|tim\-|t\-mo|to(pl|sh)|ts(70|m\-|m3|m5)|tx\-9|up(\.b|g1|si)|utst|v400|v750|veri|vi(rg|te)|vk(40|5[0-3]|\-v)|vm40|voda|vulc|vx(52|53|60|61|70|80|81|83|85|98)|w3c(\-| )|webc|whit|wi(g |nc|nw)|wmlb|wonu|x700|yas\-|your|zeto|zte\-/i.test(a.substr(0, 4))) check = true;
+        })(navigator.userAgent || navigator.vendor || window.opera);
+        return check;
+    };
+
+    <?php
+    global $wpdb;
+    $id = $post_info->ID;
+    $_currDate = date("m/d/Y");
+    $results = $wpdb->get_results("SELECT * FROM `" . $wpdb->prefix . "bookings_calendar` WHERE `listing_id` = '$id'");
+    $waiting = array();
+    $approved = array();
+    $rejected = array();
+    $_currDate = date("m/d/Y");
+    foreach ($results as $item) {
+        if ($_currDate < $item->date_start) {
+            $start = date_format(date_create($item->date_start),"m/d/Y");
+            $end = date_format(date_create($item -> date_end),"m/d/Y");
+            $stHour = date_format(date_create($item -> date_start),"H");
+            $enHour = date_format(date_create($item -> date_end),"H");
+
+            if ($item->status == 'waiting' || $item->status == 'attention') {
+                $waiting[] = "{$start}|{$end}|{$stHour}|{$enHour}";
+            } elseif ($item->status == 'approved') {
+                $approved[] = "{$start}|{$end}|{$stHour}|{$enHour}";
+            } else {
+                $rejected[] = "{$start}|{$end}|{$stHour}|{$enHour}";
+            }
+        }
+    }
+    $waitingLength = count($waiting);
+    $approvedLength = count($approved);
+    $rejectedLength = count($rejected);
+    ?>
+
+    var month = new Array();
+    month[0] = "Jan";
+    month[1] = "Feb";
+    month[2] = "Mar";
+    month[3] = "Apr";
+    month[4] = "Mai";
+    month[5] = "Jun";
+    month[6] = "Jul";
+    month[7] = "Aug";
+    month[8] = "Sep";
+    month[9] = "Okt";
+    month[10] = "Nov";
+    month[11] = "Des";
+
+    var waitingLength = '<?php echo $waitingLength;?>';
+    var waiting = '<?php echo json_encode($waiting);?>';
+    var approvedLength = '<?php echo $approvedLength;?>';
+    var approved = '<?php echo json_encode($approved);?>';
+    var rejectedLength = '<?php echo $rejectedLength;?>';
+    var rejected = '<?php echo json_encode($rejected);?>';
+    waiting = waiting.slice(0, -1);
+    waiting = waiting.substr(1);
+    waiting = waiting.split(",");
+
+    approved = approved.slice(0, -1);
+    approved = approved.substr(1);
+    approved = approved.split(",");
+
+    rejected = rejected.slice(0, -1);
+    rejected = rejected.substr(1);
+    rejected = rejected.split(",");
+
+    jQuery('.check-availability-table').css('opacity', '0.1');
+    var cou = 0;
+    var firstinput;
+    var secondinput;
+    var v = jQuery('.btn1').val();
+    var ifSunday = new Date();
+
+    window.setTimeout(function () {
+        jQuery('#slot').val(v);
+        jQuery('.check-availability-table').css('opacity', '1');
+        goToNextWeek = false;
+        goToNextWeek2 = false;
+        if (ifSunday.getDay() == 0) {
+            window.setTimeout(function () {
+                jQuery('.nextbtn').click();
+                var goToNextWeek = false;
+                var goToNextWeek2 = false;
+            }, 2000)
+        }
+    }, 3000);
+
+    var goToNextWeek = false;
+    var goToNextWeek2 = false;
+
+    var day;
+    let dayArray = [];
+    var time;
+    var availableSlots;
+    var timeFrom;
+    var timeTo;
+    let days = ["mon", "tue", "wed", "thu", "fri", "sat", "sun"];
+    let timeFromAr = [];
+    let timeToAr = [];
+
+    <?php foreach( $slots as $day => $day_slots) {
+    if (empty($day_slots)) continue;?>
+    <?php foreach( $day_slots as $number => $slot) {
+    $slot = explode('|', $slot); ?>
+    day = "<?php echo $day; ?>";
+    dayArray.push(day);
+    time = "<?php echo $slot[0]; ?>";
+    availableSlots = "<?php echo $slot[1]; esc_html_e(' slots available', 'listeo_core') ?>";
+    timeFrom = time.substring(0, 2);
+    timeTo = time.substring(time.indexOf("-") + 2);
+    timeTo = timeTo.substring(0, timeTo.indexOf(":"));
+
+    var tf = parseInt(timeFrom);
+    if (tf < 10) {
+        timeFrom = time.substring(1, 2);
+    } else {
+        timeFrom = time.substring(0, 2);
+    }
+
+    var limit = parseInt(timeTo);
+    timeFromAr.push(timeFrom);
+    if (limit == 0) {
+        limit = 23;
+    }
+    timeToAr.push(limit);
+
+    for (var i = timeFrom; i <= limit; i++) {
+        if (jQuery(`.check-availability-table .${day}`).hasClass(i + days[day])) {
+            jQuery(`.check-availability-table .${i}${days[day]}`).addClass('available');
+            jQuery(`.check-availability-table .${i}${days[day]}`).css('background', 'white');
+        }
+    }
+
+    <?php } ?>
+    <?php } ?>
+
+    var smallest = Math.min.apply(null, timeFromAr);
+    var biggest = Math.max.apply(null, timeToAr);
+
+    for (var s = 0; s < smallest; s++) {
+        jQuery(`.check-availability-table tr.${s}`).hide();
+    }
+    for (var s = biggest + 1; s <= 24; s++) {
+        jQuery(`.check-availability-table tr.${s}`).hide();
+    }
+
+    //append last hour
+    if (biggest == 23) {
+        jQuery(`.${biggest} .halfright`).append(`<span class="halfbottom" style="color:black;">24:00</span>`);
+    } else if (biggest > 9) {
+        jQuery(`.${biggest} .halfright`).append(`<span class="halfbottom" style="color:black;">${biggest + 1}:00</span>`);
+
+    } else {
+        jQuery(`.${biggest} .halfright`).append(`<span class="halfbottom" style="color:black;">0${biggest + 1}:00</span>`);
+    }
+    //css for 2nd last
+    if (biggest < 23) {
+        jQuery(`.${biggest} .halfright .halfright1`).css('left', '20.5px');
+    }
+
+    let indexesAr = [];
+    var as = 0;
+    for (var i = smallest; i <= biggest; i++) {
+        indexesAr[i] = as;
+        as++;
+    }
+
+    var dateOver = new Date();
+    jQuery('#monthOver').html(`${dateOver.getWeek()}`);
+
+    var startDateOver = new Date();
+    startDateOver = startOfWeek(startDateOver);
+    var endDateOver = new Date();
+    endDateOver = endOfWeek(endDateOver);
+
+    // DISPLAY MONTH
+    jQuery('#displayMonth').attr('colspan', '4');
+    jQuery('#displayMonth').html(`${startDateOver.getDate()}. ${month[startDateOver.getMonth()]} - ${endDateOver.getDate()}. ${month[endDateOver.getMonth()]}`);
+    jQuery('#displayMonth').css("text-align", "center");
+
+    var a = startOfWeek(dateOver);
+    for (let z = 0; z < 7; z++) {
+        jQuery(`#dateOverHours${z}`).html(`${a.getDate()}`);
+        jQuery(`#dateOverHours${z}`).attr('over-date', `${a}`);
+        a = new Date(a.setDate(a.getDate() + 1));
+    }
+
+    var curr = new Date; // get current date
+    var asdf = new Date();
+    var first = curr.getDate() - curr.getDay() + 1; // First day is the day of the month - the day of the week
+    var last = first + 6; // last day is the first day + 6
+    var firstday = new Date(curr.setDate(first)).toUTCString();
+    var lastday = new Date(curr.setDate(last)).toUTCString();
+    var a;
+    var additionalSlot;
+    var notG;
+    for (var g = 0; g < timeFromAr.length; g++) {
+        notG = parseInt(dayArray[g]);
+        var slot = jQuery(`.time-slot:eq(${g})`);
+        if (notG == 6) {
+            asdf = new Date();
+        }
+        let xxx = new Date(jQuery('#dateOverHours0').attr('over-date'));
+        firstday = new Date(xxx.setDate(xxx.getDate() + notG));
+        const f2 = "MM/DD/YYYY";
+        firstday = moment(firstday).format(f2);
+        for (var i = timeFromAr[g]; i <= timeToAr[g]; i++) {
+
+            a = slot.clone();
+            additionalSlot = slot.clone();
+            a.find(".tests").parent().attr("for", `${g}|${i}`);
+            a.find(".tests").addClass(`${i}:00`);
+            a.find(".tests").html(`${i}:00`);
+            a.find("input").attr("id", `${g}|${i}`);
+            a.find(".tests").attr("date", `${firstday}`);
+            a.appendTo(`.check-availability-table .${i}${days[notG]}`);
+        }
+    }
+    additionalSlot.appendTo('.additionalSlot');
+    additionalSlot.find(".tests").addClass(`11:00`);
+    additionalSlot.find(".tests").html(`11:00`);
+    additionalSlot.find('.tests').attr("date", "08/12/2022");
+
+    var currentDate = new Date();
+    var getD = currentDate.getDay();
+
+    for (var b = 0; b < 7; b++) {
+        for (var i = 0; i < 24; i++) {
+            jQuery(`.${b}.${i}${days[b]} .tests`).filter(function () {
+                if (jQuery(this).text() === `${i}:00`) {
+                    var atrdate = new Date(jQuery(this).attr('date'));
+                    if (atrdate < currentDate) {
+                        jQuery(this).parent().css("pointer-events", 'none');
+                        jQuery(this).parent().css("opacity", '0');
+                        jQuery(this).parent().parent().parent().css("background", '#9BA1A3');
+                    } else {
+                        jQuery(this).parent().css("opacity", '1');
+                    }
+                }
+            });
+        }
+    }
+
+    //Here start new task for slots
+    var supportDate = new Date();
+
+    switch (supportDate.getDay()) {
+        case 0:
+            supportDate = new Date(supportDate.setDate(supportDate.getDate() - 6));
+            break;
+        case 1:
+            supportDate = new Date(supportDate.setDate(supportDate.getDate()));
+            break;
+        case 2:
+            supportDate = new Date(supportDate.setDate(supportDate.getDate() - 1));
+            break;
+        case 3:
+            supportDate = new Date(supportDate.setDate(supportDate.getDate() - 2));
+            break;
+        case 4:
+            supportDate = new Date(supportDate.setDate(supportDate.getDate() - 3));
+            break;
+        case 5:
+            supportDate = new Date(supportDate.setDate(supportDate.getDate() - 4));
+            break;
+        case 6:
+            supportDate = new Date(supportDate.setDate(supportDate.getDate() - 5));
+            break;
+    }
+
+    const f2 = "MM/DD/YYYY";
+    formatirana = null;
+    let nextDate = new Date();
+    var asdf = new Date();
+
+    jQuery('.nextbtn').click(function () {
+        loading(500);
+        jQuery('#divtoshow').hide();
+        jQuery('.available .time-slot label').each(function () {
+            var a = jQuery(this).css("background-color");
+            if (a == 'rgb(0, 132, 116)') {
+                jQuery('.timenotifi').show();
+                jQuery('.timeSpan').hide();
+                jQuery('.fratil').show();
+            } else {
+                if (jQuery('.endDate').length > 0) {
+                    jQuery('.timenotifi').hide();
+                    if (jQuery('.bsf-left h4').is(':visible')) {
+                        jQuery('.timeSpan').hide();
+                    } else {
+                        jQuery('.timeSpan').show();
+                    }
+                }
+                jQuery('.fratil').hide();
+            }
+        });
+        if (goToNextWeek) {
+            goToNextWeek2 = true;
+        }
+        goToNextWeek = false;
+        switch (nextDate.getDay()) {
+            case 0:
+                nextDate = new Date(nextDate.setDate(nextDate.getDate() + 1));
+                break;
+            case 1:
+                nextDate = new Date(nextDate.setDate(nextDate.getDate() + 7));
+                break;
+            case 2:
+                nextDate = new Date(nextDate.setDate(nextDate.getDate() + 6));
+                break;
+            case 3:
+                nextDate = new Date(nextDate.setDate(nextDate.getDate() + 5));
+                break;
+            case 4:
+                nextDate = new Date(nextDate.setDate(nextDate.getDate() + 4));
+                break;
+            case 5:
+                nextDate = new Date(nextDate.setDate(nextDate.getDate() + 3));
+                break;
+            case 6:
+                nextDate = new Date(nextDate.setDate(nextDate.getDate() + 2));
+                break;
+        }
+
+
+        jQuery('#monthOver').html(`${nextDate.getWeek()}`);
+
+        var overHourDate = nextDate;
+        for (let z = 0; z < 7; z++) {
+            jQuery(`#dateOverHours${z}`).html(`${overHourDate.getDate()}`);
+            jQuery(`#dateOverHours${z}`).attr('over-date', `${overHourDate}`);
+            overHourDate = new Date(overHourDate.setDate(overHourDate.getDate() + 1));
+        }
+
+        let slotIte = 1;
+        let slot = null;
+        let trId = 3;
+        let next = new Date(nextDate.setDate(nextDate.getDate() - 1));
+
+        var asdedas = nextDate;
+        var curr = nextDate; // get current date
+        var a;
+        var notG;
+        for (var g = 0; g < timeFromAr.length; g++) {
+            notG = parseInt(dayArray[g]);
+            firstday = new Date(asdedas.setDate(curr.getDate() + notG));
+            const f2 = "MM/DD/YYYY";
+            firstday = moment(firstday).format(f2);
+            for (var i = timeFromAr[g]; i <= timeToAr[g]; i++) {
+                var slot1 = jQuery(`.${g}.${i}${days[g]} .tests`);
+                a = slot1;
+                a.attr("date", `${firstday}`);
+            }
+            asdedas.setDate(curr.getDate() - notG);
+        }
+
+
+        jQuery('.time-slot label').css('background', 'white');
+        jQuery('.time-slot label').css('pointer-events', '');
+        jQuery('.time-slot label').removeClass('booked');
+        jQuery('table tr td.available').css("background", 'white');
+        jQuery('table tr td.available').css("border-bottom-color", '#C0C3C3');
+
+        for (var i = 0; i < waitingLength; i++) {
+            var startDate = waiting[i][0];
+            var endDate = waiting[i][1];
+            var startHour = waiting[i][2];
+            var endHour = waiting[i][3];
+            if (startDate === endDate) {
+                paintOneRow(startDate, startHour, endHour, color = '#FF9900', false);
+            } else if (startDate < endDate) {
+                paintMoreRows(startDate, endDate, startHour, endHour, color = '#FF9900', false);
+            }
+        }
+        for (var i = 0; i < approvedLength; i++) {
+            var startDate = approved[i][0];
+            var endDate = approved[i][1];
+            var startHour = approved[i][2];
+            var endHour = approved[i][3];
+            if (startDate === endDate) {
+                paintOneRow(startDate, startHour, endHour, color = '#DA697A', true);
+            } else if (startDate < endDate) {
+                paintMoreRows(startDate, endDate, startHour, endHour, color = '#DA697A', true);
+            }
+        }
+        for (var i = 0; i < rejectedLength; i++) {
+            var startDate = rejected[i][0];
+            var endDate = rejected[i][1];
+            var startHour = rejected[i][2];
+            var endHour = rejected[i][3];
+            if (startDate === endDate) {
+                paintOneRow(startDate, startHour, endHour, color = 'white', false);
+            } else if (startDate < endDate) {
+                paintMoreRows(startDate, endDate, startHour, endHour, color = 'white', false);
+            }
+        }
+
+        var currentDate = new Date();
+        var getD = currentDate.getDay();
+
+        for (var b = 0; b < 7; b++) {
+            for (var i = 0; i < 24; i++) {
+                jQuery(`.${b}.${i}${days[b]} .tests`).filter(function () {
+                    if (jQuery(this).text() === `${i}:00`) {
+                        var atrdate = new Date(jQuery(this).attr('date'));
+                        if (atrdate < currentDate) {
+                            jQuery(this).parent().css("pointer-events", 'none');
+                            jQuery(this).parent().css("opacity", '0');
+                            jQuery(this).parent().parent().parent().css("background", '#9BA1A3');
+                        } else {
+                            jQuery(this).parent().css("opacity", '1');
+                        }
+                    }
+                });
+            }
+        }
+
+
+        //DISPLAY MONTHS
+        var _nextDate = nextDate;
+        var _startDateOver = startOfWeek(_nextDate);
+        var _endDateOver = endOfWeek(_nextDate);
+
+        jQuery('#displayMonth').attr('colspan', '4');
+        jQuery('#displayMonth').html(`${_startDateOver.getDate()}. ${month[_startDateOver.getMonth()]} - ${_endDateOver.getDate()}. ${month[_endDateOver.getMonth()]}`);
+        jQuery('#displayMonth').css("text-align", "center");
+        //END
+
+        //White after bgColor green
+        jQuery('.available .time-slot label').each(function () {
+            var a = jQuery(this).css("background-color");
+            if (a == 'rgb(0, 132, 116)') {
+                jQuery(this).parent().parent().css('background', `white`);
+            }
+        });
+
+        setTimeout(() => {
+            jQuery('.available .time-slot label').each(function () {
+                var a = jQuery(this).css("background-color");
+                if (a == 'rgb(255, 153, 0)') {
+                    jQuery(this).parent().parent().css('background', `#FF9900`);
+                }
+                if (a == 'rgb(218, 105, 122)') {
+                    jQuery(this).parent().parent().css('background', `#da697a`);
+                }
+            });
+        }, 500);
+        jQuery(".check-availability-table tr td").css("border", "1px solid black");
+    });
+
+    jQuery('.previousbtn').click(function () {
+        loading(500);
+        jQuery('#divtoshow').hide();
+        jQuery('.available .time-slot label').each(function () {
+            var a = jQuery(this).css("background-color");
+            if (a == 'rgb(0, 132, 116)') {
+                jQuery('.timenotifi').show();
+                jQuery('.timeSpan').hide();
+                jQuery('.fratil').show();
+            } else {
+                if (jQuery('.endDate').length > 0) {
+                    jQuery('.timenotifi').hide();
+                    if (jQuery('.bsf-left h4').is(':visible')) {
+                        jQuery('.timeSpan').hide();
+                    } else {
+                        jQuery('.timeSpan').show();
+                    }
+                }
+                jQuery('.fratil').hide();
+            }
+        });
+        goToNextWeek2 = false;
+        switch (nextDate.getDay()) {
+            case 0:
+                nextDate = new Date(nextDate.setDate(nextDate.getDate() - 7));
+                break;
+            case 1:
+                nextDate = new Date(nextDate.setDate(nextDate.getDate() - 1));
+                break;
+            case 2:
+                nextDate = new Date(nextDate.setDate(nextDate.getDate() - 2));
+                break;
+            case 3:
+                nextDate = new Date(nextDate.setDate(nextDate.getDate() - 3));
+                break;
+            case 4:
+                nextDate = new Date(nextDate.setDate(nextDate.getDate() - 4));
+                break;
+            case 5:
+                nextDate = new Date(nextDate.setDate(nextDate.getDate() - 5));
+                break;
+            case 6:
+                nextDate = new Date(nextDate.setDate(nextDate.getDate() - 6));
+                break;
+        }
+
+        jQuery('#monthOver').html(`${nextDate.getWeek()}`);
+
+        let overHourDate = nextDate;
+        for (let z = 6; z > -1; z--) {
+            jQuery(`#dateOverHours${z}`).html(`${overHourDate.getDate()}`);
+            overHourDate = new Date(overHourDate.setDate(overHourDate.getDate() - 1));
+        }
+
+        let slotIte = 1;
+        let slot = null;
+        let trId = 3;
+        let next = new Date(nextDate.setDate(nextDate.getDate() + 1));
+
+        var asdedas = nextDate;
+        var curr = nextDate; // get current date
+        startOfWeek(nextDate);
+        var a;
+        var notG;
+        for (var g = 0; g < timeFromAr.length; g++) {
+            notG = parseInt(dayArray[g]);
+            firstday = new Date(asdedas.setDate(curr.getDate() + notG));
+            const f2 = "MM/DD/YYYY";
+            firstday = moment(firstday).format(f2);
+            for (var i = timeFromAr[g]; i <= timeToAr[g]; i++) {
+                var slot1 = jQuery(`.${g}.${i}${days[g]} .tests`);
+                a = slot1;
+                a.attr("date", `${firstday}`);
+            }
+            asdedas.setDate(curr.getDate() - notG);
+        }
+
+        jQuery('.time-slot label').css('background', 'white');
+        jQuery('.time-slot label').css('pointer-events', '');
+        jQuery('.time-slot label').removeClass('booked');
+        for (var i = 0; i < waitingLength; i++) {
+
+            var startDate = waiting[i][0];
+            var endDate = waiting[i][1];
+            var startHour = waiting[i][2];
+            var endHour = waiting[i][3];
+            if (startDate === endDate) {
+                paintOneRow(startDate, startHour, endHour, color = '#FF9900', false);
+            } else if (startDate < endDate) {
+                paintMoreRows(startDate, endDate, startHour, endHour, color = '#FF9900', false);
+            }
+        }
+        for (var i = 0; i < approvedLength; i++) {
+
+            var startDate = approved[i][0];
+            var endDate = approved[i][1];
+            var startHour = approved[i][2];
+            var endHour = approved[i][3];
+            if (startDate === endDate) {
+                paintOneRow(startDate, startHour, endHour, color = '#DA697A', true);
+            } else if (startDate < endDate) {
+                paintMoreRows(startDate, endDate, startHour, endHour, color = '#DA697A', true);
+            }
+        }
+        for (var i = 0; i < rejectedLength; i++) {
+
+            var startDate = rejected[i][0];
+            var endDate = rejected[i][1];
+            var startHour = rejected[i][2];
+            var endHour = rejected[i][3];
+            if (startDate === endDate) {
+                paintOneRow(startDate, startHour, endHour, color = 'white', false);
+            } else if (startDate < endDate) {
+                paintMoreRows(startDate, endDate, startHour, endHour, color = 'white', false);
+            }
+        }
+
+        var currentDate = new Date();
+        jQuery('.available .time-slot label').each(function () {
+            var a = jQuery(this).css("background-color");
+            if (a == 'rgb(0, 132, 116)') {
+                jQuery(this).parent().parent().css('background', `white`);
+            }
+        });
+
+        for (var b = 0; b < 7; b++) {
+            for (var i = 0; i < 24; i++) {
+                jQuery(`.${b}.${i}${days[b]} .tests`).filter(function () {
+                    if (jQuery(this).text() === `${i}:00`) {
+                        var atrdate = new Date(jQuery(this).attr('date'));
+                        if (atrdate < currentDate) {
+                            jQuery(this).parent().css("pointer-events", 'none');
+                            jQuery(this).parent().css("opacity", '0');
+                            jQuery(this).parent().parent().parent().css("background", '#9BA1A3');
+                        } else {
+                            jQuery(this).parent().css("opacity", '1');
+                        }
+                    }
+                });
+            }
+        }
+
+        //OVER MONTHS
+        var _overDate = nextDate;
+        var __startDateOver = startOfWeek(_overDate);
+        var __endDateOver = endOfWeek(_overDate);
+
+        jQuery('#displayMonth').attr('colspan', '4');
+        jQuery('#displayMonth').html(`${__startDateOver.getDate()}. ${month[__startDateOver.getMonth()]} - ${__endDateOver.getDate()}. ${month[__endDateOver.getMonth()]}`);
+        jQuery('#displayMonth').css("text-align", "center");
+        //END
+
+        setTimeout(() => {
+            jQuery('.available .time-slot label').each(function () {
+                var a = jQuery(this).css("background-color");
+                var b = jQuery(this).parent().parent().css("background-color");
+
+                if (a == 'rgb(255, 153, 0)') {
+                    jQuery(this).parent().parent().css('background', `#FF9900`);
+                }
+                if (a == 'rgb(218, 105, 122)') {
+                    jQuery(this).parent().parent().css('background', `#da697a`);
+                }
+                if (a == 'rgb(255, 255, 255)' && b == 'rgb(255, 153, 0)') {
+                    jQuery(this).parent().parent().css('background', `white`);
+                }
+                if (a == 'rgb(255, 255, 255)' && b == 'rgb(218, 105, 122)') {
+                    jQuery(this).parent().parent().css('background', `white`);
+                }
+            })
+        }, 500);
+        jQuery(".check-availability-table tr td").css("border", "1px solid black");
+    });
+
+    jQuery(".check-availability-table tr td").css("border", "1px solid black");
+
+
+    for (var i = 0; i < waitingLength; i++) {
+        waiting[i] = waiting[i].slice(0, -1);
+        waiting[i] = waiting[i].substr(1);
+        waiting[i] = waiting[i].split("|");
+        var startDate = waiting[i][0];
+        var endDate = waiting[i][1];
+        var startHour = waiting[i][2];
+        var endHour = waiting[i][3];
+        if (startDate === endDate) {
+            paintOneRow(startDate, startHour, endHour, color = '#FF9900', false);
+        } else if (startDate < endDate) {
+            paintMoreRows(startDate, endDate, startHour, endHour, color = '#FF9900', false);
+        }
+    }
+
+    for (var i = 0; i < approvedLength; i++) {
+        approved[i] = approved[i].slice(0, -1);
+        approved[i] = approved[i].substr(1);
+        approved[i] = approved[i].split("|");
+        var startDate = approved[i][0];
+        var endDate = approved[i][1];
+        var startHour = approved[i][2];
+        var endHour = approved[i][3];
+        if (startDate === endDate) {
+            paintOneRow(startDate, startHour, endHour, color = '#DA697A', true);
+        } else if (startDate < endDate) {
+            paintMoreRows(startDate, endDate, startHour, endHour, color = '#DA697A', true);
+        }
+    }
+
+    for (var i = 0; i < rejectedLength; i++) {
+        rejected[i] = rejected[i].slice(0, -1);
+        rejected[i] = rejected[i].substr(1);
+        rejected[i] = rejected[i].split("|");
+        var startDate = rejected[i][0];
+        var endDate = rejected[i][1];
+        var startHour = rejected[i][2];
+        var endHour = rejected[i][3];
+        if (startDate === endDate) {
+            paintOneRow(startDate, startHour, endHour, color = 'white', false);
+        } else if (startDate < endDate) {
+            paintMoreRows(startDate, endDate, startHour, endHour, color = 'white', false);
+        }
+    }
+
+
+    function paintOneRow(startDate, startHour, endHour, color, clickable) {
+        let nextHour = parseInt(startHour);
+        startHour = parseInt(startHour);
+        endHour = parseInt(endHour);
+        if (startHour < endHour) {
+            while (nextHour < endHour) {
+                firstPropDay = new Date(moment(startDate).format('MM/DD/YYYY'));
+                if (firstPropDay.getDay() == 0) {
+                    jQuery(`.6 .tests`).filter(function () {
+                        if (jQuery(this).attr('date') == startDate) {
+                            if (jQuery(this).text() == `${nextHour}:00`) {
+                                jQuery(this).parent().css("background", `${color}`);
+                                jQuery(this).parent().parent().parent().css("background", `${color}`);
+                                if (clickable) {
+                                    jQuery(this).parent().addClass('booked');
+                                }
+                            }
+                        }
+                    });
+                } else {
+                    jQuery(`.${firstPropDay.getDay() - 1} .tests`).filter(function () {
+                        if (jQuery(this).attr('date') == startDate) {
+                            if (jQuery(this).text() == `${nextHour}:00`) {
+                                jQuery(this).parent().css("background", `${color}`);
+                                jQuery(this).parent().parent().parent().css("background", `${color}`);
+                                if (clickable) {
+                                    jQuery(this).parent().addClass('booked');
+                                }
+
+                            }
+                        }
+                    });
+                }
+                nextHour++;
+            }
+        } else if (startHour == endHour) {
+            firstPropDay = new Date(moment(startDate).format('MM/DD/YYYY'));
+            if (firstPropDay.getDay() == 0) {
+                jQuery(`.6 .tests`).filter(function () {
+                    if (jQuery(this).attr('date') == startDate) {
+                        if (jQuery(this).text() == `${startHour}:00`) {
+                            jQuery(this).parent().css("background", `${color}`);
+                            jQuery(this).parent().parent().parent().css("background", `${color}`);
+                            if (clickable) {
+                                jQuery(this).parent().addClass('booked');
+                            }
+                        }
+                    }
+                });
+            } else {
+                jQuery(`.${firstPropDay.getDay() - 1} .tests`).filter(function () {
+                    if (jQuery(this).attr('date') == startDate) {
+                        if (jQuery(this).text() == `${startHour}:00`) {
+                            jQuery(this).parent().css("background", `${color}`);
+                            jQuery(this).parent().parent().parent().css("background", `${color}`);
+                            if (clickable) {
+                                jQuery(this).parent().addClass('booked');
+                            }
+                        }
+                    }
+                });
+            }
+        }
+
+
+    }
+
+    function paintMoreRows(startDate, endDate, startHour, endHour, color, clickable) {
+        let nextHour = parseInt(startHour);
+        startHour = parseInt(startHour);
+        endHour = parseInt(endHour);
+
+        var firstPropDay = new Date(moment(startDate).format('MM/DD/YYYY'));
+        var secondPropDay = new Date(moment(endDate).format('MM/DD/YYYY'));
+
+        var _stdt = firstPropDay.getWeek();
+        var _endt = secondPropDay.getWeek();
+
+
+        while (nextHour < 24) {
+            jQuery(`.${firstPropDay.getDay() - 1} .tests`).filter(function () {
+                if (jQuery(this).attr('date') == startDate) {
+                    if (jQuery(this).text() == `${nextHour}:00`) {
+                        jQuery(this).parent().css("background", `${color}`);
+                        jQuery(this).parent().parent().parent().css("background", `${color}`);
+                        if (clickable) {
+                            jQuery(this).parent().addClass('booked');
+                        }
+                    }
+                }
+            });
+            nextHour++;
+        }
+
+        let preEndDay;
+        if (secondPropDay.getDay() == 0) {
+            preEndDay = 6;
+        } else {
+            preEndDay = secondPropDay.getDay() - 1;
+        }
+
+        if (_stdt == _endt) {
+            let preEndDay;
+            if (secondPropDay.getDay() == 0) {
+                preEndDay = 6;
+            } else {
+                preEndDay = secondPropDay.getDay() - 1;
+            }
+
+            let fpd = firstPropDay;
+
+            for (let y = firstPropDay.getDay(); y < preEndDay; y++) {
+                let dddd = new Date();
+                dddd = moment(fpd).format('MM/DD/YYYY');
+                let pom = 0;
+
+                while (pom < 24) {
+                    jQuery(`.${y}.${pom}${days[y]} .tests`).filter(function () {
+                        let thiss = jQuery(this).attr('date');
+                        var increased = new Date(dddd);
+                        increased.setDate(increased.getDate() + 1);
+                        increased = moment(increased).format('MM/DD/YYYY');
+
+                        if (jQuery(this).attr('date') == increased) {
+                            if (jQuery(this).text() === `${pom}:00`) {
+                                jQuery(this).parent().css("background", `${color}`);
+                                jQuery(this).parent().parent().parent().css("background", `${color}`);
+                                if (clickable) {
+                                    jQuery(this).parent().addClass('booked');
+                                }
+                            }
+                        }
+                    });
+                    pom++;
+                }
+                fpd = new Date(fpd.setDate(fpd.getDate() + 1));
+            }
+        } else {
+            let preEndDay;
+            if (secondPropDay.getDay() == 0) {
+                preEndDay = 6;
+            } else {
+                preEndDay = secondPropDay.getDay() - 1;
+            }
+
+            let fpd = firstPropDay;
+            for (let y = firstPropDay.getDay(); y < 7; y++) {
+                let dddd = new Date();
+                dddd = moment(fpd).format('MM/DD/YYYY');
+                let pom = 0;
+
+                while (pom < 24) {
+                    jQuery(`.${y}.${pom}${days[y]} .tests`).filter(function () {
+                        let thiss = jQuery(this).attr('date');
+                        var increased = new Date(dddd);
+                        increased.setDate(increased.getDate() + 1);
+                        increased = moment(increased).format('MM/DD/YYYY');
+
+                        if (jQuery(this).attr('date') == increased) {
+                            if (jQuery(this).text() === `${pom}:00`) {
+                                jQuery(this).parent().css("background", `${color}`);
+                                jQuery(this).parent().parent().parent().css("background", `${color}`);
+                                if (clickable) {
+                                    jQuery(this).parent().addClass('booked');
+                                }
+                            }
+                        }
+                    });
+                    pom++;
+                }
+                fpd = new Date(fpd.setDate(fpd.getDate() + 1));
+            }
+
+            for (let y = 0; y < preEndDay; y++) {
+                let dddd = new Date();
+                dddd = moment(fpd).format('MM/DD/YYYY');
+                let pom = 0;
+                while (pom < 24) {
+                    jQuery(`.${y}.${pom}${days[y]} .tests`).filter(function () {
+                        let thiss = jQuery(this).attr('date');
+                        var increased = new Date(dddd);
+                        increased.setDate(increased.getDate() + 1);
+                        increased = moment(increased).format('MM/DD/YYYY');
+
+                        if (jQuery(this).attr('date') == increased) {
+                            if (jQuery(this).text() === `${pom}:00`) {
+                                jQuery(this).parent().css("background", `${color}`);
+                                jQuery(this).parent().parent().parent().css("background", `${color}`);
+                                if (clickable) {
+                                    jQuery(this).parent().addClass('booked');
+                                }
+                            }
+                        }
+                    });
+                    pom++;
+                }
+                fpd = new Date(fpd.setDate(fpd.getDate() + 1));
+            }
+        }
+
+        nextHour = 0;
+        while (nextHour < endHour - 1) {
+            nextHour++;
+            jQuery(`.${preEndDay} .tests`).filter(function () {
+                if (jQuery(this).attr('date') == endDate) {
+                    if (jQuery(this).text() == `${nextHour}:00`) {
+                        jQuery(this).parent().css("background", `${color}`);
+                        jQuery(this).parent().parent().parent().css("background", `${color}`);
+                        if (clickable) {
+                            jQuery(this).parent().addClass('booked');
+                        }
+                    }
+                }
+            });
+        }
+    }
+    jQuery("td").each(function () {
+        if (jQuery(this).hasClass('available') == false) {
+            jQuery(this).css('background', '#9BA1A3');
+        }
+    });
+
+</script>
+
 <script>
     jQuery('.listOfReservationCloseBtn').on('click',function (){
         jQuery(this).parent().parent().css('visibility','hidden');
@@ -1485,10 +1495,13 @@ get_footer();
         jQuery('#singleReservationPopup').css('visibility','hidden');
         let msg = jQuery('.singleMessageText p').text();
         let price = jQuery('#priceHiddenInput').val();
+        let start = moment(jQuery('#startDateHidden').val()).format("YYYY-MM-DDTHH:mm");
+        let end = moment(jQuery('#endDateHidden').val()).format("YYYY-MM-DDTHH:mm");
         jQuery('._message1').val(msg);
         jQuery('._price1').val(price);
+        jQuery('#_startDate').val(start);
+        jQuery('#_endDate').val(end);
         jQuery('#singleNewOffer').show();
-
     });
 </script>
 
@@ -1507,28 +1520,28 @@ get_footer();
         let msg = jQuery('._message1').val();
         let price = jQuery('._price1').val();
         let comment = {"message":`${msg}`,"billing_address_1":'true'};
-        console.log("bookingId: "+bookingId + " startDate: "+startDate+" endDate: "+endDate , " msg: "+msg, " price: "+price," comment: "+comment);
 
-        // ajax_data = {
-        //     'action': 'new_offer',
-        //     'data_id': bookingId,
-        //     'comment' : comment,
-        //     'price' : price
-        // };
-        // jQuery.ajax({
-        //     type: 'POST', dataType: 'json',
-        //     url: listeo.ajaxurl,
-        //     data: ajax_data,
-        //
-        //     success: function(data){
-        //         jQuery('.popup').hide();
-        //     },
-        //     error: function (xhr, ajaxOptions, thrownError) {
-        //         alert(xhr.status);
-        //         alert(thrownError);
-        //     }
-        //
-        // });
+        ajax_data = {
+            'action': 'check_availability_new_offer',
+            'start_date': startDate,
+            'end_date': endDate,
+            'data_id': bookingId,
+            'comment' : comment,
+            'price' : price
+        };
+        jQuery.ajax({
+            type: 'POST', dataType: 'json',
+            url: listeo.ajaxurl,
+            data: ajax_data,
+
+            success: function(data){
+                jQuery('#singleNewOffer').hide();
+            },
+            error: function (xhr, ajaxOptions, thrownError) {
+                jQuery('#singleNewOffer').hide();
+            }
+
+        });
 
     });
 

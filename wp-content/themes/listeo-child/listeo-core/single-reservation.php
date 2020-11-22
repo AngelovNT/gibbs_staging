@@ -97,6 +97,8 @@ switch ($data->status) {
                             <li class="highlighted" id="date"><?php echo date_i18n(get_option( 'date_format' ), strtotime($data->date_start)); ?> - <?php echo date_i18n(get_option( 'date_format' ), strtotime($data->date_end)); ?></li>
                         <?php } else if($listing_type == 'service') { ?>
                             <li class="highlighted" id="date">
+                                <input type="hidden" id="startDateHidden" value="<?php echo $data->date_start ?>">
+                                <input type="hidden" id="endDateHidden" value="<?php echo $data->date_end ?>">
                                 <?php
                                 $timestamp1 = strtotime($data->date_start);
                                 if($timestamp1 != 0){
