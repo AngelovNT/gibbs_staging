@@ -332,7 +332,6 @@ switch ($data->status) {
 	</div>
 </li>
 <script>
-	jQuery('.drp-selected').text();
     jQuery('.buttons-to-right').each(function (){
         var id = jQuery(this).parent().attr('id');
         var text1 = jQuery(`#${id} #date`).text();

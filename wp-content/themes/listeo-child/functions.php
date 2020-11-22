@@ -373,6 +373,38 @@ function invoice_radio_button()
 }
 add_action('wp_ajax_invoice_radio_button', 'invoice_radio_button', 10);
 
+//download invoice 
+function download_invoice()
+{
+    $user_id = wp_get_current_user();
+
+    $from = $_POST['from'];
+    $to = $_POST['to'];
+    
+    // Initialize a file URL to the variable 
+    $url = 'https://contribute.geeksforgeeks.org/wp-content/uploads/gfg-40.png'; 
+    
+    header("Content-Type: application/octet-stream");
+
+    $file =$url;
+    header("Content-Disposition: attachment; filename=" . urlencode($file));   
+    header("Content-Type: application/octet-stream");
+    header("Content-Type: application/download");
+    header("Content-Description: File Transfer");            
+    header("Content-Length: " . filesize($file));
+    flush(); // this doesn't really matter.
+    $fp = fopen($file, "r");
+    while (!feof($fp))
+    {
+        echo fread($fp, 65536);
+        flush(); // this is essential for large downloads
+    } 
+    fclose($fp);
+
+    wp_die();
+}
+add_action('wp_ajax_download_invoice', 'download_invoice', 10);
+
 add_action('wp_head', 'some_js');
 function some_js()
 {
@@ -1925,3 +1957,32 @@ function save_extra_user_profile_fields( $user_id ) {
 //download invoice
 
 
+add_action('wp_head', 'download_invoice_ajax');
+function download_invoice_ajax(){
+    ?>
+    <script>
+        jQuery(document).ready(function(){
+            jQuery(document).on('click','.downloadInvoice', function(){
+                console.log('download invoice clicked');
+                var both =	jQuery('.drp-selected').text();
+                var from = both.split('-')[0];
+                var to = both.split('-')[1];
+                var ajax_data = {
+                    'action': 'download_invoice',
+                    'from': from,
+                    'to': to
+                };
+                console.log('DOWNLOAD CLICKED');
+                jQuery.ajax({
+                    type: "POST",
+                    url: listeo.ajaxurl,
+                    data: ajax_data,
+                    success: function () {
+                        console.log(ajax_data);
+                    }
+                }); 
+            });
+        });
+    </script>
+    <?php
+}
