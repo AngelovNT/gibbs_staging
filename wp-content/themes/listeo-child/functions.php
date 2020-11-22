@@ -1,82 +1,86 @@
 <?php
 session_start();
-//dev
-function halfHourTimes( $format ) {
-    $formatter = function ($time) use( $format ){
+//Assmaa
+function halfHourTimes($format)
+{
+    $formatter = function ($time) use ($format) {
         return date($format, $time);
     };
-    $halfHourSteps = range(0, 47*1800, 1800);
+    $halfHourSteps = range(0, 47 * 1800, 1800);
     return array_map($formatter, $halfHourSteps);
 }
 
-add_action( 'wp_enqueue_scripts', 'listeo_enqueue_styles' );
-function listeo_enqueue_styles() {
-    wp_enqueue_style( 'parent-style', get_template_directory_uri() . '/style.css',array('bootstrap','listeo-icons','listeo-woocommerce') );
-    wp_enqueue_style( 'listeocore-child-style', get_stylesheet_directory_uri() . '/assets/css/custom.css', array( 'parent-style') );
-    wp_enqueue_script( 'listeocore-child-script', get_stylesheet_directory_uri() . '/assets/js/custom.js', array( 'listeo-custom') );
+add_action('wp_enqueue_scripts', 'listeo_enqueue_styles');
+function listeo_enqueue_styles()
+{
+    wp_enqueue_style('parent-style', get_template_directory_uri() . '/style.css', array('bootstrap', 'listeo-icons', 'listeo-woocommerce'));
+    wp_enqueue_style('listeocore-child-style', get_stylesheet_directory_uri() . '/assets/css/custom.css', array('parent-style'));
+    wp_enqueue_script('listeocore-child-script', get_stylesheet_directory_uri() . '/assets/js/custom.js', array('listeo-custom'));
 }
 
-add_action( 'wp_enqueue_scripts', 'listeo_enqueue_scripts' );
-function listeo_enqueue_scripts() {
-    wp_dequeue_script( 'listeo-custom' );
-    wp_enqueue_script( 'listeo-custom', get_stylesheet_directory_uri() . '/assets/js/parent-custom.js', array('jquery'), '20170821', true );
-    wp_enqueue_script( 'listeocore-child-script', get_stylesheet_directory_uri() . '/assets/js/custom.js', array( 'listeo-custom') );
+add_action('wp_enqueue_scripts', 'listeo_enqueue_scripts');
+function listeo_enqueue_scripts()
+{
+    wp_dequeue_script('listeo-custom');
+    wp_enqueue_script('listeo-custom', get_stylesheet_directory_uri() . '/assets/js/parent-custom.js', array('jquery'), '20170821', true);
+    wp_enqueue_script('listeocore-child-script', get_stylesheet_directory_uri() . '/assets/js/custom.js', array('listeo-custom'));
 }
 
-function remove_parent_theme_features() {
+function remove_parent_theme_features()
+{
 
 }
-add_action( 'after_setup_theme', 'remove_parent_theme_features', 10 );
+add_action('after_setup_theme', 'remove_parent_theme_features', 10);
 
 /**
  * Return custom field for categories, datetime, capactiy and price.
  */
-add_filter( 'listeo_core_search_fields_half', function( $fields ) {
-    $fields = array_map( function( $field ) {
-        if( false === strpos( $field['css_class'], 'mygibb' ) ) {
+add_filter('listeo_core_search_fields_half', function ($fields) {
+    $fields = array_map(function ($field) {
+        if (false === strpos($field['css_class'], 'mygibb')) {
             return $field;
         }
 
-        if ( 'tax-listing_category' === $field['name'] ) {
+        if ('tax-listing_category' === $field['name']) {
             $field['type'] = 'mygibb-categories';
-        } elseif( '_event_date' === $field['name'] ) {
+        } elseif ('_event_date' === $field['name']) {
             $field['type'] = 'mygibb-datetime';
-        } elseif( '_rooms' === $field['name'] ) {
+        } elseif ('_rooms' === $field['name']) {
             $field['type'] = 'mygibb-capacity';
-        } elseif( '_price' === $field['name'] ) {
+        } elseif ('_price' === $field['name']) {
             $field['type'] = 'mygibb-price';
-        } elseif( 'tax-region' === $field['name'] ) {
+        } elseif ('tax-region' === $field['name']) {
             $field['type'] = 'mygibb-location';
-        } 
+        }
 
         return $field;
 
-    }, $fields );
+    }, $fields);
 
     return $fields;
-} );
+});
 
 /**
  * Modify the WP_Query to include the capacity.
  */
-add_filter( 'realto_get_listings', function( $query_args, $args ) {
-    foreach( $query_args as $key => $query_arg ) {
-        if( 'meta_query' === $key ) {
-            foreach( $query_arg as $index => $meta ) {
-                if( '_rooms' === $meta['key'] ) {
-                    $value = explode( ',', $meta['value'] );
-                    $value = array_map( function( $v ) {
-                        return absint( $v );
-                    }, $value );
+add_filter('realto_get_listings', function ($query_args, $args) {
+    foreach ($query_args as $key => $query_arg) {
+        if ('meta_query' === $key) {
+            foreach ($query_arg as $index => $meta) {
+                if ('_rooms' === $meta['key']) {
+                    $value = explode(',', $meta['value']);
+                    $value = array_map(function ($v) {
+                        return absint($v);
+                    }, $value);
 
                     $room_query = array(
                         'relation' => 'OR',
                         array(
                             'key' => '_rooms',
-                            'value'  => $value,
+                            'value' => $value,
                             'compare' => 'BETWEEN',
-                            'type' => 'NUMERIC'
-                        )
+                            'type' => 'NUMERIC',
+                        ),
                     );
 
                     $query_args['meta_query'][$index] = $room_query;
@@ -87,23 +91,23 @@ add_filter( 'realto_get_listings', function( $query_args, $args ) {
     }
 
     return $query_args;
-}, 10, 2 );
+}, 10, 2);
 
 /**
  * Modify the default WP sender name.
  */
-add_filter( 'wp_mail_from_name', function( $from_name ) {
+add_filter('wp_mail_from_name', function ($from_name) {
     $from_name = 'gibbs.no';
     return $from_name;
-} );
+});
 
 /**
  * Modify the default WP sender email.
  */
-add_filter( 'wp_mail_from', function( $from_email ) {
+add_filter('wp_mail_from', function ($from_email) {
     $from_email = 'no_reply@gibbs.no';
     return $from_email;
-} );
+});
 
 /**
  * Modify the registration class to enforce 8 characters password length.
@@ -129,45 +133,45 @@ add_filter( 'wp_mail_from', function( $from_email ) {
 /**
  * Modify the registration class to enforce 8 characters password length while changing password.
  */
-remove_action( 'init', array( $custom_listeo_core->users, 'submit_change_password_form' ) );
-add_action( 'init', function() {
+remove_action('init', array($custom_listeo_core->users, 'submit_change_password_form'));
+add_action('init', function () {
     $error = false;
-    if ( isset( $_POST['listeo_core-password-change'] ) && '1' == $_POST['listeo_core-password-change'] ) {
+    if (isset($_POST['listeo_core-password-change']) && '1' == $_POST['listeo_core-password-change']) {
         $current_user = wp_get_current_user();
-        if ( !empty($_POST['current_pass']) && !empty($_POST['pass1'] ) && !empty( $_POST['pass2'] ) ) {
+        if (!empty($_POST['current_pass']) && !empty($_POST['pass1']) && !empty($_POST['pass2'])) {
 
-            if ( !wp_check_password( $_POST['current_pass'], $current_user->user_pass, $current_user->ID) ) {
+            if (!wp_check_password($_POST['current_pass'], $current_user->user_pass, $current_user->ID)) {
                 /*$error = 'Your current password does not match. Please retry.';*/
                 $error = 'error_1';
-            } elseif ( $_POST['pass1'] != $_POST['pass2'] ) {
+            } elseif ($_POST['pass1'] != $_POST['pass2']) {
                 /*$error = 'The passwords do not match. Please retry.';*/
                 $error = 'error_2';
-            } elseif ( strlen($_POST['pass1']) < 8 ) {
+            } elseif (strlen($_POST['pass1']) < 8) {
                 /*$error = 'A bit short as a password, don\'t you think?';*/
                 $error = 'error_3';
-            } elseif ( false !== strpos( wp_unslash($_POST['pass1']), "\\" ) ) {
+            } elseif (false !== strpos(wp_unslash($_POST['pass1']), "\\")) {
                 /*$error = 'Password may not contain the character "\\" (backslash).';*/
                 $error = 'error_4';
             } else {
-                $user_id  = wp_update_user( array( 'ID' => $current_user->ID, 'user_pass' => esc_attr( $_POST['pass1'] ) ) );
+                $user_id = wp_update_user(array('ID' => $current_user->ID, 'user_pass' => esc_attr($_POST['pass1'])));
 
-                if ( is_wp_error( $user_id ) ) {
+                if (is_wp_error($user_id)) {
                     /*$error = 'An error occurred while updating your profile. Please retry.';*/
                     $error = 'error_5';
                 } else {
                     $error = 'ok';
                     do_action('edit_user_profile_update', $current_user->ID);
-                    wp_redirect( get_permalink().'?updated_pass=true' );
+                    wp_redirect(get_permalink() . '?updated_pass=true');
                     exit;
                 }
             }
 
-            if ( $error == 'ok' ) {
+            if ($error == 'ok') {
                 do_action('edit_user_profile_update', $current_user->ID);
-                wp_redirect( get_permalink().'?updated_pass=true' );
+                wp_redirect(get_permalink() . '?updated_pass=true');
                 exit;
             } else {
-                wp_redirect( get_permalink().'?err_pass='.$error );
+                wp_redirect(get_permalink() . '?err_pass=' . $error);
                 exit;
 
             }
@@ -177,14 +181,16 @@ add_action( 'init', function() {
 });
 
 /* Custom Menu */
-function wpb_main_nav_menu() {
-    register_nav_menu('main-nav',__( 'Main Nav' ));
+function wpb_main_nav_menu()
+{
+    register_nav_menu('main-nav', __('Main Nav'));
 }
-add_action( 'init', 'wpb_main_nav_menu' );
+add_action('init', 'wpb_main_nav_menu');
 
-function custom_my_listings($atts){
+function custom_my_listings($atts)
+{
 
-    if(isset($atts['status']) && !empty($atts['status'])) {
+    if (isset($atts['status']) && !empty($atts['status'])) {
         $_REQUEST['status'] = $atts['status'];
     }
     return do_shortcode('[listeo_my_listings]');
@@ -192,7 +198,8 @@ function custom_my_listings($atts){
 
 add_shortcode('my_listings', 'custom_my_listings');
 
-function showAccountDetailsWithoutExternalLinks($atts){
+function showAccountDetailsWithoutExternalLinks($atts)
+{
 
     // Get absolute path to file.
     $file = locate_template('my-account.php');
@@ -210,7 +217,8 @@ function showAccountDetailsWithoutExternalLinks($atts){
 
 add_shortcode('my_account_no_external_links', 'showAccountDetailsWithoutExternalLinks');
 
-function taxonomyGridOrderbyInclude($atts){
+function taxonomyGridOrderbyInclude($atts)
+{
 
     // Get absolute path to file.
     $file = locate_template('taxonomy-grid.php');
@@ -229,20 +237,20 @@ function taxonomyGridOrderbyInclude($atts){
 add_shortcode('taxonomy-grid-orderby-include', 'taxonomyGridOrderbyInclude');
 
 // Register child widgets.
-include_once('listeo-child-widgets.php');
-function register_owner_widget_child() {
-    register_widget( 'custom_Listeo_Core_Owner_Widget' );
+include_once 'listeo-child-widgets.php';
+function register_owner_widget_child()
+{
+    register_widget('custom_Listeo_Core_Owner_Widget');
 }
-add_action( 'widgets_init', 'register_owner_widget_child' );
+add_action('widgets_init', 'register_owner_widget_child');
 
+include_once 'child-classes/extended_listeo_core_listing.php';
+include_once 'child-classes/extended_listeo_core_search.php';
 
-include_once('child-classes/extended_listeo_core_listing.php');
-include_once('child-classes/extended_listeo_core_search.php');
+add_action('after_setup_theme', 'remove_parent_theme_features', 10);
 
-
-add_action( 'after_setup_theme', 'remove_parent_theme_features', 10 );
-
-function change_date() {
+function change_date()
+{
     $_POST['data_id'];
     $_POST['date_start'];
     $_POST['date_end'];
@@ -253,23 +261,25 @@ function change_date() {
         'ID' => $_POST['data_id'],
         'date_start' => $_POST['date_start'],
         'date_end' => $_POST['date_end'],
-        'comment' => $data
+        'comment' => $data,
 
     ]);
     wp_die();
 }
-add_action( 'wp_ajax_change_date', 'change_date', 10 );
+add_action('wp_ajax_change_date', 'change_date', 10);
 
-function repeat_booking_end_date() {
+function repeat_booking_end_date()
+{
 
     Listeo_Core_Bookings_Calendar::listeo_check_repeat_booking_availability($_POST['repeat_end_date']);
     wp_die();
 }
-add_action( 'wp_ajax_repeat_booking_end_date', 'repeat_booking_end_date', 10 );
+add_action('wp_ajax_repeat_booking_end_date', 'repeat_booking_end_date', 10);
 
-function db_insert($reservation_id,$status, $date_start, $date_end, $hour_start, $hour_end, $listing_id){
+function db_insert($reservation_id, $status, $date_start, $date_end, $hour_start, $hour_end, $listing_id)
+{
     global $wpdb;
-    $table_name = $wpdb->prefix.'r';
+    $table_name = $wpdb->prefix . 'r';
     $_status = $status;
     $_date_start = $date_start;
     $_date_end = $date_end;
@@ -283,13 +293,14 @@ function db_insert($reservation_id,$status, $date_start, $date_end, $hour_start,
         'date_start' => $_date_start,
         'date_end' => $_date_end,
         'hour_start' => $_hour_start,
-        'hour_end' =>$_hour_end,
-        'listing_id' => $_listing_id
+        'hour_end' => $_hour_end,
+        'listing_id' => $_listing_id,
     );
-    $wpdb-> insert($table_name,$data,$format = NULL);
+    $wpdb->insert($table_name, $data, $format = null);
 }
 
-function new_offer() {
+function new_offer()
+{
     $_POST['data_id'];
     $_POST['price'];
     $_POST['date_start'];
@@ -298,14 +309,15 @@ function new_offer() {
     Bookings_Admin_List::update_booking([
         'ID' => $_POST['data_id'],
         'comment' => $data,
-        'price' => $_POST['price']
+        'price' => $_POST['price'],
 
     ]);
     wp_die();
 }
-add_action( 'wp_ajax_new_offer', 'new_offer', 10 );
+add_action('wp_ajax_new_offer', 'new_offer', 10);
 
-function change_status() {
+function change_status()
+{
     $_POST['booking_id'];
     $_POST['status'];
 
@@ -313,32 +325,89 @@ function change_status() {
 
     wp_die();
 }
-add_action( 'wp_ajax_change_status', 'change_status', 10 );
+add_action('wp_ajax_change_status', 'change_status', 10);
 
-function ba_bookings(){
+function ba_bookings()
+{
     $date = $_SESSION['date'];
     $time = $_SESSION['time'];
     $id = $_SESSION['id'];
     return $id;
 }
 
-function db_update_test() {
+function db_update_test()
+{
     global $wpdb;
-    $table_name = $wpdb->prefix.'r';
+    $table_name = $wpdb->prefix . 'r';
     $status = $_POST['status'];
     $reservation_id = $_POST['reservation_id'];
     $where = array('reservation_id' => $reservation_id);
     $data = array(
-        'status' => $status
+        'status' => $status,
     );
 
-    $wpdb->update( $table_name, $data, $where );
+    $wpdb->update($table_name, $data, $where);
     wp_die();
 }
-add_action( 'wp_ajax_db_update_test', 'db_update_test', 10 );
+add_action('wp_ajax_db_update_test', 'db_update_test', 10);
 
-add_action('wp_head','some_js');
-function some_js(){
+//invoice person/company 
+function invoice_radio_button()
+{
+    $user_id = wp_get_current_user();
+
+    $name = $_POST['name'];
+    $address = $_POST['address'];
+    $number = $_POST['number'];
+    $type = $_POST['type'];
+    if($type == 'person'){
+        update_user_meta( intval($user_id), 'personal_number', $number );
+        update_user_meta( intval($user_id), 'billing_first_name', $name );
+    }else{
+        update_user_meta( intval($user_id), 'company_number', $number );
+        update_user_meta( intval($user_id), 'billing_company', $name );
+    }
+    update_user_meta( intval($user_id), 'billing_address_1', $address );
+    update_user_meta( intval($user_id), 'cptype', $type );
+    wp_die();
+}
+add_action('wp_ajax_invoice_radio_button', 'invoice_radio_button', 10);
+
+//download invoice 
+function download_invoice()
+{
+    $user_id = wp_get_current_user();
+
+    $from = $_POST['from'];
+    $to = $_POST['to'];
+    
+    // Initialize a file URL to the variable 
+    $url = 'https://contribute.geeksforgeeks.org/wp-content/uploads/gfg-40.png'; 
+    
+    header("Content-Type: application/octet-stream");
+
+    $file =$url;
+    header("Content-Disposition: attachment; filename=" . urlencode($file));   
+    header("Content-Type: application/octet-stream");
+    header("Content-Type: application/download");
+    header("Content-Description: File Transfer");            
+    header("Content-Length: " . filesize($file));
+    flush(); // this doesn't really matter.
+    $fp = fopen($file, "r");
+    while (!feof($fp))
+    {
+        echo fread($fp, 65536);
+        flush(); // this is essential for large downloads
+    } 
+    fclose($fp);
+
+    wp_die();
+}
+add_action('wp_ajax_download_invoice', 'download_invoice', 10);
+
+add_action('wp_head', 'some_js');
+function some_js()
+{
     ?>
     <script type='text/javascript'>
         var hour = jQuery('.opening-hours #booking-confirmation-summary-time span').text();
@@ -356,8 +425,9 @@ function some_js(){
     <?php
 }
 
-add_action( 'wp_head', 'clear_trash_button' );
-function clear_trash_button(){
+add_action('wp_head', 'clear_trash_button');
+function clear_trash_button()
+{
     ?>
     <script>
         function loading(seconds){
@@ -400,8 +470,9 @@ function clear_trash_button(){
     <?php
 }
 
-add_action( 'wp_head', 'show_time_block' );
-function show_time_block(){
+add_action('wp_head', 'show_time_block');
+function show_time_block()
+{
     ?>
     <script>
         jQuery(document).ready(function(){
@@ -429,9 +500,9 @@ function show_time_block(){
     <?php
 }
 
-
-add_action( 'wp_head', 'from_dropdown' );
-function from_dropdown(){
+add_action('wp_head', 'from_dropdown');
+function from_dropdown()
+{
     ?>
     <script>
         jQuery(document).ready(function(){
@@ -501,9 +572,9 @@ function from_dropdown(){
     <?php
 }
 
-
-add_action( 'wp_head', 'hide_pay_now' );
-function hide_pay_now(){
+add_action('wp_head', 'hide_pay_now');
+function hide_pay_now()
+{
     ?>
     <script>
         jQuery(document).ready(function(){
@@ -520,8 +591,9 @@ function hide_pay_now(){
     <?php
 }
 
-add_action( 'wp_head', 'display_login' );
-function display_login(){
+add_action('wp_head', 'display_login');
+function display_login()
+{
     ?>
     <script>
         jQuery(document).ready(function(){
@@ -551,8 +623,9 @@ function display_login(){
     <?php
 }
 
-add_action( 'wp_head', 'checkout_without_booking' );
-function checkout_without_booking(){
+add_action('wp_head', 'checkout_without_booking');
+function checkout_without_booking()
+{
     ?>
     <script>
         jQuery(document).ready(function(){
@@ -585,30 +658,32 @@ function checkout_without_booking(){
 }
 
 // SESSION PROBLEM HERE
-function send_days() {
+function send_days()
+{
     $_SESSION['totalDays'] = $_POST['totalDays'];
     $_SESSION['totalPrice'] = $_POST['totalPrice'];
 
     $data = array(
         'totalDays' => $_POST['totalDays'],
-        'totalPrice' => $_POST['totalPrice']
+        'totalPrice' => $_POST['totalPrice'],
     );
 
-    wp_send_json_success( $data );
+    wp_send_json_success($data);
 }
-add_action( 'wp_ajax_send_days', 'send_days', 10 );
-add_action( 'wp_ajax_nopriv_send_days', 'send_days', 10 );
+add_action('wp_ajax_send_days', 'send_days', 10);
+add_action('wp_ajax_nopriv_send_days', 'send_days', 10);
 
-
-function send_listingid() {
+function send_listingid()
+{
     $_SESSION['_listingid'] = $_POST['_listingid'];
 
 }
-add_action( 'wp_ajax_send_listingid', 'send_listingid', 10 );
-add_action( 'wp_ajax_nopriv_send_listingid', 'send_listingid', 10 );
+add_action('wp_ajax_send_listingid', 'send_listingid', 10);
+add_action('wp_ajax_nopriv_send_listingid', 'send_listingid', 10);
 
-add_action('wp_head','change_footer_mobile');
-function change_footer_mobile(){
+add_action('wp_head', 'change_footer_mobile');
+function change_footer_mobile()
+{
     ?>
     <script>
         jQuery(document).ready(function(){
@@ -683,8 +758,9 @@ function change_footer_mobile(){
     <?php
 }
 
-add_action( 'wp_head', 'pdfFiles' );
-function pdfFiles(){
+add_action('wp_head', 'pdfFiles');
+function pdfFiles()
+{
     ?>
     <script>
         jQuery(document).ready(function() {
@@ -745,8 +821,9 @@ function pdfFiles(){
     <?php
 }
 
-add_action('wp_head','append_nobooking');
-function append_nobooking(){
+add_action('wp_head', 'append_nobooking');
+function append_nobooking()
+{
     ?>
     <script type='text/javascript'>
         jQuery(document).ready(function(){
@@ -790,16 +867,18 @@ function append_nobooking(){
             jQuery('.sendreq').on('click', function(e){
 
                 <?php
-                if(isset($_SERVER['HTTPS']) && $_SERVER['HTTPS'] === 'on')
-                    $url = "https://";
-                else
-                    $url = "http://";
-                // Append the host(domain name, ip) to the URL.
-                $url.= $_SERVER['HTTP_HOST'];
+if (isset($_SERVER['HTTPS']) && $_SERVER['HTTPS'] === 'on') {
+        $url = "https://";
+    } else {
+        $url = "http://";
+    }
 
-                // Append the requested resource location to the URL
-                // $url.= $_SERVER['REQUEST_URI'];
-                ?>
+    // Append the host(domain name, ip) to the URL.
+    $url .= $_SERVER['HTTP_HOST'];
+
+    // Append the requested resource location to the URL
+    // $url.= $_SERVER['REQUEST_URI'];
+    ?>
 
                 var url ="<?php echo $url ?>";
                 e.preventDefault();
@@ -839,8 +918,9 @@ function append_nobooking(){
     <?php
 }
 
-add_action( 'wp_head', 'make_slots_available' );
-function make_slots_available(){
+add_action('wp_head', 'make_slots_available');
+function make_slots_available()
+{
     ?>
     <script>
         jQuery(document).ready(function(){
@@ -931,8 +1011,9 @@ function make_slots_available(){
     <?php
 }
 
-add_action( 'wp_head', 'hide_price' );
-function hide_price(){
+add_action('wp_head', 'hide_price');
+function hide_price()
+{
     ?>
     <script>
         jQuery(document).ready(function(){
@@ -955,8 +1036,9 @@ function hide_price(){
 }
 //changes if listing has specific category
 
-add_action( 'wp_head', 'if_category' );
-function if_category(){
+add_action('wp_head', 'if_category');
+function if_category()
+{
     ?>
     <script>
         jQuery(document).ready(function(){
@@ -974,7 +1056,7 @@ function if_category(){
                 if(jQuery('.notification.closeable.error.listing-manager-error p').text() == 'Fra pris er et obligatorisk felt'){
                     jQuery('.notification.closeable.error.listing-manager-error p').text('Timepris er obligatorisk felt. Hvis du ikke operer med timepris, legg inn dagsprisen i det Timepris feltet. Der etter skriv i feltet «Minimum timer som kan leies» 24')
                 }
-                
+
                 jQuery('.form-field-_category-container').hide();
                 jQuery('.form-field-listing_category-container #firstLv option').each(function(){
                     var val = jQuery(this).val();
@@ -1030,8 +1112,9 @@ function if_category(){
     <?php
 }
 
-add_action( 'wp_head', 'change_guests_label' );
-function change_guests_label(){
+add_action('wp_head', 'change_guests_label');
+function change_guests_label()
+{
     ?>
     <script>
         jQuery(document).ready(function(){
@@ -1049,8 +1132,9 @@ function change_guests_label(){
 }
 
 // Open in new tab (booking enabled button)
-add_action( 'wp_head', 'submit_newtab_bookingcal' );
-function submit_newtab_bookingcal(){
+add_action('wp_head', 'submit_newtab_bookingcal');
+function submit_newtab_bookingcal()
+{
     ?>
 
  <script>
@@ -1078,9 +1162,10 @@ function submit_newtab_bookingcal(){
     <?php
 }
 
-//move last hour on calendar 
-add_action( 'wp_head', 'change_lasthour_css' );
-function change_lasthour_css(){
+//move last hour on calendar
+add_action('wp_head', 'change_lasthour_css');
+function change_lasthour_css()
+{
     ?>
     <script>
         jQuery(document).ready(function(){
@@ -1099,10 +1184,11 @@ function change_lasthour_css(){
     <?php
 }
 
-//capacity disable filter 
+//capacity disable filter
 
-add_action( 'wp_head', 'capacity_disable' );
-function capacity_disable(){
+add_action('wp_head', 'capacity_disable');
+function capacity_disable()
+{
     ?>
     <script>
         jQuery(document).ready(function(){
@@ -1117,12 +1203,12 @@ function capacity_disable(){
                     var a = jQuery(`.capacityClass input:eq(${u})`);
                     a.prop('disabled', false);
                 }
-             
+
             });
 
             jQuery('.capacityDisable').on('click', function(){
                 clearFiltersFor('#_standing-panel');
-               
+
                 // for (let u = 0; u < 8; u++) {
                 //     var min = jQuery(`.capacityClass input:eq(${u})`).attr('data-slider-min');
                 //     var max = jQuery(`.capacityClass input:eq(${u})`).attr('data-slider-max');
@@ -1137,8 +1223,9 @@ function capacity_disable(){
     <?php
 }
 
-add_action( 'wp_head', 'repeated_booking');
-function repeated_booking(){
+add_action('wp_head', 'repeated_booking');
+function repeated_booking()
+{
     ?>
     <script>
         jQuery(document).ready(function(){
@@ -1154,18 +1241,48 @@ function repeated_booking(){
                 }
             });
 
-            //Change browser message
-            // Firefox 1.0+
-            var isFirefox = typeof InstallTrigger !== 'undefined';
+            let currUrl = window.location.href;
+            let url = window.location.protocol+"//"+ window.location.hostname+"/";
+            window.mobileCheck = function() {
+                let check = false;
+                (function(a){if(/(android|bb\d+|meego).+mobile|avantgo|bada\/|blackberry|blazer|compal|elaine|fennec|hiptop|iemobile|ip(hone|od)|iris|kindle|lge |maemo|midp|mmp|mobile.+firefox|netfront|opera m(ob|in)i|palm( os)?|phone|p(ixi|re)\/|plucker|pocket|psp|series(4|6)0|symbian|treo|up\.(browser|link)|vodafone|wap|windows ce|xda|xiino/i.test(a)||/1207|6310|6590|3gso|4thp|50[1-6]i|770s|802s|a wa|abac|ac(er|oo|s\-)|ai(ko|rn)|al(av|ca|co)|amoi|an(ex|ny|yw)|aptu|ar(ch|go)|as(te|us)|attw|au(di|\-m|r |s )|avan|be(ck|ll|nq)|bi(lb|rd)|bl(ac|az)|br(e|v)w|bumb|bw\-(n|u)|c55\/|capi|ccwa|cdm\-|cell|chtm|cldc|cmd\-|co(mp|nd)|craw|da(it|ll|ng)|dbte|dc\-s|devi|dica|dmob|do(c|p)o|ds(12|\-d)|el(49|ai)|em(l2|ul)|er(ic|k0)|esl8|ez([4-7]0|os|wa|ze)|fetc|fly(\-|_)|g1 u|g560|gene|gf\-5|g\-mo|go(\.w|od)|gr(ad|un)|haie|hcit|hd\-(m|p|t)|hei\-|hi(pt|ta)|hp( i|ip)|hs\-c|ht(c(\-| |_|a|g|p|s|t)|tp)|hu(aw|tc)|i\-(20|go|ma)|i230|iac( |\-|\/)|ibro|idea|ig01|ikom|im1k|inno|ipaq|iris|ja(t|v)a|jbro|jemu|jigs|kddi|keji|kgt( |\/)|klon|kpt |kwc\-|kyo(c|k)|le(no|xi)|lg( g|\/(k|l|u)|50|54|\-[a-w])|libw|lynx|m1\-w|m3ga|m50\/|ma(te|ui|xo)|mc(01|21|ca)|m\-cr|me(rc|ri)|mi(o8|oa|ts)|mmef|mo(01|02|bi|de|do|t(\-| |o|v)|zz)|mt(50|p1|v )|mwbp|mywa|n10[0-2]|n20[2-3]|n30(0|2)|n50(0|2|5)|n7(0(0|1)|10)|ne((c|m)\-|on|tf|wf|wg|wt)|nok(6|i)|nzph|o2im|op(ti|wv)|oran|owg1|p800|pan(a|d|t)|pdxg|pg(13|\-([1-8]|c))|phil|pire|pl(ay|uc)|pn\-2|po(ck|rt|se)|prox|psio|pt\-g|qa\-a|qc(07|12|21|32|60|\-[2-7]|i\-)|qtek|r380|r600|raks|rim9|ro(ve|zo)|s55\/|sa(ge|ma|mm|ms|ny|va)|sc(01|h\-|oo|p\-)|sdk\/|se(c(\-|0|1)|47|mc|nd|ri)|sgh\-|shar|sie(\-|m)|sk\-0|sl(45|id)|sm(al|ar|b3|it|t5)|so(ft|ny)|sp(01|h\-|v\-|v )|sy(01|mb)|t2(18|50)|t6(00|10|18)|ta(gt|lk)|tcl\-|tdg\-|tel(i|m)|tim\-|t\-mo|to(pl|sh)|ts(70|m\-|m3|m5)|tx\-9|up(\.b|g1|si)|utst|v400|v750|veri|vi(rg|te)|vk(40|5[0-3]|\-v)|vm40|voda|vulc|vx(52|53|60|61|70|80|81|83|85|98)|w3c(\-| )|webc|whit|wi(g |nc|nw)|wmlb|wonu|x700|yas\-|your|zeto|zte\-/i.test(a.substr(0,4))) check = true;})(navigator.userAgent||navigator.vendor||window.opera);
+                return check;
+            };
+            if ((currUrl === url) || (jQuery('body').is(".single-listing"))){
+                //Change browser message
+                // Firefox 1.0+
+                let isFirefox = typeof InstallTrigger !== 'undefined';
 
-            // Safari 3.0+ "[object HTMLElementConstructor]"
-            var isSafari = /constructor/i.test(window.HTMLElement) || (function (p) { return p.toString() === "[object SafariRemoteNotification]"; })(!window['safari'] || (typeof safari !== 'undefined' && safari.pushNotification));
+                // Safari 3.0+ "[object HTMLElementConstructor]"
+                let isSafari = /constructor/i.test(window.HTMLElement) || (function (p) {
+                    return p.toString() === "[object SafariRemoteNotification]";
+                })(!window['safari'] || (typeof safari !== 'undefined' && safari.pushNotification));
 
-            // Chrome 1 - 79
-            var isChrome = !!window.chrome && (!!window.chrome.webstore || !!window.chrome.runtime);
+                // Chrome 1 - 79
+                let isChrome = !!window.chrome && (!!window.chrome.webstore || !!window.chrome.runtime);
 
-            if( !isFirefox && !isChrome && !isSafari ){
-                jQuery('#userAgentMessage').show();
+                // Opera 8.0+
+                let isOpera = (!!window.opr && !!opr.addons) || !!window.opera || navigator.userAgent.indexOf(' OPR/') >= 0;
+
+                if(mobileCheck()) {
+                    let ua = navigator.userAgent;
+
+                    if (/Android|webOS|iPhone|iPad|iPod|BlackBerry|IEMobile|Opera Mini|Mobile|mobile|CriOS/i.test(ua)) {
+                        console.log("Ulava prv if");
+                        jQuery('#userAgentMessage').hide();
+                    } else if (/Chrome/i.test(ua)) {
+                        console.log("vtor prv if");
+                        jQuery('#userAgentMessage').hide();
+                    }
+                }else {
+                    if (isOpera) {
+                        console.log("opera if");
+                        jQuery('#userAgentMessage').show();
+                    } else if (!isFirefox && !isChrome && !isSafari) {
+                        console.log("ne e firefox chrome safari");
+                        jQuery('#userAgentMessage').show();
+                    }
+                }
             }
         });
     </script>
@@ -1173,7 +1290,8 @@ function repeated_booking(){
 }
 
 add_action('wp_ajax_listeo_check_repeat_booking_availability', 'listeo_check_repeat_booking_availability');
-function listeo_check_repeat_booking_availability(){
+function listeo_check_repeat_booking_availability()
+{
 
     global $wpdb;
     $listing_id = $_POST['listing_id'];
@@ -1185,22 +1303,22 @@ function listeo_check_repeat_booking_availability(){
     $second_hour = intval($_POST['hour_to']);
 
     $newRepeatedDate = strtotime($repeatDate);
-    $newFormattedRepeatedDate = date("m/d/Y",$newRepeatedDate);
+    $newFormattedRepeatedDate = date("m/d/Y", $newRepeatedDate);
 
     $reservations = [];
 
-    $results  = $wpdb -> get_results( "SELECT * FROM `" . $wpdb->prefix . "r` WHERE `listing_id` = '$listing_id' AND `status` = 'approved' AND `date_start` > '$end_date' AND `date_end` < '$newFormattedRepeatedDate'");
+    $results = $wpdb->get_results("SELECT * FROM `" . $wpdb->prefix . "r` WHERE `listing_id` = '$listing_id' AND `status` = 'approved' AND `date_start` > '$end_date' AND `date_end` < '$newFormattedRepeatedDate'");
 
-    foreach ($results as $result){
+    foreach ($results as $result) {
 
         $db_first_hour = intval($result->hour_start);
         $db_second_hour = intval($result->hour_end);
 
-        if($result->date_start == $result->date_end) {
+        if ($result->date_start == $result->date_end) {
             if (!(($first_hour <= $db_first_hour && $second_hour <= $db_first_hour) || ($first_hour >= $db_second_hour && $second_hour >= $db_second_hour))) {
                 array_push($reservations, $result->date_start);
             }
-        }else{
+        } else {
             $period = new DatePeriod(
                 new DateTime($result->date_start),
                 new DateInterval('P1D'),
@@ -1208,16 +1326,16 @@ function listeo_check_repeat_booking_availability(){
             );
 
             foreach ($period as $key => $value) {
-                if($key = 0){
-                    if (!(($first_hour <= $db_first_hour && $second_hour <= $db_first_hour))){
+                if ($key = 0) {
+                    if (!(($first_hour <= $db_first_hour && $second_hour <= $db_first_hour))) {
                         array_push($reservations, $value->format('m/d/Y'));
                     }
-                }else{
+                } else {
                     array_push($reservations, $value->format('m/d/Y'));
                 }
             }
 
-            if (!(($first_hour >= $db_second_hour && $second_hour >= $db_second_hour))){
+            if (!(($first_hour >= $db_second_hour && $second_hour >= $db_second_hour))) {
                 array_push($reservations, $result->date_end);
             }
         }
@@ -1227,7 +1345,8 @@ function listeo_check_repeat_booking_availability(){
 }
 
 add_action('wp_ajax_listeo_check_repeat_booking_availability_multiply_days', 'listeo_check_repeat_booking_availability_multiply_days');
-function listeo_check_repeat_booking_availability_multiply_days(){
+function listeo_check_repeat_booking_availability_multiply_days()
+{
 
     global $wpdb;
     $listing_id = $_POST['listing_id'];
@@ -1240,7 +1359,7 @@ function listeo_check_repeat_booking_availability_multiply_days(){
     $availableDates = $_POST['availableDates'];
 
     $newRepeatedDate = strtotime($repeatDate);
-    $newFormattedRepeatedDate = date("m/d/Y",$newRepeatedDate);
+    $newFormattedRepeatedDate = date("m/d/Y", $newRepeatedDate);
 
     $reservations = [];
     $availableReservations = $availableDates;
@@ -1250,40 +1369,39 @@ function listeo_check_repeat_booking_availability_multiply_days(){
     $timestampSecondDay = strtotime($end_date);
     $dayEnd = date('N', $timestampSecondDay);
 
-    $results  = $wpdb -> get_results( "SELECT * FROM `" . $wpdb->prefix . "r` WHERE `listing_id` = '$listing_id' AND `status` = 'approved' AND `date_start` > '$end_date' AND `date_end` < '$newFormattedRepeatedDate'");
+    $results = $wpdb->get_results("SELECT * FROM `" . $wpdb->prefix . "r` WHERE `listing_id` = '$listing_id' AND `status` = 'approved' AND `date_start` > '$end_date' AND `date_end` < '$newFormattedRepeatedDate'");
 
-    foreach ($results as $result){
+    foreach ($results as $result) {
 //        $reservationFirstDay = strtotime($result->date_start);
-//        $resStartDay = date('N',$reservationFirstDay);
-//        $reservationSecondDay = strtotime($result->date_end);
-//        $resEndDay = date('N',$reservationSecondDay);
+        //        $resStartDay = date('N',$reservationFirstDay);
+        //        $reservationSecondDay = strtotime($result->date_end);
+        //        $resEndDay = date('N',$reservationSecondDay);
 
 //        if(($resStartDay >= $dayStart && $resStartDay <= $dayEnd) || ($resEndDay >= $dayStart && $resEndDay <= $dayEnd)){
-        array_push($reservations, [$result->date_start,$result->hour_start,$result->date_end,$result->hour_end]);
+        array_push($reservations, [$result->date_start, $result->hour_start, $result->date_end, $result->hour_end]);
 //        }
     }
 
-    foreach ($reservations as $reservation){
+    foreach ($reservations as $reservation) {
         $res_first_hour = intval($reservation[1]);
         $res_second_hour = intval($reservation[3]);
 
-
-        if($reservation[0] == $reservation[2]){
+        if ($reservation[0] == $reservation[2]) {
             $arrayCounter = 0;
-            foreach ($availableDates as $dates){
-                if(in_array($reservation[0],$dates)){
+            foreach ($availableDates as $dates) {
+                if (in_array($reservation[0], $dates)) {
                     if (!(($first_hour <= $res_first_hour && $second_hour <= $res_first_hour) || ($first_hour >= $res_second_hour && $second_hour >= $res_second_hour))) {
                         unset($availableDates[$arrayCounter]);
                     }
                 }
                 $arrayCounter++;
             }
-        }else{
+        } else {
 
             $arrayCounter = 0;
-            foreach ($availableDates as $dates){
+            foreach ($availableDates as $dates) {
 
-                if($reservation[0] <= $dates[0] && $reservation[2] > $dates[0]) {
+                if ($reservation[0] <= $dates[0] && $reservation[2] > $dates[0]) {
                     if ($reservation[2] == $dates[0]) {
                         if ($res_second_hour >= $second_hour) {
                             unset($availableDates[$arrayCounter]);
@@ -1291,8 +1409,8 @@ function listeo_check_repeat_booking_availability_multiply_days(){
                     } else {
                         unset($availableDates[$arrayCounter]);
                     }
-                }elseif ($reservation[0] == $dates[count($dates)]){
-                    if($res_first_hour <= $second_hour){
+                } elseif ($reservation[0] == $dates[count($dates)]) {
+                    if ($res_first_hour <= $second_hour) {
                         unset($availableDates[$arrayCounter]);
                     }
                 }
@@ -1305,8 +1423,9 @@ function listeo_check_repeat_booking_availability_multiply_days(){
 }
 
 //if lokaler show capacity in search
-add_action( 'wp_head', 'show_capacity' );
-function show_capacity(){
+add_action('wp_head', 'show_capacity');
+function show_capacity()
+{
     ?>
     <script>
         jQuery(document).ready(function(){
@@ -1321,9 +1440,10 @@ function show_capacity(){
     </script>
     <?php
 }
-//get url before 
-add_action( 'wp_head', 'get_url' );
-function get_url(){
+//get url before
+add_action('wp_head', 'get_url');
+function get_url()
+{
     ?>
     <script>
         jQuery(document).ready(function(){
@@ -1343,9 +1463,31 @@ function get_url(){
     <?php
 }
 
+//show capacity only on lokaler
+add_action('wp_head', 'show_cap');
+function show_cap()
+{
+    ?>
+    <script>
+        jQuery(document).ready(function(){
+            var url = window.location.href;
+            let a = url.split('/');
+            a.pop();
+            var last = a[a.length - 1]
+            if(last != 'lokaler-uteomrader'){
+                jQuery('#_standing-panel').remove();
+            }
+        });
+
+
+    </script>
+    <?php
+}
+
 // add icons to add-listing
-add_action( 'wp_head', 'add_icons' );
-function add_icons(){
+add_action('wp_head', 'add_icons');
+function add_icons()
+{
     ?>
     <script>
         jQuery(document).ready(function(){
@@ -1366,7 +1508,8 @@ function add_icons(){
 }
 
 add_action('wp_ajax_insert_repeat_booking', 'insert_repeat_booking');
-function insert_repeat_booking(){
+function insert_repeat_booking()
+{
 
     $_user_id = get_current_user_id();
 
@@ -1374,27 +1517,27 @@ function insert_repeat_booking(){
 
     $error = false;
 
-    $services = (isset($data['services'])) ? $data['services'] : false ;
+    $services = (isset($data['services'])) ? $data['services'] : false;
     $comment_services = false;
-    if(!empty($services)){
-        $currency_abbr = get_option( 'listeo_currency' );
-        $currency_postion = get_option( 'listeo_currency_postion' );
+    if (!empty($services)) {
+        $currency_abbr = get_option('listeo_currency');
+        $currency_postion = get_option('listeo_currency_postion');
         $currency_symbol = Listeo_Core_Listing::get_currency_symbol($currency_abbr);
         //$comment_services = '<ul>';
         $comment_services = array();
-        $bookable_services = listeo_get_bookable_services( $data['listing_id'] );
+        $bookable_services = listeo_get_bookable_services($data['listing_id']);
 
-        $firstDay = new DateTime( $data['date_start'] );
-        $lastDay = new DateTime( $data['date_start'] . '23:59:59') ;
+        $firstDay = new DateTime($data['date_start']);
+        $lastDay = new DateTime($data['date_start'] . '23:59:59');
 
         $days_between = $lastDay->diff($firstDay)->format("%a");
-        $days_count = ($days_between == 0) ? 1 : $days_between ;
+        $days_count = ($days_between == 0) ? 1 : $days_between;
 
         //since 1.3 change comment_service to json
-        $countable = array_column($services,'value');
-        if(isset($data['adults'])){
+        $countable = array_column($services, 'value');
+        if (isset($data['adults'])) {
             $guests = $data['adults'];
-        } else if(isset($data['tickets'])){
+        } else if (isset($data['tickets'])) {
             $guests = $data['tickets'];
         } else {
             $guests = 1;
@@ -1402,150 +1545,145 @@ function insert_repeat_booking(){
         $i = 0;
         foreach ($bookable_services as $key => $service) {
 
-            if(in_array(sanitize_title($service['name']),array_column($services,'service'))) {
+            if (in_array(sanitize_title($service['name']), array_column($services, 'service'))) {
                 //$services_price += (float) preg_replace("/[^0-9\.]/", '', $service['price']);
-                $comment_services[] =  array(
+                $comment_services[] = array(
                     'service' => $service,
                     'guests' => $guests,
                     'days' => $days_count,
-                    'countable' =>  $countable[$i],
-                    'price' => listeo_calculate_service_price($service, $data['adults'], $totalDays, $countable[$i] )
+                    'countable' => $countable[$i],
+                    'price' => listeo_calculate_service_price($service, $data['adults'], $totalDays, $countable[$i]),
                 );
 
                 $i++;
             }
 
-
         }
 
-
     }
-    $listing_meta = get_post_meta ( $data['listing_id'], '', true );
+    $listing_meta = get_post_meta($data['listing_id'], '', true);
     // detect if website was refreshed
-    $instant_booking = get_post_meta(  $data['listing_id'], '_instant_booking', true );
+    $instant_booking = get_post_meta($data['listing_id'], '_instant_booking', true);
 
-
-    set_transient( 'listeo_last_booking'.$_user_id, $data['listing_id'] . ' ' . $data['date_start']. ' ' . $data['date_end'], 60 * 15 );
+    set_transient('listeo_last_booking' . $_user_id, $data['listing_id'] . ' ' . $data['date_start'] . ' ' . $data['date_end'], 60 * 15);
 
     // because we have to be sure about listing type
-    $listing_meta = get_post_meta ( $data['listing_id'], '', true );
+    $listing_meta = get_post_meta($data['listing_id'], '', true);
 
-    $listing_owner = get_post_field( 'post_author', $data['listing_id'] );
+    $listing_owner = get_post_field('post_author', $data['listing_id']);
 
-    $billing_address_1 = (isset($_POST['billing_address_1'])) ? $_POST['billing_address_1'] : false ;
-    $billing_postcode = (isset($_POST['billing_postcode'])) ? $_POST['billing_postcode'] : false ;
-    $billing_city = (isset($_POST['billing_city'])) ? $_POST['billing_city'] : false ;
-    $billing_country = (isset($_POST['billing_country'])) ? $_POST['billing_country'] : false ;
+    $billing_address_1 = (isset($_POST['billing_address_1'])) ? $_POST['billing_address_1'] : false;
+    $billing_postcode = (isset($_POST['billing_postcode'])) ? $_POST['billing_postcode'] : false;
+    $billing_city = (isset($_POST['billing_city'])) ? $_POST['billing_city'] : false;
+    $billing_country = (isset($_POST['billing_country'])) ? $_POST['billing_country'] : false;
 
+    switch ($listing_meta['_listing_type'][0]) {
+        case 'service':
 
-    switch ( $listing_meta['_listing_type'][0] )
-    {
-        case 'service' :
-
-            $status = apply_filters( 'listeo_service_default_status', 'waiting');
-            if($instant_booking == 'check_on' || $instant_booking == 'on') { $status = 'confirmed'; }
+            $status = apply_filters('listeo_service_default_status', 'waiting');
+            if ($instant_booking == 'check_on' || $instant_booking == 'on') {$status = 'confirmed';}
             // time picker booking
-            if ( ! isset( $data['slot'] ) )
-            {
-                $count_per_guest = get_post_meta($data['listing_id'], "_count_per_guest" , true );
+            if (!isset($data['slot'])) {
+                $count_per_guest = get_post_meta($data['listing_id'], "_count_per_guest", true);
                 //check count_per_guest
 
-                if($count_per_guest){
+                if ($count_per_guest) {
 
                     $multiply = 1;
-                    if(isset($data['adults'])) $multiply = $data['adults'];
+                    if (isset($data['adults'])) {
+                        $multiply = $data['adults'];
+                    }
 
-                    $price = Listeo_Core_Bookings_Calendar :: calculate_price( $data['listing_id'], $data['date_start'], $data['date_end'], $multiply , $services  );
+                    $price = Listeo_Core_Bookings_Calendar::calculate_price($data['listing_id'], $data['date_start'], $data['date_end'], $multiply, $services);
                 } else {
-                    $price = Listeo_Core_Bookings_Calendar :: calculate_price( $data['listing_id'], $data['date_start'], $data['date_end'] ,1, $services );
+                    $price = Listeo_Core_Bookings_Calendar::calculate_price($data['listing_id'], $data['date_start'], $data['date_end'], 1, $services);
                 }
 
-                $hour_end = ( isset($data['_hour_end']) && !empty($data['_hour_end']) ) ? $data['_hour_end'] : $data['_hour'] ;
+                $hour_end = (isset($data['_hour_end']) && !empty($data['_hour_end'])) ? $data['_hour_end'] : $data['_hour'];
 
-                $booking_id = Listeo_Core_Bookings_Calendar :: insert_booking ( array (
+                $booking_id = Listeo_Core_Bookings_Calendar::insert_booking(array(
                     'owner_id' => $listing_owner,
                     'listing_id' => $data['listing_id'],
                     'date_start' => $data['date_start'] . ' ' . $data['_hour'] . ':00',
                     'date_end' => $data['date_end'] . ' ' . $hour_end . ':00',
-                    'comment' =>  json_encode ( array( 'first_name' => $_POST['firstname'],
+                    'comment' => json_encode(array('first_name' => $_POST['firstname'],
                         'last_name' => $_POST['lastname'],
                         'email' => $_POST['email'],
                         'phone' => $_POST['phone'],
                         'adults' => $data['adults'],
-                        'message'       => $_POST['message'],
-                        'service'       => $comment_services,
+                        'message' => $_POST['message'],
+                        'service' => $comment_services,
                         'billing_address_1' => $billing_address_1,
-                        'billing_postcode'  => $billing_postcode,
-                        'billing_city'      => $billing_city,
-                        'billing_country'   => $billing_country
+                        'billing_postcode' => $billing_postcode,
+                        'billing_city' => $billing_city,
+                        'billing_country' => $billing_country,
 
                     )),
-                    'type' =>  'reservation',
+                    'type' => 'reservation',
                     'price' => $price,
                 ));
 
-                $changed_status = Listeo_Core_Bookings_Calendar :: set_booking_status ( $booking_id, $status );
+                $changed_status = Listeo_Core_Bookings_Calendar::set_booking_status($booking_id, $status);
 
             } else {
 
                 // here when we have enabled slots
 
-                $free_places = Listeo_Core_Bookings_Calendar :: count_free_places( $data['listing_id'], $data['date_start'], $data['date_end'], $data['slot'] );
+                $free_places = Listeo_Core_Bookings_Calendar::count_free_places($data['listing_id'], $data['date_start'], $data['date_end'], $data['slot']);
 
-                if ( $free_places > 0 )
-                {
+                if ($free_places > 0) {
 
-                    $slot = json_decode( wp_unslash($data['slot']) );
+                    $slot = json_decode(wp_unslash($data['slot']));
 
                     // converent hours to mysql format
-                    $hours = explode( ' - ', $slot[0] );
-                    $hour_start = date( "H:i:s", strtotime( $hours[0] ) );
-                    $hour_end = date( "H:i:s", strtotime( $hours[1] ) );
+                    $hours = explode(' - ', $slot[0]);
+                    $hour_start = date("H:i:s", strtotime($hours[0]));
+                    $hour_end = date("H:i:s", strtotime($hours[1]));
 
-                    $count_per_guest = get_post_meta($data['listing_id'], "_count_per_guest" , true );
+                    $count_per_guest = get_post_meta($data['listing_id'], "_count_per_guest", true);
                     //check count_per_guest
-                    $services = (isset($data['services'])) ? $data['services'] : false ;
-                    if($count_per_guest){
+                    $services = (isset($data['services'])) ? $data['services'] : false;
+                    if ($count_per_guest) {
 
                         $multiply = 1;
-                        if(isset($data['adults'])) $multiply = $data['adults'];
+                        if (isset($data['adults'])) {
+                            $multiply = $data['adults'];
+                        }
 
-                        $price = Listeo_Core_Bookings_Calendar :: calculate_price( $data['listing_id'], $data['date_start'], $data['date_end'], $multiply, $services  );
+                        $price = Listeo_Core_Bookings_Calendar::calculate_price($data['listing_id'], $data['date_start'], $data['date_end'], $multiply, $services);
                     } else {
-                        $price = Listeo_Core_Bookings_Calendar :: calculate_price( $data['listing_id'], $data['date_start'], $data['date_end'], 1, $services );
+                        $price = Listeo_Core_Bookings_Calendar::calculate_price($data['listing_id'], $data['date_start'], $data['date_end'], 1, $services);
                     }
 
-                    $booking_id = Listeo_Core_Bookings_Calendar :: insert_booking ( array (
+                    $booking_id = Listeo_Core_Bookings_Calendar::insert_booking(array(
                         'owner_id' => $listing_owner,
                         'listing_id' => $data['listing_id'],
                         'date_start' => $data['date_start'] . ' ' . $hour_start,
                         'date_end' => $data['date_end'] . ' ' . $hour_end,
-                        'comment' =>  json_encode ( array( 'first_name' => $_POST['firstname'],
+                        'comment' => json_encode(array('first_name' => $_POST['firstname'],
                             'last_name' => $_POST['lastname'],
                             'email' => $_POST['email'],
                             'phone' => $_POST['phone'],
                             //'childrens' => $data['childrens'],
                             'adults' => $data['adults'],
-                            'message'       => $_POST['message'],
-                            'service'       => $comment_services,
+                            'message' => $_POST['message'],
+                            'service' => $comment_services,
                             'billing_address_1' => $billing_address_1,
-                            'billing_postcode'  => $billing_postcode,
-                            'billing_city'      => $billing_city,
-                            'billing_country'   => $billing_country
+                            'billing_postcode' => $billing_postcode,
+                            'billing_city' => $billing_city,
+                            'billing_country' => $billing_country,
 
                         )),
-                        'type' =>  'reservation',
+                        'type' => 'reservation',
                         'price' => $price,
                     ));
 
+                    $status = apply_filters('listeo_service_slots_default_status', 'waiting');
+                    if ($instant_booking == 'check_on' || $instant_booking == 'on') {$status = 'confirmed';}
 
-                    $status = apply_filters( 'listeo_service_slots_default_status', 'waiting');
-                    if($instant_booking == 'check_on' || $instant_booking == 'on') { $status = 'confirmed'; }
+                    $changed_status = Listeo_Core_Bookings_Calendar::set_booking_status($booking_id, $status);
 
-                    $changed_status = Listeo_Core_Bookings_Calendar :: set_booking_status ( $booking_id, $status );
-
-                } else
-                {
+                } else {
 
                     $error = true;
                     $message = __('Those dates are not available.', 'listeo_core');
@@ -1558,77 +1696,80 @@ function insert_repeat_booking(){
     }
 
     // when we have database problem with statuses
-    if ( ! isset($changed_status) )
-    {
-        $message = __( 'We have some technical problem, please try again later or contact administrator.', 'listeo_core' );
+    if (!isset($changed_status)) {
+        $message = __('We have some technical problem, please try again later or contact administrator.', 'listeo_core');
         $error = true;
     }
 
-    switch ( $status )  {
+    switch ($status) {
 
-        case 'waiting' :
+        case 'waiting':
 
-            $message = esc_html__( 'Your booking is waiting for confirmation.', 'listeo_core' );
-
-            break;
-
-        case 'confirmed' :
-
-            $message = esc_html__( 'We are waiting for your payment.', 'listeo_core' );
+            $message = esc_html__('Your booking is waiting for confirmation.', 'listeo_core');
 
             break;
 
+        case 'confirmed':
 
-        case 'cancelled' :
+            $message = esc_html__('We are waiting for your payment.', 'listeo_core');
 
-            $message = esc_html__( 'Your booking was cancelled', 'listeo_core' );
+            break;
+
+        case 'cancelled':
+
+            $message = esc_html__('Your booking was cancelled', 'listeo_core');
 
             break;
     }
 
-    if(isset($booking_id)){
-        $booking_data =  Listeo_Core_Bookings_Calendar :: get_booking($booking_id);
+    if (isset($booking_id)) {
+        $booking_data = Listeo_Core_Bookings_Calendar::get_booking($booking_id);
         $order_id = $booking_data['order_id'];
-        $order_id = (isset($booking_data['order_id'])) ? $booking_data['order_id'] : false ;
+        $order_id = (isset($booking_data['order_id'])) ? $booking_data['order_id'] : false;
     }
 
 }
 
-function get_the_term_list_ids_string_format( $post_id, $taxonomy, $before = '', $sep = '', $after = '' ) {
-    $terms = get_the_terms( $post_id, $taxonomy );
+function get_the_term_list_ids_string_format($post_id, $taxonomy, $before = '', $sep = '', $after = '')
+{
+    $terms = get_the_terms($post_id, $taxonomy);
 
-    if ( is_wp_error( $terms ) ) {
+    if (is_wp_error($terms)) {
         return $terms;
     }
 
-    if ( empty( $terms ) ) {
+    if (empty($terms)) {
         return false;
     }
 
     $termsIds = "";
-    foreach ( $terms as $term ) {
-        $termsIds .= $term->term_id.",";
+    foreach ($terms as $term) {
+        $termsIds .= $term->term_id . ",";
     }
 
     return $termsIds;
 }
 
-add_action( 'wp_head', 'features_bug' );
-function features_bug(){
+add_action('wp_head', 'features_bug');
+function features_bug()
+{
     ?>
     <script>
         jQuery(document).ready(function(){
             if(jQuery('.dashboard-content').is('#post-73')){
                 let features_ids = [];
-                let features = "<?php echo get_the_term_list_ids_string_format( $_GET['listing_id'], 'listing_feature' ) ?>";
+                let features = "<?php echo get_the_term_list_ids_string_format($_GET['listing_id'], 'listing_feature') ?>";
                 features_ids = features.split(",");
                 window.onload = function() {
-                    if (jQuery('.listeo_core-term-checklist-listing_feature input:checked').length != (features_ids.length - 1)) {
-                        for (let i = 0; i < features_ids.length - 1; i++) {
-                            if(!jQuery(`.listeo_core-term-checklist-listing_feature input[value='${features_ids[i]}']`).is(':checked'))
-                                jQuery(`.listeo_core-term-checklist-listing_feature input[value='${features_ids[i]}']`).prop('checked','checked');
+                    setTimeout(function(){
+                        if (jQuery('.listeo_core-term-checklist-listing_feature input:checked').length != (features_ids.length - 1)) {
+                            for (let i = 0; i < features_ids.length - 1; i++) {
+                                if(!jQuery(`.listeo_core-term-checklist-listing_feature input[value='${features_ids[i]}']`).is(':checked')) {
+                                    jQuery(`.listeo_core-term-checklist-listing_feature input[value='${features_ids[i]}']`).prop('checked', 'checked');
+                                }
+                            }
                         }
-                    }
+                    }, 3000);
                 }
             }
         });
@@ -1636,8 +1777,9 @@ function features_bug(){
     <?php
 }
 
-add_action( 'wp_head', 'capacity_filter' );
-function capacity_filter(){
+add_action('wp_head', 'capacity_filter');
+function capacity_filter()
+{
     ?>
     <script>
         jQuery(document).ready(function(){
@@ -1672,6 +1814,173 @@ function capacity_filter(){
                 if(text !== undefined){
                     jQuery('#capacitySpan').text(text);
                 }
+            });
+        });
+    </script>
+    <?php
+}
+
+//embed redirect button
+add_action('wp_head', 'embed_redirect_button');
+function embed_redirect_button()
+{
+    ?>
+    <script>
+        jQuery(document).ready(function(){
+            var url = window.location.hostname;
+
+            if(url == 'www.staging44.gibbs.no'){
+                jQuery('.main-nav').hide();
+                jQuery('#menu-new-main-menu-1').parent().hide()
+                jQuery('.book-now').hide();
+                jQuery('.book-now-notloggedin').hide();
+                var ur = window.location.pathname;
+                if(ur == '/listings/'){
+                    localStorage.setItem('url',`${ur}`);
+                }
+                
+                jQuery('#logo a').removeAttr('href');
+                jQuery('#logo').on('click',function(){
+                    window.open(`${localStorage.url}`,'_self');
+                });
+                jQuery('#booking-widget-anchor').append(`<a onclick="window.open('https://gibbs.no${window.location.pathname}')" class="button fullwidth margin-top-5"><span>Redirect</span></a>`);
+            }    
+        });
+
+    </script>
+    <?php
+}
+
+add_action('wp_ajax_check_reservation_availability', 'check_reservation_availability');
+function check_reservation_availability()
+{
+
+    global $wpdb;
+    $listing_id = $_POST['listingId'];
+    $date = $_POST['date'];
+    $hour = explode(':',$_POST['hour']);
+    $hourInteger = intval($hour[0]);
+    $datesArray = [];
+
+    $results = $wpdb->get_results("SELECT `ID`, `date_start`, `date_end` FROM `" . $wpdb->prefix . "bookings_calendar` WHERE `listing_id` =  '$listing_id' AND DATE_FORMAT(`date_start`,'%m/%d/%Y') <= '$date' AND DATE_FORMAT(`date_end`,'%m/%d/%Y') >= '$date'");
+
+    foreach ($results as $result){
+
+        $start = explode(" ",$result->date_start);
+        $end = explode(" ",$result->date_end);
+        $firstHour = explode(":",$start[1]);
+        $secondHour = explode(":",$end[1]);
+        if($start == $end){
+            if($firstHour[0] <= $hourInteger && $secondHour[0] > $hourInteger){
+                array_push($datesArray,$result);
+            }
+        }else if($firstHour[0] <= $hourInteger){
+            array_push($datesArray,$result);
+        }
+    }
+
+    wp_send_json(['reservations' => $datesArray]);
+}
+
+add_action('wp_head', 'change_check_availability_listing');
+function change_check_availability_listing(){
+    ?>
+    <script>
+        jQuery(document).ready(function(){
+            jQuery('select#selectPost').on('change',function(){
+                let url = jQuery(this).children("option:selected").attr('data-address');
+                window.open(url,"_self");
+            });
+        });
+    </script>
+    <?php
+}
+
+add_action('wp_ajax_get_html_single_reservation', 'get_html_single_reservation');
+function get_html_single_reservation()
+{
+    $template_loader = new Listeo_Core_Template_Loader;
+    $booking_id = $_POST['bookingId'];
+    $data = Listeo_Core_Bookings_Calendar::get_booking($booking_id);
+    $html = "";
+    ob_start();
+    $template_loader->set_template_data( $data )->get_template_part( 'single-reservation' );
+    $html = ob_get_clean();
+    wp_send_json(['data' => $html]);
+}
+
+//add aditional field in user profile
+add_action( 'show_user_profile', 'extra_user_profile_fields' );
+add_action( 'edit_user_profile', 'extra_user_profile_fields' );
+
+function extra_user_profile_fields( $user ) { ?>
+    <h3><?php _e("Personal/Company number", "blank"); ?></h3>
+
+    <table class="form-table">
+    <tr>
+        <th><label for="personal_number"><?php _e("Personal number"); ?></label></th>
+        <td>
+            <input type="text" name="personal_number" id="personal_number" value="<?php echo esc_attr( get_the_author_meta( 'personal_number', $user->ID ) ); ?>" class="regular-text" /><br />
+            <span class="description"><?php _e("Please enter your personal number."); ?></span>
+        </td>
+    </tr>
+    <tr>    
+        <th><label for="company_number"><?php _e("Company number"); ?></label></th>
+        <td>
+            <input type="text" name="company_number" id="company_number" value="<?php echo esc_attr( get_the_author_meta( 'company_number', $user->ID ) ); ?>" class="regular-text" /><br />
+            <span class="description"><?php _e("Please enter your company number."); ?></span>
+        </td>
+    </tr>
+    <tr>
+        <td style="pointer-events:none;">
+            <input type="text" name="cptype" id="cptype" value="<?php echo esc_attr( get_the_author_meta( 'cptype', $user->ID ) ); ?>" class="regular-text" /><br />
+        </td>
+    </tr>
+    </table>
+<?php }
+
+//save aditional field in DB
+add_action( 'personal_options_update', 'save_extra_user_profile_fields' );
+add_action( 'edit_user_profile_update', 'save_extra_user_profile_fields' );
+
+function save_extra_user_profile_fields( $user_id ) {
+    if ( !current_user_can( 'edit_user', $user_id ) ) { 
+        return false; 
+    }
+    update_user_meta( $user_id, 'personal_number', $_POST['personal_number'] );
+    update_user_meta( $user_id, 'company_number', $_POST['company_number'] );
+    update_user_meta( $user_id, 'cptype', $_POST['cptype'] );
+
+}
+
+
+//download invoice
+
+
+add_action('wp_head', 'download_invoice_ajax');
+function download_invoice_ajax(){
+    ?>
+    <script>
+        jQuery(document).ready(function(){
+            jQuery(document).on('click','.downloadInvoice', function(){
+                console.log('download invoice clicked');
+                var both =	jQuery('.drp-selected').text();
+                var from = both.split('-')[0];
+                var to = both.split('-')[1];
+                var ajax_data = {
+                    'action': 'download_invoice',
+                    'from': from,
+                    'to': to
+                };
+                console.log('DOWNLOAD CLICKED');
+                jQuery.ajax({
+                    type: "POST",
+                    url: listeo.ajaxurl,
+                    data: ajax_data,
+                    success: function () {
+                        console.log(ajax_data);
+                    }
+                }); 
             });
         });
     </script>

@@ -177,6 +177,23 @@ Template:  listeo
     }
 }
 
+@media (min-width: 768px) and (max-width: 900px) {
+    #widget_booking_listings-2 table tbody tr td{
+        width:90px !important;
+    }
+
+    #widget_booking_listings-2 table tbody tr th{
+        width:90px !important;
+    }
+    #widget_booking_listings-2 table{
+        position: relative;
+        right: 23px;
+    }
+    .fratil{
+        display:none !important;
+    }
+}
+
 @media only screen and (min-width: 2560px){
 
     .listing-slider {
@@ -198,6 +215,16 @@ Template:  listeo
 @media (min-width: 990px) and (max-width: 1260px){
     .sticky{
         float: right;
+    }
+}
+
+/* Media Query for widget */
+@media (min-width: 900px) and (max-width: 1250px){
+    .tabela tbody td{
+        width: 12% !important;
+    }
+    .tabela tbody th{
+        width: 12% !important;
     }
 }
 
@@ -443,3 +470,58 @@ ul#listOfAvailableDates {
 .greenThenWhite{
     margin-left: 5px;
 }
+
+.coronares i div.tip-content{
+    min-width: 100px;
+    max-width: 100px;
+}
+
+.check-availability-table{
+    width: 100%;
+}
+
+/* Check availability table */
+
+/* THEAD */
+.check-availability-table thead .firstArrow input{
+    background: #F9F9F9;
+    color:black;
+    margin: auto;
+    padding: inherit;
+}
+.check-availability-table thead .secondArrow input{
+    background: #F9F9F9;
+    width: 70%;
+    color:black;
+    margin: auto;
+    padding: inherit;
+}
+.check-availability-table thead #displayMonth{
+    color: black;
+    font-size: x-large;
+}
+
+.check-availability-table thead #daysNames th{
+    padding-top: 2%;
+    text-align: center;
+    color: black;
+}
+
+.check-availability-table thead #dateNumbers th{
+    text-align: center;
+    color: black;
+    padding-bottom: 9px;
+}
+/* THEAD END */
+
+/* TBODY */
+.check-availability-table tbody th{
+    color: black;
+    width: 9%;
+}
+
+.check-availability-table tbody td{
+    width: 13%;
+}
+
+/* TBODY END */

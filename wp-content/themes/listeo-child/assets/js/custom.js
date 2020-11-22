@@ -503,7 +503,6 @@ function showChooseCategories(){
 }
 
 function clearFiltersFor(filter, update = true){
-  console.log('clear called');
   if(filter == "#tax-listing_category-panel" || filter == "#tax-region-panel" || filter == "#tax-listing_feature-panel"){
     jQuery('#mainFilters ' + filter + ' input:checked:not(:last)').prop('checked', false);
     if(update)

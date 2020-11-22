@@ -113,7 +113,7 @@ $sticky = apply_filters('listeo_sticky_header_filter',$sticky);
             <div class="row" style="background: white;">
                 <div class="col-xs-6 col-md-6" style="padding:20px; text-align: center;">
                     <div class="col-xs-5 col-md-5" style="padding: 0; text-align: center;">
-                        <span style="font-size: 13px;">Ny pris<span/>
+                        <span style="font-size: 13px;">Ny pris<span>
                 </div>
                     <div class="col-xs-7 col-md-7" style=" padding: 0; ">
                         <input class="_price" type="number" style="height: 25px;margin: 1px;"/>
@@ -127,7 +127,7 @@ $sticky = apply_filters('listeo_sticky_header_filter',$sticky);
 	<!-- Header -->
 
 	<div id="header" style="padding-bottom:18px;">
-
+	
 		<div class="container">
 
 			<?php
