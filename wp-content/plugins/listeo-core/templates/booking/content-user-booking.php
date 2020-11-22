@@ -86,69 +86,7 @@ if(isset($data->order_id) && !empty($data->order_id) && $data->status == 'confir
 ?>
 
 <li class="user-booking <?php echo implode(' ',$class); ?>" id="booking-list-<?php echo esc_attr($data->ID);?>">
-<?php echo 'invoice: ';
-$test_array = array (
-	'bla' => 'blub',
-	'foo' => 'bar',
-	'another_array' => array (
-	  'stack' => 'overflow',
-	),
-  );
-  
-// wcpdf_get_invoice(4489);
-$xml = new SimpleXMLElement('<root/>');
-array_walk_recursive($test_array, array ($xml, 'addChild'));
-print $xml->asXML();
-?>
-
-<?php
-$input_array = array(
-    'article' => array(
-        array(
-            'title' => 'Favorite Star Rating with jQuery',
-            'link' => 'https://phppot.com/jquery/dynamic-star-rating-with-php-and-jquery/',
-            'description' => 'Doing favorite star rating using jQuery Displays HTML stars.'
-        ),
-        array(
-            'title' => 'PHP RSS Feed Read and List',
-            'link' => 'https://phppot.com/php/php-simplexml-parser/',
-            'description' => 'simplexml_load_file() function is used for reading data from XML.'
-        )
-    )
-);
-
-$xml = new DOMDocument();
-
-$rootNode = $xml->appendChild($xml->createElement("items"));
-
-foreach ($input_array['article'] as $article) {
-    if (! empty($article)) {
-        $itemNode = $rootNode->appendChild($xml->createElement('item'));
-        foreach ($article as $k => $v) {
-            $itemNode->appendChild($xml->createElement($k, $v));
-        }
-    }
-}
-
-$xml->formatOutput = true;
-
-$backup_file_name = 'file_backup_' . time() . '.xml';
-$xml->save($backup_file_name);
-
-header('Content-Description: File Transfer');
-header('Content-Type: application/xml');
-header('Content-Disposition: attachment; filename=' . basename($backup_file_name));
-header('Content-Transfer-Encoding: binary');
-header('Expires: 0');
-header('Cache-Control: must-revalidate');
-header('Pragma: public');
-header('Content-Length: ' . filesize($backup_file_name));
-ob_clean();
-flush();
-readfile($backup_file_name);
-exec('rm ' . $backup_file_name);
-?>
-	<div class="list-box-listing bookings">
+<div class="list-box-listing bookings">
 		<div class="list-box-listing-img"><?php echo get_avatar($data->bookings_author, '70') ?></div>
 		<div class="list-box-listing-content">
 			<div class="inner">
