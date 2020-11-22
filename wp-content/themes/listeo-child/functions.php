@@ -1986,3 +1986,16 @@ function download_invoice_ajax(){
     </script>
     <?php
 }
+
+add_action('wp_ajax_check_availability_new_offer', 'check_availability_new_offer');
+function check_availability_new_offer()
+{
+    Bookings_Admin_List::update_booking([
+        'ID' => $_POST['data_id'],
+        'date_start' =>$_POST['start_date'],
+        'date_end' =>$_POST['end_date'],
+        'comment' => json_encode($_POST['comment']),
+        'price' => $_POST['price']
+    ]);
+    wp_die();
+}
