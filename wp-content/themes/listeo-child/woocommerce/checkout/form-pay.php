@@ -157,10 +157,10 @@ $user_company_number = get_user_meta(intval($user),'company_number',true);
 					echo '<li class="woocommerce-notice woocommerce-notice--info woocommerce-info">' . apply_filters( 'woocommerce_no_available_payment_methods_message', esc_html__( 'Sorry, it seems that there are no available payment methods for your location. Please contact us if you require assistance or wish to make alternate arrangements.', 'listeo' ) ) . '</li>'; // @codingStandardsIgnoreLine
 				}
 				?>
-                <li class="invoice-method">
+                <!-- <li class="invoice-method">
                     <input id="payment_method_invoice" type="radio" class="input-radio" name="payment_method" value="invoice" data-order_button_text="">
                     <label> Invoice method </label>
-                </li>
+                </li> -->
 				<div class="payment_box payment_method_invoice" style="display: block;">
 					<p>Pay with invoice.</p>
 					<div class="row radio-buttons" style="padding: 10px 10px 0px 10px;">
