@@ -233,4 +233,10 @@ if( true == $my_account_display && !is_page_template( 'template-dashboard.php' )
 			topNavSearchBar.querySelector("input").focus();
 		}
 	}
+
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+    gtag('js', new Date());
+
+    gtag('config', 'G-K621E60SQH');
 </script>
