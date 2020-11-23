@@ -30,8 +30,8 @@ $user_company_number = get_user_meta(intval($user),'company_number',true);
 	<table class="shop_table">
 		<thead>
 			<tr>
-				<th class="product-name"><?php esc_html_e( 'Product', 'listeo' ); ?></th>
-				<th class="product-quantity"><?php esc_html_e( 'Qty', 'listeo' ); ?></th>
+				<th class="product-name" colspan="2"><?php esc_html_e( 'Product', 'listeo' ); ?></th>
+<!--				<th class="product-quantity">--><?php //esc_html_e( 'Qty', 'listeo' ); ?><!--</th>-->
 				<th class="product-total"><?php esc_html_e( 'Totals', 'listeo' ); ?></th>
 			</tr>
 		</thead>
@@ -47,7 +47,7 @@ $user_company_number = get_user_meta(intval($user),'company_number',true);
 					}
 					?>
 					<tr class="<?php echo esc_attr( apply_filters( 'woocommerce_order_item_class', 'order_item', $item, $order ) ); ?>">
-						<td class="product-name">
+						<td class="product-name" colspan="2">
 							<?php
 								echo apply_filters( 'woocommerce_order_item_name', esc_html( $item->get_name() ), $item, false ); // @codingStandardsIgnoreLine
 
@@ -127,7 +127,7 @@ $user_company_number = get_user_meta(intval($user),'company_number',true);
 							}
 							?>
 						</td>
-						<td class="product-quantity"><?php echo apply_filters( 'woocommerce_order_item_quantity_html', ' <strong class="product-quantity">' . sprintf( '&times; %s', esc_html( $item->get_quantity() ) ) . '</strong>', $item ); ?></td><?php // @codingStandardsIgnoreLine ?>
+<!--						<td class="product-quantity">--><?php //echo apply_filters( 'woocommerce_order_item_quantity_html', ' <strong class="product-quantity">' . sprintf( '&times; %s', esc_html( $item->get_quantity() ) ) . '</strong>', $item ); ?><!--</td>--><?php //// @codingStandardsIgnoreLine ?>
 						<td class="product-subtotal"><?php echo wp_kses_post($order->get_formatted_line_subtotal( $item )); ?></td><?php // @codingStandardsIgnoreLine ?>
 					</tr>
 				<?php endforeach; ?>
