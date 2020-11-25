@@ -376,34 +376,118 @@ add_action('wp_ajax_invoice_radio_button', 'invoice_radio_button', 10);
 //download invoice 
 function download_invoice()
 {
+    global $wpdb;
     $user_id = wp_get_current_user();
 
     $from = $_POST['from'];
     $to = $_POST['to'];
-    
+    $xmlFile = array();
+    $results = $wpdb->get_results("SELECT `order_id` FROM `" . $wpdb->prefix . "bookings_calendar` WHERE `date_start` >= '{$from}' AND `date_end` <= '{$to}'");
+    foreach ($results as $key => $reservation) {
+        if(isset($reservation->order_id)){
+            $order = wc_get_order($reservation->order_id);
+            $user_id = $order -> get_user_id();
+            $booking_id = $reservation->order_id;
+            $price = $order->get_total();
+            $name = $order -> get_billing_first_name();
+            $company = $order -> get_billing_company();
+            $address = $order -> get_billing_address_1();
+            $personal_number =  get_the_author_meta( 'personal_number', $user_id );
+            $company_number = get_the_author_meta( 'company_number', $user_id );
+            $arr = array (
+                'booking_id' => $booking_id,
+                'price' => $price,
+                'name' => $name,
+                'company' => $company,
+                'address' => $address,
+                'personal_number' => $personal_number,
+                'company_number' => $company_number
+            );
+            
+            array_push($xmlFile,$arr);
+            // $xml = new SimpleXMLElement('<root/>');
+            // array_walk_recursive($xmlFile, array ($xml, 'addChild'));
+        }
+        
+
+    }
+    file_put_contents('./wp-content/uploads/2020/11/sample.xml', $xmlFile);
+
+
+    // $dom = new DOMDocument('1.0');
+    // $dom->preserveWhiteSpace = false;
+    // $dom->formatOutput = true;
+    // $dom->loadXML($xmlFile->asXML());
+    // echo $dom->saveXML();
+    // file_put_contents("./", $xmlFile);
+    // $reservations = Listeo_Core_Bookings_Calendar :: get_bookings($from,$to);
+    wp_send_json(['reservations' => $xmlFile]);
+
+    $templateData =  $_POST['data'];
+
+// initializing or creating array
+$template_info =  $xmlFile;
+
+// creating object of SimpleXMLElement
+$xml_template_info = new SimpleXMLElement("<?xml version=\"1.0\"?><template></template>");
+
+// function call to convert array to xml
+// array_to_xml($template_info,$xml_template_info);
+
+//saving generated xml file
+//  $xml_template_info->asXML(dirname(__FILE__)."/manifest.xml") ;
+ 
+// function defination to convert array to xml
+// function array_to_xml($template_info, &$xml_template_info) {
+// 	foreach($template_info as $key => $value) {
+// 		if(is_array($value)) {
+// 			if(!is_numeric($key)){
+// 				$subnode = $xml_template_info->addChild("$key");
+// 				array_to_xml($value, $subnode);
+// 			}
+// 			else{
+// 				array_to_xml($value, $xml_template_info);
+// 			}
+// 		}
+// 		else {
+// 			$xml_template_info->addChild("$key","$value");
+// 		}
+// 	}
+// }
+
     // Initialize a file URL to the variable 
-    $url = 'https://contribute.geeksforgeeks.org/wp-content/uploads/gfg-40.png'; 
+    // $url = 'https://contribute.geeksforgeeks.org/wp-content/uploads/gfg-40.png'; 
     
-    header("Content-Type: application/octet-stream");
+    // header("Content-Type: application/octet-stream");
 
-    $file =$url;
-    header("Content-Disposition: attachment; filename=" . urlencode($file));   
-    header("Content-Type: application/octet-stream");
-    header("Content-Type: application/download");
-    header("Content-Description: File Transfer");            
-    header("Content-Length: " . filesize($file));
-    flush(); // this doesn't really matter.
-    $fp = fopen($file, "r");
-    while (!feof($fp))
-    {
-        echo fread($fp, 65536);
-        flush(); // this is essential for large downloads
-    } 
-    fclose($fp);
-
+    // $file =$url;
+    // header("Content-Disposition: attachment; filename=" . urlencode($file));   
+    // header("Content-Type: application/octet-stream");
+    // header("Content-Type: application/download");
+    // header("Content-Description: File Transfer");            
+    // header("Content-Length: " . filesize($file));
+    // flush(); // this doesn't really matter.
+    // $fp = fopen($file, "r");
+    // while (!feof($fp))
+    // {
+    //     echo fread($fp, 65536);
+    //     flush(); // this is essential for large downloads
+    // } 
+    // fclose($fp);
+    
     wp_die();
 }
 add_action('wp_ajax_download_invoice', 'download_invoice', 10);
+
+
+add_filter('upload_mimes', 'custom_upload_xml');
+ 
+function custom_upload_xml($mimes) {
+    $mimes = array_merge($mimes, array('xml' => 'application/xml'));
+    return $mimes;
+}
+
+
 
 add_action('wp_head', 'some_js');
 function some_js()
@@ -1961,16 +2045,24 @@ add_action('wp_head', 'download_invoice_ajax');
 function download_invoice_ajax(){
     ?>
     <script>
-        jQuery(document).ready(function(){
+        jQuery(document).ready(function(e){
             jQuery(document).on('click','.downloadInvoice', function(){
                 console.log('download invoice clicked');
                 var both =	jQuery('.drp-selected').text();
+                console.log('both :  ',both);
                 var from = both.split('-')[0];
                 var to = both.split('-')[1];
+                from = from.slice(0, -1);
+                to = to.substring(1);
+                
+                toArr = to.split('/');
+                _to = `${toArr[2]}-${toArr[1]}-${toArr[0]}`;
+                fromArr = from.split('/');
+                _from = `${fromArr[2]}-${fromArr[1]}-${fromArr[0]}`;
                 var ajax_data = {
                     'action': 'download_invoice',
-                    'from': from,
-                    'to': to
+                    'from': _from,
+                    'to': _to
                 };
                 console.log('DOWNLOAD CLICKED');
                 jQuery.ajax({
