@@ -17,7 +17,7 @@
 
 defined( 'ABSPATH' ) || exit;
 if(isset($_GET['invoice-success']) && $_GET['invoice-success'] == 1){
-    include('invoice-success');
+    include('invoice-success.php');
 }else{
 
 
@@ -211,7 +211,11 @@ if(isset($_GET['invoice-success']) && $_GET['invoice-success'] == 1){
 		</div>
 	</form>
 	<button class="button alt" type="submit" style="display:none;"  id="invoice_pay_button" value="Pay using invoice" data-value="Pay using invoice">Pay using invoice</button>
+	
 
+	<div class='invoice-success' style="display: none; box-shadow: grey 0px 0px 100px 5px; z-index: 1000; text-align: center; background: white; position: absolute; top: 60%; left: 30%;">
+		<?php include('invoice-success.php');?> 
+	</div>				
 <?php }
 
 
@@ -225,7 +229,7 @@ if(isset($_GET['invoice-success']) && $_GET['invoice-success'] == 1){
 			jQuery('.payment_box.payment_method_stripe').hide();
 			jQuery('#invoice_pay_button').show();
 			jQuery('#place_order').hide();
-
+			console.log('invoice radio clicked');
 
 		});
 		
@@ -271,36 +275,48 @@ if(isset($_GET['invoice-success']) && $_GET['invoice-success'] == 1){
 							console.log('invoice: ');
 							console.log(downloadInvoice);
 		jQuery('#invoice_pay_button').on('click', function(){
-			
+			var origin = window.location.origin;
 			var _name = jQuery('.invoice-name').val();
 			var _number = jQuery('.invoice-number').val();
 			var _address = jQuery('.invoice-address').val();
 			var _type;
-			if(jQuery('#person-switch').prop('checked')){
+			var allow = false;
+			if(jQuery('#person-radio').is(':checked')){
 				_type = 'person';
-			}else{
+				allow = true;
+			}else if(jQuery('#company-radio').is(':checked')){
 				_type = 'company';
-			}
-			if(_name == 'Navn' || _number == 'Org nummer' || _name == 'Bedrift' || _number == 'Personnummer' || _address == 'Adresse'){
-				alert('Fill the empty fields!');
-				return false;
+				allow = true;
 			}else{
-				var ajax_data = {
-					'action': 'invoice_radio_button',
-					'name': _name,
-					'address': _address,
-					'number': _number,
-					'type': _type
-				};
+				alert('Please select company or person!');
+				allow = false;
+			}
+			if(allow){
+				if(_name == 'Navn' || _number == 'Org nummer' || _name == 'Bedrift' || _number == 'Personnummer' || _address == 'Adresse'){
+					alert('Fill the empty fields!');
+					return false;
+				}else{
+					var ajax_data = {
+						'action': 'invoice_radio_button',
+						'name': _name,
+						'address': _address,
+						'number': _number,
+						'type': _type
+					};
 
-				jQuery.ajax({
-					type: "POST",
-					url: listeo.ajaxurl,
-					data: ajax_data,
-					success: function () {
-						window.open(`${downloadInvoice}`);
-					}
-				});    
+					jQuery.ajax({
+						type: "POST",
+						url: listeo.ajaxurl,
+						data: ajax_data,
+						success: function () {
+							jQuery('.invoice-success').fadeIn(1000);
+							setTimeout(() => {
+
+								window.open(`${origin}/gibbstest/dashboard/my-bookings/?status=waiting`,'_self');
+							}, 3000);
+						}
+					});    
+				}
 			}
 			
 		});

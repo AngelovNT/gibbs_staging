@@ -411,7 +411,14 @@ function download_invoice()
         
 
     }
-    file_put_contents('./wp-content/uploads/2020/11/sample.xml', $xmlFile);
+
+    $myfile = fopen("newfile.txt", "w") or die("Unable to open file!");
+    $txt = "John Doe\n";
+    fwrite($myfile, $txt);
+    $txt = "Jane Doe\n";
+    fwrite($myfile, $txt);
+    fclose($myfile);
+    // file_put_contents('./wp-content/uploads/2020/11/sample.xml', $xmlFile);
 
 
     // $dom = new DOMDocument('1.0');
