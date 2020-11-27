@@ -376,34 +376,79 @@ add_action('wp_ajax_invoice_radio_button', 'invoice_radio_button', 10);
 //download invoice 
 function download_invoice()
 {
+    global $wpdb;
     $user_id = wp_get_current_user();
 
     $from = $_POST['from'];
     $to = $_POST['to'];
-    
-    // Initialize a file URL to the variable 
-    $url = 'https://contribute.geeksforgeeks.org/wp-content/uploads/gfg-40.png'; 
-    
-    header("Content-Type: application/octet-stream");
+    $xmlFile = array();
+    $results = $wpdb->get_results("SELECT `order_id` FROM `" . $wpdb->prefix . "bookings_calendar` WHERE `date_start` >= '{$from}' AND `date_end` <= '{$to}'");
+    foreach ($results as $key => $reservation) {
+        if(isset($reservation->order_id)){
+            $order = wc_get_order($reservation->order_id);
+            $user_id = $order -> get_user_id();
+            $booking_id = $reservation->order_id;
+            $price = $order->get_total();
+            $name = $order -> get_billing_first_name();
+            $company = $order -> get_billing_company();
+            $address = $order -> get_billing_address_1();
+            $personal_number =  get_the_author_meta( 'personal_number', $user_id );
+            $company_number = get_the_author_meta( 'company_number', $user_id );
 
-    $file =$url;
-    header("Content-Disposition: attachment; filename=" . urlencode($file));   
-    header("Content-Type: application/octet-stream");
-    header("Content-Type: application/download");
-    header("Content-Description: File Transfer");            
-    header("Content-Length: " . filesize($file));
-    flush(); // this doesn't really matter.
-    $fp = fopen($file, "r");
-    while (!feof($fp))
-    {
-        echo fread($fp, 65536);
-        flush(); // this is essential for large downloads
-    } 
-    fclose($fp);
+            $arr = array (
+                'booking_id' => $booking_id,
+                'price' => $price,
+                'name' => $name,
+                'company' => $company,
+                'address' => $address,
+                'personal_number' => $personal_number,
+                'company_number' => $company_number,
+            );
+            $doc = new DomDocument('1.0');
+            // create root node
+            $root = $doc->createElement('xml');
+            $root = $doc->appendChild($root);
 
+            foreach ($arr as $key => $val) {
+                // add node for each row
+                $occ = $doc->createElement('reservation');
+                $occ = $root->appendChild($occ);
+                // add a child node for each field
+                foreach ($arr as $fieldname => $fieldvalue) {
+                    $child = $doc->createElement($fieldname);
+                    $child = $occ->appendChild($child);
+                    $value = $doc->createTextNode($fieldvalue);
+                    $value = $child->appendChild($value);
+                }
+            }
+            $xml_string = $doc->saveXML() ;
+            // array_push($xmlFile,array_flip($arr));
+            // $xml = new SimpleXMLElement('<xml/>');
+            // array_walk_recursive($xmlFile, array ($xml, 'addChild'));
+        }
+        
+
+    }
+    $fp = get_stylesheet_directory();
+    $file_path = $fp . '/invoices.xml';
+    $myfile = fopen($file_path, "w") or die("Unable to open file!");
+    $txt = $xml_string;
+    fwrite($myfile, $txt);
+    fclose($myfile);
+    wp_send_json(['reservations' => $txt]);  
     wp_die();
 }
 add_action('wp_ajax_download_invoice', 'download_invoice', 10);
+
+
+add_filter('upload_mimes', 'custom_upload_xml');
+ 
+function custom_upload_xml($mimes) {
+    $mimes = array_merge($mimes, array('xml' => 'application/xml'));
+    return $mimes;
+}
+
+
 
 add_action('wp_head', 'some_js');
 function some_js()
@@ -1961,24 +2006,33 @@ add_action('wp_head', 'download_invoice_ajax');
 function download_invoice_ajax(){
     ?>
     <script>
-        jQuery(document).ready(function(){
+        jQuery(document).ready(function(e){
             jQuery(document).on('click','.downloadInvoice', function(){
-                console.log('download invoice clicked');
                 var both =	jQuery('.drp-selected').text();
                 var from = both.split('-')[0];
                 var to = both.split('-')[1];
+                from = from.slice(0, -1);
+                to = to.substring(1);
+                var urlFromFile = '<?php $file_path = get_stylesheet_directory_uri().'/invoices.xml';
+                                        echo $file_path;
+                                    ?>';
+                toArr = to.split('/');
+                _to = `${toArr[2]}-${toArr[1]}-${toArr[0]}`;
+                fromArr = from.split('/');
+                _from = `${fromArr[2]}-${fromArr[1]}-${fromArr[0]}`;
                 var ajax_data = {
                     'action': 'download_invoice',
-                    'from': from,
-                    'to': to
+                    'from': _from,
+                    'to': _to
                 };
-                console.log('DOWNLOAD CLICKED');
                 jQuery.ajax({
                     type: "POST",
                     url: listeo.ajaxurl,
                     data: ajax_data,
                     success: function () {
-                        console.log(ajax_data);
+                        setTimeout(() => {
+                            window.open(`${urlFromFile}`,'_blank');
+                        }, 2000);
                     }
                 }); 
             });

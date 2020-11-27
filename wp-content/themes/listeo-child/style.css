@@ -525,3 +525,15 @@ ul#listOfAvailableDates {
 }
 
 /* TBODY END */
+
+#invoice_pay_button{
+    background-color: #80AD25 !important;
+    width: 100%;
+    display: block;
+    text-align: center;
+    padding: 20px 10px;
+    border-radius: 4px;
+    margin-top: 25px;
+    font-size: 18px;
+
+}

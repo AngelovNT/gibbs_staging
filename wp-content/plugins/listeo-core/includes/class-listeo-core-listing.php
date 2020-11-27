@@ -472,38 +472,38 @@ class Listeo_Core_Listing {
 			
 			//coronares
 
-			if($meta_key == '_coronares'){
+			// if($meta_key == '_coronares'){
                             
-                $meta = false;
+            //     $meta = false;
  
-                if(!empty(get_query_var( '_coronares' ))){
-                    $meta = get_query_var( '_coronares' );
+            //     if(!empty(get_query_var( '_coronares' ))){
+            //         $meta = get_query_var( '_coronares' );
  
-                } else if(isset($args['_coronares'])){
-                    $meta = $args['_coronares'];
-                }
+            //     } else if(isset($args['_coronares'])){
+            //         $meta = $args['_coronares'];
+            //     }
  
-                if(!empty($meta)){
+            //     if(!empty($meta)){
  
-                    $range = array_map( 'absint', explode( ',', $meta ) );
+            //         $range = array_map( 'absint', explode( ',', $meta ) );
 
-                    $query_args['meta_query'][] = array(
-                        'relation' => 'OR',
-                        array(
-                            'key' => '_coronares',
-                            'value' => $range,
-                            'compare' => 'BETWEEN',
-                            'type' => 'NUMERIC',
-                        ),
-                        array(
-                            'key' => '_coronares',
-                            'value' => $range,
-                            'compare' => 'BETWEEN',
-                            'type' => 'NUMERIC',
-                        ),
-                    );
-                }
-			}
+            //         $query_args['meta_query'][] = array(
+            //             'relation' => 'OR',
+            //             array(
+            //                 'key' => '_coronares',
+            //                 'value' => $range,
+            //                 'compare' => 'BETWEEN',
+            //                 'type' => 'NUMERIC',
+            //             ),
+            //             array(
+            //                 'key' => '_coronares',
+            //                 'value' => $range,
+            //                 'compare' => 'BETWEEN',
+            //                 'type' => 'NUMERIC',
+            //             ),
+            //         );
+            //     }
+			// }
 			
 			
 
@@ -548,9 +548,9 @@ class Listeo_Core_Listing {
 		if($query_args['meta_query'][0]['key'] == '_standing') {
 			unset($query_args['meta_query'][0]);
 		}
-		if($query_args['meta_query'][2]['key'] == '_coronares') {
-			unset($query_args['meta_query'][2]);
-		}
+		// if($query_args['meta_query'][2]['key'] == '_coronares') {
+		// 	unset($query_args['meta_query'][2]);
+		// }
 
 		
 		$query_args = apply_filters( 'realto_get_listings', $query_args, $args );
