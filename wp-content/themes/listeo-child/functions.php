@@ -394,6 +394,7 @@ function download_invoice()
             $address = $order -> get_billing_address_1();
             $personal_number =  get_the_author_meta( 'personal_number', $user_id );
             $company_number = get_the_author_meta( 'company_number', $user_id );
+
             $arr = array (
                 'booking_id' => $booking_id,
                 'price' => $price,
@@ -401,87 +402,40 @@ function download_invoice()
                 'company' => $company,
                 'address' => $address,
                 'personal_number' => $personal_number,
-                'company_number' => $company_number
+                'company_number' => $company_number,
             );
-            
-            array_push($xmlFile,$arr);
-            // $xml = new SimpleXMLElement('<root/>');
+            $doc = new DomDocument('1.0');
+            // create root node
+            $root = $doc->createElement('xml');
+            $root = $doc->appendChild($root);
+
+            foreach ($arr as $key => $val) {
+                // add node for each row
+                $occ = $doc->createElement('reservation');
+                $occ = $root->appendChild($occ);
+                // add a child node for each field
+                foreach ($arr as $fieldname => $fieldvalue) {
+                    $child = $doc->createElement($fieldname);
+                    $child = $occ->appendChild($child);
+                    $value = $doc->createTextNode($fieldvalue);
+                    $value = $child->appendChild($value);
+                }
+            }
+            $xml_string = $doc->saveXML() ;
+            // array_push($xmlFile,array_flip($arr));
+            // $xml = new SimpleXMLElement('<xml/>');
             // array_walk_recursive($xmlFile, array ($xml, 'addChild'));
         }
         
 
     }
-
-    $myfile = fopen("newfile.txt", "w") or die("Unable to open file!");
-    $txt = "John Doe\n";
-    fwrite($myfile, $txt);
-    $txt = "Jane Doe\n";
+    $fp = get_stylesheet_directory();
+    $file_path = $fp . '/invoices.xml';
+    $myfile = fopen($file_path, "w") or die("Unable to open file!");
+    $txt = $xml_string;
     fwrite($myfile, $txt);
     fclose($myfile);
-    // file_put_contents('./wp-content/uploads/2020/11/sample.xml', $xmlFile);
-
-
-    // $dom = new DOMDocument('1.0');
-    // $dom->preserveWhiteSpace = false;
-    // $dom->formatOutput = true;
-    // $dom->loadXML($xmlFile->asXML());
-    // echo $dom->saveXML();
-    // file_put_contents("./", $xmlFile);
-    // $reservations = Listeo_Core_Bookings_Calendar :: get_bookings($from,$to);
-    wp_send_json(['reservations' => $xmlFile]);
-
-    $templateData =  $_POST['data'];
-
-// initializing or creating array
-$template_info =  $xmlFile;
-
-// creating object of SimpleXMLElement
-$xml_template_info = new SimpleXMLElement("<?xml version=\"1.0\"?><template></template>");
-
-// function call to convert array to xml
-// array_to_xml($template_info,$xml_template_info);
-
-//saving generated xml file
-//  $xml_template_info->asXML(dirname(__FILE__)."/manifest.xml") ;
- 
-// function defination to convert array to xml
-// function array_to_xml($template_info, &$xml_template_info) {
-// 	foreach($template_info as $key => $value) {
-// 		if(is_array($value)) {
-// 			if(!is_numeric($key)){
-// 				$subnode = $xml_template_info->addChild("$key");
-// 				array_to_xml($value, $subnode);
-// 			}
-// 			else{
-// 				array_to_xml($value, $xml_template_info);
-// 			}
-// 		}
-// 		else {
-// 			$xml_template_info->addChild("$key","$value");
-// 		}
-// 	}
-// }
-
-    // Initialize a file URL to the variable 
-    // $url = 'https://contribute.geeksforgeeks.org/wp-content/uploads/gfg-40.png'; 
-    
-    // header("Content-Type: application/octet-stream");
-
-    // $file =$url;
-    // header("Content-Disposition: attachment; filename=" . urlencode($file));   
-    // header("Content-Type: application/octet-stream");
-    // header("Content-Type: application/download");
-    // header("Content-Description: File Transfer");            
-    // header("Content-Length: " . filesize($file));
-    // flush(); // this doesn't really matter.
-    // $fp = fopen($file, "r");
-    // while (!feof($fp))
-    // {
-    //     echo fread($fp, 65536);
-    //     flush(); // this is essential for large downloads
-    // } 
-    // fclose($fp);
-    
+    wp_send_json(['reservations' => $txt]);  
     wp_die();
 }
 add_action('wp_ajax_download_invoice', 'download_invoice', 10);
@@ -2054,14 +2008,14 @@ function download_invoice_ajax(){
     <script>
         jQuery(document).ready(function(e){
             jQuery(document).on('click','.downloadInvoice', function(){
-                console.log('download invoice clicked');
                 var both =	jQuery('.drp-selected').text();
-                console.log('both :  ',both);
                 var from = both.split('-')[0];
                 var to = both.split('-')[1];
                 from = from.slice(0, -1);
                 to = to.substring(1);
-                
+                var urlFromFile = '<?php $file_path = get_stylesheet_directory_uri().'/invoices.xml';
+                                        echo $file_path;
+                                    ?>';
                 toArr = to.split('/');
                 _to = `${toArr[2]}-${toArr[1]}-${toArr[0]}`;
                 fromArr = from.split('/');
@@ -2071,13 +2025,14 @@ function download_invoice_ajax(){
                     'from': _from,
                     'to': _to
                 };
-                console.log('DOWNLOAD CLICKED');
                 jQuery.ajax({
                     type: "POST",
                     url: listeo.ajaxurl,
                     data: ajax_data,
                     success: function () {
-                        console.log(ajax_data);
+                        setTimeout(() => {
+                            window.open(`${urlFromFile}`,'_blank');
+                        }, 2000);
                     }
                 }); 
             });
