@@ -99,6 +99,7 @@ $type = get_user_meta(intval($user),'cptype',true);
 			<th class="product"><?php _e('Beskrivelse', 'woocommerce-pdf-invoices-packing-slips' ); ?></th>
 			<th class="quantity"><?php _e('Antall', 'woocommerce-pdf-invoices-packing-slips' ); ?></th>
 			<th class="price"><?php _e('Pris', 'woocommerce-pdf-invoices-packing-slips' ); ?></th>
+			
 		</tr>
 	</thead>
 	<tbody>

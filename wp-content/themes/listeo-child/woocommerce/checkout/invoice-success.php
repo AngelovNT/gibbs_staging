@@ -5,7 +5,7 @@ if (!defined('ABSPATH')) {
     exit;
 }
 ?>
-<div class="row" style="text-align: center; background: white;">
+<div class="row" style="text-align: center; background: white; height: 550px;">
     <div class="col-md-12 success-head" style="padding:20px">
         <i class="fa fa-check-circle" style="font-size:200px; color:#23B35F;"></i>
     </div>

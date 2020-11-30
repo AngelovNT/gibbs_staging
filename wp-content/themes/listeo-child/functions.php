@@ -360,6 +360,8 @@ function invoice_radio_button()
     $address = $_POST['address'];
     $number = $_POST['number'];
     $type = $_POST['type'];
+    $booking_id = $_POST['booking_id'];
+
     if($type == 'person'){
         update_user_meta( intval($user_id), 'personal_number', $number );
         update_user_meta( intval($user_id), 'billing_first_name', $name );
@@ -369,8 +371,18 @@ function invoice_radio_button()
     }
     update_user_meta( intval($user_id), 'billing_address_1', $address );
     update_user_meta( intval($user_id), 'cptype', $type );
+        
+
+    add_post_meta( intval($booking_id), 'invoice_payment', 'true', true );
+    update_post_meta ( intval($booking_id), 'invoice_payment', 'true' );
+    Listeo_Core_Bookings_Calendar::set_booking_status(intval($booking_id), 'paid');
+
+    wp_send_json(['reservations' => intval($booking_id)]);
+    
+
     wp_die();
 }
+
 add_action('wp_ajax_invoice_radio_button', 'invoice_radio_button', 10);
 
 //download invoice 
@@ -381,6 +393,8 @@ function download_invoice()
 
     $from = $_POST['from'];
     $to = $_POST['to'];
+
+    //generate invoice
     $xmlFile = array();
     $results = $wpdb->get_results("SELECT `order_id` FROM `" . $wpdb->prefix . "bookings_calendar` WHERE `date_start` >= '{$from}' AND `date_end` <= '{$to}'");
     foreach ($results as $key => $reservation) {
@@ -429,13 +443,16 @@ function download_invoice()
         
 
     }
+    //write invoice 
     $fp = get_stylesheet_directory();
     $file_path = $fp . '/invoices.xml';
     $myfile = fopen($file_path, "w") or die("Unable to open file!");
     $txt = $xml_string;
     fwrite($myfile, $txt);
     fclose($myfile);
-    wp_send_json(['reservations' => $txt]);  
+    wp_send_json(['reservations' => $txt]);
+    
+    //set status to paid
     wp_die();
 }
 add_action('wp_ajax_download_invoice', 'download_invoice', 10);
@@ -1875,6 +1892,7 @@ function embed_redirect_button()
             var url = window.location.hostname;
 
             if(url == 'www.staging44.gibbs.no'){
+                jQuery('.back-button-embed').show();
                 jQuery('.main-nav').hide();
                 jQuery('#menu-new-main-menu-1').parent().hide()
                 jQuery('.book-now').hide();
@@ -2052,4 +2070,24 @@ function check_availability_new_offer()
         'price' => $_POST['price']
     ]);
     wp_die();
+}
+
+
+// criipto verify *hide menu items
+add_action('wp_head', 'criipto_hide_item');
+function criipto_hide_item()
+{
+    ?>
+    <script>
+        jQuery(document).ready(function(){
+            var str = window.location.href;
+            var n = str.includes("my-bookings");
+            if(n){jQuery('.pay-invoice').hide();};
+        
+        
+        });
+
+
+    </script>
+    <?php
 }
