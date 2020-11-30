@@ -371,14 +371,14 @@ function invoice_radio_button()
     }
     update_user_meta( intval($user_id), 'billing_address_1', $address );
     update_user_meta( intval($user_id), 'cptype', $type );
-        
+
 
     add_post_meta( intval($booking_id), 'invoice_payment', 'true', true );
     update_post_meta ( intval($booking_id), 'invoice_payment', 'true' );
     Listeo_Core_Bookings_Calendar::set_booking_status(intval($booking_id), 'paid');
 
     wp_send_json(['reservations' => intval($booking_id)]);
-    
+
 
     wp_die();
 }
@@ -440,10 +440,10 @@ function download_invoice()
             // $xml = new SimpleXMLElement('<xml/>');
             // array_walk_recursive($xmlFile, array ($xml, 'addChild'));
         }
-        
+
 
     }
-    //write invoice 
+    //write invoice
     $fp = get_stylesheet_directory();
     $file_path = $fp . '/invoices.xml';
     $myfile = fopen($file_path, "w") or die("Unable to open file!");
@@ -451,7 +451,7 @@ function download_invoice()
     fwrite($myfile, $txt);
     fclose($myfile);
     wp_send_json(['reservations' => $txt]);
-    
+
     //set status to paid
     wp_die();
 }
@@ -459,7 +459,7 @@ add_action('wp_ajax_download_invoice', 'download_invoice', 10);
 
 
 add_filter('upload_mimes', 'custom_upload_xml');
- 
+
 function custom_upload_xml($mimes) {
     $mimes = array_merge($mimes, array('xml' => 'application/xml'));
     return $mimes;
@@ -2005,7 +2005,6 @@ function extra_user_profile_fields( $user ) { ?>
 //save aditional field in DB
 add_action( 'personal_options_update', 'save_extra_user_profile_fields' );
 add_action( 'edit_user_profile_update', 'save_extra_user_profile_fields' );
-
 function save_extra_user_profile_fields( $user_id ) {
     if ( !current_user_can( 'edit_user', $user_id ) ) { 
         return false; 
@@ -2016,10 +2015,7 @@ function save_extra_user_profile_fields( $user_id ) {
 
 }
 
-
 //download invoice
-
-
 add_action('wp_head', 'download_invoice_ajax');
 function download_invoice_ajax(){
     ?>
@@ -2072,6 +2068,56 @@ function check_availability_new_offer()
     wp_die();
 }
 
+add_action('wp_ajax_send_unavailability', 'send_unavailability');
+function send_unavailability()
+{
+    $listingId = $_POST['listingId'];
+    $dateStart = $_POST['dateStart'];
+    $newDate = date_create($dateStart);
+    $dateStart = date_format($newDate,'m/d/Y');
+    $dateEnd = $_POST['dateEnd'];
+    $newDate = date_create($dateEnd);
+    $dateEnd = date_format($newDate,'m/d/Y');
+    $startHour = $_POST['hourStart'];
+    $endHour = $_POST['hourEnd'];
+    db_insert(null,"unavailable",$dateStart,$dateEnd,$startHour,$endHour,$listingId);
+}
+
+add_action('wp_ajax_check_reservation_unavailability', 'check_reservation_unavailability');
+function check_reservation_unavailability()
+{
+
+    global $wpdb;
+    $listing_id = $_POST['listingId'];
+    $date = date_create($_POST['date']);
+    $hour = explode(':',$_POST['hour']);
+    $hourInteger = intval($hour[0]);
+    $booking_id = null;
+
+    $results = $wpdb->get_results("SELECT `id`, `date_start`, `date_end`,`hour_start`,`hour_end` FROM `" . $wpdb->prefix . "r` WHERE `listing_id` =  '$listing_id' AND `status`='unavailable'");
+
+    foreach ($results as $result){
+
+        $start = date_create($result->date_start);
+        $end = date_create($result->date_end);
+        $firstHour = intval($result->hour_start);
+        $secondHour = intval($result->hour_end);
+        if($start <= $date && $end >= $date){
+            if($start == $end){
+                if($firstHour <= $hourInteger && $secondHour > $hourInteger){
+                    $booking_id = $result->id;
+                }
+            }else if($firstHour[0] <= $hourInteger){
+                $booking_id = $result->id;
+            }
+        }
+    }
+
+    if (isset($booking_id)){
+        return $wpdb -> delete( $wpdb->prefix . 'r', array( 'id' => $booking_id ));
+    }
+}
+
 
 // criipto verify *hide menu items
 add_action('wp_head', 'criipto_hide_item');
@@ -2083,8 +2129,8 @@ function criipto_hide_item()
             var str = window.location.href;
             var n = str.includes("my-bookings");
             if(n){jQuery('.pay-invoice').hide();};
-        
-        
+
+
         });
 
 

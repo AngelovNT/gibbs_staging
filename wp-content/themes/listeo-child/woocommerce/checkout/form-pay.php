@@ -30,46 +30,46 @@ if(isset($_GET['invoice-success']) && $_GET['invoice-success'] == 1){
 	$user_company_number = get_user_meta(intval($user),'company_number',true);
 	?>
 
-	<form id="order_review" class="listeo-pay-form" method="post">
-		<table class="shop_table">
-			<thead>
-				<tr>
-					<th class="product-name"><?php esc_html_e( 'Product', 'listeo' ); ?></th>
-					<th class="product-quantity"><?php esc_html_e( 'Qty', 'listeo' ); ?></th>
-					<th class="product-total"><?php esc_html_e( 'Totals', 'listeo' ); ?></th>
-				</tr>
-			</thead>
-			<tbody>
-				<?php if ( count( $order->get_items() ) > 0 ) : ?>
-					<?php foreach ( $order->get_items() as $item_id => $item ) : 
-						
-						$services = get_post_meta($order->get_id(),'listeo_services',true);
-						?>
-						<?php
-						if ( ! apply_filters( 'woocommerce_order_item_visible', true, $item ) ) {
-							continue;
-						}
-						?>
-						<tr class="<?php echo esc_attr( apply_filters( 'woocommerce_order_item_class', 'order_item', $item, $order ) ); ?>">
-							<td class="product-name">
-								<?php
-									echo apply_filters( 'woocommerce_order_item_name', esc_html( $item->get_name() ), $item, false ); // @codingStandardsIgnoreLine
+<form id="order_review" class="listeo-pay-form" method="post">
+	<table class="shop_table">
+		<thead>
+			<tr>
+				<th class="product-name" colspan="2"><?php esc_html_e( 'Product', 'listeo' ); ?></th>
+<!--				<th class="product-quantity">--><?php //esc_html_e( 'Qty', 'listeo' ); ?><!--</th>-->
+				<th class="product-total"><?php esc_html_e( 'Totals', 'listeo' ); ?></th>
+			</tr>
+		</thead>
+		<tbody>
+			<?php if ( count( $order->get_items() ) > 0 ) : ?>
+				<?php foreach ( $order->get_items() as $item_id => $item ) :
+
+					$services = get_post_meta($order->get_id(),'listeo_services',true);
+					?>
+					<?php
+					if ( ! apply_filters( 'woocommerce_order_item_visible', true, $item ) ) {
+						continue;
+					}
+					?>
+					<tr class="<?php echo esc_attr( apply_filters( 'woocommerce_order_item_class', 'order_item', $item, $order ) ); ?>">
+						<td class="product-name" colspan="2">
+							<?php
+								echo apply_filters( 'woocommerce_order_item_name', esc_html( $item->get_name() ), $item, false ); // @codingStandardsIgnoreLine
 
 									do_action( 'woocommerce_order_item_meta_start', $item_id, $item, $order, false );
 
 									wc_display_item_meta( $item );
 
 									do_action( 'woocommerce_order_item_meta_end', $item_id, $item, $order, false );
-									
+
 								?>
-								<?php 
+								<?php
 								$booking_id = get_post_meta($order->get_id(),'booking_id',true);
 								if($booking_id){
 									$bookings = new Listeo_Core_Bookings_Calendar;
 									$booking_data = $bookings->get_booking($booking_id);
-									
+
 									$listing_id = get_post_meta($order->get_id(),'listing_id',true);
-									
+
 									//get post type to show proper date
 									$listing_type = get_post_meta($listing_id,'_listing_type', true);
 									echo '<div class="inner-booking-list">';
@@ -78,36 +78,36 @@ if(isset($_GET['invoice-success']) && $_GET['invoice-success'] == 1){
 										<?php echo date_i18n(get_option( 'date_format' ), strtotime($booking_data['date_start'])); ?> - <?php echo date_i18n(get_option( 'date_format' ), strtotime($booking_data['date_end'])); ?></li>
 									<?php } else if($listing_type == 'service') { ?>
 											<h5><?php esc_html_e('Dates:', 'listeo_core'); ?></h5>
-											<?php echo date_i18n(get_option( 'date_format' ), strtotime($booking_data['date_start'])); ?> 
+											<?php echo date_i18n(get_option( 'date_format' ), strtotime($booking_data['date_start'])); ?>
 											<?php esc_html_e('at','listeo_core'); ?> <?php echo date_i18n(get_option( 'time_format' ), strtotime($booking_data['date_start'])); ?> <?php if($booking_data['date_start'] != $booking_data['date_end']) echo  '- '.date_i18n(get_option( 'time_format' ), strtotime($booking_data['date_end'])); ?></li>
 									<?php } else { //event?>
-										
 
-											<?php echo date_i18n(get_option( 'date_format' ), strtotime($booking_data['date_start'])); ?> 
-												<?php 
-												$event_start = get_post_meta($listing_id,'_event_date', true); 
-												$event_date = explode(' ', $event_start); 
+
+											<?php echo date_i18n(get_option( 'date_format' ), strtotime($booking_data['date_start'])); ?>
+												<?php
+												$event_start = get_post_meta($listing_id,'_event_date', true);
+												$event_date = explode(' ', $event_start);
 												if( isset($event_date[1]) ) { ?>
 												<?php esc_html_e('at','listeo_core'); ?>
-												
+
 											<?php echo date_i18n(get_option( 'time_format' ), strtotime($event_date[1]));
-										}?> 
-										
+										}?>
+
 									<?php } ?>
 									</div>
 									<div class="inner-booking-list">
 										<h5><?php esc_html_e('Extra Services:', 'listeo_core'); ?></h5>
 										<?php echo listeo_get_extra_services_html($services); //echo wpautop( $details->service); ?>
-									</div>	
+									</div>
 									<?php
-										$details = json_decode($booking_data['comment']); 
+										$details = json_decode($booking_data['comment']);
 										if (
 											(isset($details->childrens) && $details->childrens > 0)
 											||
 											(isset($details->adults) && $details->adults > 0)
 											||
 											(isset($details->tickets) && $details->tickets > 0)
-										) { ?>			
+										) { ?>
 										<div class="inner-booking-list">
 											<h5><?php esc_html_e('Booking Details:', 'listeo_core'); ?></h5>
 											<ul class="booking-list">
@@ -123,31 +123,31 @@ if(isset($_GET['invoice-success']) && $_GET['invoice-success'] == 1){
 												<?php endif; ?>
 												</li>
 											</ul>
-										</div>	
-										<?php } 
+										</div>
+										<?php }
 
 
 
-								}
-								?>
-							</td>
-							<td class="product-quantity"><?php echo apply_filters( 'woocommerce_order_item_quantity_html', ' <strong class="product-quantity">' . sprintf( '&times; %s', esc_html( $item->get_quantity() ) ) . '</strong>', $item ); ?></td><?php // @codingStandardsIgnoreLine ?>
-							<td class="product-subtotal"><?php echo wp_kses_post($order->get_formatted_line_subtotal( $item )); ?></td><?php // @codingStandardsIgnoreLine ?>
-						</tr>
-					<?php endforeach; ?>
-				<?php endif; ?>
-			</tbody>
-			<tfoot>
-				<?php if ( $totals ) : ?>
-					<?php foreach ( $totals as $total ) : ?>
-						<tr>
-							<th scope="row" colspan="2"><?php echo wp_kses_post($total['label']); ?></th><?php // @codingStandardsIgnoreLine ?>
-							<td class="product-total"><?php echo wp_kses_post($total['value']); ?></td><?php // @codingStandardsIgnoreLine ?>
-						</tr>
-					<?php endforeach; ?>
-				<?php endif; ?>
-			</tfoot>
-		</table>
+							}
+							?>
+						</td>
+<!--						<td class="product-quantity">--><?php //echo apply_filters( 'woocommerce_order_item_quantity_html', ' <strong class="product-quantity">' . sprintf( '&times; %s', esc_html( $item->get_quantity() ) ) . '</strong>', $item ); ?><!--</td>--><?php //// @codingStandardsIgnoreLine ?>
+						<td class="product-subtotal"><?php echo wp_kses_post($order->get_formatted_line_subtotal( $item )); ?></td><?php // @codingStandardsIgnoreLine ?>
+					</tr>
+				<?php endforeach; ?>
+			<?php endif; ?>
+		</tbody>
+		<tfoot>
+			<?php if ( $totals ) : ?>
+				<?php foreach ( $totals as $total ) : ?>
+					<tr>
+						<th scope="row" colspan="2"><?php echo wp_kses_post($total['label']); ?></th><?php // @codingStandardsIgnoreLine ?>
+						<td class="product-total"><?php echo wp_kses_post($total['value']); ?></td><?php // @codingStandardsIgnoreLine ?>
+					</tr>
+				<?php endforeach; ?>
+			<?php endif; ?>
+		</tfoot>
+	</table>
 
 		<div id="payment">
 			<?php if ( $order->needs_payment() ) : ?>
@@ -177,21 +177,21 @@ if(isset($_GET['invoice-success']) && $_GET['invoice-success'] == 1){
 								<input style="float:left;" type="radio" id="person-radio" name="type-radio" value="person">
 								<label style="margin-left: 20px;" for="person-radio">Person</label>
 							</div>
-						</div>	
+						</div>
 						<div class="row user-info-form" style="visibility:none;">
-							<div class="col-xs-12 col-md-12">	
-								<div style="font-weight: bold;" >Name<span style="font-weight: lighter;color: red;">*</span></div>			
+							<div class="col-xs-12 col-md-12">
+								<div style="font-weight: bold;" >Name<span style="font-weight: lighter;color: red;">*</span></div>
 								<input style="height: 25px;font-size: 12px;" class="invoice-name" type="text" value="<?php if($user_company_name){echo $user_company_name;}else{ echo 'Bedrift';}?>">
 							</div>
 							<div class="col-xs-6 col-md-6">
-								<div style="font-weight: bold;">Address<span style="font-weight: lighter;color: red;">*</span></div>			
+								<div style="font-weight: bold;">Address<span style="font-weight: lighter;color: red;">*</span></div>
 								<input style="height: 25px;font-size: 12px;" class="invoice-address" type="text" value="<?php if($user_address){echo $user_address;}else{ echo 'Address';}?>">
 							</div>
 							<div class="col-xs-6 col-md-6">
-								<div style="font-weight: bold;">Personnumber<span style="font-weight: lighter;color: red;">*</span></div>			
+								<div style="font-weight: bold;">Personnumber<span style="font-weight: lighter;color: red;">*</span></div>
 								<input style="height: 25px;font-size: 12px;"	 class="invoice-number" type="text" value="<?php if($user_company_number){echo $user_company_number;}else{ echo 'Org nummer';}?>">
 							</div>
-						</div>			
+						</div>
 					</div>
 				</ul>
 			<?php endif; ?>
@@ -211,11 +211,11 @@ if(isset($_GET['invoice-success']) && $_GET['invoice-success'] == 1){
 		</div>
 	</form>
 	<button class="button alt" type="submit" style="display:none;"  id="invoice_pay_button" value="Pay using invoice" data-value="Pay using invoice">Pay using invoice</button>
-	
+
 
 	<div class='invoice-success' style="display: none; box-shadow: grey 0px 0px 100px 5px; z-index: 1000; text-align: center; background: white; position: absolute; top: 60%; width: 100%;">
-		<?php include('invoice-success.php');?> 
-	</div>				
+		<?php include('invoice-success.php');?>
+	</div>
 <?php }
 
 
@@ -232,7 +232,7 @@ if(isset($_GET['invoice-success']) && $_GET['invoice-success'] == 1){
 			console.log('invoice radio clicked');
 
 		});
-		
+
 		jQuery('.wc_payment_method').on('click', function(){
 			jQuery('#payment_method_invoice').prop('checked', false);
 			jQuery('.payment_method_invoice').hide();
@@ -240,7 +240,7 @@ if(isset($_GET['invoice-success']) && $_GET['invoice-success'] == 1){
 			jQuery('#place_order').show();
 
 		});
-		
+
 		jQuery('.radio-buttons').on('click', function(){
 			var name = '<?php if($user_name){echo $user_name;}else{echo 'Navn';}?>'
 			var company = '<?php if($user_company_name){echo $user_company_name;}else{echo 'Bedrift';}?>'
@@ -263,23 +263,23 @@ if(isset($_GET['invoice-success']) && $_GET['invoice-success'] == 1){
 		});
 
 		jQuery('.submit-invoice').click(function (e) {
-			
-				
+
+
 		});
 
-		var downloadInvoice = '<?php 
+		var downloadInvoice = '<?php
 							$pdf_url = wp_nonce_url( admin_url( 'admin-ajax.php?action=generate_wpo_wcpdf&template_type=invoice&order_ids=' . $order->get_id() . '&my-account'), 'generate_wpo_wcpdf' );
 							$text = esc_attr($pdf_url);
 							echo $text;
 							?>';
-		
+
 		jQuery('#invoice_pay_button').on('click', function(){
 			var origin = window.location.origin;
 			var _name = jQuery('.invoice-name').val();
 			var _number = jQuery('.invoice-number').val();
 			var _address = jQuery('.invoice-address').val();
 			var _type;
-			var _booking_id = '	<?php 
+			var _booking_id = '	<?php
 								$order_id = $order->get_id();
 								global $wpdb;
 								$results = $wpdb->get_results("SELECT `ID` FROM `" . $wpdb->prefix . "bookings_calendar` WHERE `order_id` = '$order_id' ");
@@ -320,10 +320,10 @@ if(isset($_GET['invoice-success']) && $_GET['invoice-success'] == 1){
 								window.open(`${origin}/gibbstest/dashboard/my-bookings/?status=waiting`,'_self');
 							}, 3000);
 						}
-					});    
+					});
 				}
 			}
-			
+
 		});
 	});
 </script>
