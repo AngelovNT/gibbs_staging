@@ -1598,6 +1598,7 @@ class Listeo_Core_Booking_Widget extends Listeo_Core_Widget {
                         $id = $post_info->ID;
                         $_currDate = date("m/d/Y");
                         $results = $wpdb->get_results("SELECT * FROM ptn_r WHERE listing_id = $id");
+                        $unavailableResults = $wpdb->get_results("SELECT * FROM `" . $wpdb->prefix . "r` WHERE `listing_id` = '$id' AND `status` = 'unavailable'");
                         $waiting = array();
                         $approved = array();
                         $rejected = array();
@@ -1621,6 +1622,15 @@ class Listeo_Core_Booking_Widget extends Listeo_Core_Widget {
                         $waitingLength = count($waiting);
                         $approvedLength = count($approved);
                         $rejectedLength = count($rejected);
+
+                        $unavailable = array();
+                        foreach($unavailableResults as $item){
+                            $date_startconverted = date($item -> date_start);
+                            if($_currDate < $date_startconverted ) {
+                                $unavailable[] =  "{$item -> date_start}|{$item -> date_end}|{$item -> hour_start}|{$item -> hour_end}";
+                            }
+                        }
+                        $unavailableLength = count($unavailable);
                         ?>
 
                         var month = new Array();
@@ -1637,12 +1647,15 @@ class Listeo_Core_Booking_Widget extends Listeo_Core_Widget {
                         month[10] = "Nov";
                         month[11] = "Des";
 
-                        var waitingLength = '<?php echo $waitingLength;?>';
-                        var waiting = '<?php echo json_encode($waiting);?>';
-                        var approvedLength = '<?php echo $approvedLength;?>';
-                        var approved = '<?php echo json_encode($approved);?>';
-                        var rejectedLength = '<?php echo $rejectedLength;?>';
-                        var rejected = '<?php echo json_encode($rejected);?>';
+                        let waitingLength = '<?php echo $waitingLength;?>';
+                        let waiting = '<?php echo json_encode($waiting);?>';
+                        let approvedLength = '<?php echo $approvedLength;?>';
+                        let approved = '<?php echo json_encode($approved);?>';
+                        let rejectedLength = '<?php echo $rejectedLength;?>';
+                        let rejected = '<?php echo json_encode($rejected);?>';
+                        let unavailableLength = '<?php echo $unavailableLength;?>';
+                        let unavailable = '<?php echo json_encode($unavailable);?>';
+
                         waiting = waiting.slice(0,-1);
                         waiting = waiting.substr(1);
                         waiting = waiting.split(",");
@@ -1654,6 +1667,10 @@ class Listeo_Core_Booking_Widget extends Listeo_Core_Widget {
                         rejected = rejected.slice(0,-1);
                         rejected = rejected.substr(1);
                         rejected = rejected.split(",");
+
+                        unavailable = unavailable.slice(0, -1);
+                        unavailable = unavailable.substr(1);
+                        unavailable = unavailable.split(",");
 
                         jQuery('.timer-loader').show();
                         jQuery('.tabela').css('opacity','0.1');
@@ -1989,6 +2006,18 @@ class Listeo_Core_Booking_Widget extends Listeo_Core_Widget {
                                 }
                             }
 
+                            for (var i = 0; i < unavailableLength; i++) {
+                                var startDate = unavailable[i][0];
+                                var endDate = unavailable[i][1];
+                                var startHour = unavailable[i][2];
+                                var endHour = unavailable[i][3];
+                                if (startDate === endDate) {
+                                    paintOneRow(startDate, startHour, endHour, color = 'rgb(155, 161, 163)', true);
+                                } else if (startDate < endDate) {
+                                    paintMoreRows(startDate, endDate, startHour, endHour, color = 'rgb(155, 161, 163)', true);
+                                }
+                            }
+
                             var currentDate = new Date();
                             var getD = currentDate.getDay();
 
@@ -2160,6 +2189,18 @@ class Listeo_Core_Booking_Widget extends Listeo_Core_Widget {
                                     paintOneRow(startDate,startHour,endHour,color='white',false);
                                 }else if(startDate < endDate){
                                     paintMoreRows(startDate,endDate,startHour,endHour,color='white',false);
+                                }
+                            }
+
+                            for (var i = 0; i < unavailableLength; i++) {
+                                var startDate = unavailable[i][0];
+                                var endDate = unavailable[i][1];
+                                var startHour = unavailable[i][2];
+                                var endHour = unavailable[i][3];
+                                if (startDate === endDate) {
+                                    paintOneRow(startDate, startHour, endHour, color = 'rgb(155, 161, 163)', true);
+                                } else if (startDate < endDate) {
+                                    paintMoreRows(startDate, endDate, startHour, endHour, color = 'rgb(155, 161, 163)', true);
                                 }
                             }
 
@@ -2362,6 +2403,19 @@ class Listeo_Core_Booking_Widget extends Listeo_Core_Widget {
                                         paintMoreRows(startDate,endDate,startHour,endHour,color='white',false);
                                     }
                                 }
+
+                                for (var i = 0; i < unavailableLength; i++) {
+                                    var startDate = unavailable[i][0];
+                                    var endDate = unavailable[i][1];
+                                    var startHour = unavailable[i][2];
+                                    var endHour = unavailable[i][3];
+                                    if (startDate === endDate) {
+                                        paintOneRow(startDate, startHour, endHour, color = 'rgb(155, 161, 163)', false);
+                                    } else if (startDate < endDate) {
+                                        paintMoreRows(startDate, endDate, startHour, endHour, color = 'rgb(155, 161, 163)', false);
+                                    }
+                                }
+
                                 jQuery('.available .time-slot label').each(function(){
                                     var a = jQuery(this).css("background-color");
                                     if(a == 'rgb(0, 132, 116)'){
@@ -2920,6 +2974,18 @@ class Listeo_Core_Booking_Widget extends Listeo_Core_Widget {
                                     }
                                 }
 
+                                for (var i = 0; i < unavailableLength; i++) {
+                                    var startDate = unavailable[i][0];
+                                    var endDate = unavailable[i][1];
+                                    var startHour = unavailable[i][2];
+                                    var endHour = unavailable[i][3];
+                                    if (startDate === endDate) {
+                                        paintOneRow(startDate, startHour, endHour, color = 'rgb(155, 161, 163)', false);
+                                    } else if (startDate < endDate) {
+                                        paintMoreRows(startDate, endDate, startHour, endHour, color = 'rgb(155, 161, 163)', false);
+                                    }
+                                }
+
                                 if(mobileCheck()) {
                                     setTimeout(function(){
                                         if(jQuery('.bsf-left .timenotifi').is(':visible') == false){
@@ -3206,6 +3272,21 @@ class Listeo_Core_Booking_Widget extends Listeo_Core_Widget {
                                 paintOneRow(startDate,startHour,endHour,color='white',false);
                             }else if(startDate < endDate){
                                 paintMoreRows(startDate,endDate,startHour,endHour,color='white',false);
+                            }
+                        }
+
+                        for (var i = 0; i < unavailableLength; i++) {
+                            unavailable[i] = unavailable[i].slice(0,-1);
+                            unavailable[i] = unavailable[i].substr(1);
+                            unavailable[i] = unavailable[i].split("|");
+                            var startDate = unavailable[i][0];
+                            var endDate = unavailable[i][1];
+                            var startHour = unavailable[i][2];
+                            var endHour = unavailable[i][3];
+                            if (startDate === endDate) {
+                                paintOneRow(startDate, startHour, endHour, color = 'rgb(155, 161, 163)', true);
+                            } else if (startDate < endDate) {
+                                paintMoreRows(startDate, endDate, startHour, endHour, color = 'rgb(155, 161, 163)', true);
                             }
                         }
 

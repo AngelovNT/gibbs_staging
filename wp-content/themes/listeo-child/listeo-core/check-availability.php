@@ -33,6 +33,28 @@ $days_list = array(
 
 ?>
 <div class="container">
+
+    <div id="unavailabilityPopup" style="display:none;z-index:1000; width:auto; height:auto; background:white; margin:auto;position:fixed; top: 35%;left:35%">
+        <div class="row" style="background: #F7F7F7;">
+            <div class="col-xs-6 col-md-11" style=" font-size: 20px;padding: 20px; color: black;">
+                <span>Set unavailability</span>
+            </div>
+            <div class="col-xs-6 col-md-1" style="font-size: 20px;padding: 20px 20px 20px 0;">
+                <i class="fa fa-times closePopupNewOffer" aria-hidden="true" style="padding: 6px; border-radius: 20px;"></i>
+            </div>
+        </div>
+        <div class="row" style="padding: 15px 15px 5px 15px;background: white;">
+            <div class="col-xs-5 col-md-5" style="padding:20px; text-align: center;">
+                <input id="startDateUnavailability" type="datetime-local" min='<?php echo date('Y-m-d') . "T00:00"; ?>' />
+            </div>
+            <div class="col-xs-5 col-md-5" style="padding:20px; text-align: center;">
+                <input id="endDateUnavailability" type="datetime-local" min='<?php echo date('Y-m-d') . "T00:00"; ?>'/>
+            </div>
+            <div class="col-xs-2  col-md-2" style = "padding:23px 0 0 0; text-align: center;">
+                <a id="sendUnavailability" class="button gray"><i class="fa fa-paper-plane"></i> Save</a>
+            </div>
+        </div>
+    </div>
     <div id="singleNewOffer" style="display:none;z-index:1000; width:auto; height:auto; background:white; margin:auto;position:fixed; top: 30%;left:35%">
         <div class="row" style="background: #F7F7F7;">
             <div class="col-xs-6 col-md-11" style=" font-size: 20px;padding: 20px; color: black;">
@@ -145,7 +167,6 @@ $days_list = array(
             </div>
         </div>
     </div>
-
     <div class="row margin-top-35">
         <div class="col-lg-12" style="text-align: center;color: black;">
             <span class="col-md-4 h1">Availability for</span>
@@ -530,6 +551,7 @@ get_footer();
     $id = $post_info->ID;
     $_currDate = date("m/d/Y");
     $results = $wpdb->get_results("SELECT * FROM `" . $wpdb->prefix . "bookings_calendar` WHERE `listing_id` = '$id'");
+    $unavailableResults = $wpdb->get_results("SELECT * FROM `" . $wpdb->prefix . "r` WHERE `listing_id` = '$id' AND `status` = 'unavailable'");
     $waiting = array();
     $approved = array();
     $rejected = array();
@@ -553,6 +575,16 @@ get_footer();
     $waitingLength = count($waiting);
     $approvedLength = count($approved);
     $rejectedLength = count($rejected);
+
+
+    $unavailable = array();
+    foreach($unavailableResults as $item){
+        $date_startconverted = date($item -> date_start);
+        if($_currDate < $date_startconverted ) {
+            $unavailable[] =  "{$item -> date_start}|{$item -> date_end}|{$item -> hour_start}|{$item -> hour_end}";
+        }
+    }
+    $unavailableLength = count($unavailable);
     ?>
 
     var month = new Array();
@@ -569,12 +601,14 @@ get_footer();
     month[10] = "Nov";
     month[11] = "Des";
 
-    var waitingLength = '<?php echo $waitingLength;?>';
-    var waiting = '<?php echo json_encode($waiting);?>';
-    var approvedLength = '<?php echo $approvedLength;?>';
-    var approved = '<?php echo json_encode($approved);?>';
-    var rejectedLength = '<?php echo $rejectedLength;?>';
-    var rejected = '<?php echo json_encode($rejected);?>';
+    let waitingLength = '<?php echo $waitingLength;?>';
+    let waiting = '<?php echo json_encode($waiting);?>';
+    let approvedLength = '<?php echo $approvedLength;?>';
+    let approved = '<?php echo json_encode($approved);?>';
+    let rejectedLength = '<?php echo $rejectedLength;?>';
+    let rejected = '<?php echo json_encode($rejected);?>';
+    let unavailableLength = '<?php echo $unavailableLength;?>';
+    let unavailable = '<?php echo json_encode($unavailable);?>';
     waiting = waiting.slice(0, -1);
     waiting = waiting.substr(1);
     waiting = waiting.split(",");
@@ -586,6 +620,10 @@ get_footer();
     rejected = rejected.slice(0, -1);
     rejected = rejected.substr(1);
     rejected = rejected.split(",");
+
+    unavailable = unavailable.slice(0, -1);
+    unavailable = unavailable.substr(1);
+    unavailable = unavailable.split(",");
 
     jQuery('.check-availability-table').css('opacity', '0.1');
     var cou = 0;
@@ -755,7 +793,7 @@ get_footer();
                     if (atrdate < currentDate) {
                         jQuery(this).parent().css("pointer-events", 'none');
                         jQuery(this).parent().css("opacity", '0');
-                        jQuery(this).parent().parent().parent().css("background", '#9BA1A3');
+                        jQuery(this).parent().parent().parent().css("background", '#9ba1a3');
                     } else {
                         jQuery(this).parent().css("opacity", '1');
                     }
@@ -912,9 +950,21 @@ get_footer();
             var startHour = rejected[i][2];
             var endHour = rejected[i][3];
             if (startDate === endDate) {
-                paintOneRow(startDate, startHour, endHour, color = 'white', false);
+                paintOneRow(startDate, startHour, endHour, color = '#FFFFFF', false);
             } else if (startDate < endDate) {
-                paintMoreRows(startDate, endDate, startHour, endHour, color = 'white', false);
+                paintMoreRows(startDate, endDate, startHour, endHour, color = '#FFFFFF', false);
+            }
+        }
+
+        for (var i = 0; i < unavailableLength; i++) {
+            var startDate = unavailable[i][0];
+            var endDate = unavailable[i][1];
+            var startHour = unavailable[i][2];
+            var endHour = unavailable[i][3];
+            if (startDate === endDate) {
+                paintOneRow(startDate, startHour, endHour, color = 'rgb(155, 161, 163)', false);
+            } else if (startDate < endDate) {
+                paintMoreRows(startDate, endDate, startHour, endHour, color = 'rgb(155, 161, 163)', false);
             }
         }
 
@@ -969,6 +1019,7 @@ get_footer();
             });
         }, 500);
         jQuery(".check-availability-table tr td").css("border", "1px solid black");
+
     });
 
     jQuery('.previousbtn').click(function () {
@@ -1088,6 +1139,18 @@ get_footer();
             }
         }
 
+        for (var i = 0; i < unavailableLength; i++) {
+            var startDate = unavailable[i][0];
+            var endDate = unavailable[i][1];
+            var startHour = unavailable[i][2];
+            var endHour = unavailable[i][3];
+            if (startDate === endDate) {
+                paintOneRow(startDate, startHour, endHour, color = 'rgb(155, 161, 163)', false);
+            } else if (startDate < endDate) {
+                paintMoreRows(startDate, endDate, startHour, endHour, color = 'rgb(155, 161, 163)', false);
+            }
+        }
+
         var currentDate = new Date();
         jQuery('.available .time-slot label').each(function () {
             var a = jQuery(this).css("background-color");
@@ -1190,6 +1253,21 @@ get_footer();
             paintOneRow(startDate, startHour, endHour, color = 'white', false);
         } else if (startDate < endDate) {
             paintMoreRows(startDate, endDate, startHour, endHour, color = 'white', false);
+        }
+    }
+
+    for (var i = 0; i < unavailableLength; i++) {
+        unavailable[i] = unavailable[i].slice(0, -1);
+        unavailable[i] = unavailable[i].substr(1);
+        unavailable[i] = unavailable[i].split("|");
+        var startDate = unavailable[i][0];
+        var endDate = unavailable[i][1];
+        var startHour = unavailable[i][2];
+        var endHour = unavailable[i][3];
+        if (startDate === endDate) {
+            paintOneRow(startDate, startHour, endHour, color = 'rgb(155, 161, 163)', false);
+        } else if (startDate < endDate) {
+            paintMoreRows(startDate, endDate, startHour, endHour, color = 'rgb(155, 161, 163)', false);
         }
     }
 
@@ -1425,11 +1503,40 @@ get_footer();
 
     jQuery('.closePopupNewOffer').on('click',function (){
         jQuery('#singleNewOffer').hide();
+        jQuery('#unavailabilityPopup').hide();
     });
+
+    jQuery(document).on('click','#sendUnavailability',function (){
+        let listingId = <?php echo $post_info->ID ?>;
+        let dateStart = jQuery('#startDateUnavailability').val().split("T")[0];
+        let dateEnd = jQuery('#endDateUnavailability').val().split("T")[0];
+        let hourStart = jQuery('#startDateUnavailability').val().split("T")[1];
+        hourStart = hourStart.substring(0,hourStart.indexOf(":"));
+        let hourEnd = jQuery('#endDateUnavailability').val().split("T")[1];
+        hourEnd = hourEnd.substring(0,hourEnd.indexOf(":"));
+        ajax_data = {
+            'action': 'send_unavailability',
+            'listingId': listingId,
+            'dateStart': dateStart,
+            'dateEnd': dateEnd,
+            'hourStart': hourStart,
+            'hourEnd': hourEnd
+        };
+
+        jQuery.ajax({
+            type: 'POST', dataType: 'json',
+            url: listeo.ajaxurl,
+            data: ajax_data,
+
+            success: function (data) {
+                jQuery('#unavailabilityPopup').hide();
+            }
+        });
+    })
 
     jQuery('.check-availability-table tbody td label').on('click',function(){
 
-        if (jQuery(this).css('background-color') != 'rgba(0, 132, 116, 0.08)') {
+        if (jQuery(this).css('background-color') != 'rgb(255, 255, 255)' && jQuery(this).css('background-color') != 'rgba(0, 132, 116, 0.08)' && jQuery(this).css('background-color') != 'rgb(155, 161, 163)') {
             jQuery('#listOfReservations').empty();
             let listingId = <?php echo $post_info->ID; ?>;
             let date = jQuery(this).find('.tests').attr('date');
@@ -1460,6 +1567,33 @@ get_footer();
                 }
 
             });
+        }
+        else if (jQuery(this).css('background-color') === 'rgb(155, 161, 163)'){
+            if (window.confirm(listeo_core.areyousure)) {
+                let listingId = <?php echo $post_info->ID; ?>;
+                let date = jQuery(this).find('.tests').attr('date');
+                let hour = jQuery(this).find('.tests').text();
+                // preparing data for ajax
+                var ajax_data = {
+                    'action': 'check_reservation_unavailability',
+                    'listingId': listingId,
+                    'date': date,
+                    'hour': hour
+                };
+                jQuery.ajax({
+                    type: 'POST', dataType: 'json',
+                    url: listeo.ajaxurl,
+                    data: ajax_data,
+
+                    success: function(data){
+                        // display loader class
+
+                        jQuery('#singleReservationPopup').css('visibility','hidden');
+                    }
+                });
+            }
+        }else {
+            jQuery(`#unavailabilityPopup`).show();
         }
     });
 

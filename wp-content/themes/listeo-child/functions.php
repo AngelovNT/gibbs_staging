@@ -1942,7 +1942,6 @@ function extra_user_profile_fields( $user ) { ?>
 //save aditional field in DB
 add_action( 'personal_options_update', 'save_extra_user_profile_fields' );
 add_action( 'edit_user_profile_update', 'save_extra_user_profile_fields' );
-
 function save_extra_user_profile_fields( $user_id ) {
     if ( !current_user_can( 'edit_user', $user_id ) ) { 
         return false; 
@@ -1953,10 +1952,7 @@ function save_extra_user_profile_fields( $user_id ) {
 
 }
 
-
 //download invoice
-
-
 add_action('wp_head', 'download_invoice_ajax');
 function download_invoice_ajax(){
     ?>
@@ -1998,4 +1994,54 @@ function check_availability_new_offer()
         'price' => $_POST['price']
     ]);
     wp_die();
+}
+
+add_action('wp_ajax_send_unavailability', 'send_unavailability');
+function send_unavailability()
+{
+    $listingId = $_POST['listingId'];
+    $dateStart = $_POST['dateStart'];
+    $newDate = date_create($dateStart);
+    $dateStart = date_format($newDate,'m/d/Y');
+    $dateEnd = $_POST['dateEnd'];
+    $newDate = date_create($dateEnd);
+    $dateEnd = date_format($newDate,'m/d/Y');
+    $startHour = $_POST['hourStart'];
+    $endHour = $_POST['hourEnd'];
+    db_insert(null,"unavailable",$dateStart,$dateEnd,$startHour,$endHour,$listingId);
+}
+
+add_action('wp_ajax_check_reservation_unavailability', 'check_reservation_unavailability');
+function check_reservation_unavailability()
+{
+
+    global $wpdb;
+    $listing_id = $_POST['listingId'];
+    $date = date_create($_POST['date']);
+    $hour = explode(':',$_POST['hour']);
+    $hourInteger = intval($hour[0]);
+    $booking_id = null;
+
+    $results = $wpdb->get_results("SELECT `id`, `date_start`, `date_end`,`hour_start`,`hour_end` FROM `" . $wpdb->prefix . "r` WHERE `listing_id` =  '$listing_id' AND `status`='unavailable'");
+
+    foreach ($results as $result){
+
+        $start = date_create($result->date_start);
+        $end = date_create($result->date_end);
+        $firstHour = intval($result->hour_start);
+        $secondHour = intval($result->hour_end);
+        if($start <= $date && $end >= $date){
+            if($start == $end){
+                if($firstHour <= $hourInteger && $secondHour > $hourInteger){
+                    $booking_id = $result->id;
+                }
+            }else if($firstHour[0] <= $hourInteger){
+                $booking_id = $result->id;
+            }
+        }
+    }
+
+    if (isset($booking_id)){
+        return $wpdb -> delete( $wpdb->prefix . 'r', array( 'id' => $booking_id ));
+    }
 }
