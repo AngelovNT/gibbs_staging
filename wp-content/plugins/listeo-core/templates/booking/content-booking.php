@@ -54,7 +54,12 @@ switch ($data->status) {
 		$class[] = 'approved-booking';
 		$tag[] = '<span class="booking-status">'.esc_html__('Approved', 'listeo_core').'</span>';
 		if($data->price>0){
-			$tag[] = '<span class="booking-status paid">'.esc_html__('Paid', 'listeo_core').'</span>';
+			$ifInvoice =  get_post_meta($data->ID,'invoice_payment',true);
+			if($ifInvoice == 'true'){
+				$tag[] = '<span class="booking-status paid">'.esc_html__('Payment by invoice', 'listeo_core').'</span>';
+			}else{
+				$tag[] = '<span class="booking-status paid">'.esc_html__('Paid', 'listeo_core').'</span>';
+			}
 		}
 		$show_approve = false;
 		$show_reject = false;
@@ -79,8 +84,6 @@ switch ($data->status) {
 ?>
 
 <li class="<?php echo implode(' ',$class); ?>" id="booking-list-<?php echo esc_attr($data->ID);?>">
-	
-	
 	<div class="list-box-listing bookings">
 		<div class="list-box-listing-img"><a href="<?php echo get_author_posts_url($data->bookings_author); ?>"><?php echo get_avatar($data->bookings_author, '70') ?></a></div>
 		<div class="list-box-listing-content">

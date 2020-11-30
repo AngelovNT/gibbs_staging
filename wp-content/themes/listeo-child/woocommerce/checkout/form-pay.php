@@ -213,7 +213,7 @@ if(isset($_GET['invoice-success']) && $_GET['invoice-success'] == 1){
 	<button class="button alt" type="submit" style="display:none;"  id="invoice_pay_button" value="Pay using invoice" data-value="Pay using invoice">Pay using invoice</button>
 	
 
-	<div class='invoice-success' style="display: none; box-shadow: grey 0px 0px 100px 5px; z-index: 1000; text-align: center; background: white; position: absolute; top: 60%; left: 30%;">
+	<div class='invoice-success' style="display: none; box-shadow: grey 0px 0px 100px 5px; z-index: 1000; text-align: center; background: white; position: absolute; top: 60%; width: 100%;">
 		<?php include('invoice-success.php');?> 
 	</div>				
 <?php }
@@ -272,14 +272,19 @@ if(isset($_GET['invoice-success']) && $_GET['invoice-success'] == 1){
 							$text = esc_attr($pdf_url);
 							echo $text;
 							?>';
-							console.log('invoice: ');
-							console.log(downloadInvoice);
+		
 		jQuery('#invoice_pay_button').on('click', function(){
 			var origin = window.location.origin;
 			var _name = jQuery('.invoice-name').val();
 			var _number = jQuery('.invoice-number').val();
 			var _address = jQuery('.invoice-address').val();
 			var _type;
+			var _booking_id = '	<?php 
+								$order_id = $order->get_id();
+								global $wpdb;
+								$results = $wpdb->get_results("SELECT `ID` FROM `" . $wpdb->prefix . "bookings_calendar` WHERE `order_id` = '$order_id' ");
+								echo $results[0]->ID;
+								?>';
 			var allow = false;
 			if(jQuery('#person-radio').is(':checked')){
 				_type = 'person';
@@ -301,7 +306,8 @@ if(isset($_GET['invoice-success']) && $_GET['invoice-success'] == 1){
 						'name': _name,
 						'address': _address,
 						'number': _number,
-						'type': _type
+						'type': _type,
+						'booking_id': _booking_id
 					};
 
 					jQuery.ajax({
@@ -311,7 +317,6 @@ if(isset($_GET['invoice-success']) && $_GET['invoice-success'] == 1){
 						success: function () {
 							jQuery('.invoice-success').fadeIn(1000);
 							setTimeout(() => {
-
 								window.open(`${origin}/gibbstest/dashboard/my-bookings/?status=waiting`,'_self');
 							}, 3000);
 						}
