@@ -537,3 +537,7 @@ ul#listOfAvailableDates {
     font-size: 18px;
 
 }
+
+section.search .chosen-container a, section.search .panel-dropdown a:not(.brukFilterKnapp){
+    font-size: 20px !important;
+}
