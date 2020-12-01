@@ -3815,6 +3815,11 @@ class Listeo_Core_Booking_Widget extends Listeo_Core_Widget {
                         } else echo '0' ?>
                         <?php if($currency_postion == 'after') { echo $currency_symbol; } ?></span>
         </div>
+
+        <div class="free-booking" <?php if ($post_meta['_listing_type'][0] != 'event' ) { ?>style="display: none;"<?php } ?>>
+            <strong><?php esc_html_e('Total Cost','listeo_core'); ?></strong>
+            <span>GRATIS</span>
+        </div>
         <div class="booking-error-message" style="display: none;">
             <?php esc_html_e('Unfortunately this request can\'t be processed. Try different dates please.','listeo_core'); ?>
         </div>
