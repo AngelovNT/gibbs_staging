@@ -715,7 +715,6 @@ $(document).ready(function(){
 						} else {
 							$('.booking-normal-price span').html( '0 '+listeo_core.currency_symbol);
 							$('.booking-normal-price').fadeOut();
-							$('.free-booking').fadeIn();
 						}
 
 						if(data.data.services_price > 0 ) {
@@ -763,6 +762,7 @@ $(document).ready(function(){
 						
 						$('.booking-estimated-cost').fadeOut();
 					}
+
 					$('a.book-now').removeClass('loading');
 					$('a.book-now-notloggedin').removeClass('loading');
 					
@@ -772,6 +772,12 @@ $(document).ready(function(){
 						if(data.data.price > 0 ){
 							jQuery('.booking-estimated-cost').show();
 						}
+					}
+
+					if(data.data.price <= 0 && data.data.services_price <= 0 && data.data.normal_price <= 0){
+						$('.free-booking').fadeIn();
+					}else{
+						$('.free-booking').fadeOut();
 					}
 				}
 			});
