@@ -1998,7 +1998,10 @@ function extra_user_profile_fields( $user ) { ?>
     </tr>
     <tr>
         <td style="pointer-events:none;">
-            <input type="text" name="cptype" id="cptype" value="<?php echo esc_attr( get_the_author_meta( 'cptype', $user->ID ) ); ?>" class="regular-text" /><br />
+            <input style="display: none;" type="text" name="cptype" id="cptype" value="<?php echo esc_attr( get_the_author_meta( 'cptype', $user->ID ) ); ?>" class="regular-text" /><br />
+        </td>
+        <td style="pointer-events:none;">
+            <input style="display: none;" type="text" name="discount" id="discount" value="<?php echo esc_attr( get_the_author_meta( 'discount', $user->ID ) ); ?>" class="regular-text" /><br />
         </td>
     </tr>
     </table>
@@ -2014,6 +2017,10 @@ function save_extra_user_profile_fields( $user_id ) {
     update_user_meta( $user_id, 'personal_number', $_POST['personal_number'] );
     update_user_meta( $user_id, 'company_number', $_POST['company_number'] );
     update_user_meta( $user_id, 'cptype', $_POST['cptype'] );
+    update_user_meta( $user_id, 'discount', $_POST['discount'] );
+
+    
+
 
 }
 
@@ -2138,4 +2145,21 @@ function criipto_hide_item()
 
     </script>
     <?php
+}
+
+
+add_action('wp_ajax_get_user_for_discount', 'get_user_for_discount');
+function get_user_for_discount()
+{
+    $user = $_POST['user'];
+    $id = $_POST['id'];
+    $discount = $_POST['discount'];
+
+    if ( ! add_post_meta( intval($id),  $user,  $discount, true ) ) { 
+        update_post_meta ( intval($id),  $user,  $discount);
+    }
+
+  
+    var_dump(get_post_meta(intval($id),  $user));
+    wp_die();
 }

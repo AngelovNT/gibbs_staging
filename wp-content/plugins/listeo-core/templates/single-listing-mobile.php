@@ -44,6 +44,12 @@ else: ?>
             <!-- Titlebar -->
             <div id="titlebar" class="listing-titlebar">
                 <div class="listing-titlebar-title">
+                    <div class="col-md-12 back-button-embed" style="display:none; padding: 0px 0px 45px 0;">
+                        <a onclick="window.history.back();" style="font-size: auto;line-height:40px;">
+                            <i class="fa fa-arrow-left" style="font-family:'Font Awesome Pro';font-size: 25px;" aria-hidden="true"></i>
+                            <span style="font-size: 25px; padding: 0px 5px 0px 5px;">Legg ut annonse</span>
+                        </a>
+                    </div>
                     <h2><?php the_title(); ?>
                         <?php
                         $terms = get_the_terms( get_the_ID(), 'listing_category' );
