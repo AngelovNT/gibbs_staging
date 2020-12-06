@@ -159,7 +159,7 @@ class Listeo_Core_Messages {
             $mail_args = array(
                 'conversation_id' => 19,
             );
-            do_action('listeo_mail_to_user_new_conversation',$mail_args);
+            do_action('listeo_mail_to_user_new_message',19);
         } else {
             $result['type'] = 'error';
             $result['message'] = __( 'Message couldn\'t be send' , 'listeo_core' );
@@ -205,7 +205,7 @@ class Listeo_Core_Messages {
             $mail_args = array(
                 'conversation_id' => $conversation_id,
             );
-            do_action('listeo_mail_to_user_new_conversation',$mail_args);
+            do_action('listeo_mail_to_user_new_message',$conversation_id);
         } else {
             $result['type'] = 'error';
             $result['message'] = __( 'Message couldn\'t be send' , 'listeo_core' );
