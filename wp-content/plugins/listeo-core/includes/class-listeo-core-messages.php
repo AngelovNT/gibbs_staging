@@ -170,6 +170,9 @@ class Listeo_Core_Messages {
        
         $conversation_id = $_REQUEST['conversation_id'];
     	$message = $_REQUEST['message'];
+        $mail_args = array(
+            'conversation_id' => $conversation_id,
+        );
         if(empty($message)){
             $result['type'] = 'error';
             $result['message'] = __( 'Empty message' , 'listeo_core' );
@@ -195,6 +198,7 @@ class Listeo_Core_Messages {
         if($id) {
             $result['type'] = 'success';
             $result['message'] = __( 'Your message was successfully sent' , 'listeo_core' );
+            do_action('listeo_mail_to_user_new_conversation',$mail_args);
         } else {
             $result['type'] = 'error';
             $result['message'] = __( 'Message couldn\'t be send' , 'listeo_core' );
