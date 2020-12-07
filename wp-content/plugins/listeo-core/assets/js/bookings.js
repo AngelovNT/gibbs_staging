@@ -707,26 +707,26 @@ $(document).ready(function(){
 							$('.booking-error-message').fadeOut();
 							$('a.book-now').removeClass('inactive');
 
-							if(data.data.normal_price > 0 ) {
+						if (data.data.normal_price > 0) {
 
-							if(listeo_core.currency_position=='before'){
-								if($('.categoryName span').attr('data-cat') == 'utstr'){
-									$('.booking-normal-price span').html(data.data.multiply+' x '+listeo_core.currency_symbol+' '+data.data.normal_price);
-								}else{
-									$('.booking-normal-price span').html(listeo_core.currency_symbol+' '+data.data.normal_price);
+							if (listeo_core.currency_position == 'before') {
+								if ($('.categoryName span').attr('data-cat') == 'utstr') {
+									$('.booking-normal-price span').html(data.data.multiply + ' x ' + listeo_core.currency_symbol + ' ' + data.data.normal_price);
+								} else {
+									$('.booking-normal-price span').html(listeo_core.currency_symbol + ' ' + data.data.normal_price);
 								}
 							} else {
 								if ($('.categoryName span').attr('data-cat') == 'utstr') {
-									$('.booking-normal-price span').html(data.data.multiply+' x '+data.data.normal_price + ' ' + listeo_core.currency_symbol);
-								}else {
+									$('.booking-normal-price span').html(data.data.multiply + ' x ' + data.data.normal_price + ' ' + listeo_core.currency_symbol);
+								} else {
 									$('.booking-normal-price span').html(data.data.normal_price + ' ' + listeo_core.currency_symbol);
 								}
 							}
 
 							$('.booking-normal-price').fadeIn();
 						} else {
-							$('.booking-normal-price span').html( '0 '+listeo_core.currency_symbol);
-							$('.booking-normal-price').fadeOut();
+							$('.booking-normal-price span').html('GRATIS');
+							$('.booking-normal-price').fadeIn();
 						}
 
 						if(data.data.services_price > 0 ) {
@@ -739,7 +739,7 @@ $(document).ready(function(){
 
 							$('.booking-services-cost').fadeIn();
 						} else {
-							$('.booking-services-cost span').html( '0 '+listeo_core.currency_symbol);
+							$('.booking-services-cost span').html( 'GRATIS');
 							$('.booking-services-cost').fadeOut();
 						}
 
