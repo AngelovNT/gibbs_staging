@@ -3,6 +3,11 @@
 "use strict";
 
 $(document).ready(function(){	
+
+	$(document).on('change','.discount-input', function(){
+		console.log('check_booking called');
+		check_booking();
+	});
 	var inputClicked = false;
 	
 /*----------------------------------------------------*/
@@ -364,7 +369,7 @@ $(document).ready(function(){
 	});
 
 	function calculate_price(){
-		
+
 		var ajax_data = {
 			'action': 'calculate_price', 
 			'listing_type' : $('#date-picker').attr('listing_type'),
@@ -390,6 +395,7 @@ $(document).ready(function(){
 			data: ajax_data,
 			
             success: function(data){
+				console.log(data,' success ');
 						$('#negative-feedback').fadeOut();
 						$('a.book-now').removeClass('inactive');
 						if(data.data.normal_price > 0 ) {
@@ -639,6 +645,8 @@ $(document).ready(function(){
 		window.setTimeout(function(){
 			var startDataSql = firstday;
 			var endDataSql = secondday;
+			var discount = jQuery('input[name="discount"]:checked').val();
+			console.log('DISCOUNT : ',discount);
 			// preparing data for ajax
 			var ajax_data = {
 				'action': 'check_avaliabity', 
@@ -646,6 +654,7 @@ $(document).ready(function(){
 				'listing_id' : 	$('input#listing_id').val(),
 				'date_start' : startDataSql,
 				'date_end' : endDataSql,
+				'discount' : discount
 				//'nonce': nonce		
 			};
 			var services = [];
@@ -680,6 +689,9 @@ $(document).ready(function(){
 			ajax_data.totalDays = totalDays;
 			ajax_data.totalPrice = totalPrice;
 
+
+			//change discount  MULTIPLE AJAX REQUESTS !!!!
+			
 			$.ajax({
 				type: 'POST', dataType: 'json',
 				url: listeo.ajaxurl,

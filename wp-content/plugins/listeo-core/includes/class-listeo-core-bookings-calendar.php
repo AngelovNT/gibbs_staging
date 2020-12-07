@@ -494,12 +494,20 @@ class Listeo_Core_Bookings_Calendar {
 
         $services = (isset($_POST['services'])) ? $_POST['services'] : false ;
         // calculate price for all
+        $discount_percentage = get_post_meta($_POST['listing_id'],$_POST['discount'],true);  
+        $percentInDecimal = intval($discount_percentage) / 100;
         $_SESSION['test'] = $_POST['totalPrice'];
-        $ajax_out['price'] = self :: calculate_price( $_POST['listing_id'],  $_POST['date_start'], $_POST['date_end'],$multiply, $services, $_POST['totalPrice'], $_POST['totalDays']  );
         $ajax_out['services_price'] = self :: calculate_price_services( $_POST['listing_id'],  $_POST['date_start'], $_POST['date_end'],$multiply, $services, $_POST['totalPrice'], $_POST['totalDays']  );
         $ajax_out['normal_price'] = self :: calculate_normal_price( $_POST['listing_id'],  $_POST['date_start'], $_POST['date_end'],$multiply, $services, $_POST['totalPrice'], $_POST['totalDays']  );
         $ajax_out['multiply'] = $multiply;
 
+        
+        if(is_numeric($discount_percentage)){
+            $ajax_out['normal_price'] = $ajax_out['normal_price'] - ($ajax_out['normal_price'] * $percentInDecimal);
+
+        }
+        $ajax_out['price'] = self :: calculate_price( $_POST['listing_id'],  $_POST['date_start'], $_POST['date_end'],$multiply, $services, $ajax_out['normal_price'], $_POST['totalDays']  );
+        $_SESSION['discountedprice'] = $ajax_out['price'];
         wp_send_json_success( $ajax_out );
 
     }
@@ -1244,9 +1252,9 @@ class Listeo_Core_Bookings_Calendar {
             }
         }
         if($totalPrice == 1){
-            $totalPrice =  $_SESSION['test'];
+            $totalPrice =   $_SESSION['discountedprice'] - $services_price;
         }
-
+        
         $if_equipment = get_post_meta ( $listing_id, '_category', true);
         $number_of_guests = $multiply;
 
@@ -1256,9 +1264,8 @@ class Listeo_Core_Bookings_Calendar {
         }else{
             $price = ($totalPrice) + $services_price;
         }
-
+        //apply_filters('listeo_booking_price_calc',$endprice, $listing_id, $date_start, $date_end, $multiply , $services);
         $endprice = round($price,2);
-
         return apply_filters('listeo_booking_price_calc',$endprice, $listing_id, $date_start, $date_end, $multiply , $services);
     }
 
