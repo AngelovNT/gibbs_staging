@@ -1895,6 +1895,7 @@ function embed_redirect_button()
 
             if(url == 'www.staging44.gibbs.no'){
                 jQuery('.back-button-embed').show();
+                jQuery('.back-button-embed-results').show();
                 jQuery('.main-nav').hide();
                 jQuery('#menu-new-main-menu-1').parent().hide()
                 jQuery('.book-now').hide();
