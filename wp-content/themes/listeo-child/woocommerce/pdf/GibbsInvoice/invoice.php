@@ -110,6 +110,13 @@ $type = get_user_meta(intval($user),'cptype',true);
 				<span class="item-name"><?php echo $item['name']; ?></span>
 				<?php do_action( 'wpo_wcpdf_before_item_meta', $this->type, $item, $this->order  ); ?>
 				<span class="item-meta"><?php echo $item['meta']; ?></span>
+				<span class="item-meta"><?php
+				// $date1="30-12-1899 9:25:52 AM";
+				// $format = 'd-m-Y H:i:s A';
+				// $date = DateTime::createFromFormat($format, $date1);
+				// echo $date->format('H:i:s A') . "\n";
+				echo $this->invoice_date();?></span>
+
 				<dl class="meta">
 					<?php $description_label = __( 'SKU', 'woocommerce-pdf-invoices-packing-slips' ); // registering alternate label translation ?>
 					<?php if( !empty( $item['sku'] ) ) : ?><dt class="sku"><?php _e( 'SKU:', 'woocommerce-pdf-invoices-packing-slips' ); ?></dt><dd class="sku"><?php echo $item['sku']; ?></dd><?php endif; ?>
