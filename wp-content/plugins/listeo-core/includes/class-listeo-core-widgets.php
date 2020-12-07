@@ -3728,6 +3728,28 @@ class Listeo_Core_Booking_Widget extends Listeo_Core_Widget {
         <input type="hidden" id="listing_type" value="<?php echo $post_meta['_listing_type'][0]; ?>" />
         <input type="hidden" id="listing_id" value="<?php echo $post_info->ID; ?>" />
         <input id="booking" type="hidden" name="value" value="booking_form" />
+        <div class="col-lg-12" style="padding:0px;">
+            <div class="panel-dropdown booking-services">
+                <a href="#">Discount <span class="services-counter">0</span></a>
+                <div class="panel-dropdown-content padding-reset" style="width: 100px;">
+                    <div class="panel-dropdown-scrollable">
+                        <div class="bookable-services">
+                        <!-- <input class="selected-user" list="brow"> -->
+                        <!-- <datalist id="brow"> -->
+                            <?php
+                                $users = ['Barn', 'Funksjonshemmede', 'Senior', 'Idrettslag', 'Ungdom', 'Medlem', 'Lag og foreninger', 'Trening (for organiserte)', 'Kamp (for organiserte)', 'Private', 'Bedrifter', 'Ansatte'];
+                                foreach($users as $user){
+                                    $userdata = get_userdata($user->ID);?>
+                                    <input class="discount-input" style="float:left;" type="radio" name="discount" data-id="<?php echo $user;?>" value="<?php echo $user;?>"><label style="padding: 0px 0px 0px 15px; position: relative; bottom: 5px; font-size: 17px; overflow: hidden;" for="<?php echo $user;?>"><?php echo $user;?></label>
+
+                                <?php }
+                            ?>
+                        <!-- </datalist>   -->
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
 
         <?php if(is_user_logged_in()) :
 
