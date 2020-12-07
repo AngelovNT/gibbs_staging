@@ -1174,7 +1174,7 @@ class Listeo_Core_Booking_Widget extends Listeo_Core_Widget {
                                 <td class="6 22sun"></td>
                             </tr>
                             <tr class="23" style="font-size:11px">
-                                <th class='halfright'><span class='halfright1' style=" left: 21px;color:black;">23:00</span></th>
+                                <th class='halfright'><span class='halfright1' style=" left:21px;color:black;">23:00</span></th>
                                 <td class="0 23mon"></td>
                                 <td class="1 23tue"></td>
                                 <td class="2 23wed"></td>
@@ -1769,8 +1769,8 @@ class Listeo_Core_Booking_Widget extends Listeo_Core_Widget {
                         }
 
                         //append last hour
-                        if(biggest == 23){
-                            jQuery(`.${biggest} .halfright`).append(`<span class="halfbottom" style="color:black;">24:00</span>`);
+                        if(biggest == 24){
+                            jQuery(`.${biggest-1} .halfright`).append(`<span class="halfbottom" style="color:black;">24:00</span>`);
                         }else if (biggest > 9){
                             jQuery(`.${biggest} .halfright`).append(`<span class="halfbottom" style="color:black;">${biggest+1}:00</span>`);
 
