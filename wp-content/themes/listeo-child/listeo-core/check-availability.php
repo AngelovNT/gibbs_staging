@@ -199,18 +199,18 @@ $days_list = array(
                 <th></th>
                 <th></th>
                 <th><select  id="getMonth" style="border:0;box-shadow: none;padding: 0 0 0 15%;font-size: large;appearance: auto;">
-                        <option value='1'>January</option>
-                        <option value='2'>February</option>
-                        <option value='3'>March</option>
+                        <option value='1'>Januar</option>
+                        <option value='2'>Februar</option>
+                        <option value='3'>Mars</option>
                         <option value='4'>April</option>
-                        <option value='5'>May</option>
-                        <option value='6'>June</option>
-                        <option value='7'>July</option>
+                        <option value='5'>Mai</option>
+                        <option value='6'>Juni</option>
+                        <option value='7'>Juli</option>
                         <option value='8'>August</option>
                         <option value='9'>September</option>
-                        <option value='10'>October</option>
+                        <option value='10'>Oktober</option>
                         <option value='11'>November</option>
-                        <option value='12'>December</option>
+                        <option value='12'>Desember</option>
                     </select></th>
                 <th><select id="getYear" style="border:0;box-shadow: none;padding: 0 0 0 34%;font-size: large;appearance: auto;">
 

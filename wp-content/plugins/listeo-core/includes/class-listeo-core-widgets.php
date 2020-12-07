@@ -898,18 +898,18 @@ class Listeo_Core_Booking_Widget extends Listeo_Core_Widget {
                                 <th class="firstArrow"><input style="background: #F9F9F9; color:black; width: 35px;height: 35px;margin: auto;padding: inherit;" value="<" type='button' class="previousbtn"></th>
                                 <th></th>
                                 <th colspan="2"><select id="getMonthWidget" style="margin: 0;height: 30px;font-size: small;border:0;padding:inherit;appearance: auto;">
-                                        <option value='1'>January</option>
-                                        <option value='2'>February</option>
-                                        <option value='3'>March</option>
+                                        <option value='1'>Januar</option>
+                                        <option value='2'>Februar</option>
+                                        <option value='3'>Mars</option>
                                         <option value='4'>April</option>
-                                        <option value='5'>May</option>
-                                        <option value='6'>June</option>
-                                        <option value='7'>July</option>
+                                        <option value='5'>Mai</option>
+                                        <option value='6'>Juni</option>
+                                        <option value='7'>Juli</option>
                                         <option value='8'>August</option>
                                         <option value='9'>September</option>
-                                        <option value='10'>October</option>
+                                        <option value='10'>Oktober</option>
                                         <option value='11'>November</option>
-                                        <option value='12'>December</option>
+                                        <option value='12'>Desember</option>
                                     </select></th>
                                 <th colspan="2"><select id="getYearWidget" style="margin: 0;height: 30px;font-size: small;border:0;padding: inherit;appearance: auto;">
 
