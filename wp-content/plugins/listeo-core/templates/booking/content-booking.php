@@ -323,6 +323,18 @@ switch ($data->status) {
 
 		<?php if($show_cancel) : ?>
 			<a href="#" class="button gray cancel" data-booking_id="<?php echo esc_attr($data->ID); ?>"><i class="sl sl-icon-close"></i> <?php esc_html_e('Cancel', 'listeo_core'); ?></a>
+
+				<?php 
+				$invoice = get_post_meta($data->listing_id,'_invoice', true); 
+				if($invoice = 'on'){?>				
+					<a href="<?php 
+						$order = wc_get_order( $data->order_id );
+						$pdf_url = wp_nonce_url( admin_url( 'admin-ajax.php?action=generate_wpo_wcpdf&template_type=invoice&order_ids=' . $order->get_id() . '&my-account'), 'generate_wpo_wcpdf' );
+						$text = esc_attr($pdf_url);
+						echo $text;?>" target="_blank" class="button gray download-invoice" ><i class="fa fa-download"></i> <?php esc_html_e('Download invoice ', 'listeo_core'); ?></a>
+					<?php
+				}
+			?>
 		<?php endif; ?>
 
 		<?php if(isset($show_delete) && $show_delete == true) : ?>
