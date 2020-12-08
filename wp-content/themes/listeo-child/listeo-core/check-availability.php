@@ -198,7 +198,7 @@ $days_list = array(
                 <th class="firstArrow"><input value="<" type='button' class="previousbtn"></th>
                 <th></th>
                 <th></th>
-                <th><select  id="getMonth" style="border:0;box-shadow: none;padding: 0 0 0 15%;font-size: large;appearance: auto;">
+                <th><select  id="getMonth" style="text-align-last: center;border:0;box-shadow: none;padding: 0 0 0 15%;font-size: large;appearance: auto;">
                         <option value='1'>Januar</option>
                         <option value='2'>Februar</option>
                         <option value='3'>Mars</option>
@@ -217,7 +217,7 @@ $days_list = array(
                     </select></th>
                 <th></th>
                 <th></th>
-                <th class="secondArrow"><input style="float:right;" value=">" type="button" class="btn btn-warning nextbtn"></th>
+                <th class="secondArrow"><input style="text-align-last: center;float:right;" value=">" type="button" class="btn btn-warning nextbtn"></th>
             </tr>
             <tr id="daysNames">
                 <th>UKE</th>
@@ -226,8 +226,8 @@ $days_list = array(
                 <th id="2">ONS</th>
                 <th id="3">TOR</th>
                 <th id="4">FRE</th>
-                <th id="5">LOR</th>
-                <th id="6">SON</th>
+                <th id="5">LØR</th>
+                <th id="6">SØN</th>
             </tr>
             <tr id="dateNumbers">
                 <th id="monthOver"></th>

@@ -371,7 +371,7 @@ section.search #listeo_core-search-form a::after {content:""!important;}
     cursor: pointer;
     color: #008474;
     text-align:center;
-    height:50px;
+    height:45px;
     line-height:50px;
 }
 .right-side-searchbar .input {

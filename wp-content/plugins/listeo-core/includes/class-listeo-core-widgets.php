@@ -897,7 +897,7 @@ class Listeo_Core_Booking_Widget extends Listeo_Core_Widget {
                             <tr>
                                 <th class="firstArrow"><input style="background: #F9F9F9; color:black; width: 35px;height: 35px;margin: auto;padding: inherit;" value="<" type='button' class="previousbtn"></th>
                                 <th></th>
-                                <th colspan="2"><select id="getMonthWidget" style="margin: 0;height: 30px;font-size: small;border:0;padding:inherit;appearance: auto;">
+                                <th colspan="2"><select id="getMonthWidget" style="text-align-last: center;margin: 0;height: 30px;font-size: small;border:0;padding:inherit;appearance: auto;">
                                         <option value='1'>Januar</option>
                                         <option value='2'>Februar</option>
                                         <option value='3'>Mars</option>
@@ -911,7 +911,7 @@ class Listeo_Core_Booking_Widget extends Listeo_Core_Widget {
                                         <option value='11'>November</option>
                                         <option value='12'>Desember</option>
                                     </select></th>
-                                <th colspan="2"><select id="getYearWidget" style="margin: 0;height: 30px;font-size: small;border:0;padding: inherit;appearance: auto;">
+                                <th colspan="2"><select id="getYearWidget" style="text-align-last: center;margin: 0;height: 30px;font-size: small;border:0;padding: inherit;appearance: auto;">
 
                                     </select></th>
                                 <th></th>
@@ -924,8 +924,8 @@ class Listeo_Core_Booking_Widget extends Listeo_Core_Widget {
                                 <th id="2">ONS</th>
                                 <th id="3">TOR</th>
                                 <th id="4">FRE</th>
-                                <th id="5">LOR</th>
-                                <th id="6">SON</th>
+                                <th id="5">LØR</th>
+                                <th id="6">SØN</th>
                             </tr>
                             <tr style="font-size:12px">
                                 <th id="monthOver" style="padding-left:13px;color:black; padding-bottom: 9px;"></th>
