@@ -344,7 +344,7 @@ else: ?>
 
             <div class="col-lg-8 col-md-8 col-lg-pull-4 padding-right-30">
             <?php if(!get_option('listeo_disable_reviews')){
-                $template_loader->get_template_part( 'single-partials/single-listing','reviews' ); } ?>\
+                $template_loader->get_template_part( 'single-partials/single-listing','reviews' ); } ?>
             </div>
 
         </div>
