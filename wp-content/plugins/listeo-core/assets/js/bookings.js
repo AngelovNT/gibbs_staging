@@ -580,62 +580,86 @@ $(document).ready(function(){
 							}
 						}
 					}else{
-						
-						if(firstDateAvailableNumber == firstDateSelectedNumber){
-							if(_firstDate.getDay() == 6 || _firstDate.getDay() == 0){
-								totalPrice = weekendPrice;
-							}else{
-								totalPrice = dailyPrice;
+						for (let i = fdgd; i <= sdgd; i++) {
+							for (let j = 0; j < 24; j++){
+								jQuery(`.${i}.${j}${days[i]}`).filter(function () {
+									if(jQuery(this).hasClass('available')){
+										if(jQuery(this).find('label').css('background-color') == 'rgb(0, 132, 116)') {
+											is24++;
+										}
+									}
+								});
 							}
-						}else{
-							if(_firstDate.getDay() == 6 || _firstDate.getDay() == 0){
-								totalPrice = firstDateSelectedNumber * hourPrice;
-								if(totalPrice > weekendPrice){
-									totalPrice = weekendPrice;
-								}
-							}else{
-								totalPrice = firstDateSelectedNumber * hourPrice;
-								if(totalPrice > dailyPrice){
-									totalPrice = dailyPrice;
-								}
-							}
+
 						}
-	
-						
-						if(_numberOfDays > 1){
-							for(var i = 1; i < _numberOfDays; i++){
-								midDate.setDate(_firstDate.getDate() + i);
-								if(midDate.getDay() == 6 || midDate.getDay() == 0){
-									totalPrice += weekendPrice;
-								}else{
-									totalPrice += dailyPrice;
-								}
-							}
+						decrease = Math.floor(is24 / 24);
+						is24 = (is24 % 24);
+
+						totalPrice = decrease * dailyPrice;
+						let lastHoursPrice = is24 * hourPrice;
+						if(lastHoursPrice > dailyPrice){
+							totalPrice += dailyPrice;
+						}else {
+							totalPrice += lastHoursPrice;
 						}
-	
-						if(secondDateAvailableNumber == secondDateSelectedNumber){
-							if(_secondDate.getDay() == 6 || _secondDate.getDay() == 0){
-								totalPrice += weekendPrice;
-							}else{
-								totalPrice += dailyPrice;
-							}
-						}else{
-							lastDayPrice = secondDateSelectedNumber * hourPrice;
-							if(_secondDate.getDay() == 6 || _secondDate.getDay() == 0){
-								if(lastDayPrice > weekendPrice){
-									totalPrice += weekendPrice;
-								}else{
-									totalPrice +=lastDayPrice;
-								}
-							}else{
-								if(lastDayPrice > dailyPrice){
-									totalPrice += dailyPrice;
-								}else{
-									totalPrice +=lastDayPrice;
-								}
-							}
-							
-						}
+
+						// if(firstDateAvailableNumber == firstDateSelectedNumber){
+						// 	if(_firstDate.getDay() == 6 || _firstDate.getDay() == 0){
+						// 		totalPrice = weekendPrice;
+						// 	}else{
+						// 		totalPrice = dailyPrice;
+						// 	}
+						// }else{
+						// 	if(_firstDate.getDay() == 6 || _firstDate.getDay() == 0){
+						// 		totalPrice = firstDateSelectedNumber * hourPrice;
+						// 		if(totalPrice > weekendPrice){
+						// 			totalPrice = weekendPrice;
+						// 		}
+						// 	}else{
+						// 		totalPrice = firstDateSelectedNumber * hourPrice;
+						// 		if(totalPrice > dailyPrice){
+						// 			totalPrice = dailyPrice;
+						// 		}
+						// 	}
+						// }
+						//
+						//
+						// if(_numberOfDays > 1){
+						// 	for(var i = 1; i < _numberOfDays; i++){
+						// 		midDate.setDate(_firstDate.getDate() + i);
+						// 		if(midDate.getDay() == 6 || midDate.getDay() == 0){
+						// 			totalPrice += weekendPrice;
+						// 		}else{
+						// 			totalPrice += dailyPrice;
+						// 		}
+						// 	}
+						// }
+						//
+						// if(secondDateAvailableNumber == secondDateSelectedNumber){
+						// 	if(_secondDate.getDay() == 6 || _secondDate.getDay() == 0){
+						// 		totalPrice += weekendPrice;
+						// 	}else{
+						// 		totalPrice += dailyPrice;
+						// 	}
+						// }else{
+						// 	lastDayPrice = secondDateSelectedNumber * hourPrice;
+						// 	if(_secondDate.getDay() == 6 || _secondDate.getDay() == 0){
+						// 		if(lastDayPrice > weekendPrice){
+						// 			totalPrice += weekendPrice;
+						// 		}else{
+						// 			totalPrice +=lastDayPrice;
+						// 		}
+						// 	}else{
+						// 		if(lastDayPrice > dailyPrice){
+						// 			totalPrice += dailyPrice;
+						// 		}else{
+						// 			totalPrice +=lastDayPrice;
+						// 		}
+						// 	}
+						//
+						// }
+
+
 					}
 				}, 500);
 				localStorage.setItem('totalPrice',totalPrice);
