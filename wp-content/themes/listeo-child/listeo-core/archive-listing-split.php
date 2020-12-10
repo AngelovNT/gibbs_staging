@@ -20,10 +20,9 @@ $template_loader = new Listeo_Core_Template_Loader;
 			 ?>
 
 			<section class="search" style="display:flex;">
-			<div class="col-md-2 back-button-embed-results" style="display:none; padding: 0px 0px 45px 0;">
+			<div class="back-button-embed-results" style="display:none; padding: 0px 0px 45px 0;">
                         <a onclick="window.history.back();" style="font-size: auto;line-height:40px;">
                             <i class="fa fa-arrow-left" style="font-family:'Font Awesome Pro';font-size: 20px;" aria-hidden="true"></i>
-                            <span style="font-size: 25px; padding: 0px 5px 0px 5px;">Tilbake</span>
                         </a>
                     </div>
 				<div id="mobileSearchFilterToggler" style="order:2;">
