@@ -3,104 +3,109 @@
 if ( ! defined( 'ABSPATH' ) ) {
 	exit; // Exit if accessed directly
 }
-	$field = $data->field;
-	$key = $data->key;
-
-
-if(isset($field['value']) && is_array($field['value'])) :
-$i=0;
 
 ?>
 	
-<div class="row">
-	<div class="col-md-12">
-			<table id="pricing-list-container">
-				<?php foreach ($field['value'] as $m_key => $menu) { ?>
-					<?php if(isset($menu['menu_title'])) { ?>
-					<tr class="pricing-list-item pricing-submenu" data-number="<?php echo esc_attr($i); ?>">
-						<td>
-							<div class="fm-move"><i class="sl sl-icon-cursor-move"></i></div>
-							<div class="fm-input"><input type="text" name="<?php echo esc_attr($key); ?>[<?php echo esc_attr($i); ?>][menu_title]" value="<?php echo $menu['menu_title']; ?>" placeholder="<?php esc_html_e('Category Title','listeo_core'); ?>"></div>
-							<div class="fm-close"><a class="delete" href="#"><i class="fa fa-remove"></i></a></div>
-						</td>
-					</tr>
-					<?php } 
-					$z = 0;
-					if(isset($menu['menu_elements'])) {
-						foreach ($menu['menu_elements'] as $el_key => $menu_el) { ?>
-							<tr class="pricing-list-item <?php if( $z === 0) { echo 'pattern'; } ?>" data-iterator="<?php echo esc_attr($z); ?>">
-								<td>
-									<div class="fm-move"><i class="sl sl-icon-cursor-move"></i></div>
-									<div class="fm-input pricing-name">
-										<input type="text" name="<?php echo esc_attr($key); ?>[<?php echo esc_attr($i); ?>][menu_elements][<?php echo esc_attr($z); ?>][name]"  value="<?php echo $menu_el['name']; ?>" placeholder="<?php esc_html_e('Title','listeo_core'); ?>" />
-									</div>
-									<div class="fm-input pricing-ingredients">
-										<input type="text" name="<?php echo esc_attr($key); ?>[<?php echo esc_attr($i); ?>][menu_elements][<?php echo esc_attr($z); ?>][description]"  value="<?php echo $menu_el['description']; ?>" placeholder="<?php esc_html_e('Description','listeo_core'); ?>" />
-									</div>
-									<div class="fm-input pricing-price">
-										<input type="number" step="0.01" name="<?php echo esc_attr($key); ?>[<?php echo esc_attr($i); ?>][menu_elements][<?php echo esc_attr($z); ?>][price]" value="<?php echo $menu_el['price']; ?>" placeholder="<?php esc_html_e('Price (optional)','listeo_core'); ?>" data-unit="<?php echo esc_attr(get_option( 'listeo_currency')) ?>" />
-									</div>
-									<div class="fm-input pricing-bookable" >
-										<div class="switcher-tip" data-tip-content="<?php esc_html_e( 'Click to make this item bookable in booking widget','listeo_core' ); ?>"><input type="checkbox"  class="input-checkbox switch_1" name="<?php echo esc_attr($key); ?>[<?php echo esc_attr($i); ?>][menu_elements][<?php echo esc_attr($z); ?>][bookable]" 
-										<?php if(isset( $menu_el['bookable'] )) echo 'checked="checked"'; ?> /></div>
-									</div>
-									<div class="fm-input pricing-bookable-options">
-										<select class="chosen-select" name="<?php echo esc_attr($key); ?>[<?php echo esc_attr($i); ?>][menu_elements][<?php echo esc_attr($z); ?>][bookable_options]" id="">
-											<option <?php if(isset($menu_el['bookable_options'])) selected( $menu_el['bookable_options'], 'onetime'); ?> value="onetime"><?php esc_html_e('One time fee','listeo_core'); ?></option>
-											<option <?php if(isset($menu_el['bookable_options'])) selected( $menu_el['bookable_options'], 'byguest'); ?>value="byguest"><?php esc_html_e('Multiply by guests','listeo_core'); ?></option>
-											<option <?php if(isset($menu_el['bookable_options'])) selected( $menu_el['bookable_options'], 'bydays'); ?>value="bydays"><?php esc_html_e('Multiply by days','listeo_core'); ?></option>
-											<option <?php if(isset($menu_el['bookable_options'])) selected( $menu_el['bookable_options'], 'byguestanddays'); ?> value="byguestanddays"><?php esc_html_e('Multiply by guests & days ','listeo_core'); ?></option>
-										</select>
-										<div class="checkboxes in-row pricing-quanity-buttons">
-											<input type="checkbox"  class="input-checkbox" name="<?php echo esc_attr($key); ?>[<?php echo esc_attr($i); ?>][menu_elements][<?php echo esc_attr($z); ?>][bookable_quantity]" id="<?php echo esc_attr($key); ?>[<?php echo esc_attr($i); ?>][menu_elements][<?php echo esc_attr($z); ?>][bookable_quantity]" 
-											<?php if(isset( $menu_el['bookable_quantity'] )) echo 'checked="checked"'; ?> />
-											<label for="<?php echo esc_attr($key); ?>[<?php echo esc_attr($i); ?>][menu_elements][<?php echo esc_attr($z); ?>][bookable_quantity]"><?php esc_html_e('Quantity Buttons','listeo_core') ?></label>
-										</div>
-									</div>
-									<div class="fm-close"><a class="delete" href="#"><i class="fa fa-remove"></i></a></div>
-								</td>
-							</tr>
-						<?php 
-						$z++;
-						} 
-					} // menu
-				$i++;
-				} ?>
-		</table>
-		<a href="#" class="button add-pricing-list-item"><?php esc_html_e('Add Item','listeo_core'); ?></a>
-		<a href="#" class="button add-pricing-submenu"><?php esc_html_e('Add Category','listeo_core'); ?></a>
-	</div>
+
+<div class="row" style="padding: 30px 0px 80px 0px;">
+
+    <div class="col-md-12 asdf">
+        <input placeholder="Discount type" class="selected-user" list="brow">
+        <datalist id="brow">
+            <?php
+                $users = ['Barn', 'Funksjonshemmede', 'Senior', 'Idrettslag', 'Ungdom', 'Medlem', 'Lag og foreninger', 'Trening (for organiserte)', 'Kamp (for organiserte)', 'Private', 'Bedrifter', 'Ansatte'];
+                foreach($users as $user){
+                    $userdata = get_userdata($user->ID);?>
+                    <option data-id="<?php echo $user;?>" value="<?php echo $user;?>">
+                <?php }
+            ?>
+        </datalist>  
+    </div>
+    <div class="col-md-6">
+        <input id="discount-percentage" type="number" placeholder="%" min="0" max="100">
+    </div>
+    <div class="col-md-6">
+        <input class="button submit-discount" type="button" placeholder="%" min="0" max="100" value="Submit">
+    </div>
 </div>
 
-<?php else : ?>
-<div class="row">
-	<div class="col-md-12">
-		<table id="pricing-list-container">
+	<table style="width:100%;">
+        <tr>
+            <th>Discount type</th>
+            <th>Discount percentage</th>
+        </tr>
+     
+        <?php
+            $users = ['Barn', 'Funksjonshemmede', 'Senior', 'Idrettslag', 'Ungdom', 'Medlem', 'Lag og foreninger', 'Trening (for organiserte)', 'Kamp (for organiserte)', 'Private', 'Bedrifter', 'Ansatte'];
+            foreach($users as $user){
+                $userdata = get_userdata($user->ID);
+                $val = get_post_meta($_REQUEST['listing_id'],$user);
+                if(isset($val[0]) && $val[0] != ""){?>
+                <tr>
+                    <td style="padding:0px 5px 0px 5px;"><input style="pointer-events:none;" type="text" name="<?php echo $user;?>" value="<?php echo $user;?>" placeholder="<?php echo $user;?>"></td>
+                    <td style="padding:0px 5px 0px 5px;"><input style="pointer-events:none;" type="text" name="<?php echo $val[0];?>" value="<?php echo $val[0];?>" placeholder="<?php echo $val[0];?>"></td>
+					<td style="padding:0px 5px 0px 5px;"><div class="fm-close <?php echo $user;?>" data-name="<?php echo $user;?>" ><a class="delete" ><i class="fa fa-remove" aria-hidden="true"></i></a></div></td>
+
+				</tr>
+                <?php
+                }
+            }
+        ?>
+        
+    </table>
+
+<script>
+    jQuery('.submit-discount').on('click', function(){
+        if(jQuery('.selected-user').val()){
+            
+            if(jQuery('#discount-percentage').val()){
+                var user = jQuery('.selected-user').val();
+                var discount = jQuery('#discount-percentage').val();
+                var id ='<?php echo $_REQUEST['listing_id']?>';
+                var ajax_data = {
+					'action': 'get_user_for_discount',
+					'user': user,
+					'discount': discount,
+                    'id': id
+				};
+
+				jQuery.ajax({
+					type: "POST",
+					url: listeo.ajaxurl,
+					data: ajax_data,
+					success: function () {
+                        console.log(';success ',user,id,discount);
+                        location.reload();
+                    }
+				});
+            }else{
+                alert('Please set discount percentage!');
+                return false;
+            }
+        }else{
+            alert('Please select user!');
+            return false;
+        }
+    });
+
+	jQuery('.discounts .fm-close').on('click', function(){
 		
-			<tr class="pricing-list-item pattern" data-iterator="0">
-				<td>
-					<div class="fm-move"><i class="sl sl-icon-cursor-move"></i></div>
-					<div class="fm-input pricing-name"><input type="text" placeholder="<?php esc_html_e('Title','listeo_core'); ?>" name="_menu[0][menu_elements][0][name]"/></div>
-					<div class="fm-input pricing-ingredients"><input type="text" placeholder="<?php esc_html_e('Description','listeo_core'); ?>" name="_menu[0][menu_elements][0][description]" /></div>
-					<div class="fm-input pricing-price"><input type="number" step="0.01" name="_menu[0][menu_elements][0][price]" placeholder="<?php esc_html_e('Price (optional)','listeo_core'); ?>" data-unit="<?php echo esc_attr(get_option( 'listeo_currency')) ?>" /></div><div class="fm-input pricing-bookable"><div class="switcher-tip" data-tip-content="<?php esc_html_e( 'Click to make this item bookable in booking widget','listeo_core' ); ?>"><input type="checkbox" class="input-checkbox switch_1" name="_menu[0][menu_elements][0][bookable]" /></div></div>
-					<div class="fm-input pricing-bookable-options">
-						<select name="<?php echo esc_attr($key); ?>[0][menu_elements][0][bookable_options]" id="">
-							<option value="onetime"><?php esc_html_e('One time fee','listeo_core'); ?></option>
-							<option value="byguest"><?php esc_html_e('Multiply by guests','listeo_core'); ?></option>
-							<option value="bydays"><?php esc_html_e('Multiply by days','listeo_core'); ?></option>
-							<option value="byguestanddays"><?php esc_html_e('Multiply by guests & days ','listeo_core'); ?></option>
-						</select>
-						<div class="checkboxes in-row pricing-quanity-buttons">
-							<input type="checkbox"  class="input-checkbox" name="_menu[0][menu_elements][0][bookable_quantity]" id="_menu[0][menu_elements][0][bookable_quantity]" />
-							<label for="_menu[0][menu_elements][0][bookable_quantity]"><?php esc_html_e('Quantity Buttons','listeo_core') ?></label>
-						</div>
-					</div>
-					<div class="fm-close"><a class="delete" href="#"><i class="fa fa-remove"></i></a></div>
-				</td>
-			</tr>
-		</table>
-		<a href="#" class="button add-pricing-list-item"><?php esc_html_e('Add Item','listeo_core'); ?></a>
-		<a href="#" class="button add-pricing-submenu"><?php esc_html_e('Add Category','listeo_core'); ?></a>
-	</div>
-</div>
-<?php endif; ?>
+		var user = jQuery(this).attr('data-name');
+        var id ='<?php echo $_REQUEST['listing_id']?>';
+        var ajax_data = {
+			'action': 'remove_discount_edit_listing',
+			'user': user,
+            'id': id
+		};
+
+		jQuery.ajax({
+			type: "POST",
+			url: listeo.ajaxurl,
+			data: ajax_data,
+			success: function () {
+                console.log(';success ',user,id);
+                location.reload();
+            }
+		});
+	});
+</script>
