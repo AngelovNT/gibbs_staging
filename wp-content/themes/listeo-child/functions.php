@@ -2169,3 +2169,22 @@ function get_user_for_discount()
     // var_dump(get_post_meta(intval($id),  $user));
     wp_die();
 }
+
+// call check for availability for discount
+
+// zoom scale replace in mozila
+add_action('wp_head', 'zoomReplace');
+function zoomReplace(){
+    ?>
+    <script>
+        jQuery(document).ready(function(){
+            let isFirefox = typeof InstallTrigger !== 'undefined';
+            if (isFirefox){
+                if(jQuery('body').is('.home')){
+                    jQuery('body').attr("style","-moz-transform-origin: 0 0");
+                }
+            }
+        });
+    </script>
+    <?php
+}
