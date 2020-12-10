@@ -5,7 +5,8 @@
 $(document).ready(function(){	
 
 	$(document).on('change','.discount-input', function(){
-		console.log('check_booking called');
+		var text = jQuery('.discount-input:checked').val();
+		jQuery('.services-counter-discount').text(text);
 		check_booking();
 	});
 	var inputClicked = false;

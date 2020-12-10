@@ -285,7 +285,9 @@ endif;
 				$template_loader = new Listeo_Core_Template_Loader;
 
 				$template_loader->set_template_data( array( 'key' => $key, 'field' => $field,	) )->get_template_part( 'form-fields/' . $field['type'] );
-
+				if($key == '_discount'){
+					$template_loader->get_template_part( 'form-fields/discounts');
+				}
 			?>
 
 			</div>	 
