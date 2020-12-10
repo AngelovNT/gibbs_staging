@@ -31,15 +31,15 @@ foreach ( (array) $gallery as $attachment_id => $attachment_url )
 
 
 <div class="row" <?php if(isMobile()){?> style="display: flex;flex-direction: column-reverse;" <?php }?>>
-
     <!-- Content
     ================================================== -->
     <div class="col-lg-8 col-md-8 padding-right-30">
-
+    
         <h3 class="margin-top-0 margin-bottom-30"><?php esc_html_e('Personal Details', 'listeo_core'); ?></h3>
 
         <form id="booking-confirmation" action="" method="POST">
             <input type="hidden" name="confirmed" value="yessir" />
+            <input type="hidden" name="discount-type" value="<?php echo $_POST['discount'];?>" />
             <input type="hidden" name="value" value="<?php echo $data->submitteddata; ?>" />
             <div class="row">
 

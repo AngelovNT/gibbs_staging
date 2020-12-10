@@ -23,7 +23,6 @@ if(isset($data->error) && $data->error == true){  ?>
 <?php
 global $wpdb;
 $resultss = $wpdb->get_results("SELECT ID FROM ptn_bookings_calendar");
-
 $status = $_SESSION['status'];
 $ds = $_SESSION['date_start'];
 $de = $_SESSION['date_end'];

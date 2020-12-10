@@ -555,4 +555,19 @@ ul#listOfAvailableDates {
     margin-top: 25px;
     font-size: 18px;
 
+<<<<<<< Updated upstream
+=======
+}
+
+section.search .chosen-container a, section.search .panel-dropdown a:not(.brukFilterKnapp){
+    font-size: 20px !important;
+}
+
+.services-counter-discount {
+    width: auto;
+    background: #008474;
+    border-radius: 15px;
+    color: white;
+    padding: 0px 10px 0px 10px;
+>>>>>>> Stashed changes
 }

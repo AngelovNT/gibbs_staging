@@ -222,6 +222,19 @@ switch ($data->status) {
 					</ul>
 				</div>	
 				<?php endif; ?>	
+
+				<?php		
+				$discountType = get_post_meta($data->ID, 'discount-type')[0];		
+				if(isset($discountType)): ?>
+				<div class="inner-booking-list">
+					<h5><?php esc_html_e('Discount type:', 'listeo_core'); ?></h5>
+					<ul class="booking-list">
+						<li class="highlighted" id="discount-type">
+							<?php echo $discountType; ?> 
+						</li>
+					</ul>
+				</div>	
+				<?php endif; ?>	
 				
 				<div class="inner-booking-list">
 					
@@ -329,7 +342,9 @@ switch ($data->status) {
 				if($invoice = 'on'){?>				
 					<a href="<?php 
 						$order = wc_get_order( $data->order_id );
-						$pdf_url = wp_nonce_url( admin_url( 'admin-ajax.php?action=generate_wpo_wcpdf&template_type=invoice&order_ids=' . $order->get_id() . '&my-account'), 'generate_wpo_wcpdf' );
+						$nonce = wp_create_nonce( 'my-nonce' );
+
+						$pdf_url = wp_nonce_url( admin_url( 'admin-ajax.php?action=generate_wpo_wcpdf&_wpnonce=<?php echo esc_attr( $nonce ); ?>&template_type=invoice&order_ids=' . $order->get_id() . '&my-account'), 'generate_wpo_wcpdf' );
 						$text = esc_attr($pdf_url);
 						echo $text;?>" target="_blank" class="button gray download-invoice" ><i class="fa fa-download"></i> <?php esc_html_e('Download invoice ', 'listeo_core'); ?></a>
 					<?php

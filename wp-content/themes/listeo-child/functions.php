@@ -2169,5 +2169,3 @@ function get_user_for_discount()
     // var_dump(get_post_meta(intval($id),  $user));
     wp_die();
 }
-
-// call check for availability for discount

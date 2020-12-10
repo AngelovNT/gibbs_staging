@@ -1826,13 +1826,13 @@ class Listeo_Core_Bookings_Calendar {
                                 'type' =>  'reservation',
                                 'price' => $price,
                             ));
-
-
+                            //discount tyoe for mottate
+                            update_post_meta($booking_id, 'discount-type',  $_POST['discount-type']);
                             $status = apply_filters( 'listeo_service_slots_default_status', 'waiting');
                             if($instant_booking == 'check_on' || $instant_booking == 'on') { $status = 'confirmed'; }
 
                             $changed_status = self :: set_booking_status ( $booking_id, $status );
-
+                            
                         } else
                         {
 
