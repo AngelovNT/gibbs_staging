@@ -2170,6 +2170,7 @@ function get_user_for_discount()
     wp_die();
 }
 
+<<<<<<< Updated upstream
 // call check for availability for discount
 
 // zoom scale replace in mozila
@@ -2185,6 +2186,49 @@ function zoomReplace(){
                 }
             }
         });
+=======
+// remove discount from edit listing
+add_action('wp_ajax_remove_discount_edit_listing', 'remove_discount_edit_listing');
+function remove_discount_edit_listing()
+{
+    $user = $_POST['user'];
+    $id = $_POST['id'];
+
+    if ( ! add_post_meta( intval($id),  $user,  $discount, true ) ) { 
+        update_post_meta ( intval($id),  $user,  "");
+    }
+
+  
+    // var_dump(get_post_meta(intval($id),  $user));
+    wp_die();
+}
+
+// discount in edit listing 
+add_action('wp_head', 'discount_in_edit_listing');
+function discount_in_edit_listing()
+{
+    ?>
+    <script>
+        jQuery(document).ready(function(){
+            jQuery('.form-field-_discount-container').removeClass('col-md-4');
+            jQuery('.form-field-_discount-container').addClass('col-md-12');
+            jQuery('.form-field-_discount-container .switch_box').hide();
+            jQuery('.form-field-_discount-container .label-_discount').hide();
+            if(jQuery('#_discount').attr('checked')){
+                jQuery('.discounts .add-listing-headline').append('<div style="position: absolute; right: 40px; top: 30px; z-index: 100;" class="switch_box box_1 new-discount-switch"> <input type="checkbox" class="input-checkbox switch_1" name="_discount" id="_discount1" placeholder="discount" value="on" checked="checked" maxlength=""></div>');
+            }else{
+                jQuery('.discounts .add-listing-headline').append('<div style="position: absolute; right: 40px; top: 30px; z-index: 100;" class="switch_box box_1 new-discount-switch"> <input type="checkbox" class="input-checkbox switch_1" name="_discount" id="_discount1" placeholder="discount" value="on" maxlength=""></div>');
+            }
+
+
+            jQuery('#_discount1').on('click',function(){
+                jQuery('#_discount').click();
+
+            });
+        });
+
+
+>>>>>>> Stashed changes
     </script>
     <?php
 }
