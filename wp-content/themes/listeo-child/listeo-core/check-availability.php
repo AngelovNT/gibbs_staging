@@ -1229,8 +1229,8 @@ get_footer();
                                     if(!jQuery(this).parent().find('span').hasClass('reservationTag')){
                                         jQuery(this).parent().append("<span class='reservationTag' style='color: black'>Reservation</span>");
                                         jQuery(this).parent().css('padding','inherit');
-                                        firstTd = false;
                                     }
+                                    firstTd = false;
                                 }
                             }
                         }
@@ -1248,8 +1248,8 @@ get_footer();
                                     if(!jQuery(this).parent().find('span').hasClass('reservationTag')) {
                                         jQuery(this).parent().append("<span class='reservationTag' style='color: black'>Reservation</span>");
                                         jQuery(this).parent().css('padding', 'inherit');
-                                        firstTd = false;
                                     }
+                                    firstTd = false;
                                 }
                             }
                         }
@@ -1273,8 +1273,8 @@ get_footer();
                                 if(!jQuery(this).parent().find('span').hasClass('reservationTag')) {
                                     jQuery(this).parent().append("<span class='reservationTag' style='color: black'>Reservation</span>");
                                     jQuery(this).parent().css('padding', 'inherit');
-                                    firstTd = false;
                                 }
+                                firstTd = false;
                             }
                         }
                     }
@@ -1292,8 +1292,8 @@ get_footer();
                                 if(!jQuery(this).parent().find('span').hasClass('reservationTag')) {
                                     jQuery(this).parent().append("<span class='reservationTag' style='color: black'>Reservation</span>");
                                     jQuery(this).parent().css('padding', 'inherit');
-                                    firstTd = false;
                                 }
+                                firstTd = false;
                             }
                         }
                     }
@@ -1326,11 +1326,11 @@ get_footer();
                             jQuery(this).parent().addClass('booked');
                         }
                         if(firstTd){
-                            if(!jQuery(this).parent().find('span').hasClass('reservationTag')) {
+                            if(jQuery(this).parent().find('span').hasClass('reservationTag')) {
                                 jQuery(this).parent().append("<span class='reservationTag' style='color: black'>Reservation</span>");
                                 jQuery(this).parent().css('padding', 'inherit');
-                                firstTd = false;
                             }
+                            firstTd = false;
                         }
                     }
                 }

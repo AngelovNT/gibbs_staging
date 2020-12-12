@@ -164,37 +164,24 @@ foreach ( (array) $gallery as $attachment_id => $attachment_url )
     }
 
     ?>
+
+
     <div id="repeatedBookingElement">
 
-        <h4>Repeat booking</h4>
-        <div id="repeatOptions" style="display:inline">
-            <div class="row">
-                <label class="col-md-5" for="option1">Repeat every week to select date
-                    <input style="margin: revert;" class="col-lg-2 repeat" id="option1" type="radio" name="repeat" value="option1"/>
-                </label>
-                <label class="col-md-4" for="option2">Repeat every other week
-                    <input style="margin: revert;" class="col-lg-2 repeat" id="option2" type="radio" name="repeat" value="option2"/>
-                </label>
-                <label class="col-md-3" for="option3">Repea once a month
-                    <input style="margin: revert;" class="col-lg-2 repeat" id="option3" type="radio" name="repeat" value="option3"/>
-                </label>
-            </div>
-
+<!--        <h4>Repeat booking</h4>-->
+<!--        <div id="repeatOptions" style="display:inline">-->
 <!--            <div class="row">-->
-<!--                <input class="col-lg-2 repeat" id="option1" type="radio" name="repeat" value="option1"/>-->
-<!--                <label class="col-lg-6" for="option1">Repeat every week to select date</label>-->
+<!--                <label class="col-md-5" for="option1">Repeat every week to select date-->
+<!--                    <input style="margin: revert;" class="col-lg-2 repeat" id="option1" type="radio" name="repeat" value="option1"/>-->
+<!--                </label>-->
+<!--                <label class="col-md-4" for="option2">Repeat every other week-->
+<!--                    <input style="margin: revert;" class="col-lg-2 repeat" id="option2" type="radio" name="repeat" value="option2"/>-->
+<!--                </label>-->
+<!--                <label class="col-md-3" for="option3">Repea once a month-->
+<!--                    <input style="margin: revert;" class="col-lg-2 repeat" id="option3" type="radio" name="repeat" value="option3"/>-->
+<!--                </label>-->
 <!--            </div>-->
-<!---->
-<!--            <div class="row">-->
-<!--                <input class="col-lg-2 repeat" id="option2" type="radio" name="repeat" value="option1"/>-->
-<!--                <label class="col-lg-6" for="option2">Repeat every other week</label>-->
-<!--            </div>-->
-<!---->
-<!--            <div class="row">-->
-<!--                <input class="col-lg-2 repeat" id="option3" type="radio" name="repeat" value="option1"/>-->
-<!--                <label class="col-lg-6" for="option3">Repeat once a month</label>-->
-<!--            </div>-->
-        </div>
+<!--        </div>-->
 
         <!-- second part -->
         <div class="selectDates" style="display: none">
