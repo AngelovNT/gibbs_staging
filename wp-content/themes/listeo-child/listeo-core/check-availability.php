@@ -33,7 +33,9 @@ $days_list = array(
 
 ?>
 <div class="container">
-
+    <div id="clockLoading">
+        <span class="timer-loader" style="position: absolute; top: 80%; left: 49%; Z-INDEX: 100;">Loading&#8230;</span>
+    </div>
     <div id="unavailabilityPopup" style="display:none;z-index:1000; width:auto; height:auto; background:white; margin:auto;position:fixed; top: 35%;left:35%">
         <div class="row" style="background: #F7F7F7;">
             <div class="col-xs-6 col-md-11" style=" font-size: 20px;padding: 20px; color: black;">
@@ -170,23 +172,23 @@ $days_list = array(
     <div class="row margin-top-35">
         <div class="col-lg-12" style="text-align: center;color: black;">
             <span class="col-md-4 h1">Availability for</span>
-            <select id="selectPost" class="panel-dropdown col-md-8 margin-top-15">
+            <select id="selectPost" style="appearance: auto;font-size: x-large;padding: inherit;" class="panel-dropdown col-md-8 margin-top-15">
                 <?php
-                    global $current_user;
-                    wp_get_current_user();
-                    $author_query = array('posts_per_page' => '-1','author' => $current_user->ID);
-                    $author_posts = new WP_Query($author_query);
-                    while($author_posts->have_posts()) : $author_posts->the_post();
-                        if(get_post_meta( $post->ID , '_booking_status',true) == 'on'){
+                global $current_user;
+                wp_get_current_user();
+                $author_query = array('posts_per_page' => '-1','author' => $current_user->ID);
+                $author_posts = new WP_Query($author_query);
+                while($author_posts->have_posts()) : $author_posts->the_post();
+                    if(get_post_meta( $post->ID , '_booking_status',true) == 'on'){
                         $actual_link = (isset($_SERVER['HTTPS']) && $_SERVER['HTTPS'] === 'on' ? "https" : "http") . "://$_SERVER[HTTP_HOST]$_SERVER[REQUEST_URI]";
                         $post_link = get_permalink() . "?check_availability=1";
                         if($actual_link == $post_link){
-                    ?>
-                        <option selected="selected" data-address="<?php echo $post_link; ?>"><?php the_title(); ?></option>
-                    <?php }else{ ?>
-                        <option data-address="<?php echo $post_link ?>"><?php the_title(); ?></option>
-                    <?php } }
-                    endwhile;
+                            ?>
+                            <option selected="selected" data-address="<?php echo $post_link; ?>"><?php the_title(); ?></option>
+                        <?php }else{ ?>
+                            <option data-address="<?php echo $post_link ?>"><?php the_title(); ?></option>
+                        <?php } }
+                endwhile;
                 ?>
             </select>
         </div>
@@ -545,10 +547,10 @@ get_footer();
     }
 
     function loading(seconds) {
-        jQuery('.timer-loader').show();
+        jQuery('#clockLoading').show();
         jQuery('.check-availability-table').css('opacity', '0.1');
         setTimeout(function () {
-            jQuery('.timer-loader').hide();
+            jQuery('#clockLoading').hide();
             jQuery('.check-availability-table').css('opacity', '1');
         }, seconds);
     }
@@ -572,20 +574,20 @@ get_footer();
     $rejected = array();
     $_currDate = date("m/d/Y");
     foreach ($results as $item) {
-        if ($_currDate < $item->date_start) {
-            $start = date_format(date_create($item->date_start),"m/d/Y");
-            $end = date_format(date_create($item -> date_end),"m/d/Y");
-            $stHour = date_format(date_create($item -> date_start),"H");
-            $enHour = date_format(date_create($item -> date_end),"H");
+//        if ($_currDate < $item->date_start) {
+        $start = date_format(date_create($item->date_start),"m/d/Y");
+        $end = date_format(date_create($item -> date_end),"m/d/Y");
+        $stHour = date_format(date_create($item -> date_start),"H");
+        $enHour = date_format(date_create($item -> date_end),"H");
 
-            if ($item->status == 'waiting' || $item->status == 'attention') {
-                $waiting[] = "{$start}|{$end}|{$stHour}|{$enHour}";
-            } elseif ($item->status == 'approved') {
-                $approved[] = "{$start}|{$end}|{$stHour}|{$enHour}";
-            } else {
-                $rejected[] = "{$start}|{$end}|{$stHour}|{$enHour}";
-            }
+        if ($item->status == 'waiting' || $item->status == 'attention') {
+            $waiting[] = "{$start}|{$end}|{$stHour}|{$enHour}";
+        } elseif ($item->status == 'approved') {
+            $approved[] = "{$start}|{$end}|{$stHour}|{$enHour}";
+        } else {
+            $rejected[] = "{$start}|{$end}|{$stHour}|{$enHour}";
         }
+//        }
     }
     $waitingLength = count($waiting);
     $approvedLength = count($approved);
@@ -657,8 +659,12 @@ get_footer();
                 jQuery('.nextbtn').click();
                 var goToNextWeek = false;
                 var goToNextWeek2 = false;
+                jQuery('#clockLoading').show();
+                jQuery('.check-availability-table').css('opacity', '0.1');
             }, 2000)
         }
+        jQuery('#clockLoading').hide();
+        jQuery('.check-availability-table').css('opacity', '1');
     }, 3000);
 
     var goToNextWeek = false;
@@ -744,15 +750,15 @@ get_footer();
     var dateOver = new Date();
     jQuery('#monthOver').html(`${dateOver.getWeek()}`);
 
-    var startDateOver = new Date();
-    startDateOver = startOfWeek(startDateOver);
-    var endDateOver = new Date();
-    endDateOver = endOfWeek(endDateOver);
+    // var startDateOver = new Date();
+    // startDateOver = startOfWeek(startDateOver);
+    // var endDateOver = new Date();
+    // endDateOver = endOfWeek(endDateOver);
 
     // DISPLAY MONTH
-    jQuery('#displayMonth').attr('colspan', '4');
-    jQuery('#displayMonth').html(`${startDateOver.getDate()}. ${month[startDateOver.getMonth()]} - ${endDateOver.getDate()}. ${month[endDateOver.getMonth()]}`);
-    jQuery('#displayMonth').css("text-align", "center");
+    // jQuery('#displayMonth').attr('colspan', '4');
+    // jQuery('#displayMonth').html(`${startDateOver.getDate()}. ${month[startDateOver.getMonth()]} - ${endDateOver.getDate()}. ${month[endDateOver.getMonth()]}`);
+    // jQuery('#displayMonth').css("text-align", "center");
 
     var a = startOfWeek(dateOver);
     for (let z = 0; z < 7; z++) {
@@ -797,26 +803,6 @@ get_footer();
     additionalSlot.find(".tests").html(`11:00`);
     additionalSlot.find('.tests').attr("date", "08/12/2022");
 
-    var currentDate = new Date();
-    var getD = currentDate.getDay();
-
-    for (var b = 0; b < 7; b++) {
-        for (var i = 0; i < 24; i++) {
-            jQuery(`.${b}.${i}${days[b]} .tests`).filter(function () {
-                if (jQuery(this).text() === `${i}:00`) {
-                    var atrdate = new Date(jQuery(this).attr('date'));
-                    if (atrdate < currentDate) {
-                        jQuery(this).parent().css("pointer-events", 'none');
-                        jQuery(this).parent().css("opacity", '0');
-                        jQuery(this).parent().parent().parent().css("background", '#9ba1a3');
-                    } else {
-                        jQuery(this).parent().css("opacity", '1');
-                    }
-                }
-            });
-        }
-    }
-
     //Here start new task for slots
     var supportDate = new Date();
 
@@ -850,30 +836,16 @@ get_footer();
     var asdf = new Date();
 
     jQuery('.nextbtn').click(function () {
-        loading(500);
-        jQuery('#divtoshow').hide();
-        jQuery('.available .time-slot label').each(function () {
-            var a = jQuery(this).css("background-color");
-            if (a == 'rgb(0, 132, 116)') {
-                jQuery('.timenotifi').show();
-                jQuery('.timeSpan').hide();
-                jQuery('.fratil').show();
-            } else {
-                if (jQuery('.endDate').length > 0) {
-                    jQuery('.timenotifi').hide();
-                    if (jQuery('.bsf-left h4').is(':visible')) {
-                        jQuery('.timeSpan').hide();
-                    } else {
-                        jQuery('.timeSpan').show();
-                    }
-                }
-                jQuery('.fratil').hide();
-            }
-        });
-        if (goToNextWeek) {
-            goToNextWeek2 = true;
-        }
-        goToNextWeek = false;
+
+        jQuery('.reservationTag').remove();
+
+        jQuery('#clockLoading').show();
+        jQuery('.check-availability-table').css('opacity', '0.1');
+        setTimeout(function(){
+            jQuery('#clockLoading').hide();
+            jQuery('.check-availability-table').css('opacity', '1');
+        }, 1000);
+
         switch (nextDate.getDay()) {
             case 0:
                 nextDate = new Date(nextDate.setDate(nextDate.getDate() + 1));
@@ -913,9 +885,6 @@ get_footer();
             overHourDate = new Date(overHourDate.setDate(overHourDate.getDate() + 1));
         }
 
-        let slotIte = 1;
-        let slot = null;
-        let trId = 3;
         let next = new Date(nextDate.setDate(nextDate.getDate() - 1));
 
         var asdedas = nextDate;
@@ -975,7 +944,6 @@ get_footer();
                 paintMoreRows(startDate, endDate, startHour, endHour, color = '#FFFFFF', false);
             }
         }
-
         for (var i = 0; i < unavailableLength; i++) {
             var startDate = unavailable[i][0];
             var endDate = unavailable[i][1];
@@ -987,27 +955,6 @@ get_footer();
                 paintMoreRows(startDate, endDate, startHour, endHour, color = 'rgb(155, 161, 163)', false);
             }
         }
-
-        var currentDate = new Date();
-        var getD = currentDate.getDay();
-
-        for (var b = 0; b < 7; b++) {
-            for (var i = 0; i < 24; i++) {
-                jQuery(`.${b}.${i}${days[b]} .tests`).filter(function () {
-                    if (jQuery(this).text() === `${i}:00`) {
-                        var atrdate = new Date(jQuery(this).attr('date'));
-                        if (atrdate < currentDate) {
-                            jQuery(this).parent().css("pointer-events", 'none');
-                            jQuery(this).parent().css("opacity", '0');
-                            jQuery(this).parent().parent().parent().css("background", '#9BA1A3');
-                        } else {
-                            jQuery(this).parent().css("opacity", '1');
-                        }
-                    }
-                });
-            }
-        }
-
 
         //DISPLAY MONTHS
         var _nextDate = nextDate;
@@ -1037,33 +984,21 @@ get_footer();
                     jQuery(this).parent().parent().css('background', `#da697a`);
                 }
             });
-        }, 500);
+        }, 200);
         jQuery(".check-availability-table tr td").css("border", "1px solid black");
 
     });
 
     jQuery('.previousbtn').click(function () {
-        loading(500);
-        jQuery('#divtoshow').hide();
-        jQuery('.available .time-slot label').each(function () {
-            var a = jQuery(this).css("background-color");
-            if (a == 'rgb(0, 132, 116)') {
-                jQuery('.timenotifi').show();
-                jQuery('.timeSpan').hide();
-                jQuery('.fratil').show();
-            } else {
-                if (jQuery('.endDate').length > 0) {
-                    jQuery('.timenotifi').hide();
-                    if (jQuery('.bsf-left h4').is(':visible')) {
-                        jQuery('.timeSpan').hide();
-                    } else {
-                        jQuery('.timeSpan').show();
-                    }
-                }
-                jQuery('.fratil').hide();
-            }
-        });
-        goToNextWeek2 = false;
+        jQuery('#clockLoading').show();
+        jQuery('.check-availability-table').css('opacity', '0.1');
+
+        jQuery('.reservationTag').remove();
+
+        setTimeout(function(){
+            jQuery('#clockLoading').hide();
+            jQuery('.check-availability-table').css('opacity', '1');
+        }, 1000);
         switch (nextDate.getDay()) {
             case 0:
                 nextDate = new Date(nextDate.setDate(nextDate.getDate() - 7));
@@ -1101,9 +1036,6 @@ get_footer();
             overHourDate = new Date(overHourDate.setDate(overHourDate.getDate() - 1));
         }
 
-        let slotIte = 1;
-        let slot = null;
-        let trId = 3;
         let next = new Date(nextDate.setDate(nextDate.getDate() + 1));
 
         var asdedas = nextDate;
@@ -1163,7 +1095,6 @@ get_footer();
                 paintMoreRows(startDate, endDate, startHour, endHour, color = 'white', false);
             }
         }
-
         for (var i = 0; i < unavailableLength; i++) {
             var startDate = unavailable[i][0];
             var endDate = unavailable[i][1];
@@ -1183,23 +1114,6 @@ get_footer();
                 jQuery(this).parent().parent().css('background', `white`);
             }
         });
-
-        for (var b = 0; b < 7; b++) {
-            for (var i = 0; i < 24; i++) {
-                jQuery(`.${b}.${i}${days[b]} .tests`).filter(function () {
-                    if (jQuery(this).text() === `${i}:00`) {
-                        var atrdate = new Date(jQuery(this).attr('date'));
-                        if (atrdate < currentDate) {
-                            jQuery(this).parent().css("pointer-events", 'none');
-                            jQuery(this).parent().css("opacity", '0');
-                            jQuery(this).parent().parent().parent().css("background", '#9BA1A3');
-                        } else {
-                            jQuery(this).parent().css("opacity", '1');
-                        }
-                    }
-                });
-            }
-        }
 
         //OVER MONTHS
         var _overDate = nextDate;
@@ -1229,7 +1143,7 @@ get_footer();
                     jQuery(this).parent().parent().css('background', `white`);
                 }
             })
-        }, 500);
+        }, 300);
         jQuery(".check-availability-table tr td").css("border", "1px solid black");
     });
 
@@ -1250,7 +1164,6 @@ get_footer();
             paintMoreRows(startDate, endDate, startHour, endHour, color = '#FF9900', false);
         }
     }
-
     for (var i = 0; i < approvedLength; i++) {
         approved[i] = approved[i].slice(0, -1);
         approved[i] = approved[i].substr(1);
@@ -1265,7 +1178,6 @@ get_footer();
             paintMoreRows(startDate, endDate, startHour, endHour, color = '#DA697A', true);
         }
     }
-
     for (var i = 0; i < rejectedLength; i++) {
         rejected[i] = rejected[i].slice(0, -1);
         rejected[i] = rejected[i].substr(1);
@@ -1280,7 +1192,6 @@ get_footer();
             paintMoreRows(startDate, endDate, startHour, endHour, color = 'white', false);
         }
     }
-
     for (var i = 0; i < unavailableLength; i++) {
         unavailable[i] = unavailable[i].slice(0, -1);
         unavailable[i] = unavailable[i].substr(1);
@@ -1301,6 +1212,7 @@ get_footer();
         let nextHour = parseInt(startHour);
         startHour = parseInt(startHour);
         endHour = parseInt(endHour);
+        let firstTd = true;
         if (startHour < endHour) {
             while (nextHour < endHour) {
                 firstPropDay = new Date(moment(startDate).format('MM/DD/YYYY'));
@@ -1312,6 +1224,11 @@ get_footer();
                                 jQuery(this).parent().parent().parent().css("background", `${color}`);
                                 if (clickable) {
                                     jQuery(this).parent().addClass('booked');
+                                }
+                                if(firstTd){
+                                    jQuery(this).parent().append("<span class='reservationTag' style='color: black'>Reservation</span>");
+                                    jQuery(this).parent().css('padding','inherit');
+                                    firstTd = false;
                                 }
                             }
                         }
@@ -1325,7 +1242,11 @@ get_footer();
                                 if (clickable) {
                                     jQuery(this).parent().addClass('booked');
                                 }
-
+                                if(firstTd){
+                                    jQuery(this).parent().append("<span class='reservationTag' style='color: black'>Reservation</span>");
+                                    jQuery(this).parent().css('padding','inherit');
+                                    firstTd = false;
+                                }
                             }
                         }
                     });
@@ -1343,6 +1264,12 @@ get_footer();
                             if (clickable) {
                                 jQuery(this).parent().addClass('booked');
                             }
+
+                            if(firstTd){
+                                jQuery(this).parent().append("<span class='reservationTag' style='color: black'>Reservation</span>");
+                                jQuery(this).parent().css('padding','inherit');
+                                firstTd = false;
+                            }
                         }
                     }
                 });
@@ -1355,6 +1282,11 @@ get_footer();
                             if (clickable) {
                                 jQuery(this).parent().addClass('booked');
                             }
+                            if(firstTd){
+                                jQuery(this).parent().append("<span class='reservationTag' style='color: black'>Reservation</span>");
+                                jQuery(this).parent().css('padding','inherit');
+                                firstTd = false;
+                            }
                         }
                     }
                 });
@@ -1363,11 +1295,11 @@ get_footer();
 
 
     }
-
     function paintMoreRows(startDate, endDate, startHour, endHour, color, clickable) {
         let nextHour = parseInt(startHour);
         startHour = parseInt(startHour);
         endHour = parseInt(endHour);
+        let firstTd = true;
 
         var firstPropDay = new Date(moment(startDate).format('MM/DD/YYYY'));
         var secondPropDay = new Date(moment(endDate).format('MM/DD/YYYY'));
@@ -1384,6 +1316,11 @@ get_footer();
                         jQuery(this).parent().parent().parent().css("background", `${color}`);
                         if (clickable) {
                             jQuery(this).parent().addClass('booked');
+                        }
+                        if(firstTd){
+                            jQuery(this).parent().append("<span class='reservationTag' style='color: black'>Reservation</span>");
+                            jQuery(this).parent().css('padding','inherit');
+                            firstTd = false;
                         }
                     }
                 }
@@ -1547,6 +1484,8 @@ get_footer();
             'hourStart': hourStart,
             'hourEnd': hourEnd
         };
+        jQuery('#clockLoading').show();
+        jQuery('.check-availability-table').css('opacity', '0.1');
 
         jQuery.ajax({
             type: 'POST', dataType: 'json',
@@ -1555,6 +1494,8 @@ get_footer();
 
             success: function (data) {
                 jQuery('#unavailabilityPopup').hide();
+                jQuery('#clockLoading').hide();
+                jQuery('.check-availability-table').css('opacity', '1');
             }
         });
     })
@@ -1573,6 +1514,8 @@ get_footer();
                 'date': date,
                 'hour': hour
             };
+            jQuery('#clockLoading').show();
+            jQuery('.check-availability-table').css('opacity', '0.1');
 
             jQuery.ajax({
                 type: 'POST', dataType: 'json',
@@ -1589,6 +1532,8 @@ get_footer();
                     })
 
                     jQuery('#reservationPopup').css('visibility', 'visible');
+                    jQuery('#clockLoading').hide();
+                    jQuery('.check-availability-table').css('opacity', '1');
                 }
 
             });
@@ -1628,7 +1573,8 @@ get_footer();
 
         let bookingId = jQuery(this).find('#bookingId').text();
         bookingId = bookingId.substring(1);
-
+        jQuery('#clockLoading').show();
+        jQuery('.check-availability-table').css('opacity', '0.1');
         ajax_data = {
             'action': 'get_html_single_reservation',
             'bookingId': bookingId
@@ -1644,6 +1590,8 @@ get_footer();
                 let x = data.data;
                 jQuery('#singleReservation').append(x);
                 jQuery('#singleReservationPopup').css('visibility','visible');
+                jQuery('#clockLoading').hide();
+                jQuery('.check-availability-table').css('opacity', '1');
             }
 
         });
@@ -1651,6 +1599,8 @@ get_footer();
     });
 
     jQuery(document).on('click','.giveOffer',function(){
+        jQuery('#clockLoading').show();
+        jQuery('.check-availability-table').css('opacity', '0.1');
         jQuery('#singleReservationPopup').css('visibility','hidden');
         let msg = jQuery('.singleMessageText p').text();
         let price = jQuery('#priceHiddenInput').val();
@@ -1661,6 +1611,10 @@ get_footer();
         jQuery('#_startDate').val(start);
         jQuery('#_endDate').val(end);
         jQuery('#singleNewOffer').show();
+        setTimeout(function(){
+            jQuery('#clockLoading').hide();
+            jQuery('.check-availability-table').css('opacity', '1');
+        }, 1000);
     });
 </script>
 
@@ -1679,6 +1633,8 @@ get_footer();
         let msg = jQuery('._message1').val();
         let price = jQuery('._price1').val();
         let comment = {"message":`${msg}`,"billing_address_1":'true'};
+        jQuery('#clockLoading').show();
+        jQuery('.check-availability-table').css('opacity', '0.1');
 
         ajax_data = {
             'action': 'check_availability_new_offer',
@@ -1698,6 +1654,8 @@ get_footer();
             },
             error: function (xhr, ajaxOptions, thrownError) {
                 jQuery('#singleNewOffer').hide();
+                jQuery('#clockLoading').hide();
+                jQuery('.check-availability-table').css('opacity', '1');
             }
 
         });
@@ -1712,6 +1670,8 @@ get_footer();
             var status = 'confirmed';
             if ( jQuery(this).hasClass('reject' ) ) status = 'cancelled';
             if ( jQuery(this).hasClass('cancel' ) ) status = 'cancelled';
+            jQuery('#clockLoading').show();
+            jQuery('.check-availability-table').css('opacity', '0.1');
 
             // preparing data for ajax
             var ajax_data = {
@@ -1729,6 +1689,9 @@ get_footer();
                     // display loader class
                     $this.parents('li').removeClass('loading');
                     jQuery('#singleReservationPopup').css('visibility','hidden');
+                    jQuery('#clockLoading').hide();
+                    jQuery('.check-availability-table').css('opacity', '1');
+
                 }
             });
         }
@@ -1740,6 +1703,8 @@ get_footer();
             var $this = jQuery(this);
             $this.parents('li').addClass('loading');
             var status = 'deleted';
+            jQuery('#clockLoading').show();
+            jQuery('.check-availability-table').css('opacity', '0.1');
 
             // preparing data for ajax
             var ajax_data = {
@@ -1757,6 +1722,9 @@ get_footer();
                     // display loader class
                     $this.parents('li').removeClass('loading');
                     jQuery('#singleReservationPopup').css('visibility','hidden');
+                    jQuery('#clockLoading').hide();
+                    jQuery('.check-availability-table').css('opacity', '1');
+
                 }
             });
         }
@@ -1769,6 +1737,9 @@ get_footer();
         var status = 'confirmed';
         if ( jQuery(this).hasClass('reject' ) ) status = 'cancelled';
         if ( jQuery(this).hasClass('cancel' ) ) status = 'cancelled';
+        jQuery('#clockLoading').show();
+        jQuery('.check-availability-table').css('opacity', '0.1');
+
 
         // preparing data for ajax
         var ajax_data = {
@@ -1786,6 +1757,9 @@ get_footer();
                 // display loader class
                 $this.parents('li').removeClass('loading');
                 jQuery('#singleReservationPopup').css('visibility','hidden');
+                jQuery('#clockLoading').hide();
+                jQuery('.check-availability-table').css('opacity', '1');
+
             }
         });
 
@@ -1796,6 +1770,9 @@ get_footer();
         var $this = jQuery(this);
         $this.parents('li').addClass('loading');
         var status = 'paid';
+        jQuery('#clockLoading').show();
+        jQuery('.check-availability-table').css('opacity', '0.1');
+
 
         // preparing data for ajax
         var ajax_data = {
@@ -1813,6 +1790,9 @@ get_footer();
                 // display loader class
                 $this.parents('li').removeClass('loading');
                 jQuery('#singleReservationPopup').css('visibility','hidden');
+                jQuery('#clockLoading').hide();
+                jQuery('.check-availability-table').css('opacity', '1');
+
             }
         });
 
@@ -1828,7 +1808,7 @@ get_footer();
     jQuery('#getYear').append('<option>' + highestYear + '</option>');
     // Increment the years and add them to the list
     for(var i = 1; i <= 10; i++){
-    // Append the values (and increment the current highest year)
+        // Append the values (and increment the current highest year)
         jQuery('#getYear').append('<option>' + (++highestYear) + '</option>');
     }
 
@@ -1840,6 +1820,16 @@ get_footer();
 
 
     jQuery('#getYear').on('change', function (){
+
+        jQuery('.reservationTag').remove();
+
+        jQuery('#clockLoading').show();
+        jQuery('.check-availability-table').css('opacity', '0.1');
+
+        setTimeout(function(){
+            jQuery('#clockLoading').hide();
+            jQuery('.check-availability-table').css('opacity', '1');
+        }, 1000);
         let firstDay = parseInt(jQuery('#dateOverHours0').text());
         let selectedYear = parseInt(jQuery('#getYear option:selected').text());
         let selectedMonth = jQuery('#getMonth option:selected').val();
@@ -1923,25 +1913,6 @@ get_footer();
                 paintOneRow(startDate, startHour, endHour, color = 'rgb(155, 161, 163)', false);
             } else if (startDate < endDate) {
                 paintMoreRows(startDate, endDate, startHour, endHour, color = 'rgb(155, 161, 163)', false);
-            }
-        }
-
-        var currentDate = new Date();
-
-        for (var b = 0; b < 7; b++) {
-            for (var i = 0; i < 24; i++) {
-                jQuery(`.${b}.${i}${days[b]} .tests`).filter(function () {
-                    if (jQuery(this).text() === `${i}:00`) {
-                        let atrdate = new Date(jQuery(this).attr('date'));
-                        if (atrdate < currentDate) {
-                            jQuery(this).parent().css("pointer-events", 'none');
-                            jQuery(this).parent().css("opacity", '0');
-                            jQuery(this).parent().parent().parent().css("background", '#9BA1A3');
-                        } else {
-                            jQuery(this).parent().css("opacity", '1');
-                        }
-                    }
-                });
             }
         }
 
@@ -1968,6 +1939,14 @@ get_footer();
     });
 
     jQuery('#getMonth').on('change', function (){
+        jQuery('.reservationTag').remove();
+
+        jQuery('#clockLoading').show();
+        jQuery('.check-availability-table').css('opacity', '0.1');
+        setTimeout(function(){
+            jQuery('#clockLoading').hide();
+            jQuery('.check-availability-table').css('opacity', '1');
+        }, 1000);
         let firstDay = parseInt(jQuery('#dateOverHours0').text());
         let selectedYear = parseInt(jQuery('#getYear option:selected').text());
         let selectedMonth = jQuery('#getMonth option:selected').val();
@@ -2050,25 +2029,6 @@ get_footer();
                 paintOneRow(startDate, startHour, endHour, color = 'rgb(155, 161, 163)', false);
             } else if (startDate < endDate) {
                 paintMoreRows(startDate, endDate, startHour, endHour, color = 'rgb(155, 161, 163)', false);
-            }
-        }
-
-        var currentDate = new Date();
-
-        for (var b = 0; b < 7; b++) {
-            for (var i = 0; i < 24; i++) {
-                jQuery(`.${b}.${i}${days[b]} .tests`).filter(function () {
-                    if (jQuery(this).text() === `${i}:00`) {
-                        let atrdate = new Date(jQuery(this).attr('date'));
-                        if (atrdate < currentDate) {
-                            jQuery(this).parent().css("pointer-events", 'none');
-                            jQuery(this).parent().css("opacity", '0');
-                            jQuery(this).parent().parent().parent().css("background", '#9BA1A3');
-                        } else {
-                            jQuery(this).parent().css("opacity", '1');
-                        }
-                    }
-                });
             }
         }
 
