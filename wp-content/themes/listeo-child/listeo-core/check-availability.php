@@ -933,17 +933,17 @@ get_footer();
                 paintMoreRows(startDate, endDate, startHour, endHour, color = '#DA697A', true);
             }
         }
-        for (var i = 0; i < rejectedLength; i++) {
-            var startDate = rejected[i][0];
-            var endDate = rejected[i][1];
-            var startHour = rejected[i][2];
-            var endHour = rejected[i][3];
-            if (startDate === endDate) {
-                paintOneRow(startDate, startHour, endHour, color = '#FFFFFF', false);
-            } else if (startDate < endDate) {
-                paintMoreRows(startDate, endDate, startHour, endHour, color = '#FFFFFF', false);
-            }
-        }
+        // for (var i = 0; i < rejectedLength; i++) {
+        //     var startDate = rejected[i][0];
+        //     var endDate = rejected[i][1];
+        //     var startHour = rejected[i][2];
+        //     var endHour = rejected[i][3];
+        //     if (startDate === endDate) {
+        //         paintOneRow(startDate, startHour, endHour, color = '#FFFFFF', false);
+        //     } else if (startDate < endDate) {
+        //         paintMoreRows(startDate, endDate, startHour, endHour, color = '#FFFFFF', false);
+        //     }
+        // }
         for (var i = 0; i < unavailableLength; i++) {
             var startDate = unavailable[i][0];
             var endDate = unavailable[i][1];
@@ -1083,18 +1083,18 @@ get_footer();
                 paintMoreRows(startDate, endDate, startHour, endHour, color = '#DA697A', true);
             }
         }
-        for (var i = 0; i < rejectedLength; i++) {
-
-            var startDate = rejected[i][0];
-            var endDate = rejected[i][1];
-            var startHour = rejected[i][2];
-            var endHour = rejected[i][3];
-            if (startDate === endDate) {
-                paintOneRow(startDate, startHour, endHour, color = 'white', false);
-            } else if (startDate < endDate) {
-                paintMoreRows(startDate, endDate, startHour, endHour, color = 'white', false);
-            }
-        }
+        // for (var i = 0; i < rejectedLength; i++) {
+        //
+        //     var startDate = rejected[i][0];
+        //     var endDate = rejected[i][1];
+        //     var startHour = rejected[i][2];
+        //     var endHour = rejected[i][3];
+        //     if (startDate === endDate) {
+        //         paintOneRow(startDate, startHour, endHour, color = 'white', false);
+        //     } else if (startDate < endDate) {
+        //         paintMoreRows(startDate, endDate, startHour, endHour, color = 'white', false);
+        //     }
+        // }
         for (var i = 0; i < unavailableLength; i++) {
             var startDate = unavailable[i][0];
             var endDate = unavailable[i][1];
@@ -1178,20 +1178,20 @@ get_footer();
             paintMoreRows(startDate, endDate, startHour, endHour, color = '#DA697A', true);
         }
     }
-    for (var i = 0; i < rejectedLength; i++) {
-        rejected[i] = rejected[i].slice(0, -1);
-        rejected[i] = rejected[i].substr(1);
-        rejected[i] = rejected[i].split("|");
-        var startDate = rejected[i][0];
-        var endDate = rejected[i][1];
-        var startHour = rejected[i][2];
-        var endHour = rejected[i][3];
-        if (startDate === endDate) {
-            paintOneRow(startDate, startHour, endHour, color = 'white', false);
-        } else if (startDate < endDate) {
-            paintMoreRows(startDate, endDate, startHour, endHour, color = 'white', false);
-        }
-    }
+    // for (var i = 0; i < rejectedLength; i++) {
+    //     rejected[i] = rejected[i].slice(0, -1);
+    //     rejected[i] = rejected[i].substr(1);
+    //     rejected[i] = rejected[i].split("|");
+    //     var startDate = rejected[i][0];
+    //     var endDate = rejected[i][1];
+    //     var startHour = rejected[i][2];
+    //     var endHour = rejected[i][3];
+    //     if (startDate === endDate) {
+    //         paintOneRow(startDate, startHour, endHour, color = 'white', false);
+    //     } else if (startDate < endDate) {
+    //         paintMoreRows(startDate, endDate, startHour, endHour, color = 'white', false);
+    //     }
+    // }
     for (var i = 0; i < unavailableLength; i++) {
         unavailable[i] = unavailable[i].slice(0, -1);
         unavailable[i] = unavailable[i].substr(1);
@@ -1893,17 +1893,17 @@ get_footer();
                 paintMoreRows(startDate, endDate, startHour, endHour, color = '#DA697A', true);
             }
         }
-        for (var i = 0; i < rejectedLength; i++) {
-            var startDate = rejected[i][0];
-            var endDate = rejected[i][1];
-            var startHour = rejected[i][2];
-            var endHour = rejected[i][3];
-            if (startDate === endDate) {
-                paintOneRow(startDate, startHour, endHour, color = '#FFFFFF', false);
-            } else if (startDate < endDate) {
-                paintMoreRows(startDate, endDate, startHour, endHour, color = '#FFFFFF', false);
-            }
-        }
+        // for (var i = 0; i < rejectedLength; i++) {
+        //     var startDate = rejected[i][0];
+        //     var endDate = rejected[i][1];
+        //     var startHour = rejected[i][2];
+        //     var endHour = rejected[i][3];
+        //     if (startDate === endDate) {
+        //         paintOneRow(startDate, startHour, endHour, color = '#FFFFFF', false);
+        //     } else if (startDate < endDate) {
+        //         paintMoreRows(startDate, endDate, startHour, endHour, color = '#FFFFFF', false);
+        //     }
+        // }
         for (var i = 0; i < unavailableLength; i++) {
             var startDate = unavailable[i][0];
             var endDate = unavailable[i][1];
@@ -2009,17 +2009,17 @@ get_footer();
                 paintMoreRows(startDate, endDate, startHour, endHour, color = '#DA697A', true);
             }
         }
-        for (var i = 0; i < rejectedLength; i++) {
-            var startDate = rejected[i][0];
-            var endDate = rejected[i][1];
-            var startHour = rejected[i][2];
-            var endHour = rejected[i][3];
-            if (startDate === endDate) {
-                paintOneRow(startDate, startHour, endHour, color = '#FFFFFF', false);
-            } else if (startDate < endDate) {
-                paintMoreRows(startDate, endDate, startHour, endHour, color = '#FFFFFF', false);
-            }
-        }
+        // for (var i = 0; i < rejectedLength; i++) {
+        //     var startDate = rejected[i][0];
+        //     var endDate = rejected[i][1];
+        //     var startHour = rejected[i][2];
+        //     var endHour = rejected[i][3];
+        //     if (startDate === endDate) {
+        //         paintOneRow(startDate, startHour, endHour, color = '#FFFFFF', false);
+        //     } else if (startDate < endDate) {
+        //         paintMoreRows(startDate, endDate, startHour, endHour, color = '#FFFFFF', false);
+        //     }
+        // }
         for (var i = 0; i < unavailableLength; i++) {
             var startDate = unavailable[i][0];
             var endDate = unavailable[i][1];
