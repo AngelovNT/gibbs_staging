@@ -1610,25 +1610,25 @@ class Listeo_Core_Booking_Widget extends Listeo_Core_Widget {
                         global $wpdb;
                         $id = $post_info->ID;
                         $_currDate = date("m/d/Y");
-                        $results = $wpdb->get_results("SELECT * FROM ptn_r WHERE listing_id = $id");
+                        $results = $wpdb->get_results("SELECT * FROM `" . $wpdb->prefix . "bookings_calendar` WHERE `listing_id` = '$id'");
                         $unavailableResults = $wpdb->get_results("SELECT * FROM `" . $wpdb->prefix . "r` WHERE `listing_id` = '$id' AND `status` = 'unavailable'");
                         $waiting = array();
                         $approved = array();
                         $rejected = array();
                         $_currDate = date("m/d/Y");
                         foreach( $results as $item){
-                            $date_startconverted = date($item -> date_start);
-                            if($item -> status == 'waiting' || $item-> status == 'attention'){
-                                if($_currDate < $date_startconverted ){
-                                    $waiting[] =  "{$item -> date_start}|{$item -> date_end}|{$item -> hour_start}|{$item -> hour_end}";
-                                }
-                            }elseif($item -> status == 'approved'){
-                                if($_currDate < $date_startconverted ) {
-                                    $approved[] = "{$item -> date_start}|{$item -> date_end}|{$item -> hour_start}|{$item -> hour_end}";
-                                }
-                            }else {
-                                if ($_currDate < $date_startconverted) {
-                                    $rejected[] = "{$item -> date_start}|{$item -> date_end}|{$item -> hour_start}|{$item -> hour_end}";
+                            if ($_currDate < $item->date_start) {
+                                $start = date_format(date_create($item->date_start),"m/d/Y");
+                                $end = date_format(date_create($item -> date_end),"m/d/Y");
+                                $stHour = date_format(date_create($item -> date_start),"H");
+                                $enHour = date_format(date_create($item -> date_end),"H");
+
+                                if ($item->status == 'waiting' || $item->status == 'attention') {
+                                    $waiting[] = "{$start}|{$end}|{$stHour}|{$enHour}";
+                                } elseif ($item->status == 'confirmed' || $item->status == 'paid') {
+                                    $approved[] = "{$start}|{$end}|{$stHour}|{$enHour}";
+                                } else {
+                                    $rejected[] = "{$start}|{$end}|{$stHour}|{$enHour}";
                                 }
                             }
                         }

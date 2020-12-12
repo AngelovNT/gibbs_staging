@@ -582,7 +582,7 @@ get_footer();
 
         if ($item->status == 'waiting' || $item->status == 'attention') {
             $waiting[] = "{$start}|{$end}|{$stHour}|{$enHour}";
-        } elseif ($item->status == 'approved') {
+        } elseif ($item->status == 'confirmed' || $item->status == 'paid') {
             $approved[] = "{$start}|{$end}|{$stHour}|{$enHour}";
         } else {
             $rejected[] = "{$start}|{$end}|{$stHour}|{$enHour}";
@@ -1326,7 +1326,7 @@ get_footer();
                             jQuery(this).parent().addClass('booked');
                         }
                         if(firstTd){
-                            if(jQuery(this).parent().find('span').hasClass('reservationTag')) {
+                            if(!jQuery(this).parent().find('span').hasClass('reservationTag')) {
                                 jQuery(this).parent().append("<span class='reservationTag' style='color: black'>Reservation</span>");
                                 jQuery(this).parent().css('padding', 'inherit');
                             }
