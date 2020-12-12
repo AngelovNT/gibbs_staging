@@ -2170,23 +2170,6 @@ function get_user_for_discount()
     wp_die();
 }
 
-<<<<<<< Updated upstream
-// call check for availability for discount
-
-// zoom scale replace in mozila
-add_action('wp_head', 'zoomReplace');
-function zoomReplace(){
-    ?>
-    <script>
-        jQuery(document).ready(function(){
-            let isFirefox = typeof InstallTrigger !== 'undefined';
-            if (isFirefox){
-                if(jQuery('body').is('.home')){
-                    jQuery('body').attr("style","-moz-transform-origin: 0 0");
-                }
-            }
-        });
-=======
 // remove discount from edit listing
 add_action('wp_ajax_remove_discount_edit_listing', 'remove_discount_edit_listing');
 function remove_discount_edit_listing()
@@ -2227,8 +2210,6 @@ function discount_in_edit_listing()
             });
         });
 
-
->>>>>>> Stashed changes
     </script>
     <?php
 }
