@@ -225,7 +225,7 @@ switch ($data->status) {
 
 				<?php		
 				$discountType = get_post_meta($data->ID, 'discount-type')[0];		
-				if(isset($discountType)): ?>
+				if(!empty($discountType)): ?>
 				<div class="inner-booking-list">
 					<h5><?php esc_html_e('Discount type:', 'listeo_core'); ?></h5>
 					<ul class="booking-list">
@@ -346,7 +346,7 @@ switch ($data->status) {
 
 						$pdf_url = wp_nonce_url( admin_url( 'admin-ajax.php?action=generate_wpo_wcpdf&_wpnonce=<?php echo esc_attr( $nonce ); ?>&template_type=invoice&order_ids=' . $order->get_id() . '&my-account'), 'generate_wpo_wcpdf' );
 						$text = esc_attr($pdf_url);
-						echo $text;?>" target="_blank" class="button gray download-invoice" ><i class="fa fa-download"></i> <?php esc_html_e('Download invoice ', 'listeo_core'); ?></a>
+						echo $text;?>" target="_blank" class="button gray download-invoice" ><i class="fa fa-download"></i> <?php esc_html_e('Last ned faktura utkast ', 'listeo_core'); ?></a>
 					<?php
 				}
 			?>

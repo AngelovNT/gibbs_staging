@@ -29,11 +29,6 @@ if ( ! defined( 'ABSPATH' ) ) {
     </div>
 </div>
 
-	<table style="width:100%;">
-        <tr>
-            <th>Discount type</th>
-            <th>Discount percentage</th>
-        </tr>
      
         <?php
             $users = ['Barn', 'Funksjonshemmede', 'Senior', 'Idrettslag', 'Ungdom', 'Medlem', 'Lag og foreninger', 'Trening (for organiserte)', 'Kamp (for organiserte)', 'Private', 'Bedrifter', 'Ansatte'];
@@ -41,18 +36,25 @@ if ( ! defined( 'ABSPATH' ) ) {
                 $userdata = get_userdata($user->ID);
                 $val = get_post_meta($_REQUEST['listing_id'],$user);
                 if(isset($val[0]) && $val[0] != ""){?>
-                <tr>
-                    <td style="padding:0px 5px 0px 5px;"><input style="pointer-events:none;" type="text" name="<?php echo $user;?>" value="<?php echo $user;?>" placeholder="<?php echo $user;?>"></td>
-                    <td style="padding:0px 5px 0px 5px;"><input style="pointer-events:none;" type="text" name="<?php echo $val[0];?>" value="<?php echo $val[0];?>" placeholder="<?php echo $val[0];?>"></td>
-					<td style="padding:0px 5px 0px 5px;"><div class="fm-close <?php echo $user;?>" data-name="<?php echo $user;?>" ><a class="delete" ><i class="fa fa-remove" aria-hidden="true"></i></a></div></td>
+					<table style="width:100%;">
+						<tr>
+							<th>Discount type</th>
+							<th>Discount percentage</th>
+						</tr>
+					
+						<tr>
+							<td style="padding:0px 5px 0px 5px;"><input style="pointer-events:none;" type="text" name="<?php echo $user;?>" value="<?php echo $user;?>" placeholder="<?php echo $user;?>"></td>
+							<td style="padding:0px 5px 0px 5px;"><input style="pointer-events:none;" type="text" name="<?php echo $val[0];?>" value="<?php echo $val[0];?>" placeholder="<?php echo $val[0];?>"></td>
+							<td style="padding:0px 5px 0px 5px;"><div class="fm-close <?php echo $user;?>" data-name="<?php echo $user;?>" ><a class="delete" ><i class="fa fa-remove" aria-hidden="true"></i></a></div></td>
 
-				</tr>
+						</tr>
+					</table>
+
                 <?php
                 }
             }
         ?>
         
-    </table>
 
 <script>
     jQuery('.submit-discount').on('click', function(){
