@@ -298,24 +298,35 @@ if ( !is_user_logged_in() ) {
                 $bookings_page = get_option('listeo_bookings_page'); ?>
 
                 <p style="font-size:2rem;">
+                    <?php
+                    $args=array(
+                        'post_type' => 'listing',
+                        'post_status' => 'publish',
+                        'order' => 'DESC',
+                        'author' => $user_id
+                    );
+
+                    $user_posts = get_posts( $args );
+
+                    foreach ($user_posts as $post){
+                        if(get_post_meta( $post->ID , '_booking_status',true) == 'on'):
+                            $current_user_posts = $post->ID;
+                            break;
+                        endif;
+                    }
+
+                    if(isset($current_user_posts)): ?>
+                    <a href="<?php echo get_permalink($current_user_posts) ?>?check_availability=1">
+                        <i class="im im-icon-Calendar-4 margin-right-15"></i>Availability Calendar
+                    </a>
+                    <?php endif; ?>
+                </p>
+
+                <p style="font-size:2rem;">
                     <a href="<?php echo esc_url(get_permalink(51)); ?>?status=waiting">
                         <i class="im im-icon-Paper-Plane margin-right-15"></i>Sendte Forespørsler
                     </a>
                     <a href="<?php echo esc_url(get_permalink(51)); ?>">
-                        <!--                        --><?php
-                        //                    		global $wpdb;
-                        //                    		$result  = $wpdb -> get_results( "SELECT expiring FROM `" . $wpdb->prefix . "bookings_calendar` WHERE (`bookings_author` = '$user_id') AND (`type` = 'reservation') and status in('confirmed')", "ARRAY_A" );
-                        //
-                        //                            $bookingsNeedPayment = 0;
-                        //
-                        //                            foreach($result as $key => $val) {
-                        //                                if($val["expiring"] !== null && !empty($val["expiring"])){
-                        //                                    if (new DateTime() < new DateTime($val["expiring"]))
-                        //                                        $bookingsNeedPayment++;
-                        //                                }
-                        //                            }
-                        //                            if (isset($bookingsNeedPayment) && $bookingsNeedPayment > 0): ?><!--<span class="nav-tag" style="background: #008474">--><?php //echo esc_html($bookingsNeedPayment); ?><!--</span>-->
-                        <!--                        --><?php //endif; ?>
                         <?php
                         $count_pending = listeo_count_my_bookings_with_status($user_id, 'waiting');
                         $count_pending1 = listeo_count_my_bookings_with_status($user_id,'attention');

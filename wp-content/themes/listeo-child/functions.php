@@ -1933,7 +1933,7 @@ function check_reservation_availability()
     $hourInteger = intval($hour[0]);
     $datesArray = [];
 
-    $results = $wpdb->get_results("SELECT `ID`, `date_start`, `date_end` FROM `" . $wpdb->prefix . "bookings_calendar` WHERE `listing_id` =  '$listing_id' AND DATE_FORMAT(`date_start`,'%m/%d/%Y') <= '$date' AND DATE_FORMAT(`date_end`,'%m/%d/%Y') >= '$date'");
+    $results = $wpdb->get_results("SELECT `ID`, `date_start`, `date_end`, `bookings_author` FROM `" . $wpdb->prefix . "bookings_calendar` WHERE `listing_id` =  '$listing_id' AND DATE_FORMAT(`date_start`,'%m/%d/%Y') <= '$date' AND DATE_FORMAT(`date_end`,'%m/%d/%Y') >= '$date'");
 
     foreach ($results as $result){
 
@@ -1941,8 +1941,11 @@ function check_reservation_availability()
         $end = explode(" ",$result->date_end);
         $firstHour = explode(":",$start[1]);
         $secondHour = explode(":",$end[1]);
+        $authorName = get_userdata($result->bookings_author);
+        $result->bookings_author = $authorName->display_name;
         if($start == $end){
             if($firstHour[0] <= $hourInteger && $secondHour[0] > $hourInteger){
+
                 array_push($datesArray,$result);
             }
         }else if($firstHour[0] <= $hourInteger){
