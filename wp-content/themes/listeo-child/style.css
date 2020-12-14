@@ -563,3 +563,11 @@ ul#listOfAvailableDates {
     color: white;
     padding: 0px 10px 0px 10px;
 }
+
+/* discount in edit lising */
+
+.discount-opacity { 
+    opacity: 0.4;
+    pointer-events: none;
+    transition: all 0.4s ease 0s;
+}

@@ -4024,7 +4024,7 @@ class Listeo_Core_Booking_Widget extends Listeo_Core_Widget {
         <input type="hidden" id="listing_id" value="<?php echo $post_info->ID; ?>" />
         <input id="booking" type="hidden" name="value" value="booking_form" />
         <?php if(get_post_meta($post_info->ID,'_discount',true) == 'on'){?>
-        <div class="col-lg-12" style="padding:0px;">
+        <div class="col-lg-12 discount-dropdown" style="padding:0px;">
             <div class="panel-dropdown booking-services">
                 <a href="#">Discount <span class="services-counter-discount">%</span></a>
                 <div class="panel-dropdown-content padding-reset" style="width: 100px;">
@@ -4034,7 +4034,7 @@ class Listeo_Core_Booking_Widget extends Listeo_Core_Widget {
                             $users = ['Barn', 'Funksjonshemmede', 'Senior', 'Idrettslag', 'Ungdom', 'Medlem', 'Lag og foreninger', 'Trening (for organiserte)', 'Kamp (for organiserte)', 'Private', 'Bedrifter', 'Ansatte'];
                             foreach($users as $user){
                                 $userdata = get_userdata($user->ID);?>
-                                <input class="discount-input" style="float:left;" type="radio" name="discount" data-id="<?php echo $user;?>" value="<?php echo $user;?>"><label style="padding: 0px 0px 0px 15px; position: relative; bottom: 5px; font-size: 17px; overflow: hidden;" for="<?php echo $user;?>"><?php echo $user; echo ' ('.(get_post_meta ( $post_info->ID, $user))[0].'%)';?></label>
+                                <input class="discount-input" style="float:left;" type="radio" name="discount" data-id="<?php echo $user;?>" value="<?php echo $user;?>"><label style="padding: 0px 0px 0px 15px; position: relative; bottom: 5px; font-size: 17px; overflow: hidden;" for="<?php echo $user;?>"><?php echo $user; echo ' ('.(get_post_meta ( $post_info->ID, $user))[0].'%)';?></label></input>
                             <?php }
                         ?>      
                         </div>

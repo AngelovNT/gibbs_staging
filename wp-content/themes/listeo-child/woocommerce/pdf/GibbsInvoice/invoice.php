@@ -14,7 +14,7 @@ $type = get_user_meta(intval($user),'cptype',true);
 	<tr>
 		<td class="header">
 			<h1 class="document-type-label">
-				Faktura
+				Faktura utkast
 			</h1>
 		</td>
 		<td class="shop-info" id="top-right">

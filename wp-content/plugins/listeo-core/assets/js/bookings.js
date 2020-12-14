@@ -671,7 +671,7 @@ $(document).ready(function(){
 			var startDataSql = firstday;
 			var endDataSql = secondday;
 			var discount = jQuery('input[name="discount"]:checked').val();
-			console.log('DISCOUNT : ',discount);
+
 			// preparing data for ajax
 			var ajax_data = {
 				'action': 'check_avaliabity', 

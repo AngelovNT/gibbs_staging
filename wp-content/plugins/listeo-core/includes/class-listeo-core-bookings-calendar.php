@@ -508,7 +508,65 @@ class Listeo_Core_Bookings_Calendar {
         }
         $ajax_out['price'] = self :: calculate_price( $_POST['listing_id'],  $_POST['date_start'], $_POST['date_end'],$multiply, $services, $ajax_out['normal_price'], $_POST['totalDays']  );
         $_SESSION['discountedprice'] = $ajax_out['price'];
-        wp_send_json_success( $ajax_out );
+
+        $arr = explode(",", $_POST['slot']);
+        $arr1 = explode("-",$arr[0]);
+        $arr1[0] = str_replace(array('[','"',' ',''), '',$arr1[0]);
+        $arr1[0] = substr($arr1[0], 1); 
+        $arr1[1] = str_replace(array('[',' ','\"'), '',$arr1[1]);
+
+       
+        $first_hour = $arr1[0];
+        $second_hour = $arr1[1];
+        $listing_id = $_POST['listing_id'];
+        $date_start = $_POST['date_start'];
+        $date_start = date_create("{$date_start} {$first_hour}");
+        $date_start = date_format($date_start,"Y-m-d H:i:s");
+
+        $end_date = $_POST['date_end'];
+        $end_date = date_create("{$end_date} {$second_hour}");
+        $end_date = date_format($end_date,"Y-m-d H:i:s");
+        $a = "{$date_start}";
+        $b = "{$end_date}";
+
+        $max_amount = intval(get_post_meta($_POST['listing_id'],'_max_guests',true));
+        $selected_amount = intval($_POST['adults']);
+        
+        $error = new WP_Error( '001', 'No user information was retrieved.', 'Some information' );
+
+        global $wpdb;   
+        $results = $wpdb->get_results("SELECT comment FROM `" . $wpdb->prefix . "bookings_calendar` WHERE `listing_id` = '$listing_id' AND ('{$a}' BETWEEN `date_start` AND `date_end`) OR ('{$b}' BETWEEN `date_start` AND `date_end`) OR ('{$a}' <= `date_start` AND '{$b}' >= `date_end`)");
+        if(!empty($results)){
+            foreach ($results as $result) {
+                $a = $result->comment;
+                $a = json_decode($a);
+                $selected = intval($a->adults);
+                if($max_amount > $selected ){
+                    $max_amount = $max_amount - $selected;
+                }else{
+                    wp_send_json_error( $error );
+                }
+
+            }  
+            if($max_amount >= $selected_amount){
+                wp_send_json_success( $ajax_out );
+            }else{
+                wp_send_json_error( $error );
+            }
+        }else{
+            
+            if($selected_amount <= $max_amount){
+                wp_send_json_success( $ajax_out );
+
+            }else{    
+                wp_send_json_error( $error );
+            }
+
+        }
+
+        // $error = new WP_Error( '001', 'No user information was retrieved.', 'Some information' );
+        // wp_send_json_error( $error );
+        // wp_send_json_success( $ajax_out );
 
     }
 
@@ -551,6 +609,8 @@ class Listeo_Core_Bookings_Calendar {
             //  }
         }
         $ajax_out['price'] =5;
+        
+
         wp_send_json_success( $ajax_out );
     }
 
@@ -1730,7 +1790,6 @@ class Listeo_Core_Bookings_Calendar {
                     break;
 
                 case 'service' :
-
                     $status = apply_filters( 'listeo_service_default_status', 'waiting');
                     if($instant_booking == 'check_on' || $instant_booking == 'on') { $status = 'confirmed'; }
                     // time picker booking

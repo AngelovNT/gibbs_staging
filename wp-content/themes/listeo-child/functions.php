@@ -2170,6 +2170,9 @@ function get_user_for_discount()
     wp_die();
 }
 
+// call check for availability for discount
+
+
 // remove discount from edit listing
 add_action('wp_ajax_remove_discount_edit_listing', 'remove_discount_edit_listing');
 function remove_discount_edit_listing()
@@ -2199,17 +2202,45 @@ function discount_in_edit_listing()
             jQuery('.form-field-_discount-container .label-_discount').hide();
             if(jQuery('#_discount').attr('checked')){
                 jQuery('.discounts .add-listing-headline').append('<div style="position: absolute; right: 40px; top: 30px; z-index: 100;" class="switch_box box_1 new-discount-switch"> <input type="checkbox" class="input-checkbox switch_1" name="_discount" id="_discount1" placeholder="discount" value="on" checked="checked" maxlength=""></div>');
+                jQuery('.discounts .form-field-_discount-container').removeClass('discount-opacity');
+
             }else{
                 jQuery('.discounts .add-listing-headline').append('<div style="position: absolute; right: 40px; top: 30px; z-index: 100;" class="switch_box box_1 new-discount-switch"> <input type="checkbox" class="input-checkbox switch_1" name="_discount" id="_discount1" placeholder="discount" value="on" maxlength=""></div>');
+                jQuery('.discounts .form-field-_discount-container').addClass('discount-opacity');
             }
 
 
             jQuery('#_discount1').on('click',function(){
                 jQuery('#_discount').click();
+                if(jQuery('.discounts .form-field-_discount-container').hasClass('discount-opacity')){
+                    jQuery('.discounts .form-field-_discount-container').removeClass('discount-opacity');
 
+                }else{
+                    jQuery('.discounts .form-field-_discount-container').addClass('discount-opacity');
+
+                }
             });
         });
 
+
+    </script>
+    <?php
+}
+
+
+// discount in single listing -  extend discount radio btn :????
+
+add_action('wp_head', 'extend_radio_btn');
+function extend_radio_btn()
+{
+    ?>
+    <script>
+        jQuery(document).ready(function(){
+            jQuery('.discount-dropdown label').on('click', function(){
+                var a = jQuery(this).attr('for');
+                jQuery(`.discount-dropdown input[data-id=${a}]`).click();
+            });
+        });
     </script>
     <?php
 }
