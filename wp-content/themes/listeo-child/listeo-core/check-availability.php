@@ -36,7 +36,7 @@ $days_list = array(
     <div id="clockLoading">
         <span class="timer-loader" style="position: absolute; top: 65%; left: 49%; Z-INDEX: 100;">Loading&#8230;</span>
     </div>
-    <div id="unavailabilityPopup" style="display:none;z-index:1000; width:auto; height:auto; background:white; margin:auto;position:fixed; top: 35%;left:35%">
+    <div id="unavailabilityPopup" style="display:none;z-index:1000; width:auto; height:auto; background:white; margin:auto;position:fixed; top: 15%;left:35%">
         <div class="row" style="background: #F7F7F7;">
             <div class="col-xs-6 col-md-11" style=" font-size: 20px;padding: 20px; color: black;">
                 <span>Set unavailability</span>
@@ -45,14 +45,47 @@ $days_list = array(
                 <i class="fa fa-times closePopupNewOffer" aria-hidden="true" style="padding: 6px; border-radius: 20px;"></i>
             </div>
         </div>
-        <div class="row" style="padding: 15px 15px 5px 15px;background: white;">
-            <div class="col-xs-5 col-md-5" style="padding:20px; text-align: center;">
+        <div class="row" style="padding: 15px 20px 0px 15px;background: white;">
+            <div class="col-xs-6 col-md-6">
+                <span>Fra:</span>
+            </div>
+            <div class="col-xs-6 col-md-6">
+                <span>Til:</span>
+            </div>
+        </div>
+        <div class="row" style="padding: 0px 15px 5px 15px;background: white;">
+            <div class="col-xs-6 col-md-6" style="padding:0 15px 15px 15px; text-align: center;">
                 <input id="startDateUnavailability" type="datetime-local" min='<?php echo date('Y-m-d') . "T00:00"; ?>' />
             </div>
-            <div class="col-xs-5 col-md-5" style="padding:20px; text-align: center;">
+            <div class="col-xs-6 col-md-6" style="padding:0 15px 15px 15px; text-align: center;">
                 <input id="endDateUnavailability" type="datetime-local" min='<?php echo date('Y-m-d') . "T00:00"; ?>'/>
             </div>
-            <div class="col-xs-2  col-md-2" style = "padding:23px 0 0 0; text-align: center;">
+        </div>
+
+        <div class="row" style="padding: 0px 15px 5px 15px;background: white;">
+            <div class="col-xs-6  col-md-6" style="padding: 14px 0 14px 20px">
+                <span style="font-size: larger">Set status: </span>
+            </div>
+            <div class="col-xs-6  col-md-6">
+                <select style="appearance: auto;pointer-events: none;">
+                    <option>Unavailable</option>
+                </select>
+            </div>
+        </div>
+        <div class="row" style="padding: 0 15px 5px 15px;background: white;">
+            <div class="col-xs-12  col-md-12" style = "padding:0 0 0px 20px;">
+                <span style="font-size: larger">Note:</span>
+            </div>
+        </div>
+
+        <div class="row" style="padding: 0px 15px 5px 15px;background: white;">
+            <div class="col-xs-12  col-md-12" style = "padding:0 15px 15px 20px;">
+                <textarea style="pointer-events:none;" placeholder="We are renovating."></textarea>
+            </div>
+        </div>
+
+        <div class="row" style="padding: 0px 15px 5px 15px;background: white;">
+            <div class="col-xs-12  col-md-12" style = "padding:0 0 15px 0; text-align: center;">
                 <a id="sendUnavailability" class="button gray"><i class="fa fa-paper-plane"></i> Save</a>
             </div>
         </div>
@@ -60,7 +93,7 @@ $days_list = array(
     <div id="singleNewOffer" style="display:none;z-index:1000; width:auto; height:auto; background:white; margin:auto;position:fixed; top: 30%;left:35%">
         <div class="row" style="background: #F7F7F7;">
             <div class="col-xs-6 col-md-11" style=" font-size: 20px;padding: 20px; color: black;">
-                <span>Send melding</span>
+                <span>Send new offer</span>
             </div>
             <div class="col-xs-6 col-md-1" style="font-size: 20px;padding: 20px 20px 20px 0;">
                 <i class="fa fa-times closePopupNewOffer" aria-hidden="true" style="padding: 6px; border-radius: 20px;"></i>
@@ -101,14 +134,17 @@ $days_list = array(
             <i class="fa fa-times listOfReservationCloseBtn" style="float:right;padding: 6px;" aria-hidden="true"></i>
         </div>
         <div class="row" style="text-align: center">
-            <div class="col-lg-4">
+            <div class="col-lg-3">
                 <h5>ID</h5>
             </div>
-            <div class="col-lg-4">
+            <div class="col-lg-3">
                 <h5>START TIME</h5>
             </div>
-            <div class="col-lg-4">
+            <div class="col-lg-3">
                 <h5>END TIME</h5>
+            </div>
+            <div class="col-lg-3">
+                <h5>CLIENT NAME</h5>
             </div>
         </div>
         <div class="row">
@@ -137,22 +173,6 @@ $days_list = array(
                         if ( empty( $day_slots )) continue;
                         ?>
                         <?php foreach( $day_slots as $number => $slot) {
-//                                if(count($day_slots)>1){
-//                                    foreach( $day_slots as $number => $slot){
-//                                        $slot = explode('|' , $slot); ?>
-                            <!--                                        <!- Time Slot -->
-                            <!--                                        <div class="time-slot" day="--><?php //echo $day; ?><!--">-->
-                            <!--                                            <input type="radio" name="time-slot" id="--><?php //echo $day.'|'.$number; ?><!--" value="--><?php //echo $day.'|'.$number; ?><!--">-->
-                            <!--                                            <label for="--><?php //echo $day.'|'.$number; ?><!--">-->
-                            <!--                                                <p class="day">--><?php //echo $days_list[$day]; ?><!--</p>-->
-                            <!--                                                <div style="display: none;" class="tests" data="helo">--><?php //echo $slot[0]; ?><!--</div>-->
-                            <!--                                                <span style="display: none;">--><?php //echo $slot[1]; esc_html_e(' slots available','listeo_core') ?><!--</span>-->
-                            <!--                                            </label>-->
-                            <!--                                        </div>-->
-                            <!--                                        --><?php
-//                                    }
-//                                }else{
-
                             $slot = explode('|' , $slot); ?>
                             <!-- Time Slot -->
                             <div class="time-slot" day="<?php echo $day; ?>">
@@ -1145,10 +1165,14 @@ get_footer();
             })
         }, 300);
         jQuery(".check-availability-table tr td").css("border", "1px solid black");
+
+
+
     });
 
     jQuery(".check-availability-table tr td").css("border", "1px solid black");
 
+    jQuery('.check-availability-table tbody td label').css('background-color','rgb(255,255,255)');
 
     for (var i = 0; i < waitingLength; i++) {
         waiting[i] = waiting[i].slice(0, -1);
@@ -1207,12 +1231,12 @@ get_footer();
         }
     }
 
-
     function paintOneRow(startDate, startHour, endHour, color, clickable) {
         let nextHour = parseInt(startHour);
         startHour = parseInt(startHour);
         endHour = parseInt(endHour);
         let firstTd = true;
+        let numberOfReservations = 0;
         if (startHour < endHour) {
             while (nextHour < endHour) {
                 firstPropDay = new Date(moment(startDate).format('MM/DD/YYYY'));
@@ -1225,12 +1249,17 @@ get_footer();
                                 if (clickable) {
                                     jQuery(this).parent().addClass('booked');
                                 }
-                                if(firstTd){
-                                    if(!jQuery(this).parent().find('span').hasClass('reservationTag')){
-                                        jQuery(this).parent().append("<span class='reservationTag' style='color: black'>Reservation</span>");
-                                        jQuery(this).parent().css('padding','inherit');
+                                if(color != 'rgb(155, 161, 163)'){
+                                    if(firstTd){
+                                        if(!jQuery(this).parent().find('span').hasClass('reservationTag')){
+                                            jQuery(this).parent().append(`<span class='reservationTag' style='color: black;font-size: x-large;font-weight: 900;'>Reservation 1</span>`);
+                                            jQuery(this).parent().css('padding','inherit');
+                                        }else {
+                                            numberOfReservations = parseInt(jQuery(this).parent().find('.reservationTag').text().split(" ")[1]) + 1;
+                                            jQuery(this).parent().find('.reservationTag').text(numberOfReservations);
+                                        }
+                                        firstTd = false;
                                     }
-                                    firstTd = false;
                                 }
                             }
                         }
@@ -1244,12 +1273,17 @@ get_footer();
                                 if (clickable) {
                                     jQuery(this).parent().addClass('booked');
                                 }
-                                if(firstTd){
-                                    if(!jQuery(this).parent().find('span').hasClass('reservationTag')) {
-                                        jQuery(this).parent().append("<span class='reservationTag' style='color: black'>Reservation</span>");
-                                        jQuery(this).parent().css('padding', 'inherit');
+                                if(color != 'rgb(155, 161, 163)') {
+                                    if (firstTd) {
+                                        if (!jQuery(this).parent().find('span').hasClass('reservationTag')) {
+                                            jQuery(this).parent().append(`<span class='reservationTag' style='color: black;font-size: large;font-weight: 900;'>Reservation 1</span>`);
+                                            jQuery(this).parent().css('padding', 'inherit');
+                                        } else {
+                                            numberOfReservations = parseInt(jQuery(this).parent().find('.reservationTag').text().split(" ")[1]) + 1;
+                                            jQuery(this).parent().find('.reservationTag').text("Reservations "+numberOfReservations);
+                                        }
+                                        firstTd = false;
                                     }
-                                    firstTd = false;
                                 }
                             }
                         }
@@ -1268,13 +1302,17 @@ get_footer();
                             if (clickable) {
                                 jQuery(this).parent().addClass('booked');
                             }
-
-                            if(firstTd){
-                                if(!jQuery(this).parent().find('span').hasClass('reservationTag')) {
-                                    jQuery(this).parent().append("<span class='reservationTag' style='color: black'>Reservation</span>");
-                                    jQuery(this).parent().css('padding', 'inherit');
+                            if(color != 'rgb(155, 161, 163)') {
+                                if (firstTd) {
+                                    if (!jQuery(this).parent().find('span').hasClass('reservationTag')) {
+                                        jQuery(this).parent().append(`<span class='reservationTag' style='color: black;font-size: large;font-weight: 900;'>Reservation 1</span>`);
+                                        jQuery(this).parent().css('padding', 'inherit');
+                                    } else {
+                                        numberOfReservations = parseInt(jQuery(this).parent().find('.reservationTag').text().split(" ")[1]) + 1;
+                                        jQuery(this).parent().find('.reservationTag').text("Reservations "+numberOfReservations);
+                                    }
+                                    firstTd = false;
                                 }
-                                firstTd = false;
                             }
                         }
                     }
@@ -1288,12 +1326,17 @@ get_footer();
                             if (clickable) {
                                 jQuery(this).parent().addClass('booked');
                             }
-                            if(firstTd){
-                                if(!jQuery(this).parent().find('span').hasClass('reservationTag')) {
-                                    jQuery(this).parent().append("<span class='reservationTag' style='color: black'>Reservation</span>");
-                                    jQuery(this).parent().css('padding', 'inherit');
+                            if(color != 'rgb(155, 161, 163)') {
+                                if (firstTd) {
+                                    if (!jQuery(this).parent().find('span').hasClass('reservationTag')) {
+                                        jQuery(this).parent().append(`<span class='reservationTag' style='color: black;font-size: large;font-weight: 900;'>Reservation 1</span>`);
+                                        jQuery(this).parent().css('padding', 'inherit');
+                                    } else {
+                                        numberOfReservations = parseInt(jQuery(this).parent().find('.reservationTag').text().split(" ")[1]) + 1;
+                                        jQuery(this).parent().find('.reservationTag').text("Reservations "+numberOfReservations);
+                                    }
+                                    firstTd = false;
                                 }
-                                firstTd = false;
                             }
                         }
                     }
@@ -1308,7 +1351,7 @@ get_footer();
         startHour = parseInt(startHour);
         endHour = parseInt(endHour);
         let firstTd = true;
-
+        let numberOfReservations;
         var firstPropDay = new Date(moment(startDate).format('MM/DD/YYYY'));
         var secondPropDay = new Date(moment(endDate).format('MM/DD/YYYY'));
 
@@ -1325,12 +1368,17 @@ get_footer();
                         if (clickable) {
                             jQuery(this).parent().addClass('booked');
                         }
-                        if(firstTd){
-                            if(!jQuery(this).parent().find('span').hasClass('reservationTag')) {
-                                jQuery(this).parent().append("<span class='reservationTag' style='color: black'>Reservation</span>");
-                                jQuery(this).parent().css('padding', 'inherit');
+                        if(color != 'rgb(155, 161, 163)') {
+                            if (firstTd) {
+                                if (!jQuery(this).parent().find('span').hasClass('reservationTag')) {
+                                    jQuery(this).parent().append(`<span class='reservationTag' style='color: black;font-size: large;font-weight: 900;'>Reservation 1</span>`);
+                                    jQuery(this).parent().css('padding', 'inherit');
+                                } else {
+                                    numberOfReservations = parseInt(jQuery(this).parent().find('.reservationTag').text().split(" ")[1]) + 1;
+                                    jQuery(this).parent().find('.reservationTag').text("Reservations "+numberOfReservations);
+                                }
+                                firstTd = false;
                             }
-                            firstTd = false;
                         }
                     }
                 }
@@ -1506,11 +1554,16 @@ get_footer();
                 jQuery('#unavailabilityPopup').hide();
                 jQuery('#clockLoading').hide();
                 jQuery('.check-availability-table').css('opacity', '1');
+                location.reload();
             }
         });
     })
 
     jQuery('.check-availability-table tbody td label').on('click',function(){
+
+        if (jQuery(this).parent().parent().css('background-color') == 'rgb(255, 255, 255)'){
+            jQuery(this).css('background-color','white');
+        }
 
         if (jQuery(this).css('background-color') != 'rgb(255, 255, 255)' && jQuery(this).css('background-color') != 'rgba(0, 132, 116, 0.08)' && jQuery(this).css('background-color') != 'rgb(155, 161, 163)') {
             jQuery('#listOfReservations').empty();
@@ -1537,11 +1590,15 @@ get_footer();
                     let reservations = data.reservations;
 
                     reservations.forEach(element => {
-                        let option = `<li class="clickLiTag" style="padding:0;width: 500px;height: 28px;"><div id="bookingId" class="col-lg-4">#${element.ID}</div><div class="col-lg-4">${element.date_start}</div><div class="col-lg-4">${element.date_end}</div></li>`;
+                        let option = `<li class="clickLiTag" style="padding:0;width: 500px;height: 60px;"><div id="bookingId" class="col-lg-3">#${element.ID}</div><div class="col-lg-3">${element.date_start}</div><div class="col-lg-3">${element.date_end}</div><div class="col-lg-3">${element.bookings_author}</div></li>`;
                         jQuery('#listOfReservations').append(option);
                     })
 
-                    jQuery('#reservationPopup').css('visibility', 'visible');
+                    if(jQuery('#listOfReservations li').length > 1){
+                        jQuery('#reservationPopup').css('visibility', 'visible');
+                    }else{
+                        jQuery('#listOfReservations li').click();
+                    }
                     jQuery('#clockLoading').hide();
                     jQuery('.check-availability-table').css('opacity', '1');
                 }
@@ -1701,7 +1758,7 @@ get_footer();
                     jQuery('#singleReservationPopup').css('visibility','hidden');
                     jQuery('#clockLoading').hide();
                     jQuery('.check-availability-table').css('opacity', '1');
-
+                    location.reload();
                 }
             });
         }
@@ -1734,7 +1791,7 @@ get_footer();
                     jQuery('#singleReservationPopup').css('visibility','hidden');
                     jQuery('#clockLoading').hide();
                     jQuery('.check-availability-table').css('opacity', '1');
-
+                    location.reload();
                 }
             });
         }
@@ -1769,7 +1826,7 @@ get_footer();
                 jQuery('#singleReservationPopup').css('visibility','hidden');
                 jQuery('#clockLoading').hide();
                 jQuery('.check-availability-table').css('opacity', '1');
-
+                location.reload();
             }
         });
 
@@ -1802,7 +1859,7 @@ get_footer();
                 jQuery('#singleReservationPopup').css('visibility','hidden');
                 jQuery('#clockLoading').hide();
                 jQuery('.check-availability-table').css('opacity', '1');
-
+                location.reload();
             }
         });
 
@@ -2041,6 +2098,8 @@ get_footer();
                 paintMoreRows(startDate, endDate, startHour, endHour, color = 'rgb(155, 161, 163)', false);
             }
         }
+
+        var currentDate = new Date();
 
         //White after bgColor green
         jQuery('.available .time-slot label').each(function () {
