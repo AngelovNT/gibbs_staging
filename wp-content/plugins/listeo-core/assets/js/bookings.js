@@ -29,7 +29,7 @@ $(document).ready(function(){
 
 	$('.listing-widget').on('click', 'a.book-now', function(e){
 		var button = $(this);
-
+	
 		if(inputClicked == false){
 			$('.time-picker,.time-slots-dropdown,.date-picker-listing-rental').addClass('bounce');
 		} else {
