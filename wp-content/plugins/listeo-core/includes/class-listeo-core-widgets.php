@@ -3529,7 +3529,6 @@ class Listeo_Core_Booking_Widget extends Listeo_Core_Widget {
 
                             nextHour=0;
                             while(nextHour < endHour -1){
-                                nextHour++;
                                 jQuery(`.${preEndDay} .tests`).filter(function () {
                                     if(jQuery(this).attr('date') == endDate){
                                         if (jQuery(this).text() == `${nextHour}:00`) {
@@ -3543,6 +3542,7 @@ class Listeo_Core_Booking_Widget extends Listeo_Core_Widget {
                                         }
                                     }
                                 });
+                                nextHour++;
                             }
                         }
 

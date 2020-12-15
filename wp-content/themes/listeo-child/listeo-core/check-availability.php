@@ -1631,6 +1631,12 @@ get_footer();
             }
         }else {
             jQuery(`#unavailabilityPopup`).show();
+            let date = jQuery(this).find('.tests').attr('date');
+            let hour = jQuery(this).find('.tests').text();
+            hour = hour.substring(0,hour.indexOf(':'));
+            hour = (parseInt(hour) < 10) ? "0"+hour : hour;
+            date = moment(date).format('YYYY-MM-DD');
+            jQuery('#startDateUnavailability').val(`${date}T${hour}:00`);
         }
     });
 
