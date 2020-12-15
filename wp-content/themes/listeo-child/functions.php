@@ -2247,39 +2247,3 @@ function extend_radio_btn()
     </script>
     <?php
 }
-// equipment calendar in single listing
-add_action('wp_ajax_equipment_availability', 'equipment_availability');
-function equipment_availability()
-{
-    $listingId = $_POST['listingId'];
-    $dateStart = $_POST['dateStart'];
-    $dateEnd = $_POST['dateEnd'];
-    $reservationsArray = array();
-
-    global $wpdb;
-    $results = $wpdb->get_results("SELECT `date_start`, `date_end`, `comment` FROM `" . $wpdb->prefix . "bookings_calendar` WHERE `listing_id` = '$listingId' AND ('{$dateStart}' BETWEEN `date_start` AND `date_end`) OR ('{$dateEnd}' BETWEEN `date_start` AND `date_end`) OR ('{$dateStart}' <= `date_start` AND '{$dateEnd}' >= `date_end`)");
-
-    if (!empty($results)) {
-        foreach ($results as $result) {
-            $a = $result->comment;
-            $a = json_decode($a);
-            $equipmentAmount= intval($a->adults);
-            $date_start = date('Y-m-d',strtotime($result->date_start));
-            $date_end = date('Y-m-d',strtotime($result->date_end));
-            $hour_start = date('H', strtotime($result->date_start));
-            if($hour_start < 10){
-                $hour_start =  substr($hour_start, 1);
-            }
-            $hour_end = date('H', strtotime($result->date_end));
-            if($hour_end < 10){
-                $hour_end =  substr($hour_start, 1);
-            }
-
-            array_push($reservationsArray,array($date_start,$date_end,$hour_start,$hour_end,$equipmentAmount));
-        }
-
-    }
-
-    wp_send_json(['data' => $reservationsArray]);
-
-}
