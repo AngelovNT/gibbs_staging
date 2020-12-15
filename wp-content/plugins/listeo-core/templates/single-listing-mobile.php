@@ -148,11 +148,15 @@ else: ?>
                 <!-- Overview -->
                 <div id="listing-overview" class="listing-section">
                     <?php $template_loader->get_template_part( 'single-partials/single-listing','main-details' );  ?>
-
                     <!-- Description -->
 
                     <?php the_content(); ?>
                     <?php $template_loader->get_template_part( 'single-partials/single-listing','socials' );  ?>
+
+                    <?php if(get_post_custom_values($key = '_category')[0] == "utstr"):
+                        include("single-partials/equipment-calendar.php");
+                    endif;?>
+
                     <?php if(!empty(get_post_custom_values($key = '_standing')[0])
                         || !empty(get_post_custom_values($key = '_classroom')[0])
                         || !empty(get_post_custom_values($key = '_banquet')[0])
