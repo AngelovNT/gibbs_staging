@@ -210,7 +210,7 @@ if(isset($_GET['invoice-success']) && $_GET['invoice-success'] == 1){
 			</div>
 		</div>
 	</form>
-	<button class="button alt" type="submit" style="display:none;"  id="invoice_pay_button" value="Pay using invoice" data-value="Pay using invoice">Pay using invoice</button>
+	<button class="button alt" type="submit" style="display:none;"  id="invoice_pay_button" value="Pay using invoice" data-value="Pay using invoice">Betal med faktura</button>
 
 
 	<div class='invoice-success' style="display: none; box-shadow: grey 0px 0px 100px 5px; z-index: 1000; text-align: center; background: white; position: absolute; top: 60%; width: 100%;">
