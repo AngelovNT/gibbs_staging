@@ -305,13 +305,6 @@ switch ($data->status) {
                                 echo $time2;
                             }
                             ?>
-<!--							--><?php //echo date_i18n(get_option( 'date_format' ), strtotime($data->created)); ?>
-<!--							--><?php
-//								$date_created = explode(' ', $data->created);
-//									if( isset($date_created[1]) ) { ?>
-<!--									--><?php //esc_html_e('at','listeo_core'); ?>
-<!--									-->
-<!--							--><?php //echo date_i18n(get_option( 'time_format' ), strtotime($date_created[1])); } ?>
 						</li>
 					</ul>
 				</div>	
@@ -337,18 +330,18 @@ switch ($data->status) {
 		<?php if($show_cancel) : ?>
 			<a href="#" class="button gray cancel" data-booking_id="<?php echo esc_attr($data->ID); ?>"><i class="sl sl-icon-close"></i> <?php esc_html_e('Cancel', 'listeo_core'); ?></a>
 
-				<?php 
+			<?php 
 				$invoice = get_post_meta($data->listing_id,'_invoice', true); 
-				if($invoice = 'on'){?>				
-					<a href="<?php 
-						$order = wc_get_order( $data->order_id );
-						$nonce = wp_create_nonce( 'my-nonce' );
+					if($invoice = 'on'){?>				
+					<a  
+						data-id="<?php echo $data->order_id;?>"target="_blank" class="button gray download-invoice" ><i class="fa fa-download"></i> <?php esc_html_e('Last ned faktura utkast ', 'listeo_core'); ?></a>
+					
+						<div style="display:none;" class="download-shortcode<?php echo $data->order_id;?>"><?php echo do_shortcode('[wcpdf_download_invoice link_text="Download your invoice" order_id="'.$data->order_id.'"]');?></div>
 
-						$pdf_url = wp_nonce_url( admin_url( 'admin-ajax.php?action=generate_wpo_wcpdf&_wpnonce=<?php echo esc_attr( $nonce ); ?>&template_type=invoice&order_ids=' . $order->get_id() . '&my-account'), 'generate_wpo_wcpdf' );
-						$text = esc_attr($pdf_url);
-						echo $text;?>" target="_blank" class="button gray download-invoice" ><i class="fa fa-download"></i> <?php esc_html_e('Last ned faktura utkast ', 'listeo_core'); ?></a>
 					<?php
+
 				}
+				
 			?>
 		<?php endif; ?>
 

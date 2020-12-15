@@ -417,6 +417,7 @@ function download_invoice()
                 'address' => $address,
                 'personal_number' => $personal_number,
                 'company_number' => $company_number,
+                'payment_method' => 'Faktura'
             );
             $doc = new DomDocument('1.0');
             // create root node
@@ -2039,6 +2040,13 @@ function download_invoice_ajax(){
     ?>
     <script>
         jQuery(document).ready(function(e){
+            //download in motatte
+            
+            jQuery('.download-invoice').on('click', function(){
+                var id = jQuery(this).attr('data-id');
+                var url = jQuery(`.download-shortcode${id} p a`).attr('href');
+                window.open(url);
+            });
             jQuery(document).on('click','.downloadInvoice', function(){
                 var both =	jQuery('.drp-selected').text();
                 var from = both.split('-')[0];
