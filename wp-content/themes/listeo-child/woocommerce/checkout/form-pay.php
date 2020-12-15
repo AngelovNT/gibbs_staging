@@ -163,32 +163,32 @@ if(isset($_GET['invoice-success']) && $_GET['invoice-success'] == 1){
 					?>
 					<li class="invoice-method">
 						<input id="payment_method_invoice" type="radio" class="input-radio" name="payment_method" value="invoice" data-order_button_text="">
-						<label> Invoice method </label>
+						<label> Få tilsendt faktura fra utleier </label>
 					</li>
 					<div class="payment_box payment_method_invoice" style="display: block;">
-						<p>Pay with invoice.</p>
+						<p>Utleier vil sende faktura til deg utenfor gibbs.</p>
 						<div class="row radio-buttons" style="padding: 10px 10px 0px 10px;">
 							<div class="col-xs-12 col-md-12">
 								<input style="float:left;" type="radio" id="company-radio" name="type-radio" value="company">
-								<label style="margin-left: 20px;" for="company-radio">Company</label>
+								<label style="margin-left: 20px;" for="company-radio">Organisasjoner/Bedrifter</label>
 
 							</div>
 							<div class="col-xs-12 col-md-12">
 								<input style="float:left;" type="radio" id="person-radio" name="type-radio" value="person">
-								<label style="margin-left: 20px;" for="person-radio">Person</label>
+								<label style="margin-left: 20px;" for="person-radio">Privatpersoner</label>
 							</div>
 						</div>
 						<div class="row user-info-form" style="visibility:none;">
 							<div class="col-xs-12 col-md-12">
-								<div style="font-weight: bold;" >Name<span style="font-weight: lighter;color: red;">*</span></div>
+								<div style="font-weight: bold;" >Navn<span style="font-weight: lighter;color: red;">*</span></div>
 								<input style="height: 25px;font-size: 12px;" class="invoice-name" type="text" value="<?php if($user_company_name){echo $user_company_name;}else{ echo 'Bedrift';}?>">
 							</div>
 							<div class="col-xs-6 col-md-6">
-								<div style="font-weight: bold;">Address<span style="font-weight: lighter;color: red;">*</span></div>
+								<div style="font-weight: bold;">Adresse<span style="font-weight: lighter;color: red;">*</span></div>
 								<input style="height: 25px;font-size: 12px;" class="invoice-address" type="text" value="<?php if($user_address){echo $user_address;}else{ echo 'Address';}?>">
 							</div>
 							<div class="col-xs-6 col-md-6">
-								<div style="font-weight: bold;">Personnumber<span style="font-weight: lighter;color: red;">*</span></div>
+								<div class="invoice-number-change" style="font-weight: bold;">Personnumber<span style="font-weight: lighter;color: red;">*</span></div>
 								<input style="height: 25px;font-size: 12px;"	 class="invoice-number" type="text" value="<?php if($user_company_number){echo $user_company_number;}else{ echo 'Org nummer';}?>">
 							</div>
 						</div>
@@ -248,12 +248,15 @@ if(isset($_GET['invoice-success']) && $_GET['invoice-success'] == 1){
 			var personalNumber = '<?php if($user_personal_number){echo $user_personal_number;}else{echo 'Personnummer';}?>';
 			var companyNumber = '<?php if($user_company_number){echo $user_company_number;}else{echo 'Org nummer';}?>';
 			if(jQuery('.radio-buttons input[name=type-radio]:checked').val() =='person'){
+				jQuery('.invoice-number-change').text('Personnummer');
 				jQuery('.user-info-form').show();
 				jQuery('.invoice-name').attr('value',`${name}`);
 				jQuery('.invoice-number').attr('value',`${personalNumber}`);
 				jQuery('.invoice-address').attr('value',`${address}`);
 
 			}else{
+				jQuery('.invoice-number-change').text('Org nummer');
+
 				jQuery('.user-info-form').show();
 				jQuery('.invoice-name').attr('value',`${company}`);
 				jQuery('.invoice-number').attr('value',`${companyNumber}`);
