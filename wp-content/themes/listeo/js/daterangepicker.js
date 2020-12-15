@@ -114,7 +114,7 @@
                     '<span class="drp-selected"></span>' +
                     '<button class="cancelBtn" type="button"></button>' +
                     '<button class="applyBtn" disabled="disabled" type="button"></button> ' +
-                    '<button style="width: 155px;padding: 6px; line-height: 20px; font-size: 14px;" class="downloadInvoice button" target="_blank"  type="submit">Download invoices</button> ' +
+                    '<button style="width: 155px;padding: 6px; line-height: 20px; font-size: 14px;" class="downloadInvoice button" target="_blank"  type="submit">Last ned faktura grunnlag</button> ' +
                 '</div>' +
             '</div>';
 
