@@ -939,251 +939,33 @@ class Listeo_Core_Booking_Widget extends Listeo_Core_Widget {
                             </tr>
                             </thead>
                             <span class="timer-loader" style="position: relative; top: 200px; left: 138px; Z-INDEX: 10;">Loading&#8230;</span>
+                            <tbody>
+                            <?php
+                            $saat =0;
+                            $daysArray = ["mon", "tue", "wed", "thu", "fri", "sat", "sun"];
+                            for($i = 0; $i < 24; $i++){
+                                ?><tr class="<?php echo $i; ?>">
+                                <?php if($i < 10){
+                                    ?>
+                                    <th class='halfright'><span class='halfright1'>0<?php echo $i;?>:00</span></th>
+                                    <?php
+                                }else{?>
+                                    <th class='halfright'><span class='halfright1'><?php echo $i;?>:00</span></th>
 
-                            <tr class="0" style="font-size: 11px">
-                                <th class='halfright'><span class='halfright1' style="color:black;">00:00</span></th>
-                                <td class="0 0mon"></td>
-                                <td class="1 0tue"></td>
-                                <td class="2 0wed"></td>
-                                <td class="3 0thu"></td>
-                                <td class="4 0fri"></td>
-                                <td class="5 0sat"></td>
-                                <td class="6 0sun"></td>
-                            </tr>
-                            <tr class="1" style="font-size:11px">
-                                <th class='halfright'><span class='halfright1' style="color:black;">01:00</span></th>
-                                <td class="0 1mon"></td>
-                                <td class="1 1tue"></td>
-                                <td class="2 1wed"></td>
-                                <td class="3 1thu"></td>
-                                <td class="4 1fri"></td>
-                                <td class="5 1sat"></td>
-                                <td class="6 1sun"></td>
-                            </tr>
-                            <tr class="2" style="font-size:11px">
-                                <th class='halfright'><span class='halfright1' style="color:black;">02:00</span></th>
-                                <td class="0 2mon"></td>
-                                <td class="1 2tue"></td>
-                                <td class="2 2wed"></td>
-                                <td class="3 2thu"></td>
-                                <td class="4 2fri"></td>
-                                <td class="5 2sat"></td>
-                                <td class="6 2sun"></td>
+                                    <?php
+                                }
+                                for ($j = 0; $j < 7; $j++){
+                                    ?>
+                                    <td class="<?php echo $j.' '.$i.$daysArray[$j]?>"></td>
 
-                            </tr>
-                            <tr  class="3" style="font-size:11px">
-                                <th class='halfright'><span class='halfright1' style="color:black;">03:00</span></th>
-                                <td class="0 3mon"></td>
-                                <td class="1 3tue"></td>
-                                <td class="2 3wed"></td>
-                                <td class="3 3thu"></td>
-                                <td class="4 3fri"></td>
-                                <td class="5 3sat"></td>
-                                <td class="6 3sun"></td>
-                            </tr>
-                            <tr class="4" style="font-size:11px">
-                                <th class='halfright'><span class='halfright1' style="color:black;">04:00</span></th>
-                                <td class="0 4mon"></td>
-                                <td class="1 4tue"></td>
-                                <td class="2 4wed"></td>
-                                <td class="3 4thu"></td>
-                                <td class="4 4fri"></td>
-                                <td class="5 4sat"></td>
-                                <td class="6 4sun"></td>
-                            </tr>
-                            <tr class="5" style="font-size:11px">
-                                <th class='halfright'><span class='halfright1' style="color:black;">05:00</span></th>
-                                <td class="0 5mon"></td>
-                                <td class="1 5tue"></td>
-                                <td class="2 5wed"></td>
-                                <td class="3 5thu"></td>
-                                <td class="4 5fri"></td>
-                                <td class="5 5sat"></td>
-                                <td class="6 5sun"></td>
-                            </tr>
-                            <tr class="6" style="font-size:11px">
-                                <th class='halfright'><span class='halfright1' style="color:black;">06:00</span></th>
-                                <td class="0 6mon"></td>
-                                <td class="1 6tue"></td>
-                                <td class="2 6wed"></td>
-                                <td class="3 6thu"></td>
-                                <td class="4 6fri"></td>
-                                <td class="5 6sat"></td>
-                                <td class="6 6sun"></td>
-                            </tr>
-                            <tr class="7" style="font-size:11px">
-                                <th class='halfright'><span class='halfright1' style="color:black;">07:00</span></th>
-                                <td class="0 7mon"></td>
-                                <td class="1 7tue"></td>
-                                <td class="2 7wed"></td>
-                                <td class="3 7thu"></td>
-                                <td class="4 7fri"></td>
-                                <td class="5 7sat"></td>
-                                <td class="6 7sun"></td>
 
-                            </tr>
-                            <tr class="8" style="font-size:11px">
-                                <th class='halfright'><span class='halfright1' style="color:black;">08:00</span></th>
-                                <td class="0 8mon"></td>
-                                <td class="1 8tue"></td>
-                                <td class="2 8wed"></td>
-                                <td class="3 8thu"></td>
-                                <td class="4 8fri"></td>
-                                <td class="5 8sat"></td>
-                                <td class="6 8sun"></td>
-
-                            </tr>
-                            <tr class="9" style="font-size:11px">
-                                <th class='halfright'><span class='halfright1' style="color:black;">09:00</span></th>
-                                <td class="0 9mon"></td>
-                                <td class="1 9tue"></td>
-                                <td class="2 9wed"></td>
-                                <td class="3 9thu"></td>
-                                <td class="4 9fri"></td>
-                                <td class="5 9sat"></td>
-                                <td class="6 9sun"></td>
-                            </tr>
-                            <tr class="10" style="font-size:11px">
-                                <th class='halfright'><span class='halfright1' style="color:black;">10:00</span></th>
-                                <td class="0 10mon"></td>
-                                <td class="1 10tue"></td>
-                                <td class="2 10wed"></td>
-                                <td class="3 10thu"></td>
-                                <td class="4 10fri"></td>
-                                <td class="5 10sat"></td>
-                                <td class="6 10sun"></td>
-                            </tr>
-                            <tr class="11" style="font-size:11px">
-                                <th class='halfright'><span class='halfright1' style="color:black;">11:00</span></th>
-                                <td class="0 11mon"></td>
-                                <td class="1 11tue"></td>
-                                <td class="2 11wed"></td>
-                                <td class="3 11thu"></td>
-                                <td class="4 11fri"></td>
-                                <td class="5 11sat"></td>
-                                <td class="6 11sun"></td>
-                            </tr>
-                            <tr class="12" style="font-size:11px">
-                                <th class='halfright'><span class='halfright1' style="color:black;">12:00</span></th>
-                                <td class="0 12mon"></td>
-                                <td class="1 12tue"></td>
-                                <td class="2 12wed"></td>
-                                <td class="3 12thu"></td>
-                                <td class="4 12fri"></td>
-                                <td class="5 12sat"></td>
-                                <td class="6 12sun"></td>
-                            </tr>
-                            <tr class="13" style="font-size:11px">
-                                <th class='halfright'><span class='halfright1' style="color:black;">13:00</span></th>
-                                <td class="0 13mon"></td>
-                                <td class="1 13tue"></td>
-                                <td class="2 13wed"></td>
-                                <td class="3 13thu"></td>
-                                <td class="4 13fri"></td>
-                                <td class="5 13sat"></td>
-                                <td class="6 13sun"></td>
-                            </tr>
-                            <tr class="14" style="font-size:11px">
-                                <th class='halfright'><span class='halfright1' style="color:black;">14:00</span></th>
-                                <td class="0 14mon"></td>
-                                <td class="1 14tue"></td>
-                                <td class="2 14wed"></td>
-                                <td class="3 14thu"></td>
-                                <td class="4 14fri"></td>
-                                <td class="5 14sat"></td>
-                                <td class="6 14sun"></td>
-                            </tr>
-                            <tr class="15" style="font-size:11px">
-                                <th class='halfright'><span class='halfright1' style="color:black;">15:00</span></th>
-                                <td class="0 15mon"></td>
-                                <td class="1 15tue"></td>
-                                <td class="2 15wed"></td>
-                                <td class="3 15thu"></td>
-                                <td class="4 15fri"></td>
-                                <td class="5 15sat"></td>
-                                <td class="6 15sun"></td>
-                            </tr>
-                            <tr class="16" style="font-size:11px">
-                                <th class='halfright'><span class='halfright1' style="color:black;">16:00</span></th>
-                                <td class="0 16mon"></td>
-                                <td class="1 16tue"></td>
-                                <td class="2 16wed"></td>
-                                <td class="3 16thu"></td>
-                                <td class="4 16fri"></td>
-                                <td class="5 16sat"></td>
-                                <td class="6 16sun"></td>
-                            </tr>
-                            <tr class="17" style="font-size:11px">
-                                <th class='halfright'><span class='halfright1' style="color:black;">17:00</span></th>
-                                <td class="0 17mon"></td>
-                                <td class="1 17tue"></td>
-                                <td class="2 17wed"></td>
-                                <td class="3 17thu"></td>
-                                <td class="4 17fri"></td>
-                                <td class="5 17sat"></td>
-                                <td class="6 17sun"></td>
-                            </tr>
-                            <tr class="18" style="font-size:11px">
-                                <th class='halfright'><span class='halfright1' style="color:black;">18:00</span></th>
-                                <td class="0 18mon"></td>
-                                <td class="1 18tue"></td>
-                                <td class="2 18wed"></td>
-                                <td class="3 18thu"></td>
-                                <td class="4 18fri"></td>
-                                <td class="5 18sat"></td>
-                                <td class="6 18sun"></td>
-                            </tr>
-                            <tr class="19" style="font-size:11px">
-                                <th class='halfright'><span class='halfright1' style="color:black;">19:00</span></th>
-                                <td class="0 19mon"></td>
-                                <td class="1 19tue"></td>
-                                <td class="2 19wed"></td>
-                                <td class="3 19thu"></td>
-                                <td class="4 19fri"></td>
-                                <td class="5 19sat"></td>
-                                <td class="6 19sun"></td>
-                            </tr>
-                            <tr class="20" style="font-size:11px">
-                                <th class='halfright'><span class='halfright1' style="color:black;">20:00</span></th>
-                                <td class="0 20mon"></td>
-                                <td class="1 20tue"></td>
-                                <td class="2 20wed"></td>
-                                <td class="3 20thu"></td>
-                                <td class="4 20fri"></td>
-                                <td class="5 20sat"></td>
-                                <td class="6 20sun"></td>
-                            </tr>
-                            <tr class="21" style="font-size:11px">
-                                <th class='halfright'><span class='halfright1' style="color:black;">21:00</span></th>
-                                <td class="0 21mon"></td>
-                                <td class="1 21tue"></td>
-                                <td class="2 21wed"></td>
-                                <td class="3 21thu"></td>
-                                <td class="4 21fri"></td>
-                                <td class="5 21sat"></td>
-                                <td class="6 21sun"></td>
-                            </tr>
-                            <tr class="22" style="font-size:11px">
-                                <th class='halfright'><span class='halfright1' style="color:black;">22:00</span></th>
-                                <td class="0 22mon"></td>
-                                <td class="1 22tue"></td>
-                                <td class="2 22wed"></td>
-                                <td class="3 22thu"></td>
-                                <td class="4 22fri"></td>
-                                <td class="5 22sat"></td>
-                                <td class="6 22sun"></td>
-                            </tr>
-                            <tr class="23" style="font-size:11px">
-                                <th class='halfright'><span class='halfright1' style=" left:21px;color:black;">23:00</span></th>
-                                <td class="0 23mon"></td>
-                                <td class="1 23tue"></td>
-                                <td class="2 23wed"></td>
-                                <td class="3 23thu"></td>
-                                <td class="4 23fri"></td>
-                                <td class="5 23sat"></td>
-                                <td class="6 23sun"></td>
-                            </tr>
+                                    <?php
+                                }
+                                ?></tr><?php
+                            }
+                            ?>
                             <span id="divtoshow" class="notification notice" style="text-align:center;width: 100px;position:absolute; display:none;padding:5px;font-size:12px;z-index: 10;">Velg slutt-tid!</span>
+                            </tbody>
                         </table>
                         <div class="col-lg-12 notification notice notifitest"  style="font-size:13.5px;text-align:center;margin: 15px 0 0 0;">
                             Trykk på ledig tid for å sende en forespørsel!
@@ -1600,6 +1382,7 @@ class Listeo_Core_Booking_Widget extends Listeo_Core_Widget {
                             }, seconds);
                         }
 
+                        let listingCategory = '<?php echo get_post_meta ( $post_id, '_category', true); ?>';
                         window.mobileCheck = function() {
                             let check = false;
                             (function(a){if(/(android|bb\d+|meego).+mobile|avantgo|bada\/|blackberry|blazer|compal|elaine|fennec|hiptop|iemobile|ip(hone|od)|iris|kindle|lge |maemo|midp|mmp|mobile.+firefox|netfront|opera m(ob|in)i|palm( os)?|phone|p(ixi|re)\/|plucker|pocket|psp|series(4|6)0|symbian|treo|up\.(browser|link)|vodafone|wap|windows ce|xda|xiino/i.test(a)||/1207|6310|6590|3gso|4thp|50[1-6]i|770s|802s|a wa|abac|ac(er|oo|s\-)|ai(ko|rn)|al(av|ca|co)|amoi|an(ex|ny|yw)|aptu|ar(ch|go)|as(te|us)|attw|au(di|\-m|r |s )|avan|be(ck|ll|nq)|bi(lb|rd)|bl(ac|az)|br(e|v)w|bumb|bw\-(n|u)|c55\/|capi|ccwa|cdm\-|cell|chtm|cldc|cmd\-|co(mp|nd)|craw|da(it|ll|ng)|dbte|dc\-s|devi|dica|dmob|do(c|p)o|ds(12|\-d)|el(49|ai)|em(l2|ul)|er(ic|k0)|esl8|ez([4-7]0|os|wa|ze)|fetc|fly(\-|_)|g1 u|g560|gene|gf\-5|g\-mo|go(\.w|od)|gr(ad|un)|haie|hcit|hd\-(m|p|t)|hei\-|hi(pt|ta)|hp( i|ip)|hs\-c|ht(c(\-| |_|a|g|p|s|t)|tp)|hu(aw|tc)|i\-(20|go|ma)|i230|iac( |\-|\/)|ibro|idea|ig01|ikom|im1k|inno|ipaq|iris|ja(t|v)a|jbro|jemu|jigs|kddi|keji|kgt( |\/)|klon|kpt |kwc\-|kyo(c|k)|le(no|xi)|lg( g|\/(k|l|u)|50|54|\-[a-w])|libw|lynx|m1\-w|m3ga|m50\/|ma(te|ui|xo)|mc(01|21|ca)|m\-cr|me(rc|ri)|mi(o8|oa|ts)|mmef|mo(01|02|bi|de|do|t(\-| |o|v)|zz)|mt(50|p1|v )|mwbp|mywa|n10[0-2]|n20[2-3]|n30(0|2)|n50(0|2|5)|n7(0(0|1)|10)|ne((c|m)\-|on|tf|wf|wg|wt)|nok(6|i)|nzph|o2im|op(ti|wv)|oran|owg1|p800|pan(a|d|t)|pdxg|pg(13|\-([1-8]|c))|phil|pire|pl(ay|uc)|pn\-2|po(ck|rt|se)|prox|psio|pt\-g|qa\-a|qc(07|12|21|32|60|\-[2-7]|i\-)|qtek|r380|r600|raks|rim9|ro(ve|zo)|s55\/|sa(ge|ma|mm|ms|ny|va)|sc(01|h\-|oo|p\-)|sdk\/|se(c(\-|0|1)|47|mc|nd|ri)|sgh\-|shar|sie(\-|m)|sk\-0|sl(45|id)|sm(al|ar|b3|it|t5)|so(ft|ny)|sp(01|h\-|v\-|v )|sy(01|mb)|t2(18|50)|t6(00|10|18)|ta(gt|lk)|tcl\-|tdg\-|tel(i|m)|tim\-|t\-mo|to(pl|sh)|ts(70|m\-|m3|m5)|tx\-9|up(\.b|g1|si)|utst|v400|v750|veri|vi(rg|te)|vk(40|5[0-3]|\-v)|vm40|voda|vulc|vx(52|53|60|61|70|80|81|83|85|98)|w3c(\-| )|webc|whit|wi(g |nc|nw)|wmlb|wonu|x700|yas\-|your|zeto|zte\-/i.test(a.substr(0,4))) check = true;})(navigator.userAgent||navigator.vendor||window.opera);
@@ -1701,7 +1484,7 @@ class Listeo_Core_Booking_Widget extends Listeo_Core_Widget {
                             goToNextWeek2 = false;
                             if(ifSunday.getDay() == 0){
                                 window.setTimeout(function(){
-                                    jQuery('.nextbtn').click();
+                                    jQuery('.tabela .nextbtn').click();
                                     var goToNextWeek = false;
                                     var goToNextWeek2 = false;
                                 },2000)
@@ -1770,16 +1553,16 @@ class Listeo_Core_Booking_Widget extends Listeo_Core_Widget {
 
                         //append last hour
                         if(biggest == 24){
-                            jQuery(`.${biggest-1} .halfright`).append(`<span class="halfbottom" style="color:black;">24:00</span>`);
+                            jQuery(`.tabela .${biggest-1} .halfright`).append(`<span class="halfbottom" style="color:black;">24:00</span>`);
                         }else if (biggest > 9){
-                            jQuery(`.${biggest} .halfright`).append(`<span class="halfbottom" style="color:black;">${biggest+1}:00</span>`);
+                            jQuery(`.tabela .${biggest} .halfright`).append(`<span class="halfbottom" style="color:black;">${biggest+1}:00</span>`);
 
                         }else{
-                            jQuery(`.${biggest} .halfright`).append(`<span class="halfbottom" style="color:black;">0${biggest+1}:00</span>`);
+                            jQuery(`.tabela .${biggest} .halfright`).append(`<span class="halfbottom" style="color:black;">0${biggest+1}:00</span>`);
                         }
                         //css for 2nd last
                         if(biggest < 23){
-                            jQuery(`.${biggest} .halfright .halfright1`).css('left', '20.5px');
+                            jQuery(`.tabela .${biggest} .halfright .halfright1`).css('left', '20.5px');
                         }
 
                         let indexesAr= [];
@@ -1790,7 +1573,7 @@ class Listeo_Core_Booking_Widget extends Listeo_Core_Widget {
                         }
 
                         var dateOver = new Date();
-                        jQuery('#monthOver').html(`${dateOver.getWeek()}`);
+                        jQuery('.tabela #monthOver').html(`${dateOver.getWeek()}`);
 
                         var startDateOver = new Date();
                         startDateOver = startOfWeek(startDateOver);
@@ -1798,14 +1581,14 @@ class Listeo_Core_Booking_Widget extends Listeo_Core_Widget {
                         endDateOver = endOfWeek(endDateOver);
 
                         // DISPLAY MONTH
-                        jQuery('#displayMonth').attr('colspan','4');
-                        jQuery('#displayMonth').html(`${startDateOver.getDate()}. ${month[startDateOver.getMonth()]} - ${endDateOver.getDate()}. ${month[endDateOver.getMonth()]}`);
-                        jQuery('#displayMonth').css("text-align","center");
+                        // jQuery('#displayMonth').attr('colspan','4');
+                        // jQuery('#displayMonth').html(`${startDateOver.getDate()}. ${month[startDateOver.getMonth()]} - ${endDateOver.getDate()}. ${month[endDateOver.getMonth()]}`);
+                        // jQuery('#displayMonth').css("text-align","center");
 
                         var a = startOfWeek(dateOver);
                         for(let z=0;z<7;z++){
-                            jQuery(`#dateOverHours${z}`).html(`${a.getDate()}`);
-                            jQuery(`#dateOverHours${z}`).attr('over-date',`${a}`);
+                            jQuery(`.tabela #dateOverHours${z}`).html(`${a.getDate()}`);
+                            jQuery(`.tabela #dateOverHours${z}`).attr('over-date',`${a}`);
                             a = new Date(a.setDate(a.getDate() + 1));
                         }
 
@@ -1824,7 +1607,7 @@ class Listeo_Core_Booking_Widget extends Listeo_Core_Widget {
                             if( notG == 6){
                                 asdf = new Date();
                             }
-                            let xxx = new Date(jQuery('#dateOverHours0').attr('over-date'));
+                            let xxx = new Date(jQuery('.tabela #dateOverHours0').attr('over-date'));
                             firstday = new Date(xxx.setDate(xxx.getDate() + notG));
                             const f2 = "MM/DD/YYYY";
                             firstday = moment(firstday).format(f2);
@@ -1850,7 +1633,7 @@ class Listeo_Core_Booking_Widget extends Listeo_Core_Widget {
 
                         for(var b = 0; b < 7; b++){
                             for(var i = 0; i < 24; i++){
-                                jQuery(`.${b}.${i}${days[b]} .tests`).filter(function () {
+                                jQuery(`.tabela .${b}.${i}${days[b]} .tests`).filter(function () {
                                     if (jQuery(this).text() === `${i}:00`) {
                                         var atrdate = new Date(jQuery(this).attr('date'));
                                         if(atrdate < currentDate){
@@ -1899,10 +1682,11 @@ class Listeo_Core_Booking_Widget extends Listeo_Core_Widget {
                         formatirana = null;
                         let nextDate = new Date();
                         var asdf = new Date();
-                        jQuery('.nextbtn').click(function(){
+                        jQuery('.tabela .nextbtn').click(function(){
+                            jQuery('.equipment-availability-table thead th.nextArrowEquipment').click();
                             loading(500);
                             jQuery('#divtoshow').hide();
-                            jQuery('.available .time-slot label').each(function(){
+                            jQuery('.tabela .available .time-slot label').each(function(){
                                 var a = jQuery(this).css( "background-color" );
                                 if(a == 'rgb(0, 132, 116)'){
                                     jQuery('.timenotifi').show();
@@ -1948,15 +1732,15 @@ class Listeo_Core_Booking_Widget extends Listeo_Core_Widget {
 
                             let selectedYear = nextDate.getFullYear();
                             let selectedMonth = nextDate.getMonth();
-                            jQuery(`#getMonthWidget option:eq(${selectedMonth})`).prop("selected",true);
-                            jQuery(`#getYearWidget option:contains(${selectedYear})`).prop("selected",true);
+                            jQuery(`.tabela #getMonthWidget option:eq(${selectedMonth})`).prop("selected",true);
+                            jQuery(`.tabela #getYearWidget option:contains(${selectedYear})`).prop("selected",true);
 
-                            jQuery('#monthOver').html(`${nextDate.getWeek()}`);
+                            jQuery('.tabela #monthOver').html(`${nextDate.getWeek()}`);
 
                             var overHourDate = nextDate;
                             for(let z=0;z<7;z++){
-                                jQuery(`#dateOverHours${z}`).html(`${overHourDate.getDate()}`);
-                                jQuery(`#dateOverHours${z}`).attr('over-date',`${overHourDate}`);
+                                jQuery(`.tabela #dateOverHours${z}`).html(`${overHourDate.getDate()}`);
+                                jQuery(`.tabela #dateOverHours${z}`).attr('over-date',`${overHourDate}`);
                                 overHourDate = new Date(overHourDate.setDate(overHourDate.getDate() + 1));
                             }
 
@@ -1983,56 +1767,48 @@ class Listeo_Core_Booking_Widget extends Listeo_Core_Widget {
                             }
 
 
-                            jQuery('.time-slot label').css('background','white');
-                            jQuery('.time-slot label').css('pointer-events','');
-                            jQuery('.time-slot label').removeClass('booked');
-                            jQuery('table tr td.available').css("background", 'white');
-                            jQuery('table tr td.available').css("border-bottom-color", '#C0C3C3');
+                            jQuery('.tabela .time-slot label').css('background','white');
+                            jQuery('.tabela .time-slot label').css('pointer-events','');
+                            jQuery('.tabela .time-slot label').removeClass('booked');
+                            jQuery('table.tabela tr td.available').css("background", 'white');
+                            jQuery('table.tabela tr td.available').css("border-bottom-color", '#C0C3C3');
 
-                            for(var i = 0; i < waitingLength; i++){
-                                var startDate = waiting[i][0];
-                                var endDate = waiting[i][1];
-                                var startHour = waiting[i][2];
-                                var endHour = waiting[i][3];
-                                if(startDate === endDate){
-                                    paintOneRow(startDate,startHour,endHour,color='#FF9900',false);
-                                }else if(startDate < endDate){
-                                    paintMoreRows(startDate,endDate,startHour,endHour,color='#FF9900',false);
+                            if(listingCategory != 'utstr') {
+                                for (var i = 0; i < waitingLength; i++) {
+                                    var startDate = waiting[i][0];
+                                    var endDate = waiting[i][1];
+                                    var startHour = waiting[i][2];
+                                    var endHour = waiting[i][3];
+                                    if (startDate === endDate) {
+                                        paintOneRow(startDate, startHour, endHour, color = '#FF9900', false);
+                                    } else if (startDate < endDate) {
+                                        paintMoreRows(startDate, endDate, startHour, endHour, color = '#FF9900', false);
+                                    }
                                 }
-                            }
-                            for(var i = 0; i < approvedLength; i++){
-                                var startDate = approved[i][0];
-                                var endDate = approved[i][1];
-                                var startHour = approved[i][2];
-                                var endHour = approved[i][3];
-                                if(startDate === endDate){
-                                    paintOneRow(startDate,startHour,endHour,color='#DA697A',true);
-                                }else if(startDate < endDate){
-                                    paintMoreRows(startDate,endDate,startHour,endHour,color='#DA697A',true);
+                                for (var i = 0; i < approvedLength; i++) {
+                                    var startDate = approved[i][0];
+                                    var endDate = approved[i][1];
+                                    var startHour = approved[i][2];
+                                    var endHour = approved[i][3];
+                                    if (startDate === endDate) {
+                                        paintOneRow(startDate, startHour, endHour, color = '#DA697A', true);
+                                    } else if (startDate < endDate) {
+                                        paintMoreRows(startDate, endDate, startHour, endHour, color = '#DA697A', true);
+                                    }
                                 }
-                            }
-                            for(var i = 0; i <rejectedLength; i++){
-                                var startDate = rejected[i][0];
-                                var endDate = rejected[i][1];
-                                var startHour = rejected[i][2];
-                                var endHour = rejected[i][3];
-                                if(startDate === endDate){
-                                    paintOneRow(startDate,startHour,endHour,color='white',false);
-                                }else if(startDate < endDate){
-                                    paintMoreRows(startDate,endDate,startHour,endHour,color='white',false);
-                                }
-                            }
 
-                            for (var i = 0; i < unavailableLength; i++) {
-                                var startDate = unavailable[i][0];
-                                var endDate = unavailable[i][1];
-                                var startHour = unavailable[i][2];
-                                var endHour = unavailable[i][3];
-                                if (startDate === endDate) {
-                                    paintOneRow(startDate, startHour, endHour, color = 'rgb(155, 161, 163)', true);
-                                } else if (startDate < endDate) {
-                                    paintMoreRows(startDate, endDate, startHour, endHour, color = 'rgb(155, 161, 163)', true);
+                                for (var i = 0; i < unavailableLength; i++) {
+                                    var startDate = unavailable[i][0];
+                                    var endDate = unavailable[i][1];
+                                    var startHour = unavailable[i][2];
+                                    var endHour = unavailable[i][3];
+                                    if (startDate === endDate) {
+                                        paintOneRow(startDate, startHour, endHour, color = 'rgb(155, 161, 163)', false);
+                                    } else if (startDate < endDate) {
+                                        paintMoreRows(startDate, endDate, startHour, endHour, color = 'rgb(155, 161, 163)', false);
+                                    }
                                 }
+
                             }
 
                             var currentDate = new Date();
@@ -2040,7 +1816,7 @@ class Listeo_Core_Booking_Widget extends Listeo_Core_Widget {
 
                             for(var b = 0; b < 7; b++){
                                 for(var i = 0; i < 24; i++){
-                                    jQuery(`.${b}.${i}${days[b]} .tests`).filter(function () {
+                                    jQuery(`.tabela .${b}.${i}${days[b]} .tests`).filter(function () {
                                         if (jQuery(this).text() === `${i}:00`) {
                                             var atrdate = new Date(jQuery(this).attr('date'));
                                             if(atrdate < currentDate){
@@ -2057,18 +1833,18 @@ class Listeo_Core_Booking_Widget extends Listeo_Core_Widget {
                             }
 
 
-                            //DISPLAY MONTHS
-                            var _nextDate = nextDate;
-                            var _startDateOver = startOfWeek(_nextDate);
-                            var _endDateOver = endOfWeek(_nextDate);
-
-                            jQuery('#displayMonth').attr('colspan','4');
-                            jQuery('#displayMonth').html(`${_startDateOver.getDate()}. ${month[_startDateOver.getMonth()]} - ${_endDateOver.getDate()}. ${month[_endDateOver.getMonth()]}`);
-                            jQuery('#displayMonth').css("text-align","center");
-                            //END
+                            // //DISPLAY MONTHS
+                            // var _nextDate = nextDate;
+                            // var _startDateOver = startOfWeek(_nextDate);
+                            // var _endDateOver = endOfWeek(_nextDate);
+                            //
+                            // jQuery('#displayMonth').attr('colspan','4');
+                            // jQuery('#displayMonth').html(`${_startDateOver.getDate()}. ${month[_startDateOver.getMonth()]} - ${_endDateOver.getDate()}. ${month[_endDateOver.getMonth()]}`);
+                            // jQuery('#displayMonth').css("text-align","center");
+                            // //END
 
                             //White after bgColor green
-                            jQuery('.available .time-slot label').each(function(){
+                            jQuery('.tabela .available .time-slot label').each(function(){
                                 var a = jQuery(this).css( "background-color" );
                                 if(a == 'rgb(0, 132, 116)'){
                                     jQuery(this).parent().parent().css('background',`white`);
@@ -2077,7 +1853,7 @@ class Listeo_Core_Booking_Widget extends Listeo_Core_Widget {
                             });
 
                             setTimeout(() => {
-                                jQuery('.available .time-slot label').each(function(){
+                                jQuery('.tabela .available .time-slot label').each(function(){
                                     var a = jQuery(this).css("background-color");
                                     if(a == 'rgb(255, 153, 0)'){
                                         jQuery(this).parent().parent().css('background',`#FF9900`);
@@ -2092,10 +1868,11 @@ class Listeo_Core_Booking_Widget extends Listeo_Core_Widget {
 
                         });
 
-                        jQuery('.previousbtn').click(function(){
+                        jQuery('.tabela .previousbtn').click(function(){
+                            jQuery('.equipment-availability-table thead th.prevArrowEquipment').click();
                             loading(500);
                             jQuery('#divtoshow').hide();
-                            jQuery('.available .time-slot label').each(function(){
+                            jQuery('.tabela .available .time-slot label').each(function(){
                                 var a = jQuery(this).css( "background-color" );
                                 if(a == 'rgb(0, 132, 116)'){
                                     jQuery('.timenotifi').show();
@@ -2140,14 +1917,14 @@ class Listeo_Core_Booking_Widget extends Listeo_Core_Widget {
 
                             let selectedYear = nextDate.getFullYear();
                             let selectedMonth = nextDate.getMonth();
-                            jQuery(`#getMonthWidget option:eq(${selectedMonth})`).prop("selected",true);
-                            jQuery(`#getYearWidget option:contains(${selectedYear})`).prop("selected",true);
+                            jQuery(`.tabela #getMonthWidget option:eq(${selectedMonth})`).prop("selected",true);
+                            jQuery(`.tabela #getYearWidget option:contains(${selectedYear})`).prop("selected",true);
 
-                            jQuery('#monthOver').html(`${nextDate.getWeek()}`);
+                            jQuery('.tabela #monthOver').html(`${nextDate.getWeek()}`);
 
                             let overHourDate = nextDate;
                             for(let z=6;z>-1;z--){
-                                jQuery(`#dateOverHours${z}`).html(`${overHourDate.getDate()}`);
+                                jQuery(`.tabela #dateOverHours${z}`).html(`${overHourDate.getDate()}`);
                                 overHourDate = new Date(overHourDate.setDate(overHourDate.getDate() - 1));
                             }
 
@@ -2167,67 +1944,57 @@ class Listeo_Core_Booking_Widget extends Listeo_Core_Widget {
                                 const f2 = "MM/DD/YYYY";
                                 firstday = moment(firstday).format(f2);
                                 for(var i = timeFromAr[g]; i <= timeToAr[g]; i++){
-                                    var slot1 = jQuery(`.${g}.${i}${days[g]} .tests`);
+                                    var slot1 = jQuery(`.tabela .${g}.${i}${days[g]} .tests`);
                                     a = slot1;
                                     a.attr("date", `${firstday}`);
                                 }
                                 asdedas.setDate(curr.getDate() - notG);
                             }
 
-                            jQuery('.time-slot label').css('background','white');
-                            jQuery('.time-slot label').css('pointer-events','');
-                            jQuery('.time-slot label').removeClass('booked');
-                            for(var i = 0; i < waitingLength; i++){
+                            jQuery('.tabela .time-slot label').css('background','white');
+                            jQuery('.tabela .time-slot label').css('pointer-events','');
+                            jQuery('.tabela .time-slot label').removeClass('booked');
+                            if(listingCategory != 'utstr') {
+                                for (var i = 0; i < waitingLength; i++) {
 
-                                var startDate = waiting[i][0];
-                                var endDate = waiting[i][1];
-                                var startHour = waiting[i][2];
-                                var endHour = waiting[i][3];
-                                if(startDate === endDate){
-                                    paintOneRow(startDate,startHour,endHour,color='#FF9900',false);
-                                }else if(startDate < endDate){
-                                    paintMoreRows(startDate,endDate,startHour,endHour,color='#FF9900',false);
+                                    var startDate = waiting[i][0];
+                                    var endDate = waiting[i][1];
+                                    var startHour = waiting[i][2];
+                                    var endHour = waiting[i][3];
+                                    if (startDate === endDate) {
+                                        paintOneRow(startDate, startHour, endHour, color = '#FF9900', false);
+                                    } else if (startDate < endDate) {
+                                        paintMoreRows(startDate, endDate, startHour, endHour, color = '#FF9900', false);
+                                    }
                                 }
-                            }
-                            for(var i = 0; i < approvedLength; i++){
+                                for (var i = 0; i < approvedLength; i++) {
 
-                                var startDate = approved[i][0];
-                                var endDate = approved[i][1];
-                                var startHour = approved[i][2];
-                                var endHour = approved[i][3];
-                                if(startDate === endDate){
-                                    paintOneRow(startDate,startHour,endHour,color='#DA697A',true);
-                                }else if(startDate < endDate){
-                                    paintMoreRows(startDate,endDate,startHour,endHour,color='#DA697A',true);
+                                    var startDate = approved[i][0];
+                                    var endDate = approved[i][1];
+                                    var startHour = approved[i][2];
+                                    var endHour = approved[i][3];
+                                    if (startDate === endDate) {
+                                        paintOneRow(startDate, startHour, endHour, color = '#DA697A', true);
+                                    } else if (startDate < endDate) {
+                                        paintMoreRows(startDate, endDate, startHour, endHour, color = '#DA697A', true);
+                                    }
                                 }
-                            }
-                            for(var i = 0; i <rejectedLength; i++){
 
-                                var startDate = rejected[i][0];
-                                var endDate = rejected[i][1];
-                                var startHour = rejected[i][2];
-                                var endHour = rejected[i][3];
-                                if(startDate === endDate){
-                                    paintOneRow(startDate,startHour,endHour,color='white',false);
-                                }else if(startDate < endDate){
-                                    paintMoreRows(startDate,endDate,startHour,endHour,color='white',false);
-                                }
-                            }
-
-                            for (var i = 0; i < unavailableLength; i++) {
-                                var startDate = unavailable[i][0];
-                                var endDate = unavailable[i][1];
-                                var startHour = unavailable[i][2];
-                                var endHour = unavailable[i][3];
-                                if (startDate === endDate) {
-                                    paintOneRow(startDate, startHour, endHour, color = 'rgb(155, 161, 163)', true);
-                                } else if (startDate < endDate) {
-                                    paintMoreRows(startDate, endDate, startHour, endHour, color = 'rgb(155, 161, 163)', true);
+                                for (var i = 0; i < unavailableLength; i++) {
+                                    var startDate = unavailable[i][0];
+                                    var endDate = unavailable[i][1];
+                                    var startHour = unavailable[i][2];
+                                    var endHour = unavailable[i][3];
+                                    if (startDate === endDate) {
+                                        paintOneRow(startDate, startHour, endHour, color = 'rgb(155, 161, 163)', false);
+                                    } else if (startDate < endDate) {
+                                        paintMoreRows(startDate, endDate, startHour, endHour, color = 'rgb(155, 161, 163)', false);
+                                    }
                                 }
                             }
 
                             var currentDate = new Date();
-                            jQuery('.available .time-slot label').each(function(){
+                            jQuery('.tabela .available .time-slot label').each(function(){
                                 var a = jQuery(this).css( "background-color" );
                                 if(a == 'rgb(0, 132, 116)'){
                                     jQuery(this).parent().parent().css('background',`white`);
@@ -2237,7 +2004,7 @@ class Listeo_Core_Booking_Widget extends Listeo_Core_Widget {
 
                             for(var b = 0; b < 7; b++){
                                 for(var i = 0; i < 24; i++){
-                                    jQuery(`.${b}.${i}${days[b]} .tests`).filter(function () {
+                                    jQuery(`.tabela .${b}.${i}${days[b]} .tests`).filter(function () {
                                         if (jQuery(this).text() === `${i}:00`) {
                                             var atrdate = new Date(jQuery(this).attr('date'));
                                             if(atrdate < currentDate){
@@ -2253,18 +2020,18 @@ class Listeo_Core_Booking_Widget extends Listeo_Core_Widget {
                                 }
                             }
 
-                            //OVER MONTHS
-                            var _overDate = nextDate;
-                            var __startDateOver = startOfWeek(_overDate);
-                            var __endDateOver = endOfWeek(_overDate);
-
-                            jQuery('#displayMonth').attr('colspan','4');
-                            jQuery('#displayMonth').html(`${__startDateOver.getDate()}. ${month[__startDateOver.getMonth()]} - ${__endDateOver.getDate()}. ${month[__endDateOver.getMonth()]}`);
-                            jQuery('#displayMonth').css("text-align","center");
-                            //END
+                            // //OVER MONTHS
+                            // var _overDate = nextDate;
+                            // var __startDateOver = startOfWeek(_overDate);
+                            // var __endDateOver = endOfWeek(_overDate);
+                            //
+                            // jQuery('#displayMonth').attr('colspan','4');
+                            // jQuery('#displayMonth').html(`${__startDateOver.getDate()}. ${month[__startDateOver.getMonth()]} - ${__endDateOver.getDate()}. ${month[__endDateOver.getMonth()]}`);
+                            // jQuery('#displayMonth').css("text-align","center");
+                            // //END
 
                             setTimeout(() => {
-                                jQuery('.available .time-slot label').each(function(){
+                                jQuery('.tabela .available .time-slot label').each(function(){
                                     var a = jQuery(this).css("background-color");
                                     var b = jQuery(this).parent().parent().css("background-color");
 
@@ -2296,16 +2063,16 @@ class Listeo_Core_Booking_Widget extends Listeo_Core_Widget {
                         let second;
                         let clicks = 0;
                         let flag = true;
-                        var fromToArray = [];
+                        let fromToArray = [];
                         let currDate;
                         let currHour;
-                        var currDateHour;
+                        let currDateHour;
                         let pushDate;
                         let pushHour;
-                        var pushDateHour;
-                        var changeTimeFrom;
-                        var fromId = '';
-                        var toId = '';
+                        let pushDateHour;
+                        let changeTimeFrom;
+                        let fromId = '';
+                        let toId = '';
                         if(mobileCheck()){
                             fromId = 'mobFromHours';
                             toId = 'mobToHours';
@@ -2313,7 +2080,7 @@ class Listeo_Core_Booking_Widget extends Listeo_Core_Widget {
                             fromId = 'fromHours';
                             toId = 'toHours';
                         }
-                        jQuery('.time-slot').click( function(){
+                        jQuery('.tabela .time-slot').click( function(){
                             // if(jQuery('.startDate').length > 0 && jQuery('.endDate').length > 0 && (jQuery(this).children('label').css('background-color') == 'rgb(0, 132, 116)')){
                             // 	currDateHour = '';
                             //     changeTimeFrom = false;
@@ -2387,58 +2154,47 @@ class Listeo_Core_Booking_Widget extends Listeo_Core_Widget {
                                 flag = true;
                                 jQuery('.notifitest').show();
 
+                                if(listingCategory != 'utstr') {
+                                    for (var i = 0; i < waitingLength; i++) {
 
-                                for(var i = 0; i < waitingLength; i++){
+                                        var startDate = waiting[i][0];
+                                        var endDate = waiting[i][1];
+                                        var startHour = waiting[i][2];
+                                        var endHour = waiting[i][3];
+                                        if (startDate === endDate) {
+                                            paintOneRow(startDate, startHour, endHour, color = '#FF9900', false);
+                                        } else if (startDate < endDate) {
+                                            paintMoreRows(startDate, endDate, startHour, endHour, color = '#FF9900', false);
+                                        }
+                                    }
 
-                                    var startDate = waiting[i][0];
-                                    var endDate = waiting[i][1];
-                                    var startHour = waiting[i][2];
-                                    var endHour = waiting[i][3];
-                                    if(startDate === endDate){
-                                        paintOneRow(startDate,startHour,endHour,color='#FF9900',false);
-                                    }else if(startDate < endDate){
-                                        paintMoreRows(startDate,endDate,startHour,endHour,color='#FF9900',false);
+                                    for (var i = 0; i < approvedLength; i++) {
+
+                                        var startDate = approved[i][0];
+                                        var endDate = approved[i][1];
+                                        var startHour = approved[i][2];
+                                        var endHour = approved[i][3];
+                                        if (startDate === endDate) {
+                                            paintOneRow(startDate, startHour, endHour, color = '#DA697A', true);
+                                        } else if (startDate < endDate) {
+                                            paintMoreRows(startDate, endDate, startHour, endHour, color = '#DA697A', true);
+                                        }
+                                    }
+
+                                    for (var i = 0; i < unavailableLength; i++) {
+                                        var startDate = unavailable[i][0];
+                                        var endDate = unavailable[i][1];
+                                        var startHour = unavailable[i][2];
+                                        var endHour = unavailable[i][3];
+                                        if (startDate === endDate) {
+                                            paintOneRow(startDate, startHour, endHour, color = 'rgb(155, 161, 163)', false);
+                                        } else if (startDate < endDate) {
+                                            paintMoreRows(startDate, endDate, startHour, endHour, color = 'rgb(155, 161, 163)', false);
+                                        }
                                     }
                                 }
 
-                                for(var i = 0; i < approvedLength; i++){
-
-                                    var startDate = approved[i][0];
-                                    var endDate = approved[i][1];
-                                    var startHour = approved[i][2];
-                                    var endHour = approved[i][3];
-                                    if(startDate === endDate){
-                                        paintOneRow(startDate,startHour,endHour,color='#DA697A',true);
-                                    }else if(startDate < endDate){
-                                        paintMoreRows(startDate,endDate,startHour,endHour,color='#DA697A',true);
-                                    }
-                                }
-                                for(var i = 0; i <rejectedLength; i++){
-
-                                    var startDate = rejected[i][0];
-                                    var endDate = rejected[i][1];
-                                    var startHour = rejected[i][2];
-                                    var endHour = rejected[i][3];
-                                    if(startDate === endDate){
-                                        paintOneRow(startDate,startHour,endHour,color='white',false);
-                                    }else if(startDate < endDate){
-                                        paintMoreRows(startDate,endDate,startHour,endHour,color='white',false);
-                                    }
-                                }
-
-                                for (var i = 0; i < unavailableLength; i++) {
-                                    var startDate = unavailable[i][0];
-                                    var endDate = unavailable[i][1];
-                                    var startHour = unavailable[i][2];
-                                    var endHour = unavailable[i][3];
-                                    if (startDate === endDate) {
-                                        paintOneRow(startDate, startHour, endHour, color = 'rgb(155, 161, 163)', false);
-                                    } else if (startDate < endDate) {
-                                        paintMoreRows(startDate, endDate, startHour, endHour, color = 'rgb(155, 161, 163)', false);
-                                    }
-                                }
-
-                                jQuery('.available .time-slot label').each(function(){
+                                jQuery('.tabela .available .time-slot label').each(function(){
                                     var a = jQuery(this).css("background-color");
                                     if(a == 'rgb(0, 132, 116)'){
                                         jQuery(this).parent().parent().css('background',`white`);
@@ -2448,7 +2204,7 @@ class Listeo_Core_Booking_Widget extends Listeo_Core_Widget {
                                 });
 
                                 setTimeout(() => {
-                                    jQuery('.available .time-slot label').each(function(){
+                                    jQuery('.tabela .available .time-slot label').each(function(){
                                         var a = jQuery(this).css("background-color");
                                         if(a == 'rgb(255, 153, 0)'){
                                             jQuery(this).parent().parent().css('background',`#FF9900`);
@@ -2624,7 +2380,7 @@ class Listeo_Core_Booking_Widget extends Listeo_Core_Widget {
                                 });
 
                                 setTimeout(function(){
-                                    jQuery(`#${toId} option`).each(function(){
+                                    jQuery(`.tabela #${toId} option`).each(function(){
                                         if(jQuery('.endDate').length > 0) {
                                             let x = jQuery('.endDate').parent().parent().parent().attr('class');
                                             if (jQuery(this).attr('data-cl') == x) {
@@ -2662,7 +2418,7 @@ class Listeo_Core_Booking_Widget extends Listeo_Core_Widget {
                                     for(let y=0 ; y < preEndDay ; y++){
                                         let pom = 0;
                                         while(pom < 24){
-                                            jQuery(`.${y}.${pom}${days[y]} .tests`).filter(function () {
+                                            jQuery(`.tabela .${y}.${pom}${days[y]} .tests`).filter(function () {
                                                 if (jQuery(this).text() === `${pom}:00`) {
                                                     if(jQuery(`.${y}.${pom}${days[y]} .booked`).length > 0){
                                                         calendarAlert = true;
@@ -2945,7 +2701,7 @@ class Listeo_Core_Booking_Widget extends Listeo_Core_Widget {
                                 }, 500);
 
                                 setTimeout(() => {
-                                    jQuery('.available .time-slot label').each(function(){
+                                    jQuery('.tabela .available .time-slot label').each(function(){
                                         var a = jQuery(this).css("background-color");
                                         if(a == 'rgb(255, 153, 0)'){
                                             jQuery(this).parent().parent().css('background',`#FF9900`);
@@ -2960,54 +2716,43 @@ class Listeo_Core_Booking_Widget extends Listeo_Core_Widget {
 
                             }else if(clicks == 0){
                                 loading(2000);
-                                for(var i = 0; i < waitingLength; i++){
-                                    var startDate = waiting[i][0];
-                                    var endDate = waiting[i][1];
-                                    var startHour = waiting[i][2];
-                                    var endHour = waiting[i][3];
-                                    if(startDate === endDate){
-                                        paintOneRow(startDate,startHour,endHour,color='#FF9900',false);
-                                    }else if(startDate < endDate){
-                                        paintMoreRows(startDate,endDate,startHour,endHour,color='#FF9900',false);
+                                if(listingCategory != 'utstr') {
+                                    for (var i = 0; i < waitingLength; i++) {
+                                        var startDate = waiting[i][0];
+                                        var endDate = waiting[i][1];
+                                        var startHour = waiting[i][2];
+                                        var endHour = waiting[i][3];
+                                        if (startDate === endDate) {
+                                            paintOneRow(startDate, startHour, endHour, color = '#FF9900', false);
+                                        } else if (startDate < endDate) {
+                                            paintMoreRows(startDate, endDate, startHour, endHour, color = '#FF9900', false);
+                                        }
+                                    }
+
+                                    for (var i = 0; i < approvedLength; i++) {
+                                        var startDate = approved[i][0];
+                                        var endDate = approved[i][1];
+                                        var startHour = approved[i][2];
+                                        var endHour = approved[i][3];
+                                        if (startDate === endDate) {
+                                            paintOneRow(startDate, startHour, endHour, color = '#DA697A', true);
+                                        } else if (startDate < endDate) {
+                                            paintMoreRows(startDate, endDate, startHour, endHour, color = '#DA697A', true);
+                                        }
+                                    }
+
+                                    for (var i = 0; i < unavailableLength; i++) {
+                                        var startDate = unavailable[i][0];
+                                        var endDate = unavailable[i][1];
+                                        var startHour = unavailable[i][2];
+                                        var endHour = unavailable[i][3];
+                                        if (startDate === endDate) {
+                                            paintOneRow(startDate, startHour, endHour, color = 'rgb(155, 161, 163)', false);
+                                        } else if (startDate < endDate) {
+                                            paintMoreRows(startDate, endDate, startHour, endHour, color = 'rgb(155, 161, 163)', false);
+                                        }
                                     }
                                 }
-
-                                for(var i = 0; i < approvedLength; i++){
-                                    var startDate = approved[i][0];
-                                    var endDate = approved[i][1];
-                                    var startHour = approved[i][2];
-                                    var endHour = approved[i][3];
-                                    if(startDate === endDate){
-                                        paintOneRow(startDate,startHour,endHour,color='#DA697A',true);
-                                    }else if(startDate < endDate){
-                                        paintMoreRows(startDate,endDate,startHour,endHour,color='#DA697A',true);
-                                    }
-                                }
-
-                                for(var i = 0; i <rejectedLength; i++){
-                                    var startDate = rejected[i][0];
-                                    var endDate = rejected[i][1];
-                                    var startHour = rejected[i][2];
-                                    var endHour = rejected[i][3];
-                                    if(startDate === endDate){
-                                        paintOneRow(startDate,startHour,endHour,color='white',false);
-                                    }else if(startDate < endDate){
-                                        paintMoreRows(startDate,endDate,startHour,endHour,color='white',false);
-                                    }
-                                }
-
-                                for (var i = 0; i < unavailableLength; i++) {
-                                    var startDate = unavailable[i][0];
-                                    var endDate = unavailable[i][1];
-                                    var startHour = unavailable[i][2];
-                                    var endHour = unavailable[i][3];
-                                    if (startDate === endDate) {
-                                        paintOneRow(startDate, startHour, endHour, color = 'rgb(155, 161, 163)', false);
-                                    } else if (startDate < endDate) {
-                                        paintMoreRows(startDate, endDate, startHour, endHour, color = 'rgb(155, 161, 163)', false);
-                                    }
-                                }
-
                                 if(mobileCheck()) {
                                     setTimeout(function(){
                                         if(jQuery('.bsf-left .timenotifi').is(':visible') == false){
@@ -3250,67 +2995,51 @@ class Listeo_Core_Booking_Widget extends Listeo_Core_Widget {
                         jQuery(".tabela tr th").css("text-align","center");
                         jQuery(".tabela tr td").css("width","40px");
                         jQuery(".tabela tbody tr th").css("width","40px");
+                        if(listingCategory != 'utstr') {
+                            for (var i = 0; i < waitingLength; i++) {
+                                waiting[i] = waiting[i].slice(0, -1);
+                                waiting[i] = waiting[i].substr(1);
+                                waiting[i] = waiting[i].split("|");
+                                var startDate = waiting[i][0];
+                                var endDate = waiting[i][1];
+                                var startHour = waiting[i][2];
+                                var endHour = waiting[i][3];
+                                if (startDate === endDate) {
+                                    paintOneRow(startDate, startHour, endHour, color = '#FF9900', false);
+                                } else if (startDate < endDate) {
+                                    paintMoreRows(startDate, endDate, startHour, endHour, color = '#FF9900', false);
+                                }
+                            }
+                            for (var i = 0; i < approvedLength; i++) {
+                                approved[i] = approved[i].slice(0, -1);
+                                approved[i] = approved[i].substr(1);
+                                approved[i] = approved[i].split("|");
+                                var startDate = approved[i][0];
+                                var endDate = approved[i][1];
+                                var startHour = approved[i][2];
+                                var endHour = approved[i][3];
+                                if (startDate === endDate) {
+                                    paintOneRow(startDate, startHour, endHour, color = '#DA697A', true);
+                                } else if (startDate < endDate) {
+                                    paintMoreRows(startDate, endDate, startHour, endHour, color = '#DA697A', true);
+                                }
+                            }
 
-
-                        for(var i = 0; i < waitingLength; i++){
-                            waiting[i] = waiting[i].slice(0,-1);
-                            waiting[i] = waiting[i].substr(1);
-                            waiting[i] = waiting[i].split("|");
-                            var startDate = waiting[i][0];
-                            var endDate = waiting[i][1];
-                            var startHour = waiting[i][2];
-                            var endHour = waiting[i][3];
-                            if(startDate === endDate){
-                                paintOneRow(startDate,startHour,endHour,color='#FF9900',false);
-                            }else if(startDate < endDate){
-                                paintMoreRows(startDate,endDate,startHour,endHour,color='#FF9900',false);
+                            for (var i = 0; i < unavailableLength; i++) {
+                                unavailable[i] = unavailable[i].slice(0, -1);
+                                unavailable[i] = unavailable[i].substr(1);
+                                unavailable[i] = unavailable[i].split("|");
+                                var startDate = unavailable[i][0];
+                                var endDate = unavailable[i][1];
+                                var startHour = unavailable[i][2];
+                                var endHour = unavailable[i][3];
+                                if (startDate === endDate) {
+                                    paintOneRow(startDate, startHour, endHour, color = 'rgb(155, 161, 163)', false);
+                                } else if (startDate < endDate) {
+                                    paintMoreRows(startDate, endDate, startHour, endHour, color = 'rgb(155, 161, 163)', false);
+                                }
                             }
                         }
-                        for(var i = 0; i < approvedLength; i++){
-                            approved[i] = approved[i].slice(0,-1);
-                            approved[i] = approved[i].substr(1);
-                            approved[i] = approved[i].split("|");
-                            var startDate = approved[i][0];
-                            var endDate = approved[i][1];
-                            var startHour = approved[i][2];
-                            var endHour = approved[i][3];
-                            if(startDate === endDate){
-                                paintOneRow(startDate,startHour,endHour,color='#DA697A',true);
-                            }else if(startDate < endDate){
-                                paintMoreRows(startDate,endDate,startHour,endHour,color='#DA697A',true);
-                            }
-                        }
-
-                        for(var i = 0; i <rejectedLength; i++){
-                            rejected[i] = rejected[i].slice(0,-1);
-                            rejected[i] = rejected[i].substr(1);
-                            rejected[i] = rejected[i].split("|");
-                            var startDate = rejected[i][0];
-                            var endDate = rejected[i][1];
-                            var startHour = rejected[i][2];
-                            var endHour = rejected[i][3];
-                            if(startDate === endDate){
-                                paintOneRow(startDate,startHour,endHour,color='white',false);
-                            }else if(startDate < endDate){
-                                paintMoreRows(startDate,endDate,startHour,endHour,color='white',false);
-                            }
-                        }
-                        for (var i = 0; i < unavailableLength; i++) {
-                            unavailable[i] = unavailable[i].slice(0,-1);
-                            unavailable[i] = unavailable[i].substr(1);
-                            unavailable[i] = unavailable[i].split("|");
-                            var startDate = unavailable[i][0];
-                            var endDate = unavailable[i][1];
-                            var startHour = unavailable[i][2];
-                            var endHour = unavailable[i][3];
-                            if (startDate === endDate) {
-                                paintOneRow(startDate, startHour, endHour, color = 'rgb(155, 161, 163)', true);
-                            } else if (startDate < endDate) {
-                                paintMoreRows(startDate, endDate, startHour, endHour, color = 'rgb(155, 161, 163)', true);
-                            }
-                        }
-
-
                         function paintOneRow(startDate,startHour,endHour,color,clickable){
                             let nextHour = parseInt(startHour);
                             startHour = parseInt(startHour);
@@ -3546,7 +3275,7 @@ class Listeo_Core_Booking_Widget extends Listeo_Core_Widget {
                             }
                         }
 
-                        jQuery("td").each(function() {
+                        jQuery(".tabela td").each(function() {
                             if(jQuery(this).hasClass('available') == false){
                                 jQuery(this).css('background','#9BA1A3');
                                 jQuery(this).css('border-bottom-color','#9BA1A3');
@@ -3608,57 +3337,46 @@ class Listeo_Core_Booking_Widget extends Listeo_Core_Widget {
                                 asdedas.setDate(curr.getDate() - notG);
                             }
 
-                            jQuery('.time-slot label').css('background', 'white');
-                            jQuery('.time-slot label').css('pointer-events', '');
-                            jQuery('.time-slot label').removeClass('booked');
-                            jQuery('table tr td.available').css("background", 'white');
-                            jQuery('table tr td.available').css("border-bottom-color", '#C0C3C3');
-
-                            for (var i = 0; i < waitingLength; i++) {
-                                var startDate = waiting[i][0];
-                                var endDate = waiting[i][1];
-                                var startHour = waiting[i][2];
-                                var endHour = waiting[i][3];
-                                if (startDate === endDate) {
-                                    paintOneRow(startDate, startHour, endHour, color = '#FF9900', false);
-                                } else if (startDate < endDate) {
-                                    paintMoreRows(startDate, endDate, startHour, endHour, color = '#FF9900', false);
+                            jQuery('.tabela .time-slot label').css('background', 'white');
+                            jQuery('.tabela .time-slot label').css('pointer-events', '');
+                            jQuery('.tabela .time-slot label').removeClass('booked');
+                            jQuery('table.tabela tr td.available').css("background", 'white');
+                            jQuery('table.tabela tr td.available').css("border-bottom-color", '#C0C3C3');
+                            if(listingCategory != 'utstr') {
+                                for (var i = 0; i < waitingLength; i++) {
+                                    var startDate = waiting[i][0];
+                                    var endDate = waiting[i][1];
+                                    var startHour = waiting[i][2];
+                                    var endHour = waiting[i][3];
+                                    if (startDate === endDate) {
+                                        paintOneRow(startDate, startHour, endHour, color = '#FF9900', false);
+                                    } else if (startDate < endDate) {
+                                        paintMoreRows(startDate, endDate, startHour, endHour, color = '#FF9900', false);
+                                    }
+                                }
+                                for (var i = 0; i < approvedLength; i++) {
+                                    var startDate = approved[i][0];
+                                    var endDate = approved[i][1];
+                                    var startHour = approved[i][2];
+                                    var endHour = approved[i][3];
+                                    if (startDate === endDate) {
+                                        paintOneRow(startDate, startHour, endHour, color = '#DA697A', true);
+                                    } else if (startDate < endDate) {
+                                        paintMoreRows(startDate, endDate, startHour, endHour, color = '#DA697A', true);
+                                    }
+                                }
+                                for (var i = 0; i < unavailableLength; i++) {
+                                    var startDate = unavailable[i][0];
+                                    var endDate = unavailable[i][1];
+                                    var startHour = unavailable[i][2];
+                                    var endHour = unavailable[i][3];
+                                    if (startDate === endDate) {
+                                        paintOneRow(startDate, startHour, endHour, color = 'rgb(155, 161, 163)', false);
+                                    } else if (startDate < endDate) {
+                                        paintMoreRows(startDate, endDate, startHour, endHour, color = 'rgb(155, 161, 163)', false);
+                                    }
                                 }
                             }
-                            for (var i = 0; i < approvedLength; i++) {
-                                var startDate = approved[i][0];
-                                var endDate = approved[i][1];
-                                var startHour = approved[i][2];
-                                var endHour = approved[i][3];
-                                if (startDate === endDate) {
-                                    paintOneRow(startDate, startHour, endHour, color = '#DA697A', true);
-                                } else if (startDate < endDate) {
-                                    paintMoreRows(startDate, endDate, startHour, endHour, color = '#DA697A', true);
-                                }
-                            }
-                            for (var i = 0; i < rejectedLength; i++) {
-                                var startDate = rejected[i][0];
-                                var endDate = rejected[i][1];
-                                var startHour = rejected[i][2];
-                                var endHour = rejected[i][3];
-                                if (startDate === endDate) {
-                                    paintOneRow(startDate, startHour, endHour, color = '#FFFFFF', false);
-                                } else if (startDate < endDate) {
-                                    paintMoreRows(startDate, endDate, startHour, endHour, color = '#FFFFFF', false);
-                                }
-                            }
-                            for (var i = 0; i < unavailableLength; i++) {
-                                var startDate = unavailable[i][0];
-                                var endDate = unavailable[i][1];
-                                var startHour = unavailable[i][2];
-                                var endHour = unavailable[i][3];
-                                if (startDate === endDate) {
-                                    paintOneRow(startDate, startHour, endHour, color = 'rgb(155, 161, 163)', false);
-                                } else if (startDate < endDate) {
-                                    paintMoreRows(startDate, endDate, startHour, endHour, color = 'rgb(155, 161, 163)', false);
-                                }
-                            }
-
                             var currentDate = new Date();
 
                             for (var b = 0; b < 7; b++) {
@@ -3736,11 +3454,11 @@ class Listeo_Core_Booking_Widget extends Listeo_Core_Widget {
                                 asdedas.setDate(curr.getDate() - notG);
                             }
 
-                            jQuery('.time-slot label').css('background', 'white');
-                            jQuery('.time-slot label').css('pointer-events', '');
-                            jQuery('.time-slot label').removeClass('booked');
-                            jQuery('table tr td.available').css("background", 'white');
-                            jQuery('table tr td.available').css("border-bottom-color", '#C0C3C3');
+                            jQuery('.tabela .time-slot label').css('background', 'white');
+                            jQuery('.tabela .time-slot label').css('pointer-events', '');
+                            jQuery('.tabela .time-slot label').removeClass('booked');
+                            jQuery('table.tabela tr td.available').css("background", 'white');
+                            jQuery('.tabela table tr td.available').css("border-bottom-color", '#C0C3C3');
 
                             for (var i = 0; i < waitingLength; i++) {
                                 var startDate = waiting[i][0];
@@ -3764,17 +3482,7 @@ class Listeo_Core_Booking_Widget extends Listeo_Core_Widget {
                                     paintMoreRows(startDate, endDate, startHour, endHour, color = '#DA697A', true);
                                 }
                             }
-                            for (var i = 0; i < rejectedLength; i++) {
-                                var startDate = rejected[i][0];
-                                var endDate = rejected[i][1];
-                                var startHour = rejected[i][2];
-                                var endHour = rejected[i][3];
-                                if (startDate === endDate) {
-                                    paintOneRow(startDate, startHour, endHour, color = '#FFFFFF', false);
-                                } else if (startDate < endDate) {
-                                    paintMoreRows(startDate, endDate, startHour, endHour, color = '#FFFFFF', false);
-                                }
-                            }
+
                             for (var i = 0; i < unavailableLength; i++) {
                                 var startDate = unavailable[i][0];
                                 var endDate = unavailable[i][1];

@@ -584,15 +584,15 @@ ul#listOfAvailableDates {
 }
 
 /* THEAD */
-.equipment-availability-table thead .firstArrow input{
-    background: #F9F9F9;
+.equipment-availability-table thead .prevArrowEquipment input{
+    background: #ffffff;
     color:black;
     margin: auto;
     padding: inherit;
 }
-.equipment-availability-table thead .secondArrow input{
-    background: #F9F9F9;
-    width: 70%;
+.equipment-availability-table thead .nextArrowEquipment input{
+    background: #ffffff;
+    width:85%;
     color:black;
     margin: auto;
     padding: inherit;
