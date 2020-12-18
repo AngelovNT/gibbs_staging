@@ -348,9 +348,6 @@ $maxEquipmentAmount = get_post_meta($post_info->ID,'_max_guests', true);
         });
 
         for (let i = 0; i < unavailableLength; i++) {
-            unavailable[i] = unavailable[i].slice(0, -1);
-            unavailable[i] = unavailable[i].substr(1);
-            unavailable[i] = unavailable[i].split("|");
             let startDate = moment(unavailable[i][1]).format('Y-MM-DD');
             let endDate =  moment(unavailable[i][1]).format('Y-MM-DD');
             let startHour = unavailable[i][2];
@@ -451,9 +448,6 @@ $maxEquipmentAmount = get_post_meta($post_info->ID,'_max_guests', true);
         });
 
         for (let i = 0; i < unavailableLength; i++) {
-            unavailable[i] = unavailable[i].slice(0, -1);
-            unavailable[i] = unavailable[i].substr(1);
-            unavailable[i] = unavailable[i].split("|");
             let startDate = moment(unavailable[i][1]).format('Y-MM-DD');
             let endDate =  moment(unavailable[i][1]).format('Y-MM-DD');
             let startHour = unavailable[i][2];
@@ -539,9 +533,6 @@ $maxEquipmentAmount = get_post_meta($post_info->ID,'_max_guests', true);
         });
 
         for (let i = 0; i < unavailableLength; i++) {
-            unavailable[i] = unavailable[i].slice(0, -1);
-            unavailable[i] = unavailable[i].substr(1);
-            unavailable[i] = unavailable[i].split("|");
             let startDate = moment(unavailable[i][1]).format('Y-MM-DD');
             let endDate =  moment(unavailable[i][1]).format('Y-MM-DD');
             let startHour = unavailable[i][2];
@@ -615,9 +606,6 @@ $maxEquipmentAmount = get_post_meta($post_info->ID,'_max_guests', true);
         });
 
         for (let i = 0; i < unavailableLength; i++) {
-            unavailable[i] = unavailable[i].slice(0, -1);
-            unavailable[i] = unavailable[i].substr(1);
-            unavailable[i] = unavailable[i].split("|");
             let startDate = moment(unavailable[i][1]).format('Y-MM-DD');
             let endDate =  moment(unavailable[i][1]).format('Y-MM-DD');
             let startHour = unavailable[i][2];
