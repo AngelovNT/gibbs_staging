@@ -536,34 +536,41 @@ class Listeo_Core_Bookings_Calendar {
 
         global $wpdb;   
         $results = $wpdb->get_results("SELECT comment FROM `" . $wpdb->prefix . "bookings_calendar` WHERE `listing_id` = '$listing_id' AND ('{$a}' BETWEEN `date_start` AND `date_end`) OR ('{$b}' BETWEEN `date_start` AND `date_end`) OR ('{$a}' <= `date_start` AND '{$b}' >= `date_end`)");
-        if(!empty($results)){
-            foreach ($results as $result) {
-                $a = $result->comment;
-                $a = json_decode($a);
-                $selected = intval($a->adults);
-                if($max_amount > $selected ){
-                    $max_amount = $max_amount - $selected;
+       
+        $if_equipment = get_post_meta ( $_POST['listing_id'], '_category', true);
+        
+        if($if_equipment == 'utstr'){
+            if(!empty($results)){
+                foreach ($results as $result) {
+                    $a = $result->comment;
+                    $a = json_decode($a);
+                    $selected = intval($a->adults);
+                    if($max_amount > $selected ){
+                        $max_amount = $max_amount - $selected;
+                    }else{
+                        wp_send_json_error( $error );
+                    }
+                }  
+                if($max_amount >= $selected_amount){
+                    wp_send_json_success( $ajax_out );
                 }else{
                     wp_send_json_error( $error );
                 }
-
-            }  
-            if($max_amount >= $selected_amount){
-                wp_send_json_success( $ajax_out );
             }else{
-                wp_send_json_error( $error );
+                
+                if($selected_amount <= $max_amount){
+                    wp_send_json_success( $ajax_out );
+    
+                }else{    
+                    wp_send_json_error( $error );
+                }
+    
             }
+    
         }else{
-            
-            if($selected_amount <= $max_amount){
-                wp_send_json_success( $ajax_out );
-
-            }else{    
-                wp_send_json_error( $error );
-            }
-
+            wp_send_json_success( $ajax_out );
         }
-
+        
         // $error = new WP_Error( '001', 'No user information was retrieved.', 'Some information' );
         // wp_send_json_error( $error );
         // wp_send_json_success( $ajax_out );
