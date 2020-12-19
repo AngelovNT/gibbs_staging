@@ -836,7 +836,7 @@ public function ajax_get_listings() {
 
 		$result['output'] = ob_get_clean();
 		$result['success'] = $success;
-		var_dump($result);
+
 		die();
 		wp_send_json($result);
 	}
