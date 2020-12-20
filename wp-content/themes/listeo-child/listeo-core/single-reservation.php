@@ -307,27 +307,27 @@ switch ($data->status) {
             <a href="#small-dialog" data-recipient="<?php echo esc_attr($data->bookings_author); ?>" data-booking_id="booking_<?php echo esc_attr($data->ID); ?>" class="booking-message rate-review popup-with-zoom-anim"><i class="sl sl-icon-envelope-open"></i> <?php esc_attr_e('Send Message','listeo_core') ?></a>
 
 
-            <a href="#" class="button gray giveOffer" style="padding: 6px 10px;top: 15px;"><i class="fa fa-paper-plane"></i> Gi tilbud</a>
+            <a href="#" class="button gray giveOffer" style="padding: 5px 7px;top: 15px;"><i class="fa fa-paper-plane"></i> Gi tilbud</a>
 
 
         <?php if($payment_method == 'cod'){ ?>
-            <a href="#" class="button gray mark-as-paid" style="padding: 6px 10px;top: 15px;" data-booking_id="<?php echo esc_attr($data->ID); ?>"><i class="sl sl-icon-check"></i> <?php esc_html_e('Confirm Payment', 'listeo_core'); ?></a>
+            <a href="#" class="button gray mark-as-paid" style="padding: 5px 5px;top: 15px;" data-booking_id="<?php echo esc_attr($data->ID); ?>"><i style="padding: 0px;font-size: smaller;" class="sl sl-icon-check"></i> <?php esc_html_e('Confirm Payment', 'listeo_core'); ?></a>
         <?php } ?>
 
         <?php if($show_reject) : ?>
-            <a href="#" class="button gray reject" style="padding: 6px 10px;top: 15px;" data-booking_id="<?php echo esc_attr($data->ID); ?>"><i class="sl sl-icon-close"></i> <?php esc_html_e('Reject', 'listeo_core'); ?></a>
+            <a href="#" class="button gray reject" style="padding: 5px 5px;top: 15px;" data-booking_id="<?php echo esc_attr($data->ID); ?>"><i style="padding: 0px;font-size: smaller;" class="sl sl-icon-close"></i> <?php esc_html_e('Reject', 'listeo_core'); ?></a>
         <?php endif; ?>
 
         <?php if($show_cancel) : ?>
-            <a href="#" class="button gray cancel" style="padding: 6px 10px;top: 15px;" data-booking_id="<?php echo esc_attr($data->ID); ?>"><i class="sl sl-icon-close"></i> <?php esc_html_e('Cancel', 'listeo_core'); ?></a>
+            <a href="#" class="button gray cancel" style="padding: 5px 5px;top: 15px;" data-booking_id="<?php echo esc_attr($data->ID); ?>"><i style="padding: 0px;font-size: smaller;" class="sl sl-icon-close"></i> <?php esc_html_e('Cancel', 'listeo_core'); ?></a>
         <?php endif; ?>
 
         <?php if(isset($show_delete) && $show_delete == true) : ?>
-            <a href="#" class="button gray delete" style="padding: 6px 10px;top: 15px;" data-booking_id="<?php echo esc_attr($data->ID); ?>"><i class="sl sl-icon-trash"></i> <?php esc_html_e('Delete', 'listeo_core'); ?></a>
+            <a href="#" class="button gray delete" style="padding: 5px 5px;top: 15px;" data-booking_id="<?php echo esc_attr($data->ID); ?>"><i style="padding: 0px;font-size: smaller;" class="sl sl-icon-trash"></i> <?php esc_html_e('Delete', 'listeo_core'); ?></a>
         <?php endif; ?>
 
         <?php if($show_approve) : ?>
-            <a href="#" class="button gray approve" style="padding: 6px 10px;top: 15px;" data-booking_id="<?php echo esc_attr($data->ID); ?>"><i class="sl sl-icon-check"></i> <?php esc_html_e('Approve', 'listeo_core'); ?></a>
+            <a href="#" class="button gray approve" style="padding: 5px 6px;top: 15px;" data-booking_id="<?php echo esc_attr($data->ID); ?>"><i style="padding: 0px;font-size: smaller;" class="sl sl-icon-check"></i> <?php esc_html_e('Approve', 'listeo_core'); ?></a>
         <?php endif; ?>
     </div>
 </li>

@@ -20,9 +20,14 @@ $template_loader = new Listeo_Core_Template_Loader;
 			 ?>
 
 			<section class="search" style="display:flex;">
+			<div class="back-button-embed-results" style="display:none; padding: 0px 0px 45px 0;">
+                        <a onclick="window.history.back();" style="font-size: auto;line-height:40px;">
+                            <i class="fa fa-arrow-left" style="font-family:'Font Awesome Pro';font-size: 20px;" aria-hidden="true"></i>
+                        </a>
+                    </div>
 				<div id="mobileSearchFilterToggler" style="order:2;">
 					<div id="topKategoriDisplayer" style="flex-direction:row;height:45px;border-bottom:1px solid rgba(0,0,0,.09);">
-						<a style="z-index:500;float:left;padding:5px 20px 0px 20px;pointer-events:auto;line-height:40px;" href="<?php echo get_home_url(); ?>"><i class="fa fa-chevron-left"></i></a>
+						<a style="z-index:500;float:left;padding:5px 20px 0px 20px;pointer-events:auto;line-height:40px;" onclick="window.history.back();"><i class="fa fa-chevron-left"></i></a>
 						<p  onclick="showChooseCategories()" style="height:100%;text-align:center;width:100%;margin-left:-50px;line-height:45px">
 							<?php if($isSpecificCategory) { 
 

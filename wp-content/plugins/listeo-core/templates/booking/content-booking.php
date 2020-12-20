@@ -54,7 +54,12 @@ switch ($data->status) {
 		$class[] = 'approved-booking';
 		$tag[] = '<span class="booking-status">'.esc_html__('Approved', 'listeo_core').'</span>';
 		if($data->price>0){
-			$tag[] = '<span class="booking-status paid">'.esc_html__('Paid', 'listeo_core').'</span>';
+			$ifInvoice =  get_post_meta($data->ID,'invoice_payment',true);
+			if($ifInvoice == 'true'){
+				$tag[] = '<span class="booking-status paid">'.esc_html__('Payment by invoice', 'listeo_core').'</span>';
+			}else{
+				$tag[] = '<span class="booking-status paid">'.esc_html__('Paid', 'listeo_core').'</span>';
+			}
 		}
 		$show_approve = false;
 		$show_reject = false;
@@ -79,8 +84,6 @@ switch ($data->status) {
 ?>
 
 <li class="<?php echo implode(' ',$class); ?>" id="booking-list-<?php echo esc_attr($data->ID);?>">
-	
-	
 	<div class="list-box-listing bookings">
 		<div class="list-box-listing-img"><a href="<?php echo get_author_posts_url($data->bookings_author); ?>"><?php echo get_avatar($data->bookings_author, '70') ?></a></div>
 		<div class="list-box-listing-content">
@@ -219,6 +222,19 @@ switch ($data->status) {
 					</ul>
 				</div>	
 				<?php endif; ?>	
+
+				<?php		
+				$discountType = get_post_meta($data->ID, 'discount-type')[0];		
+				if(!empty($discountType)): ?>
+				<div class="inner-booking-list">
+					<h5><?php esc_html_e('Discount type:', 'listeo_core'); ?></h5>
+					<ul class="booking-list">
+						<li class="highlighted" id="discount-type">
+							<?php echo $discountType; ?> 
+						</li>
+					</ul>
+				</div>	
+				<?php endif; ?>	
 				
 				<div class="inner-booking-list">
 					
@@ -289,13 +305,6 @@ switch ($data->status) {
                                 echo $time2;
                             }
                             ?>
-<!--							--><?php //echo date_i18n(get_option( 'date_format' ), strtotime($data->created)); ?>
-<!--							--><?php
-//								$date_created = explode(' ', $data->created);
-//									if( isset($date_created[1]) ) { ?>
-<!--									--><?php //esc_html_e('at','listeo_core'); ?>
-<!--									-->
-<!--							--><?php //echo date_i18n(get_option( 'time_format' ), strtotime($date_created[1])); } ?>
 						</li>
 					</ul>
 				</div>	
@@ -320,6 +329,20 @@ switch ($data->status) {
 
 		<?php if($show_cancel) : ?>
 			<a href="#" class="button gray cancel" data-booking_id="<?php echo esc_attr($data->ID); ?>"><i class="sl sl-icon-close"></i> <?php esc_html_e('Cancel', 'listeo_core'); ?></a>
+
+			<?php 
+				$invoice = get_post_meta($data->listing_id,'_invoice', true); 
+					if($invoice = 'on'){?>				
+					<a  
+						data-id="<?php echo $data->order_id;?>"target="_blank" class="button gray download-invoice" ><i class="fa fa-download"></i> <?php esc_html_e('Last ned faktura utkast ', 'listeo_core'); ?></a>
+					
+						<div style="display:none;" class="download-shortcode<?php echo $data->order_id;?>"><?php echo do_shortcode('[wcpdf_download_invoice link_text="Download your invoice" order_id="'.$data->order_id.'"]');?></div>
+
+					<?php
+
+				}
+				
+			?>
 		<?php endif; ?>
 
 		<?php if(isset($show_delete) && $show_delete == true) : ?>

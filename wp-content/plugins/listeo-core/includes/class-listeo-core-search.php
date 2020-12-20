@@ -609,7 +609,7 @@ public function ajax_get_listings() {
 
 		$standing =  (isset($_REQUEST['_standing'])) ? sanitize_text_field( stripslashes( $_REQUEST['_standing'] ) ) : '';
 
-		$coronares =  (isset($_REQUEST['_coronares'])) ? sanitize_text_field( stripslashes( $_REQUEST['_coronares'] ) ) : '';
+		// $coronares =  (isset($_REQUEST['_coronares'])) ? sanitize_text_field( stripslashes( $_REQUEST['_coronares'] ) ) : '';
 
 
 		$region   	= (isset($_REQUEST['tax-region'])) ?  sanitize_text_field( stripslashes( $_REQUEST['tax-region'] ) ) : '';
@@ -622,8 +622,8 @@ public function ajax_get_listings() {
 		$standing_start = '';
 		$standing_end = '';
 
-		$coronares_start = '';
-		$coronares_end = '';
+		// $coronares_start = '';
+		// $coronares_end = '';
 
 
 		if($date_range){
@@ -645,14 +645,14 @@ public function ajax_get_listings() {
 
 		}
 	
-		if($coronares){
+		// if($coronares){
 
-			$coronares_val = explode(',',$coronares);
-			$coronares_start = $coronares_val[0];
-			$coronares_end = $coronares_val[1];
+		// 	$coronares_val = explode(',',$coronares);
+		// 	$coronares_start = $coronares_val[0];
+		// 	$coronares_end = $coronares_val[1];
 
 
-		}
+		// }
 	
 
 		if(empty($per_page)) { $per_page = get_option('listeo_listings_per_page',10); }
@@ -671,8 +671,8 @@ public function ajax_get_listings() {
 			'date_end'    		=> $date_end,
 			'standing_start'    	=> $standing_start,
 			'standing_end'    		=> $standing_end,
-			'coronares_start'    	=> $coronares_start,
-			'coronares_end'    		=> $coronares_end,
+			// 'coronares_start'    	=> $coronares_start,
+			// 'coronares_end'    		=> $coronares_end,
 			'tax-region'    		=> $region,
 			'tax-listing_feature'   => $feature,
 			'tax-listing_category'  => $category,
@@ -836,7 +836,7 @@ public function ajax_get_listings() {
 
 		$result['output'] = ob_get_clean();
 		$result['success'] = $success;
-		var_dump($result);
+
 		die();
 		wp_send_json($result);
 	}

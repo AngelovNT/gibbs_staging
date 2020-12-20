@@ -44,7 +44,9 @@ else: ?>
             <!-- Titlebar -->
             <div id="titlebar" class="listing-titlebar">
                 <div class="listing-titlebar-title">
-                    <h2><?php the_title(); ?>
+                    <h2><a class="back-button-embed" onclick="window.history.back();" style="display:none; font-size: auto;line-height:40px;">
+                            <i class="fa fa-arrow-left" style="font-family:'Font Awesome Pro';font-size: 25px;" aria-hidden="true"></i>
+                        </a><?php the_title(); ?>
                         <?php
                         $terms = get_the_terms( get_the_ID(), 'listing_category' );
                         if ( $terms && ! is_wp_error( $terms ) ) :
@@ -146,11 +148,15 @@ else: ?>
                 <!-- Overview -->
                 <div id="listing-overview" class="listing-section">
                     <?php $template_loader->get_template_part( 'single-partials/single-listing','main-details' );  ?>
-
                     <!-- Description -->
 
                     <?php the_content(); ?>
                     <?php $template_loader->get_template_part( 'single-partials/single-listing','socials' );  ?>
+
+                    <?php if(get_post_custom_values($key = '_category')[0] == "utstr"):
+                        include("single-partials/equipment-calendar.php");
+                    endif;?>
+
                     <?php if(!empty(get_post_custom_values($key = '_standing')[0])
                         || !empty(get_post_custom_values($key = '_classroom')[0])
                         || !empty(get_post_custom_values($key = '_banquet')[0])
@@ -338,7 +344,7 @@ else: ?>
 
             <div class="col-lg-8 col-md-8 col-lg-pull-4 padding-right-30">
             <?php if(!get_option('listeo_disable_reviews')){
-                $template_loader->get_template_part( 'single-partials/single-listing','reviews' ); } ?>\
+                $template_loader->get_template_part( 'single-partials/single-listing','reviews' ); } ?>
             </div>
 
         </div>

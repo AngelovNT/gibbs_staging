@@ -42,7 +42,12 @@ switch ($data->status) {
 		$class[] = 'approved-booking';
 		$tag[] = '<span class="booking-status">'.esc_html__('Approved', 'listeo_core').'</span>';
 		if($data->price>0){
-			$tag[] = '<span class="booking-status paid">'.esc_html__('Paid', 'listeo_core').'</span>';
+			$ifInvoice =  get_post_meta($data->ID,'invoice_payment',true);
+			if($ifInvoice == 'true'){
+				$tag[] = '<span class="booking-status paid">'.esc_html__('Payment by invoice', 'listeo_core').'</span>';
+			}else{
+				$tag[] = '<span class="booking-status paid">'.esc_html__('Paid', 'listeo_core').'</span>';
+			}
 		}
 		$show_approve = false;
 		$show_reject = false;
@@ -312,24 +317,11 @@ if(isset($data->order_id) && !empty($data->order_id) && $data->status == 'confir
 		</div>
 	</div>
 	<div class="buttons-to-right">
-		<?php 
+		<?php
 		if(isset($payment_url) && !empty($payment_url) && !get_option('listeo_disable_payments') ) :
 			if($order_status != 'completed') : ?>
 			<a href="<?php echo esc_url($payment_url) ?>" class="button green pay"><i class="sl sl-icon-check"></i> <?php esc_html_e('Pay', 'listeo_core'); ?></a>
-			<?php 
-			$invoice = get_post_meta($data->listing_id,'_invoice', true); 
-			if($invoice = 'on'){
-				?>
-				<a href="<?php 
-						$pdf_url = wp_nonce_url( admin_url( 'admin-ajax.php?action=generate_wpo_wcpdf&template_type=invoice&order_ids=' . $order->get_id() . '&my-account'), 'generate_wpo_wcpdf' );
-						$text = esc_attr($pdf_url);
-						echo $text;?>" class="button green pay-invoice "><i class="sl sl-icon-check"></i> <?php esc_html_e('Download invoice ', 'listeo_core'); ?></a>
-				
-
-				<?php
-			}
-			
-			?>
+	
 		<?php endif; 
 		endif; ?>
 		<?php if(isset($show_delete) && $show_delete == true) : ?>
@@ -343,6 +335,9 @@ if(isset($data->order_id) && !empty($data->order_id) && $data->status == 'confir
 	</div>
 </li>
 <script>
+	jQuery(document).ready(function(){
+		jQuery('.buttons-to-right p a').attr('class','button green pay-invoice');
+	});
     jQuery('.buttons-to-right').each(function (){
         var id = jQuery(this).parent().attr('id');
         var text1 = jQuery(`#${id} #date`).text();

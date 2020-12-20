@@ -360,6 +360,8 @@ function invoice_radio_button()
     $address = $_POST['address'];
     $number = $_POST['number'];
     $type = $_POST['type'];
+    $booking_id = $_POST['booking_id'];
+
     if($type == 'person'){
         update_user_meta( intval($user_id), 'personal_number', $number );
         update_user_meta( intval($user_id), 'billing_first_name', $name );
@@ -369,41 +371,102 @@ function invoice_radio_button()
     }
     update_user_meta( intval($user_id), 'billing_address_1', $address );
     update_user_meta( intval($user_id), 'cptype', $type );
+
+
+    add_post_meta( intval($booking_id), 'invoice_payment', 'true', true );
+    update_post_meta ( intval($booking_id), 'invoice_payment', 'true' );
+    Listeo_Core_Bookings_Calendar::set_booking_status(intval($booking_id), 'paid');
+
+    wp_send_json(['reservations' => intval($booking_id)]);
+
+
     wp_die();
 }
+
 add_action('wp_ajax_invoice_radio_button', 'invoice_radio_button', 10);
 
 //download invoice 
 function download_invoice()
 {
+    global $wpdb;
     $user_id = wp_get_current_user();
 
     $from = $_POST['from'];
     $to = $_POST['to'];
-    
-    // Initialize a file URL to the variable 
-    $url = 'https://contribute.geeksforgeeks.org/wp-content/uploads/gfg-40.png'; 
-    
-    header("Content-Type: application/octet-stream");
 
-    $file =$url;
-    header("Content-Disposition: attachment; filename=" . urlencode($file));   
-    header("Content-Type: application/octet-stream");
-    header("Content-Type: application/download");
-    header("Content-Description: File Transfer");            
-    header("Content-Length: " . filesize($file));
-    flush(); // this doesn't really matter.
-    $fp = fopen($file, "r");
-    while (!feof($fp))
-    {
-        echo fread($fp, 65536);
-        flush(); // this is essential for large downloads
-    } 
-    fclose($fp);
+    //generate invoice
+    $xmlFile = array();
+    $results = $wpdb->get_results("SELECT `order_id` FROM `" . $wpdb->prefix . "bookings_calendar` WHERE `date_start` >= '{$from}' AND `date_end` <= '{$to}'");
+    foreach ($results as $key => $reservation) {
+        if(isset($reservation->order_id)){
+            $order = wc_get_order($reservation->order_id);
+            $user_id = $order -> get_user_id();
+            $booking_id = $reservation->order_id;
+            $price = $order->get_total();
+            $name = $order -> get_billing_first_name();
+            $company = $order -> get_billing_company();
+            $address = $order -> get_billing_address_1();
+            $personal_number =  get_the_author_meta( 'personal_number', $user_id );
+            $company_number = get_the_author_meta( 'company_number', $user_id );
 
+            $arr = array (
+                'booking_id' => $booking_id,
+                'price' => $price,
+                'name' => $name,
+                'company' => $company,
+                'address' => $address,
+                'personal_number' => $personal_number,
+                'company_number' => $company_number,
+                'payment_method' => 'Faktura'
+            );
+            $doc = new DomDocument('1.0');
+            // create root node
+            $root = $doc->createElement('xml');
+            $root = $doc->appendChild($root);
+
+            foreach ($arr as $key => $val) {
+                // add node for each row
+                $occ = $doc->createElement('reservation');
+                $occ = $root->appendChild($occ);
+                // add a child node for each field
+                foreach ($arr as $fieldname => $fieldvalue) {
+                    $child = $doc->createElement($fieldname);
+                    $child = $occ->appendChild($child);
+                    $value = $doc->createTextNode($fieldvalue);
+                    $value = $child->appendChild($value);
+                }
+            }
+            $xml_string = $doc->saveXML() ;
+            // array_push($xmlFile,array_flip($arr));
+            // $xml = new SimpleXMLElement('<xml/>');
+            // array_walk_recursive($xmlFile, array ($xml, 'addChild'));
+        }
+
+
+    }
+    //write invoice
+    $fp = get_stylesheet_directory();
+    $file_path = $fp . '/invoices.xml';
+    $myfile = fopen($file_path, "w") or die("Unable to open file!");
+    $txt = $xml_string;
+    fwrite($myfile, $txt);
+    fclose($myfile);
+    wp_send_json(['reservations' => $txt]);
+
+    //set status to paid
     wp_die();
 }
 add_action('wp_ajax_download_invoice', 'download_invoice', 10);
+
+
+add_filter('upload_mimes', 'custom_upload_xml');
+
+function custom_upload_xml($mimes) {
+    $mimes = array_merge($mimes, array('xml' => 'application/xml'));
+    return $mimes;
+}
+
+
 
 add_action('wp_head', 'some_js');
 function some_js()
@@ -1021,14 +1084,19 @@ function hide_price()
                 let x = 0;
                 jQuery('#listing-pricing-list .pricing-list-container ul li span').each(function(){
                     if(jQuery(this).text() == 'kr' || jQuery(this).text() == '0kr'){
-                        jQuery(this).parent().hide();
+                        if(x == 0){
+                            jQuery(this).text("GRATIS");
+                        }else {
+                            jQuery(this).parent().hide();
+                        }
                         x++;
+
                     }
                 });
 
-                if(x == 3){
-                    jQuery('.time-price').hide();
-                }
+                // if(x == 3){
+                //     jQuery('.time-price').hide();
+                // }
             }
         });
     </script>
@@ -1061,7 +1129,7 @@ function if_category()
                 jQuery('.form-field-listing_category-container #firstLv option').each(function(){
                     var val = jQuery(this).val();
                     //category is lokaler
-                    if(val == 314 || val == 82 || val == 297 || val == 164 || val == 165 || val == -1 || val == 244 || val == 245 || val == 246 || val == 247 || val == 249 || val == 250 || val == 251 || val == 253 || val == 254 || val == 158){
+                    if(val == 314 || val == 324 || val == 82 || val == 297 || val == 164 || val == 165 || val == -1 || val == 244 || val == 245 || val == 246 || val == 247 || val == 249 || val == 250 || val == 251 || val == 253 || val == 254 || val == 158){
                         jQuery('#_category').val('lokaler');
                         jQuery('.kapasitet').show();
                         //Add listing (only venue)
@@ -1079,7 +1147,8 @@ function if_category()
                         jQuery('.label-_friendly_address').html('Hvor leverer du til?<i class="tip" data-tip-content="Skriv hvor du leverer dine tjenester. Eksempel 1: Leverer til Hele Norge. Eksempel 2: Leverer kun til Østfold."><div class="tip-content">Skriv hvor du leverer dine tjenester. Eksempel 1: Leverer til Hele Norge. Eksempel 2: Leverer kun til Østfold.</div></i>')
                     }
                     //category is lokaler or utstyr
-                    if(val == 314 || val == 82 || val == 297 || val == 164 || val == 165 || val == 166 || val == 305 || val == 169 || val == 173 || val == 168 || val == 171 || val == 172 || val == 223 || val == -1 || val == 244 || val == 245 || val == 246 || val == 247 || val == 249 || val == 250 || val == 251 || val == 253 || val == 254 || val == 158){
+                    if(val == 314 || val == 324 || val == 82 || val == 297 || val == 164 || val == 165 || val == 166 || val == 305 || val == 169 || val == 173 || val == 168 || val == 171 || val == 172 || val == 223 || val == -1 || val == 244 || val == 245 || val == 246 || val == 247 || val == 249 || val == 250 || val == 251 || val == 253 || val == 254 || val == 158){
+                        console.log('ulava deka treba!');
                         if(jQuery('.booking').css('display') == 'none'){
                             jQuery('.details').show();
                         }else if(jQuery("#_booking_status").is(':checked') == false){
@@ -1088,6 +1157,7 @@ function if_category()
                             jQuery('.details').hide();
                         }
                     }else{
+                        console.log('ulava tuka!');
                         jQuery('.details').show();
                         jQuery('.booking').hide();
                         jQuery('.menu').hide();
@@ -1830,6 +1900,8 @@ function embed_redirect_button()
             var url = window.location.hostname;
 
             if(url == 'www.staging44.gibbs.no'){
+                jQuery('.back-button-embed').show();
+                jQuery('.back-button-embed-results').show();
                 jQuery('.main-nav').hide();
                 jQuery('#menu-new-main-menu-1').parent().hide()
                 jQuery('.book-now').hide();
@@ -1862,7 +1934,7 @@ function check_reservation_availability()
     $hourInteger = intval($hour[0]);
     $datesArray = [];
 
-    $results = $wpdb->get_results("SELECT `ID`, `date_start`, `date_end` FROM `" . $wpdb->prefix . "bookings_calendar` WHERE `listing_id` =  '$listing_id' AND DATE_FORMAT(`date_start`,'%m/%d/%Y') <= '$date' AND DATE_FORMAT(`date_end`,'%m/%d/%Y') >= '$date'");
+    $results = $wpdb->get_results("SELECT `ID`, `date_start`, `date_end`, `bookings_author` FROM `" . $wpdb->prefix . "bookings_calendar` WHERE `listing_id` =  '$listing_id' AND DATE_FORMAT(`date_start`,'%m/%d/%Y') <= '$date' AND DATE_FORMAT(`date_end`,'%m/%d/%Y') >= '$date'");
 
     foreach ($results as $result){
 
@@ -1870,8 +1942,11 @@ function check_reservation_availability()
         $end = explode(" ",$result->date_end);
         $firstHour = explode(":",$start[1]);
         $secondHour = explode(":",$end[1]);
+        $authorName = get_userdata($result->bookings_author);
+        $result->bookings_author = $authorName->display_name;
         if($start == $end){
             if($firstHour[0] <= $hourInteger && $secondHour[0] > $hourInteger){
+
                 array_push($datesArray,$result);
             }
         }else if($firstHour[0] <= $hourInteger){
@@ -1933,7 +2008,10 @@ function extra_user_profile_fields( $user ) { ?>
     </tr>
     <tr>
         <td style="pointer-events:none;">
-            <input type="text" name="cptype" id="cptype" value="<?php echo esc_attr( get_the_author_meta( 'cptype', $user->ID ) ); ?>" class="regular-text" /><br />
+            <input style="display: none;" type="text" name="cptype" id="cptype" value="<?php echo esc_attr( get_the_author_meta( 'cptype', $user->ID ) ); ?>" class="regular-text" /><br />
+        </td>
+        <td style="pointer-events:none;">
+            <input style="display: none;" type="text" name="discount" id="discount" value="<?php echo esc_attr( get_the_author_meta( 'discount', $user->ID ) ); ?>" class="regular-text" /><br />
         </td>
     </tr>
     </table>
@@ -1942,7 +2020,6 @@ function extra_user_profile_fields( $user ) { ?>
 //save aditional field in DB
 add_action( 'personal_options_update', 'save_extra_user_profile_fields' );
 add_action( 'edit_user_profile_update', 'save_extra_user_profile_fields' );
-
 function save_extra_user_profile_fields( $user_id ) {
     if ( !current_user_can( 'edit_user', $user_id ) ) { 
         return false; 
@@ -1950,35 +2027,52 @@ function save_extra_user_profile_fields( $user_id ) {
     update_user_meta( $user_id, 'personal_number', $_POST['personal_number'] );
     update_user_meta( $user_id, 'company_number', $_POST['company_number'] );
     update_user_meta( $user_id, 'cptype', $_POST['cptype'] );
+    update_user_meta( $user_id, 'discount', $_POST['discount'] );
+
+    
+
 
 }
 
-
 //download invoice
-
-
 add_action('wp_head', 'download_invoice_ajax');
 function download_invoice_ajax(){
     ?>
     <script>
-        jQuery(document).ready(function(){
+        jQuery(document).ready(function(e){
+            //download in motatte
+            
+            jQuery('.download-invoice').on('click', function(){
+                var id = jQuery(this).attr('data-id');
+                var url = jQuery(`.download-shortcode${id} p a`).attr('href');
+                window.open(url);
+            });
             jQuery(document).on('click','.downloadInvoice', function(){
-                console.log('download invoice clicked');
                 var both =	jQuery('.drp-selected').text();
                 var from = both.split('-')[0];
                 var to = both.split('-')[1];
+                from = from.slice(0, -1);
+                to = to.substring(1);
+                var urlFromFile = '<?php $file_path = get_stylesheet_directory_uri().'/invoices.xml';
+                                        echo $file_path;
+                                    ?>';
+                toArr = to.split('/');
+                _to = `${toArr[2]}-${toArr[1]}-${toArr[0]}`;
+                fromArr = from.split('/');
+                _from = `${fromArr[2]}-${fromArr[1]}-${fromArr[0]}`;
                 var ajax_data = {
                     'action': 'download_invoice',
-                    'from': from,
-                    'to': to
+                    'from': _from,
+                    'to': _to
                 };
-                console.log('DOWNLOAD CLICKED');
                 jQuery.ajax({
                     type: "POST",
                     url: listeo.ajaxurl,
                     data: ajax_data,
                     success: function () {
-                        console.log(ajax_data);
+                        setTimeout(() => {
+                            window.open(`${urlFromFile}`,'_blank');
+                        }, 2000);
                     }
                 }); 
             });
@@ -1998,4 +2092,166 @@ function check_availability_new_offer()
         'price' => $_POST['price']
     ]);
     wp_die();
+}
+
+add_action('wp_ajax_send_unavailability', 'send_unavailability');
+function send_unavailability()
+{
+    $listingId = $_POST['listingId'];
+    $dateStart = $_POST['dateStart'];
+    $newDate = date_create($dateStart);
+    $dateStart = date_format($newDate,'m/d/Y');
+    $dateEnd = $_POST['dateEnd'];
+    $newDate = date_create($dateEnd);
+    $dateEnd = date_format($newDate,'m/d/Y');
+    $startHour = $_POST['hourStart'];
+    $endHour = $_POST['hourEnd'];
+    db_insert(null,"unavailable",$dateStart,$dateEnd,$startHour,$endHour,$listingId);
+}
+
+add_action('wp_ajax_check_reservation_unavailability', 'check_reservation_unavailability');
+function check_reservation_unavailability()
+{
+
+    global $wpdb;
+    $listing_id = $_POST['listingId'];
+    $date = date_create($_POST['date']);
+    $hour = explode(':',$_POST['hour']);
+    $hourInteger = intval($hour[0]);
+    $booking_id = null;
+
+    $results = $wpdb->get_results("SELECT `id`, `date_start`, `date_end`,`hour_start`,`hour_end` FROM `" . $wpdb->prefix . "r` WHERE `listing_id` =  '$listing_id' AND `status`='unavailable'");
+
+    foreach ($results as $result){
+
+        $start = date_create($result->date_start);
+        $end = date_create($result->date_end);
+        $firstHour = intval($result->hour_start);
+        $secondHour = intval($result->hour_end);
+        if($start <= $date && $end >= $date){
+            if($start == $end){
+                if($firstHour <= $hourInteger && $secondHour > $hourInteger){
+                    $booking_id = $result->id;
+                }
+            }else if($firstHour[0] <= $hourInteger){
+                $booking_id = $result->id;
+            }
+        }
+    }
+
+    if (isset($booking_id)){
+        return $wpdb -> delete( $wpdb->prefix . 'r', array( 'id' => $booking_id ));
+    }
+}
+
+
+// criipto verify *hide menu items
+add_action('wp_head', 'criipto_hide_item');
+function criipto_hide_item()
+{
+    ?>
+    <script>
+        jQuery(document).ready(function(){
+            var str = window.location.href;
+            var n = str.includes("my-bookings");
+            if(n){jQuery('.pay-invoice').hide();};
+
+
+        });
+
+
+    </script>
+    <?php
+}
+
+
+add_action('wp_ajax_get_user_for_discount', 'get_user_for_discount');
+function get_user_for_discount()
+{
+    $user = $_POST['user'];
+    $id = $_POST['id'];
+    $discount = $_POST['discount'];
+
+    if ( ! add_post_meta( intval($id),  $user,  $discount, true ) ) { 
+        update_post_meta ( intval($id),  $user,  $discount);
+    }
+
+  
+    // var_dump(get_post_meta(intval($id),  $user));
+    wp_die();
+}
+
+// call check for availability for discount
+
+
+// remove discount from edit listing
+add_action('wp_ajax_remove_discount_edit_listing', 'remove_discount_edit_listing');
+function remove_discount_edit_listing()
+{
+    $user = $_POST['user'];
+    $id = $_POST['id'];
+
+    if ( ! add_post_meta( intval($id),  $user,  $discount, true ) ) { 
+        update_post_meta ( intval($id),  $user,  "");
+    }
+
+  
+    // var_dump(get_post_meta(intval($id),  $user));
+    wp_die();
+}
+
+// discount in edit listing 
+add_action('wp_head', 'discount_in_edit_listing');
+function discount_in_edit_listing()
+{
+    ?>
+    <script>
+        jQuery(document).ready(function(){
+            jQuery('.form-field-_discount-container').removeClass('col-md-4');
+            jQuery('.form-field-_discount-container').addClass('col-md-12');
+            jQuery('.form-field-_discount-container .switch_box').hide();
+            jQuery('.form-field-_discount-container .label-_discount').hide();
+            if(jQuery('#_discount').attr('checked')){
+                jQuery('.discounts .add-listing-headline').append('<div style="position: absolute; right: 40px; top: 30px; z-index: 100;" class="switch_box box_1 new-discount-switch"> <input type="checkbox" class="input-checkbox switch_1" name="_discount" id="_discount1" placeholder="discount" value="on" checked="checked" maxlength=""></div>');
+                jQuery('.discounts .form-field-_discount-container').removeClass('discount-opacity');
+
+            }else{
+                jQuery('.discounts .add-listing-headline').append('<div style="position: absolute; right: 40px; top: 30px; z-index: 100;" class="switch_box box_1 new-discount-switch"> <input type="checkbox" class="input-checkbox switch_1" name="_discount" id="_discount1" placeholder="discount" value="on" maxlength=""></div>');
+                jQuery('.discounts .form-field-_discount-container').addClass('discount-opacity');
+            }
+
+
+            jQuery('#_discount1').on('click',function(){
+                jQuery('#_discount').click();
+                if(jQuery('.discounts .form-field-_discount-container').hasClass('discount-opacity')){
+                    jQuery('.discounts .form-field-_discount-container').removeClass('discount-opacity');
+
+                }else{
+                    jQuery('.discounts .form-field-_discount-container').addClass('discount-opacity');
+
+                }
+            });
+        });
+
+
+    </script>
+    <?php
+}
+
+
+// discount in single listing -  extend discount radio btn :????
+
+add_action('wp_head', 'extend_radio_btn');
+function extend_radio_btn()
+{
+    ?>
+    <script>
+        jQuery(document).ready(function(){
+            jQuery('.discount-dropdown label').on('click', function(){
+                var a = jQuery(this).attr('for');
+                jQuery(`.discount-dropdown input[data-id=${a}]`).click();
+            });
+        });
+    </script>
+    <?php
 }

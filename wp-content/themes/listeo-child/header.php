@@ -164,10 +164,10 @@ $sticky = apply_filters('listeo_sticky_header_filter',$sticky);
 					if ( has_nav_menu( 'main-nav' ) ) { ?>
 
                         <div class="right-side-searchbar">
-                            <form action="<?php get_home_url(); ?>/listings/" id="listeo_core-search-form" class="dynamic main-search-form ajax-search" method="GET">
+                            <form action="<?php get_home_url(); ?>/listings/" id="listeo_core-search-form" class="dynamic main-search-form ajax-search margin-left-25 margin-right-25" method="GET">
                                <div class="main-search-input margin-top-0" style="padding:0px;">
                                   <div class="main-search-input-item text margin-top-0 margin-bottom-0">
-                                        <input style="height:50px;font-size:16px;" autocomplete="off" name="keyword_search" id="keyword_search" class="keyword_search" type="text" placeholder="Søk etter lokale, artister, utstyr..." value="">
+                                        <input style="height:45px;font-size:16px;" autocomplete="off" name="keyword_search" id="keyword_search" class="keyword_search" type="text" placeholder="Søk etter lokale, artister, utstyr..." value="">
                                   </div>
                                   <input type="hidden" name="action" value="listeo_get_listings">
                                   <!-- More Search Options / End -->
@@ -233,4 +233,10 @@ if( true == $my_account_display && !is_page_template( 'template-dashboard.php' )
 			topNavSearchBar.querySelector("input").focus();
 		}
 	}
+
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+    gtag('js', new Date());
+
+    gtag('config', 'G-K621E60SQH');
 </script>

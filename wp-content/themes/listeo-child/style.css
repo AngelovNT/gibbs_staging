@@ -524,4 +524,131 @@ ul#listOfAvailableDates {
     width: 13%;
 }
 
+.check-availability-table tbody .halfbottom{
+    position: relative;
+    top: 13px;
+    right: 27%;
+    z-index: 1;
+}
+.check-availability-table tbody .halfbottom:after {
+    content: "";
+    display:block;
+    width:148%;
+    height:1px;
+    padding:0;
+    margin:0;
+    background-color:#C0C3C3;
+    position: absolute;
+    left:122%;
+    bottom: 6.5px;
+}
+
+/* TBODY END */
+
+#invoice_pay_button{
+    background-color: #80AD25 !important;
+    width: 100%;
+    display: block;
+    text-align: center;
+    padding: 20px 10px;
+    border-radius: 4px;
+    margin-top: 25px;
+    font-size: 18px;
+}
+
+.services-counter-discount {
+    width: auto;
+    background: #008474;
+    border-radius: 15px;
+    color: white;
+    padding: 0px 10px 0px 10px;
+}
+
+/* discount in edit lising */
+
+.discount-opacity { 
+    opacity: 0.4;
+    pointer-events: none;
+    transition: all 0.4s ease 0s;
+}
+
+
+
+/* Equipment availability table */
+.equipment-availability-table{
+    width: 100%;
+}
+
+.equipment-availability-table tbody td{
+    border: 1px solid white;
+}
+
+/* THEAD */
+.equipment-availability-table thead .prevArrowEquipment input{
+    background: #ffffff;
+    color:black;
+    margin: auto;
+    padding: inherit;
+}
+.equipment-availability-table thead .nextArrowEquipment input{
+    background: #ffffff;
+    width:85%;
+    color:black;
+    margin: auto;
+    padding: inherit;
+}
+.equipment-availability-table thead #displayMonth{
+    color: black;
+    font-size: x-large;
+}
+
+.equipment-availability-table thead #daysNames th{
+    padding-top: 2%;
+    text-align: center;
+    color: black;
+}
+
+.equipment-availability-table thead #dateNumbers th{
+    text-align: center;
+    color: black;
+    padding-bottom: 9px;
+}
+/* THEAD END */
+
+/* TBODY */
+.equipment-availability-table tbody th{
+    color: black;
+    width: 9%;
+}
+
+.equipment-availability-table tbody td{
+    width: 13%;
+    text-align: center;
+    color: white;
+}
+
+.equipment-availability-table tbody .halfbottom{
+    position: relative;
+    top: 13px;
+    right: 40%;
+    z-index: 1;
+}
+.equipment-availability-table tbody .halfbottom:after {
+    content: "";
+    display:block;
+    width:82%;
+    height:1px;
+    padding:0;
+    margin:0;
+    background-color:#C0C3C3;
+    position: absolute;
+    left:110%;
+    bottom: 6.5px;
+}
+
+/*Hours background*/
+.equipment-availability-table tbody .halfright1{
+    background-color: white;
+}
+
 /* TBODY END */
