@@ -10,7 +10,7 @@ if ( ! defined( 'ABSPATH' ) ) {
 <div class="row" style="padding: 30px 0px 80px 0px;">
 
     <div class="col-md-12 asdf">
-        <input placeholder="Discount type" class="selected-user" list="brow">
+        <input placeholder="Målgruppe" class="selected-user" list="brow">
         <datalist id="brow">
             <?php
                 $users = ['Barn', 'Funksjonshemmede', 'Senior', 'Idrettslag', 'Ungdom', 'Medlem', 'Lag og foreninger', 'Trening (for organiserte)', 'Kamp (for organiserte)', 'Private', 'Bedrifter', 'Ansatte'];
@@ -22,10 +22,10 @@ if ( ! defined( 'ABSPATH' ) ) {
         </datalist>  
     </div>
     <div class="col-md-6">
-        <input id="discount-percentage" type="number" placeholder="%" min="0" max="100">
+        <input id="discount-percentage" type="number" placeholder="Rabatt %" min="0" max="100">
     </div>
     <div class="col-md-6">
-        <input class="button submit-discount" type="button" placeholder="%" min="0" max="100" value="Submit">
+        <input class="button submit-discount" type="button" placeholder="%" min="0" max="100" value="Legg til">
     </div>
 </div>
 

@@ -2380,7 +2380,7 @@ class Listeo_Core_Booking_Widget extends Listeo_Core_Widget {
                                 });
 
                                 setTimeout(function(){
-                                    jQuery(`.tabela #${toId} option`).each(function(){
+                                    jQuery(`#${toId} option`).each(function(){
                                         if(jQuery('.endDate').length > 0) {
                                             let x = jQuery('.endDate').parent().parent().parent().attr('class');
                                             if (jQuery(this).attr('data-cl') == x) {
@@ -2714,7 +2714,8 @@ class Listeo_Core_Booking_Widget extends Listeo_Core_Widget {
                                     });
                                 }, 600);
 
-                            }else if(clicks == 0){
+                            }
+                            else if(clicks == 0){
                                 loading(2000);
                                 if(listingCategory != 'utstr') {
                                     for (var i = 0; i < waitingLength; i++) {
@@ -3734,7 +3735,7 @@ class Listeo_Core_Booking_Widget extends Listeo_Core_Widget {
         <?php if(get_post_meta($post_info->ID,'_discount',true) == 'on'){?>
         <div class="col-lg-12 discount-dropdown" style="padding:0px;">
             <div class="panel-dropdown booking-services">
-                <a href="#">Discount <span class="services-counter-discount">%</span></a>
+                <a href="#">Målgruppe rabatt <span class="services-counter-discount">%</span></a>
                 <div class="panel-dropdown-content padding-reset" style="width: 100px;">
                     <div class="panel-dropdown-scrollable">
                         <div class="bookable-services">
