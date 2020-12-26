@@ -897,7 +897,9 @@ class Listeo_Core_Booking_Widget extends Listeo_Core_Widget {
                             <tr>
                                 <th class="firstArrow"><input style="background: #F9F9F9; color:black; width: 35px;height: 35px;margin: auto;padding: inherit;" value="<" type='button' class="previousbtn"></th>
                                 <th></th>
-                                <th colspan="2"><select id="getMonthWidget" style="text-align-last: center;margin: 0;height: 30px;font-size: small;border:0;padding:inherit;appearance: auto;">
+                                <th colspan="2">
+                                    <div class="col-md-12" style="padding: 0px;">
+                                        <select id="getMonthWidget" style="background: #F9F9F9;float:right; text-align-last: center;margin: 0;height: 30px;font-size: small;border:0;padding: 1px 15px 1px 0px;appearance: none;">
                                         <option value='1'>Januar</option>
                                         <option value='2'>Februar</option>
                                         <option value='3'>Mars</option>
@@ -910,10 +912,40 @@ class Listeo_Core_Booking_Widget extends Listeo_Core_Widget {
                                         <option value='10'>Oktober</option>
                                         <option value='11'>November</option>
                                         <option value='12'>Desember</option>
-                                    </select></th>
-                                <th colspan="2"><select id="getYearWidget" style="text-align-last: center;margin: 0;height: 30px;font-size: small;border:0;padding: inherit;appearance: auto;">
+                                    </select><i style="position: absolute; right:  5%; top: 35%; font-size: x-small;" class="fa fa-chevron-down" aria-hidden="true"></i>
+                                    </div>
+                                </th>
+                                <th colspan="2">
 
-                                    </select></th>
+<!--                                    <div class="col-lg-12 months-dropdown" style="padding:0px;">-->
+<!--                                        <div class="panel-dropdown booking-services">-->
+<!--                                            <a href="#">Januar </a>-->
+<!--                                            <div class="panel-dropdown-content padding-reset" style="width: 100px;">-->
+<!--                                                <div class="panel-dropdown-scrollable">-->
+<!--                                                    <div class="bookable-services">-->
+<!--                                                        <option value='1'>Januar</option>-->
+<!--                                                        <option value='2'>Februar</option>-->
+<!--                                                        <option value='3'>Mars</option>-->
+<!--                                                        <option value='4'>April</option>-->
+<!--                                                        <option value='5'>Mai</option>-->
+<!--                                                        <option value='6'>Juni</option>-->
+<!--                                                        <option value='7'>Juli</option>-->
+<!--                                                        <option value='8'>August</option>-->
+<!--                                                        <option value='9'>September</option>-->
+<!--                                                        <option value='10'>Oktober</option>-->
+<!--                                                        <option value='11'>November</option>-->
+<!--                                                        <option value='12'>Desember</option>-->
+<!--                                                    </div>-->
+<!--                                                </div>-->
+<!--                                            </div>-->
+<!--                                        </div>-->
+<!--                                    </div>-->
+                                    <div class="col-md-12" style="padding: 0px;">
+                                        <select id="getYearWidget" style="background: #F9F9F9; float:right; text-align-last: center;margin: 0;height: 30px;font-size: small;border:0;padding: 1px 15px 1px 0px;appearance: none;"></select>
+                                        <i style="position: absolute; right: 5%; top: 35%; font-size: x-small;" class="fa fa-chevron-down" aria-hidden="true"></i>
+                                    </div>
+                                </th>
+
                                 <th></th>
                                 <th class="secondArrow"><input style="background: #F9F9F9; color:black; width: 35px;height: 35px;margin: auto;padding: inherit;"  value=">" type="button" class="btn btn-warning nextbtn"></th>
                             </tr>
