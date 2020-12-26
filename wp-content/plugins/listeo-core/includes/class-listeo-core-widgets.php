@@ -912,7 +912,7 @@ class Listeo_Core_Booking_Widget extends Listeo_Core_Widget {
                                         <option value='10'>Oktober</option>
                                         <option value='11'>November</option>
                                         <option value='12'>Desember</option>
-                                    </select><i style="position: absolute; right:  5%; top: 35%; font-size: x-small;" class="fa fa-chevron-down" aria-hidden="true"></i>
+                                    </select><i style="position: absolute; right:  5%; top: 1em; font-size: x-small;" class="fa fa-chevron-down" aria-hidden="true"></i>
                                     </div>
                                 </th>
                                 <th colspan="2">
@@ -942,7 +942,7 @@ class Listeo_Core_Booking_Widget extends Listeo_Core_Widget {
 <!--                                    </div>-->
                                     <div class="col-md-12" style="padding: 0px;">
                                         <select id="getYearWidget" style="background: #F9F9F9; float:right; text-align-last: center;margin: 0;height: 30px;font-size: small;border:0;padding: 1px 15px 1px 0px;appearance: none;"></select>
-                                        <i style="position: absolute; right: 5%; top: 35%; font-size: x-small;" class="fa fa-chevron-down" aria-hidden="true"></i>
+                                        <i style="position: absolute; right: 5%; top: 1em; font-size: x-small;" class="fa fa-chevron-down" aria-hidden="true"></i>
                                     </div>
                                 </th>
 
