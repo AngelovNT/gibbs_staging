@@ -1,0 +1,1430 @@
+msgid ""
+msgstr ""
+"Project-Id-Version: Woocommerce Vipps Payment Module\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2020-05-19 12:42+0000\n"
+"PO-Revision-Date: 2020-05-19 12:48+0000\n"
+"Last-Translator: Iver Odin Kvello <iver@wp-hosting.no>\n"
+"Language-Team: Norsk bokmål\n"
+"Language: nb_NO\n"
+"Plural-Forms: nplurals=2; plural=n != 1;\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"X-Generator: Loco https://localise.biz/\n"
+"X-Loco-Version: 2.3.4; wp-5.5-alpha-47820"
+
+#: WC_Gateway_Vipps.class.php:66
+msgid "Offer Vipps as a payment method"
+msgstr "Tilby Vipps som betalingsmetode"
+
+#: WC_Gateway_Vipps.class.php:67 WC_Gateway_Vipps.class.php:68
+#: WC_Gateway_Vipps.class.php:498 WC_Gateway_Vipps.class.php:1616
+#: WC_Gateway_Vipps.class.php:1706 VippsKCSupport.class.php:48
+#: Vipps.class.php:236 Vipps.class.php:374
+msgid "Vipps"
+msgstr "Vipps"
+
+#: WC_Gateway_Vipps.class.php:70 WC_Gateway_Vipps.class.php:504
+msgid "Pay with Vipps"
+msgstr "Betal med Vipps"
+
+#: WC_Gateway_Vipps.class.php:184
+#, php-format
+msgid ""
+"Cannot use %s as status for non-autocapturable orders: payment is captured "
+"on this status. See the woo_vipps_captured_statuses-filter."
+msgstr ""
+"Kan ikke bruke %s som status for ikke-autobelastbare ordre: Ordren ville "
+"blitt belastet på denne statusen. Se filteret woo_vipps_captured_statuses"
+
+#: WC_Gateway_Vipps.class.php:224
+msgid "Use default template"
+msgstr "Bruk standardsidemal"
+
+#: WC_Gateway_Vipps.class.php:299
+msgid "Could not cancel Vipps payment"
+msgstr "Kunne ikke kansellere Vipps-betalingen"
+
+#: WC_Gateway_Vipps.class.php:320 WC_Gateway_Vipps.class.php:395
+msgid "Error getting payment details before doing refund: "
+msgstr "Feil ved henting av betalingsdetaljer før utføring av tilbakebetaling:"
+
+#: WC_Gateway_Vipps.class.php:335
+msgid ""
+"Temporary error when refunding payment through Vipps - ensure order is "
+"refunded manually, or reset the order to \"Processing\" and try again"
+msgstr ""
+"Midlertidig feil under tilbakebetaling via Vipps - sørg for at bestillingen "
+"tilbakebetales manuelt, eller sett status tilbake til \"Behandler\" og prøv "
+"igjen"
+
+#: WC_Gateway_Vipps.class.php:341
+msgid "Error when refunding payment through Vipps:"
+msgstr "Feil under tilbakebetaling via Vipps:"
+
+#: WC_Gateway_Vipps.class.php:346
+msgid ""
+"Could not refund payment through Vipps - ensure the refund is handled "
+"manually!"
+msgstr ""
+"Det var ikke mulig å tilbakebetale med Vipps - sørg for at tilbakebetalingen "
+"gjøres manuelt!"
+
+#: WC_Gateway_Vipps.class.php:402
+msgid "Cannot refund through Vipps - the payment has not been captured yet."
+msgstr ""
+"Kan ikke tilbakebetale beløpet via Vipps - betalingen har ikke blitt "
+"belastet ennå."
+
+#: WC_Gateway_Vipps.class.php:405
+msgid "Cannot refund through Vipps - the refund amount is too large."
+msgstr ""
+"Kan ikke tilbakebetale gjennom Vipps - beløpet som skal tilbakebetales er "
+"for stort."
+
+#: WC_Gateway_Vipps.class.php:411 WC_Gateway_Vipps.class.php:1003
+msgid "Could not refund Vipps payment for order id:"
+msgstr "Kunne ikke refundere Vipps-betalingen for ordreid:"
+
+#: WC_Gateway_Vipps.class.php:412 WC_Gateway_Vipps.class.php:941
+#: WC_Gateway_Vipps.class.php:1004 WC_Gateway_Vipps.class.php:1039
+#: WC_Gateway_Vipps.class.php:1268 Vipps.class.php:1647 Vipps.class.php:1784
+#: Vipps.class.php:2245 Vipps.class.php:2258
+msgid "Vipps is temporarily unavailable."
+msgstr "Vipps er midlertidig utilgjengelig"
+
+#: WC_Gateway_Vipps.class.php:414 WC_Gateway_Vipps.class.php:1006
+msgid "Could not refund Vipps payment"
+msgstr "Kunne ikke tilbakebetale Vipps-betalingen"
+
+#: WC_Gateway_Vipps.class.php:421 WC_Gateway_Vipps.class.php:1013
+msgid " refunded through Vipps:"
+msgstr "Refundert gjennom Vipps:"
+
+#: WC_Gateway_Vipps.class.php:430
+msgid "Use a simulated page (default)"
+msgstr "Bruk en simulert side (standard)"
+
+#: WC_Gateway_Vipps.class.php:438
+msgid "Enable Vipps"
+msgstr "Skru på Vipps"
+
+#: WC_Gateway_Vipps.class.php:444 WC_Gateway_Vipps.class.php:445
+msgid "Order-id Prefix"
+msgstr "Bestillingsnummer-prefiks"
+
+#: WC_Gateway_Vipps.class.php:447
+msgid ""
+"An alphanumeric textstring to use as a prefix on orders from your shop, to "
+"avoid duplicate order-ids"
+msgstr ""
+"En kort tekst med bokstaver og tall som brukes som prefiks på ordre-id fra "
+"butikken, slik at det ikke oppstår duplikater hos Vipps"
+
+#: WC_Gateway_Vipps.class.php:451 WC_Gateway_Vipps.class.php:452
+#: WC_Gateway_Vipps.class.php:640 WC_Gateway_Vipps.class.php:642
+msgid "Merchant Serial Number"
+msgstr "Merchant Serial Number"
+
+#: WC_Gateway_Vipps.class.php:454
+msgid ""
+"Your \"Merchant Serial Number\" from the Developer tab on https://portal."
+"vipps.no"
+msgstr ""
+"Din “Merchant Serial Number” under “Utvikler” fanen på https://portal.vipps."
+"no/"
+
+#: WC_Gateway_Vipps.class.php:458 WC_Gateway_Vipps.class.php:460
+#: WC_Gateway_Vipps.class.php:648 WC_Gateway_Vipps.class.php:649
+msgid "Client Id"
+msgstr "Client id"
+
+#: WC_Gateway_Vipps.class.php:462
+msgid ""
+"Find your account under the \"Developer\" tab on https://portal.vipps.no/ "
+"and choose \"Show keys\". Copy the value of \"client_id\""
+msgstr ""
+"Finn ditt salgssted under “Utvikler” på https://portal.vipps.no/ og trykk på "
+"“Show keys”, kopier verdien til “client_id”"
+
+#: WC_Gateway_Vipps.class.php:466 WC_Gateway_Vipps.class.php:467
+#: WC_Gateway_Vipps.class.php:656 WC_Gateway_Vipps.class.php:657
+msgid "Client Secret"
+msgstr "Client Secret"
+
+#: WC_Gateway_Vipps.class.php:470
+msgid ""
+"Find your account under the \"Developer\" tab on https://portal.vipps.no/ "
+"and choose \"show keys\". Copy the value of \"client_secret\""
+msgstr ""
+"Finn ditt salgssted under “Utvikler” på https://portal.vipps.no/ og trykk på "
+"“Show keys”, kopier verdien til “client_secret”"
+
+#: WC_Gateway_Vipps.class.php:474 WC_Gateway_Vipps.class.php:475
+#: WC_Gateway_Vipps.class.php:664 WC_Gateway_Vipps.class.php:665
+msgid "Vipps Subscription Key"
+msgstr "Vipps Subscription Key"
+
+#: WC_Gateway_Vipps.class.php:478
+msgid ""
+"Find your account under the \"Developer\" tab on https://portal.vipps.no/ "
+"and choose \"show keys\". Copy the value of \"Vipps-Subscription-Key\""
+msgstr ""
+"Finn ditt salgssted under “Utvikler” på https://portal.vipps.no/ og trykk på "
+"“Show keys”, kopier verdien til “Vipps-Subscription-Key”"
+
+#: WC_Gateway_Vipps.class.php:483
+msgid "Order status on return from Vipps"
+msgstr "Ordrestatus ved retur fra Vipps"
+
+#: WC_Gateway_Vipps.class.php:484
+msgid "Choose default order status for reserved (not captured) orders"
+msgstr "Velg standard ordrestatus for ordre som er reservert men ikke belastet"
+
+#: WC_Gateway_Vipps.class.php:487
+msgid "On hold"
+msgstr "På vent"
+
+#: WC_Gateway_Vipps.class.php:488
+msgid "Processing"
+msgstr "Behandler"
+
+#: WC_Gateway_Vipps.class.php:490
+msgid ""
+"By default, orders that are <b>reserved</b> but not <b>captured</b> will "
+"have the order status 'On hold' until you capture the sum (by changing the "
+"status to 'Processing' or 'Complete')<br> Some stores prefer to use 'On "
+"hold' only for orders where there are issues with the payment. In this case "
+"you can choose  'Processing' instead, but you must then ensure that you do "
+"<b>not ship the order until after you have done capture</b> - because the "
+"'capture' step may in rare cases fail. <br>If you choose this setting, "
+"capture will still automatically happen on the status change to 'Complete' "
+msgstr ""
+"Som standard er ordre som er <b>reservert</b> men ikke <b>belastet</b> satt "
+"til ordrestatus 'På vent' inntil du belaster summen (ved å endre status til "
+"'Behandler' eller 'Fullført').<br>\n"
+"Noen butikker foretrekker å bruke 'På vent' utelukkende for ordre som har et "
+"problem med betalingen. I dette tilfellet kan du velge 'Behandler' istedet, "
+"men du må da sørge for at du <b>ikke sender ordren før etter at belastning "
+"er gjort</b> - fordi dette steget kan i sjeldne tilfeller mislykkes.<br>\n"
+"Hvis du velger denne settingen, så vil belastning fortsatt skje automatisk "
+"når du endrer status til 'Fullført'."
+
+#: WC_Gateway_Vipps.class.php:508
+msgid "Use Vipps as default payment method on checkout page"
+msgstr "Bruk Vipps som standard betalingsmetode på kassa-siden"
+
+#: WC_Gateway_Vipps.class.php:509
+msgid "Vipps is default payment method"
+msgstr "Vipps er standard betalingsmetode"
+
+#: WC_Gateway_Vipps.class.php:511
+msgid ""
+"Enable this to use Vipps as the default payment method on the checkout page, "
+"regardless of order."
+msgstr ""
+"Skru på denne for å bruke Vipps som standard betalingsmetode på kassa-siden, "
+"uavhengig av sorteringsrekkefølge"
+
+#: WC_Gateway_Vipps.class.php:516 WC_Gateway_Vipps.class.php:517
+msgid "Enable Express Checkout in cart"
+msgstr "Skru på Hurtigkassen i handlekurven"
+
+#: WC_Gateway_Vipps.class.php:519
+msgid ""
+"Enable this to allow customers to shop using Express Checkout directly from "
+"the cart with no login or address input needed"
+msgstr ""
+"Skru på denne for å la kunder handle med Vipps Hurtigkasse direkte fra "
+"handlekurven uten å måtte logge inn eller skrive inn en addresse"
+
+#: WC_Gateway_Vipps.class.php:520
+msgid ""
+"Please note that for Express Checkout, shipping must be calculated in a "
+"callback from the Vipps app, without any knowledge of the customer. This "
+"means that Express Checkout may not be compatible with all Shipping plugins "
+"or setup. You should test that your setup works if you intend to provide "
+"this feature."
+msgstr ""
+"Vær oppmerksom på at for Vipps Hurtigkasse, så må frakt kunne beregnes i en "
+"callback fra appen, uten noe kunnskap om kunden. Det betyr at Vipps "
+"hurtigkasse kan være inkompatibel med enkelte frakt-utvidelser eller oppsett."
+" Du bør teste at ditt eget oppsett virker om du planlegger å tilby dette."
+
+#: WC_Gateway_Vipps.class.php:525 WC_Gateway_Vipps.class.php:526
+msgid "Enable Express Checkout for single products"
+msgstr "Skru på hurtigkasse for enkeltprodukter"
+
+#: WC_Gateway_Vipps.class.php:529
+msgid "No products"
+msgstr "Ingen produkter"
+
+#: WC_Gateway_Vipps.class.php:530
+msgid "Some products"
+msgstr "Noen produkter"
+
+#: WC_Gateway_Vipps.class.php:531
+msgid "All products"
+msgstr "Alle produkter"
+
+#: WC_Gateway_Vipps.class.php:533
+msgid ""
+"Enable this to allow customers to buy a product using Express Checkout "
+"directly from the product page. If you choose 'some', you must enable this "
+"on the relevant products"
+msgstr ""
+"Skru på dette for å la kunder kjøpe et produkt med Vipps Hurtigkasse direkte "
+"fra produktsiden. Hvis du velger \"noen\", må du skru dette på på de "
+"aktuelle produktene enkeltvis."
+
+#: WC_Gateway_Vipps.class.php:537
+msgid "Add 'Buy now' button on catalog pages too"
+msgstr "Legg til \"Kjøp nå\"-knapp også på katalogsider"
+
+#: WC_Gateway_Vipps.class.php:538
+msgid "Add the button for all relevant products on catalog pages"
+msgstr "Legg til knappen for alle aktuelle produkter på katalogsidene"
+
+#: WC_Gateway_Vipps.class.php:540
+msgid ""
+"If Express Checkout is enabled for a product, add the 'Buy now' button to "
+"catalog pages too"
+msgstr ""
+"Hvis Vipps Hurtigkasse er skrudd på for ett produkt, legg også til "
+"kjøpeknappen på katalogsider"
+
+#: WC_Gateway_Vipps.class.php:544
+msgid "Add terms and conditions checkbox on Express Checkout"
+msgstr "Legg til avhuking for vilkår og betingelse i Vipps Hurtigkasse"
+
+#: WC_Gateway_Vipps.class.php:545
+msgid "Always ask for confirmation on Express Checkout"
+msgstr "Be alltid om at kunden bekrefter i Vipps Hurtigkasse"
+
+#: WC_Gateway_Vipps.class.php:547
+msgid ""
+"When using Express Checkout, ask the user to confirm that they have read and "
+"accepted the stores terms and conditons before proceeding"
+msgstr ""
+"Be kunden om å bekrefte at de har lest og godtar butikkens vilkår og "
+"betingelser når de kjøper med Vipps Hurtigkasse"
+
+#: WC_Gateway_Vipps.class.php:551
+msgid "\"Buy now\" compatibility mode"
+msgstr "Kompatibilitetsmodus for \"Kjøp nå\""
+
+#: WC_Gateway_Vipps.class.php:552
+msgid "Activate compatibility mode for all \"Buy now\" buttons"
+msgstr "Aktiver kompatibilitetsmodus for alle \"Kjøp nå\"-knappene"
+
+#: WC_Gateway_Vipps.class.php:554
+msgid ""
+"Choosing this will use a different method of handling the \"Buy now\" button "
+"on a single product, which will work for more product types and more plugins "
+"- while being <i>slightly</i> less smooth. Use this if your product needs "
+"more configuration than simple or standard variable products"
+msgstr ""
+"Velger du dette, vil en anderledes metode bli brukt til å håndtere \"Kjøp "
+"nå\"-knappen på enkeltprodukter. Denne virker for flere produkttyper og "
+"plugins en standardmetoden - men den er <i>litt</i> mindre elegant. Bruk "
+"denne hvis produktene dine trenger mer konfigurasjon en standard enkle og "
+"variable produkter"
+
+#: WC_Gateway_Vipps.class.php:559
+msgid "Enable static shipping for Express Checkout"
+msgstr "Skru på statisk fraktberegning for Hurtigkassen"
+
+#: WC_Gateway_Vipps.class.php:560
+msgid "Enable static shipping"
+msgstr "Skru på statisk fraktberegning"
+
+#: WC_Gateway_Vipps.class.php:562
+msgid ""
+"If your shipping options do not depend on the customers address, you can "
+"enable 'Static shipping', which will precompute the shipping options when "
+"using Express Checkout so that this will be much faster. If you do this and "
+"the customer isn't logged in, the base location of the store will be used to "
+"compute the shipping options for the order. You should only use this if your "
+"shipping is actually 'static', that is, does not vary based on the customers "
+"address. So fixed price/free shipping will work. If the customer is logged "
+"in, their address as registered in the store will be used, so if your "
+"customers are always logged in, you may be able to use this too."
+msgstr ""
+"Hvis frakt-valgene dine ikke er avhengig av kundens <i>adresse</i>, kan du "
+"skru på \"Statisk fraktberegning\". Dette beregner fraktvalg- og kostnader "
+"på forhånd når du bruker Hurtigkassen, slik at denne blir mye raskere. Hvis "
+"du gjør dette og kunden ikke er innlogget, så vil butikkens egen addresse "
+"bli brukt til å beregne fraktvalgene.  Du bør bare bruke dette hvis "
+"fraktvalgene dine faktisk er \"statiske\", det vil si at de ikke varierer "
+"med kundens addresse. Dermed vil fastpris og gratis frakt foreksempel virke. "
+"Hvis kunden er logget inn, så vil adressen deres slik som den er satt i "
+"butikken bli brukt; så hvis kundene dine alltid er innlogget, vil du "
+"antagelig kunne bruke dette da også."
+
+#: WC_Gateway_Vipps.class.php:568 WC_Gateway_Vipps.class.php:569
+msgid "Delete failed Express Checkout Orders"
+msgstr "Slett hurtigkasse-ordre som aldri ble fullført"
+
+#: WC_Gateway_Vipps.class.php:571
+msgid ""
+"As Express Checkout orders are anonymous, failed orders will end up as "
+"\"cancelled\" orders with no information in them. Enable this to delete "
+"these automatically when cancelled - but test to make sure no other plugin "
+"needs them for anything."
+msgstr ""
+"Siden hurtigkassekjøp er anonyme, så vil mislykkede ordre vises som "
+"\"kansellert\", men uten noe informasjon i dem. Hvis du skrur på dette så "
+"vil disse bli slettet automatisk uten at du trenger å gjøre noe; men pass på "
+"at dette er kompatible med andre plugins."
+
+#: WC_Gateway_Vipps.class.php:576
+msgid "Override page template used for the special Vipps pages"
+msgstr "Overstyr sidemalen som skal brukes for de spesielle Vipps-sidene"
+
+#: WC_Gateway_Vipps.class.php:577
+msgid "Use specific template for Vipps"
+msgstr "Bruk denne malen for Vipps"
+
+#: WC_Gateway_Vipps.class.php:580
+msgid ""
+"Use this template from your theme or child-theme to display all the special "
+"Vipps pages. You will probably want a full-width template and it should call "
+"'the_content()' normally."
+msgstr ""
+"Bruk angitt sidemal fra ditt tema eller barne-tema for å vise alle de "
+"spesielle Vipps-sidene. Du vil sannsynligvis ha en full-bredde mal her, og "
+"det er viktig at den kaller 'the_content()' på vanlig måte."
+
+#: WC_Gateway_Vipps.class.php:584
+msgid ""
+"Use a real page ID for the special Vipps pages - neccessary for some themes"
+msgstr ""
+"Bruk en ekte side-id for de spesielle Vipps-sidene - dette er nødvendig i "
+"noen themes"
+
+#: WC_Gateway_Vipps.class.php:585
+msgid "Use a real page ID"
+msgstr "Bruk en ekte side-id"
+
+#: WC_Gateway_Vipps.class.php:588
+msgid ""
+"Some very few themes do not work with the simulated pages used by this "
+"plugin, and needs a real page ID for this. Choose a blank page for this; the "
+"content will be replaced, but the template and other metadata will be "
+"present. You only need to use this if the plugin seems to break on the "
+"special Vipps pages."
+msgstr ""
+"Noen veldig få themes virker ikke med de simulerte sidene som denne pluginen "
+"bruker, og trenger en ekte side-id for disse. Velg en helt blank side for "
+"dette: Innholdet vil bli erstattet, men mal og metadata vil være til stede. "
+"Du trenger bare å bruke dette om det ser ut som om noe er ødelagt på de "
+"spesielle Vipps-sidene som de som kommer i hurtigkassen."
+
+#: WC_Gateway_Vipps.class.php:599 WC_Gateway_Vipps.class.php:600
+msgid "Create new customers on Express Checkout"
+msgstr "Opprett nye brukere gjennom Hurtigkassen"
+
+#: WC_Gateway_Vipps.class.php:602
+msgid ""
+"Enable this to create and login new customers when using express checkout. "
+"Otherwise these will all be guest checkouts."
+msgstr ""
+"Skru på dette for å opprette nye kunder og logge dem inn når de bruker "
+"Hurtigkassen. Ellers vil disse være gjestekjøp."
+
+#: WC_Gateway_Vipps.class.php:608 WC_Gateway_Vipps.class.php:609
+msgid "Enable developer mode"
+msgstr "Skru på utviklermodus"
+
+#: WC_Gateway_Vipps.class.php:611
+msgid ""
+"Enable this to enter developer mode. This gives you access to the test-api "
+"and sometimes other tools not yet ready for general consumption"
+msgstr ""
+"Skru på denne for å starte utviklermodus. Dette gir deg tilgang til test-"
+"api'et, og av og til andre verktøy som ikke her helt ferdig ennå"
+
+#: WC_Gateway_Vipps.class.php:617
+msgid "Developer mode settings"
+msgstr "Instillinger for utviklermodus"
+
+#: WC_Gateway_Vipps.class.php:619
+msgid ""
+"These are settings for developers that contain extra features that are "
+"normally not useful for regular users, or are not yet ready for primetime"
+msgstr ""
+"Dette er instillinger for utviklere som inneholder ekstra egenskaper som "
+"normalt ikke er nyttige for vanlige brukere, eller som ikke er helt klare "
+"ennå"
+
+#: WC_Gateway_Vipps.class.php:622 WC_Gateway_Vipps.class.php:623
+msgid "Use flock() to lock orders for Express Checkout"
+msgstr "Bruk flock() til å låse ordrene i Hurtigkassekjøp"
+
+#: WC_Gateway_Vipps.class.php:625
+msgid ""
+"Use the flock() system call to ensure orders are only finalized once. You "
+"can use this for normal setups, but probably not on Windows with IIS, and "
+"possibly not on distributed filesystems like NFS. If you don\\t know what it "
+"is, probably do not use it. If you get duplicated shipping lines on some "
+"express orders, you may try using this"
+msgstr ""
+"Bruk flock()-kallet for å sørge for at ordre bare blir ferdigstillet en "
+"eneste gang. Du kan bruke dette i de fleste 'vanlige' oppsett, men "
+"sannsynligvis ikke på Windows med IIS, og muligens ikke på distribuerte "
+"filsystemer som NFS. Hvis du ikke vet hva dette er, er det nok best å ikke "
+"bruke det. Hvis du får dobbelt med fraktlinjer på noen få hurtigkasseordre, "
+"så kan du prøve dette."
+
+#: WC_Gateway_Vipps.class.php:632
+msgid "Test mode"
+msgstr "Testmodus"
+
+#: WC_Gateway_Vipps.class.php:633
+msgid "Enable test mode"
+msgstr "Skru på testmodus"
+
+#: WC_Gateway_Vipps.class.php:635
+msgid ""
+"If you enable this, transactions will be made towards the Vipps Test API "
+"instead of the live one. No real transactions will be performed. You will "
+"need to fill out your test\n"
+"\t\t\t\t\taccounts keys below, and you will need to install a special test-"
+"mode app from Testflight on a device (which cannot run the regular Vipps app)"
+". Contact Vipps' technical support if you need this. If you turn this mode "
+"off, normal operation will resume. If you have the VIPPS_TEST_MODE defined "
+"in your wp-config file, this will override this value. "
+msgstr ""
+"Hvis du skrur på dette, vil transaksjoner gå mot Vipps' test-API istedetfor "
+"den 'ekte'. Ingen virkelige transaksjoner vil da bli gjennomført. Du vil "
+"måtte fylle ut nøklene for testkontoen din under, og du vil måtte installere "
+"en spesiell test-app fra Testflight på en egen platform som da ikke kan "
+"kjøre den vanlige Vipps-appen. Kontakt Vipps' integrasjonssupport hvis du "
+"trenger dette. Skrur du modusen av, vil transaksjonene gå mot livemiljøet "
+"igjen.  Hvis du har VIPPS_TEST_MODE satt til sant i wp-config-filen din, så "
+"vil testmodus bli skrudd på automatisk."
+
+#: WC_Gateway_Vipps.class.php:644
+msgid ""
+"Your test account \"Merchant Serial Number\" from the Developer tab on https:"
+"//portal.vipps.no"
+msgstr ""
+"Din “Merchant Serial Number” for din testkonto under “Utvikler” fanen på "
+"https://portal.vipps.no/"
+
+#: WC_Gateway_Vipps.class.php:652
+msgid ""
+"Find your test account under the \"Developer\" tab on https://portal.vipps."
+"no/ and choose \"Show keys\". Copy the value of \"client_id\""
+msgstr ""
+"Finn ditt test-salgssted under “Utvikler” på https://portal.vipps.no/ og "
+"trykk på “Show keys”, kopier verdien til “client_id”"
+
+#: WC_Gateway_Vipps.class.php:660
+msgid ""
+"Find your test account under the \"Developer\" tab on https://portal.vipps."
+"no/ and choose \"show keys\". Copy the value of \"client_secret\""
+msgstr ""
+"Finn ditt test-salgssted under “Utvikler” på https://portal.vipps.no/ og "
+"trykk på “Show keys”, kopier verdien til “client_secret”"
+
+#: WC_Gateway_Vipps.class.php:668
+msgid ""
+"Find your test account under the \"Developer\" tab on https://portal.vipps."
+"no/ and choose \"show keys\". Copy the value of \"Vipps-Subscription-Key\""
+msgstr ""
+"Finn ditt test-salgssted under “Utvikler” på https://portal.vipps.no/ og "
+"trykk på “Show keys”, kopier verdien til “Vipps-Subscription-Key”"
+
+#: WC_Gateway_Vipps.class.php:677
+msgid ""
+"VIPPS_TEST_MODE is set to true in your configuration - dev mode is forced"
+msgstr ""
+"VIPPS_TEST_MODE er satt til sant i konfig-filen din - utviklermodus er "
+"skrudd på"
+
+#: WC_Gateway_Vipps.class.php:678
+msgid ""
+"VIPPS_TEST_MODE is set to true in your configuration - test mode is forced"
+msgstr ""
+"VIPPS_TEST_MODE er satt til sann i din konfigurasjon - test-modus er skrudd "
+"på"
+
+#: WC_Gateway_Vipps.class.php:686
+msgid "Use old-style shipping callback for express checkout"
+msgstr "Bruk den gamle frakt-callback-metoden for Vipps Hurtigkasse"
+
+#: WC_Gateway_Vipps.class.php:687
+msgid "Use your current shipping filters"
+msgstr "Bruk dine nåværende frakt-filtre"
+
+#: WC_Gateway_Vipps.class.php:690
+msgid "Select one"
+msgstr "Velg en"
+
+#: WC_Gateway_Vipps.class.php:691
+msgid "Keep using old shipping callback with my custom filter"
+msgstr ""
+"Fortsett å bruke den gamle frakt-callback'en med mitt overstyrte filter"
+
+#: WC_Gateway_Vipps.class.php:692
+msgid "Use new shipping callback"
+msgstr "Bruk den nye frakt-callbacken"
+
+#: WC_Gateway_Vipps.class.php:694
+msgid ""
+"Since version 1.4 this plugin uses a new method of providing shipping "
+"methods to Vipps when using Express Checkout. The new method supports "
+"metadata in the shipping options, which is neccessary for integration with "
+"Bring, Postnord etc. However, the new method is not compatible with the old "
+"<code>'woo_vipps_shipping_methods'</code> filter, which your site has "
+"overridden in a theme or plugin. If you want to, you can continue using this "
+"filter and the old method. If you want to disable your filters and use the "
+"new method, you can choose this here. "
+msgstr ""
+"Siden versjon 1.4 så bruker denne utvidelsen en ny metode for å sende "
+"fraktmetoder til Vipps når du bruker hurtigkassen. Den nye metoden støtter "
+"metadata i frakt-alternativene, som er nødvendig for integrasjon med Bring, "
+"Postnord og lignende. Den nye metoden er dessverre ikke kompatibel med det "
+"gamle <code>'woo_vipps_shipping_methods'</code> filteret, som på ditt "
+"nettsted er blitt overstyrt enten i temaet eller i en utvidelse. Hvis du vil,"
+" kan du fortsette å bruke dette filteret og den gamle metoden - dette vil "
+"fortsette å virke som før. Hvis du vil koble ut filterne dine og bruke den "
+"nye metoden, kan du velge dette her."
+
+#: WC_Gateway_Vipps.class.php:762
+msgid "Could not get access token when initiating Vipps payment for order id:"
+msgstr "Kunne ikke hente access token ved start av Vipps-betaling for ordrid:"
+
+#: WC_Gateway_Vipps.class.php:763 WC_Gateway_Vipps.class.php:817
+msgid ""
+"Unfortunately, the Vipps payment method is currently unavailable. Please "
+"choose another method."
+msgstr ""
+"Dessverre så er Vipps-betaling ikke tilgjengelig for øyeblikket. Vennligst "
+"velg en annen metode."
+
+#: WC_Gateway_Vipps.class.php:785
+msgid "You need to enter your phone number to pay with Vipps"
+msgstr "Du må skrive inn ditt telefonnummer for å handle med Vipps"
+
+#: WC_Gateway_Vipps.class.php:812 WC_Gateway_Vipps.class.php:816
+msgid "Could not initiate Vipps payment"
+msgstr "Kunne ikke opprette Vipps-betaling"
+
+#: WC_Gateway_Vipps.class.php:813
+msgid ""
+"Unfortunately, the Vipps payment method is temporarily unavailable. Please "
+"wait or  choose another method."
+msgstr ""
+"Dessverre så er Vipps-betaling ikke tilgjengelig for øyeblikket. Vennligst "
+"velg en annen metode eller vent en stund."
+
+#: WC_Gateway_Vipps.class.php:840
+msgid "Vipps payment initiated"
+msgstr "Vipps betaling startet"
+
+#: WC_Gateway_Vipps.class.php:841
+msgid "Awaiting Vipps payment confirmation"
+msgstr "Venter på bekreftelse fra Vipps"
+
+#: WC_Gateway_Vipps.class.php:877
+msgid "Error getting payment details before doing capture: "
+msgstr "Feil under henting av betalingsdetaljer før capture:"
+
+#: WC_Gateway_Vipps.class.php:887
+msgid "Could not capture Vipps payment - status set to"
+msgstr "Kunne ikke belaste Vipps-betalingen - status satt til"
+
+#: WC_Gateway_Vipps.class.php:902
+msgid "Trying to capture payment on order not made by Vipps:"
+msgstr "Prøver å belaste en bestilling som ikke er gjort med Vipps:"
+
+#: WC_Gateway_Vipps.class.php:903
+msgid "Cannot capture payment on orders not made by Vipps"
+msgstr "Kan ikke belaste betalingen på bestillinger ikke utført med Vipps"
+
+#: WC_Gateway_Vipps.class.php:920 WC_Gateway_Vipps.class.php:928
+msgid "Payment already captured"
+msgstr "Betalingen er allerede belastet"
+
+#: WC_Gateway_Vipps.class.php:940
+msgid "Could not capture Vipps payment for order id:"
+msgstr "Kunne ikke belaste Vipps-betalingen for ordreid:"
+
+#: WC_Gateway_Vipps.class.php:944
+msgid "Could not capture Vipps payment for order_id:"
+msgstr "Kunne ikke belaste Vippsbetalingen for ordreid:"
+
+#: WC_Gateway_Vipps.class.php:960
+msgid "Vipps Payment captured:"
+msgstr "Vipps-betaling belastet:"
+
+#: WC_Gateway_Vipps.class.php:969
+msgid "Cannot refund superfluous capture on non-completed order:"
+msgstr ""
+"Kan ikke betale tilbake overflødig belastet sum: ordren er ikke fullført:"
+
+#: WC_Gateway_Vipps.class.php:970
+msgid "Order not completed, cannot refund superfluous capture"
+msgstr "Ordren er ikke fullført, kan ikke refundere overflødig belastet beløp"
+
+#: WC_Gateway_Vipps.class.php:976 WC_Gateway_Vipps.class.php:1072
+msgid "Trying to refund payment on order not made by Vipps:"
+msgstr "Forsøker å tilbakebetale bestilling ikke gjort med Vipps:"
+
+#: WC_Gateway_Vipps.class.php:977
+msgid "Cannot refund payment on orders not made by Vipps"
+msgstr "Kan ikke refundere betalinger på ordre ikke gjort gjennom Vipps"
+
+#: WC_Gateway_Vipps.class.php:997
+msgid "The value of the order is less than the amount captured."
+msgstr "Ordreverdien er mindre enn det som er overført"
+
+#: WC_Gateway_Vipps.class.php:1022
+msgid "Trying to cancel payment on order not made by Vipps:"
+msgstr "Forsøker å kansellere betaling på bestilling ikke gjort med Vipps:"
+
+#: WC_Gateway_Vipps.class.php:1023
+msgid "Cannot cancel payment on orders not made by Vipps"
+msgstr "Kan ikke kansellere ordren; den er ikke utført med Vipps"
+
+#: WC_Gateway_Vipps.class.php:1029
+msgid "Cannot cancel a captured Vipps transaction - use refund instead"
+msgstr ""
+"Kan ikke kansellere en Vipps-transaksjon etter at den er blitt belastet - "
+"bruk \"refunder\" istedet"
+
+#: WC_Gateway_Vipps.class.php:1038
+msgid "Could not cancel Vipps payment for order_id:"
+msgstr "Kunne ikke kansellere Vipps-betaling for ordreid:"
+
+#: WC_Gateway_Vipps.class.php:1042
+msgid "Could not cancel Vipps payment for order id:"
+msgstr "Kunne ikke kansellere Vipps-betaling for ordreid:"
+
+#: WC_Gateway_Vipps.class.php:1055
+msgid "Vipps Payment cancelled:"
+msgstr "Vipps-betaling kansellert:"
+
+#: WC_Gateway_Vipps.class.php:1079
+msgid "Trying to refund payment on Vipps payment not captured:"
+msgstr "Forsøker å tilbakebetale Vipps-betaling som ikke er belastet:"
+
+#: WC_Gateway_Vipps.class.php:1099
+msgid "Vipps payment refunded:"
+msgstr "Vipps-betaling tilbakebetalt:"
+
+#: WC_Gateway_Vipps.class.php:1197
+msgid ""
+"Error getting payment details from Vipps for express checkout for order_id:"
+msgstr "Kunne ikke hente betalingsdetaljene for Vipps hurtigkasse for ordreid:"
+
+#: WC_Gateway_Vipps.class.php:1205
+msgid "No shipping details from Vipps for express checkout for order id:"
+msgstr "Ingen fraktinformasjon fra Vipps for hurtigkasse-kjøp med ordreid:"
+
+#: WC_Gateway_Vipps.class.php:1219 WC_Gateway_Vipps.class.php:1497
+msgid "Payment authorized at Vipps"
+msgstr "Betaling reservert hos Vipps"
+
+#: WC_Gateway_Vipps.class.php:1223 WC_Gateway_Vipps.class.php:1501
+msgid "Payment captured directly at Vipps"
+msgstr "Betalingen overført direkte hos Vipps"
+
+#: WC_Gateway_Vipps.class.php:1228
+msgid "Order failed or rejected at Vipps"
+msgstr "Bestilling mislyktes eller ble avvist hos Vipps"
+
+#: WC_Gateway_Vipps.class.php:1267 WC_Gateway_Vipps.class.php:1279
+msgid "Could not get Vipps order status for order id:"
+msgstr "Kunne ikke hente Vipps ordre-status for ordreid:"
+
+#: WC_Gateway_Vipps.class.php:1271
+msgid "Could not get Vipps order status"
+msgstr "Kunne ikke hente ordrestatus hos Vipps"
+
+#: WC_Gateway_Vipps.class.php:1274
+msgid "Order does not exist at Vipps - cancelling"
+msgstr "Bestillingen eksisterer ikke hos Vipps - kansellerer"
+
+#: WC_Gateway_Vipps.class.php:1365
+#, php-format
+msgid ""
+"Vipps Express Checkout: Could not deserialize the chosen shipping method %s "
+"for order %d"
+msgstr ""
+"Vipps Hurtigkasse: Kunne ikke serialisere den valgte fraktmetoden %s for "
+"ordre %d"
+
+#: WC_Gateway_Vipps.class.php:1423
+msgid "Vipps callback with wrong merchantSerialNumber - might be forged"
+msgstr "Vipps-callback med feil merchantSerialNumber - kan være forfalsket"
+
+#: WC_Gateway_Vipps.class.php:1429
+msgid "Vipps callback for unknown order"
+msgstr "Vipps-callback for ukjent bestilling"
+
+#: WC_Gateway_Vipps.class.php:1437
+msgid ""
+"Wrong auth token in callback from Vipps - possibly an attempt to fake a "
+"callback"
+msgstr ""
+"Feil auth-token i callback fra Vipps - muligens et forsøk på å forfalske en "
+"callback"
+
+#: WC_Gateway_Vipps.class.php:1444
+msgid "Anomalous callback from vipps, handle errors and clean up"
+msgstr "Uvanlig callback fra Vipps - håndter feil og rydd opp"
+
+#: WC_Gateway_Vipps.class.php:1479
+msgid "Vipps callback received"
+msgstr "Vipps-callback mottatt."
+
+#: WC_Gateway_Vipps.class.php:1483
+msgid "Error message in callback from Vipps for order"
+msgstr "Feilmelding i callback fra Vipps for bestilling"
+
+#: WC_Gateway_Vipps.class.php:1505
+msgid "Payment cancelled at Vipps"
+msgstr "Betaling avbrutt hos Vipps"
+
+#: WC_Gateway_Vipps.class.php:1530 Vipps.class.php:2259
+msgid "Vipps Express Checkout"
+msgstr "Vipps Hurtigkasse"
+
+#: WC_Gateway_Vipps.class.php:1625
+msgid "Vipps does not support your currency."
+msgstr "Vipps støtter ikke din valuta"
+
+#: WC_Gateway_Vipps.class.php:1626
+msgid "Vipps will only be available as a payment option when currency is NOK"
+msgstr "Vipps er bare tilgjengelig som betalingsmulighet når valutaen er NOK"
+
+#: WC_Gateway_Vipps.class.php:1634
+msgid "Vipps requires that your site uses HTTPS."
+msgstr "Vipps krever at ditt nettsted støtter HTTPS."
+
+#: WC_Gateway_Vipps.class.php:1672
+msgid "Connection to Vipps OK"
+msgstr "Forbindelse til Vipps OK"
+
+#: WC_Gateway_Vipps.class.php:1674
+msgid "Could not connect to Vipps"
+msgstr "Kunne ikke oppnå forbindelse med Vipps"
+
+#: VippsKCSupport.class.php:41
+msgid "External Payment Method - Vipps"
+msgstr "Ekstern betalingsmetode - Vipps"
+
+#: VippsKCSupport.class.php:45
+msgid "Name"
+msgstr "Navn"
+
+#: VippsKCSupport.class.php:47
+msgid ""
+"Title for Vipps payment method. This controls the title which the user sees "
+"in the checkout form."
+msgstr ""
+"Tittel for Vipps-betalingsmetoden. Dette kontrollerer tittelen som vises til "
+"kunde på kassasiden."
+
+#: VippsKCSupport.class.php:51
+msgid "Description"
+msgstr "Beskrivelse"
+
+#: VippsKCSupport.class.php:53
+msgid ""
+"Description for Vipps payment method. This controls the description which "
+"the user sees in the checkout form."
+msgstr ""
+"Beskrivelse for Vipps-betalingsmetoden. Dette kontrollerer beskrivelsen som "
+"vises på kassasiden."
+
+#: VippsKCSupport.class.php:57
+msgid "Image url"
+msgstr "Bilde-URL"
+
+#: VippsKCSupport.class.php:59
+msgid "URL to the Vipps logo"
+msgstr "URL til Vipps-logoen"
+
+#: VippsKCSupport.class.php:63
+msgid "Disable other gateway button"
+msgstr "Skru av annen betalingsgateway-knapp"
+
+#: VippsKCSupport.class.php:65
+msgid ""
+"Disables the \"Select another Payment method\" button on the Klarna Checkout."
+msgstr "Skrur av \"Velg annen betalingsmetode\" for Klarna Checkout"
+
+#: Vipps.class.php:103
+msgid "Vipps is currently in test mode - no real transactions will occur"
+msgstr "Vipps kjører i testmodus - ingen ekte transaksjoner vil bli utført"
+
+#: Vipps.class.php:111
+#, php-format
+msgid ""
+"Your theme or a plugin is currently overriding the <code>"
+"'woo_vipps_shipping_methods'</code> filter to customize your shipping "
+"alternatives.  While this works, this disables the newer Express Checkout "
+"shipping system, which is neccessary if your shipping is to include metadata."
+" You can do this, or stop this message, from the <a href=\"%s\">settings "
+"page</a>"
+msgstr ""
+"Ditt tema eller en plugin overstyrer for øyeblikket filteret <code>"
+"'woo_vipps_shipping_methods'</code> for å tilpasse dine fraktalternativer. "
+"Dette virker, men vil skru av den nyere Hurtigkasse-fraktmodulen, som er "
+"nødvendig hvis fraktmetodene dine skal inneholde metadata. Du kan gjøre "
+"dette, eller skru av denne meldingen, fra  <a href=\"%s\">oppsettssiden</a>"
+
+#: Vipps.class.php:125
+#, php-format
+msgid ""
+"<p>Vipps not yet correctly configured:  please go to <a href='%s'>the Vipps "
+"settings</a> to complete your setup:<br> %s</p>"
+msgstr ""
+"<p>Vipps er ennå ikke korrekt konfigurert: Vennligst gå til <a href='%s'>"
+"Vipps-instillingene</a> for å fullføre oppsettet:<br> %s</p>"
+
+#: Vipps.class.php:127
+#, php-format
+msgid ""
+"<p>Vipps not yet configured:  please go to <a href='%s'>the Vipps "
+"settings</a> to complete your setup!</p>"
+msgstr ""
+"<p>Vipps er ikke konfigurert. Vennligst gå til <a href='%s'>"
+"Vippsinstillingene</a> for å fullføre oppsettet!</p>"
+
+#: Vipps.class.php:138
+msgid "Settings"
+msgstr "Instillinger"
+
+#: Vipps.class.php:294
+msgid "Skip entering your address and just checkout using"
+msgstr "Drop å skrive addressen din, sjekk istedet ut med"
+
+#: Vipps.class.php:295
+msgid "express checkout"
+msgstr "hurtigkasse"
+
+#: Vipps.class.php:318 Vipps.class.php:2254
+msgid "Buy now with Vipps!"
+msgstr "Kjøp nå med Vipps!"
+
+#: Vipps.class.php:391
+msgid "Buy-now button"
+msgstr "Kjøp-nå knapp"
+
+#: Vipps.class.php:397
+msgid "Add  'Buy now with Vipps' button"
+msgstr "Legg til en 'Kjøp nå med Vipps'-knapp"
+
+#: Vipps.class.php:399
+msgid "Add a 'Buy now with Vipps'-button to this product"
+msgstr "Legg til en 'Kjøp nå med Vips'-knapp til dette produktet"
+
+#: Vipps.class.php:412
+msgid "Shareable links"
+msgstr "Delbare lenker"
+
+#: Vipps.class.php:413
+msgid ""
+"Shareable links are links you can share externally on banners or other "
+"places that when followed will start Express Checkout of this product "
+"immediately. Maintain these links here for this product."
+msgstr ""
+"Delbare lenker er lenker du kan dele eksternt, på bannere eller andre steder,"
+" som er slik at når du klikker på dem så vil de starte Vipps Hurtigkasse på "
+"produktet straks. Du kan holde orden på disse lenkene her for dette "
+"produktet."
+
+#: Vipps.class.php:419 Vipps.class.php:428
+msgid "Create shareable link"
+msgstr "Lag delbar lenke"
+
+#: Vipps.class.php:420
+msgid "Select variant"
+msgstr "Velg variant"
+
+#: Vipps.class.php:433 Vipps.class.php:463 Vipps.class.php:465
+msgid "Click to copy"
+msgstr "Klikk for å kopiere"
+
+#: Vipps.class.php:436 Vipps.class.php:465
+msgid "Copy"
+msgstr "Kopier"
+
+#: Vipps.class.php:438 Vipps.class.php:467
+msgid "Delete"
+msgstr "Slett"
+
+#: Vipps.class.php:447
+msgid "An error occured while creating a shareable link"
+msgstr "En feil oppsto under opprettelse av delbar lenke"
+
+#: Vipps.class.php:450
+msgid "Link(s) will be deleted when you save the product"
+msgstr "Lenk(ene) vil bli slettet når du lagrer produktet"
+
+#: Vipps.class.php:455
+msgid "Variant"
+msgstr "Variant"
+
+#: Vipps.class.php:456
+msgid "Link"
+msgstr "Lenke"
+
+#: Vipps.class.php:457
+msgid "Action"
+msgstr "Handling"
+
+#: Vipps.class.php:466
+msgid "Create QR-code for link"
+msgstr "Lag QR-kode for lenken"
+
+#: Vipps.class.php:467
+msgid "Mark this link for deletion"
+msgstr "Marker denne lenken for sletting"
+
+#: Vipps.class.php:484
+msgid "You don't have sufficient rights to edit this product"
+msgstr "Du har ikke nok rettigheter til å redigere dette produktet"
+
+#: Vipps.class.php:505
+msgid "The product doesn't exist"
+msgstr "Produktet eksisterer ikke"
+
+#: Vipps.class.php:533
+msgid "You are not allowed to use this link to create QR codes"
+msgstr "Du har ikke tillatelse til å bruke denne lenken til å lage QR-koder"
+
+#: Vipps.class.php:538
+msgid "The requested link does not exist"
+msgstr "Den forespurte lenken finnes ikke"
+
+#: Vipps.class.php:545
+msgid "Cannot create QR code - library is missing or does not work"
+msgstr "Kan ikke lage QR-kode - biblioteket mangler eller virker ikke"
+
+#: Vipps.class.php:589
+msgid "Show complete transaction details"
+msgstr "Vis fullstendige transaksjonsdetaljer"
+
+#: Vipps.class.php:599 Vipps.class.php:2308
+msgid "Unknown order"
+msgstr "Ukjent ordre"
+
+#: Vipps.class.php:604
+msgid "The order is not a Vipps order"
+msgstr "Ordren er ikke en Vipps-ordre"
+
+#: Vipps.class.php:613
+msgid "Transaction details not retrievable: "
+msgstr "Transaksjonsdetaljer er ikke mulig å hente:"
+
+#: Vipps.class.php:617
+msgid "Transaction details"
+msgstr "Transaksjonsdetaljer"
+
+#: Vipps.class.php:619
+msgid "Order id"
+msgstr "Ordre-id"
+
+#: Vipps.class.php:620
+msgid "Order status"
+msgstr "Ordrestatus"
+
+#: Vipps.class.php:621
+msgid "All values in ører (1/100 NOK)"
+msgstr "Alle verdier er i øre (1/100 NOK)"
+
+#: Vipps.class.php:624
+msgid "Transaction summary"
+msgstr "Transaksjonsoversikt"
+
+#: Vipps.class.php:625
+msgid "Capured amount"
+msgstr "Trukket beløp"
+
+#: Vipps.class.php:626
+msgid "Remaining amount to capture"
+msgstr "Gjenstående beløp å trekke"
+
+#: Vipps.class.php:627
+msgid "Refunded amount"
+msgstr "Tilbakebetalt beløp"
+
+#: Vipps.class.php:628
+msgid "Remaining amount to refund"
+msgstr "Gjenstående å tilbakebetale"
+
+#: Vipps.class.php:632
+msgid "Shipping details"
+msgstr "Fraktdetaljer"
+
+#: Vipps.class.php:633
+msgid "Address"
+msgstr "Addresse"
+
+#: Vipps.class.php:634
+msgid "Shipping method"
+msgstr "Fraktmetode"
+
+#: Vipps.class.php:635
+msgid "Shipping cost"
+msgstr "Fraktkostnad"
+
+#: Vipps.class.php:636
+msgid "Shipping method ID"
+msgstr "Fraktmetode-ID"
+
+#: Vipps.class.php:640
+msgid "User details"
+msgstr "Brukerdetaljer"
+
+#: Vipps.class.php:641
+msgid "User ID"
+msgstr "Bruker ID"
+
+#: Vipps.class.php:642
+msgid "First Name"
+msgstr "Fornavn"
+
+#: Vipps.class.php:643
+msgid "Last Name"
+msgstr "Etternavn"
+
+#: Vipps.class.php:644
+msgid "Mobile Number"
+msgstr "Mobilnummer"
+
+#: Vipps.class.php:645
+msgid "Email"
+msgstr "Epost"
+
+#: Vipps.class.php:648
+msgid "Transaction Log"
+msgstr "Transaksjonslogg"
+
+#: Vipps.class.php:652
+msgid "Operation"
+msgstr "Operasjon"
+
+#: Vipps.class.php:653
+msgid "Amount"
+msgstr "Handling"
+
+#: Vipps.class.php:654
+msgid "Success"
+msgstr "Suksess"
+
+#: Vipps.class.php:655
+msgid "Timestamp"
+msgstr "Tidsstempel"
+
+#: Vipps.class.php:656
+msgid "Transaction text"
+msgstr "Transaksjonsstekst"
+
+#: Vipps.class.php:657
+msgid "Transaction ID"
+msgstr "Transaksjons-ID"
+
+#: Vipps.class.php:658
+msgid "Request ID"
+msgstr "Forespørsel-ID"
+
+#: Vipps.class.php:762
+msgid "Cannot use flock() to lock orders: cannot create or write to directory"
+msgstr ""
+"Kan ikke bruke flock() til å låse ordre: Kan ikke opprette eller skrive til "
+"katalogen"
+
+#: Vipps.class.php:769
+msgid "Cannot use flock() to lock orders: cannot create lockfiles "
+msgstr "Kan ikke bruke flock() til å låse ordre: Kan ikke lage låsfiler"
+
+#: Vipps.class.php:952
+msgid "The entire amount has been captured at Vipps"
+msgstr "Hele beløpet er trukket hos Vipps"
+
+#: Vipps.class.php:958
+msgid "Capture payment"
+msgstr "Trekk betaling"
+
+#: Vipps.class.php:979
+msgid "Refund superfluous payment"
+msgstr "Betal tilbake overskytende beløp"
+
+#: Vipps.class.php:992
+msgid "Did not understand callback from Vipps:"
+msgstr "Forsto ikke callback fra Vipps:"
+
+#: Vipps.class.php:993
+#, php-format
+msgid "Error was: %s"
+msgstr "Feilen var: %s"
+
+#: Vipps.class.php:1119
+#, php-format
+msgid "Error getting customer data in the Vipps shipping details callback: %s"
+msgstr "Feil under henting av kundedata i Vipps fraktdetaljer-callback: %s"
+
+#: Vipps.class.php:1120
+msgid "Raw input was "
+msgstr "Dataene som ble sendt var"
+
+#: Vipps.class.php:1135
+msgid "Could not find Vipps order with id:"
+msgstr "Kunne ikke finne Vipps-ordre med id:"
+
+#: Vipps.class.php:1135
+msgid "Callback was:"
+msgstr "Callback var:"
+
+#: Vipps.class.php:1141
+msgid "Could not find Woo order with id:"
+msgstr "Kunne ikke finne Woo-ordre med ID:"
+
+#: Vipps.class.php:1145
+msgid "Invalid order for shipping callback:"
+msgstr "Ugyldig ordre for frakt-callback:"
+
+#: Vipps.class.php:1212 Vipps.class.php:1344
+msgid "No shipping required"
+msgstr "Ingen frakt nødvendig"
+
+#: Vipps.class.php:1234
+msgid ""
+"Could not find any applicable shipping methods for Vipps Express Checkout - "
+"order will fail"
+msgstr "Fant ingen fraktmetoder for Vipps Hurtigkasse - ordren vil mislykkes"
+
+#: Vipps.class.php:1304
+#, php-format
+msgid ""
+"Cannot use shipping method %s in Vipps Express checkout: the shipping method "
+"isn't serializable."
+msgstr ""
+"Kan ikke bruke fraktmetode %s i Vipps Hurtigkasse: Fraktmetoden er ikke "
+"serialiserbar"
+
+#: Vipps.class.php:1600
+msgid "Processing order... "
+msgstr "Behandler bestillingen..."
+
+#: Vipps.class.php:1611 Vipps.class.php:1660 Vipps.class.php:1715
+msgid "Express checkout is not available for this order"
+msgstr "Vipps Hurtigkasse er ikke tilgjengelig for denne bestillingen"
+
+#: Vipps.class.php:1620 Vipps.class.php:1625 Vipps.class.php:1635
+#: Vipps.class.php:1749 Vipps.class.php:1755 Vipps.class.php:1765
+msgid "Could not create order"
+msgstr "Kunne ikke opprette bestilling"
+
+#: Vipps.class.php:1633 Vipps.class.php:1763
+msgid "Error calculating static shipping"
+msgstr "Feil under beregning av statisk fraktvalg"
+
+#: Vipps.class.php:1693
+msgid "Error finding product - cannot create order"
+msgstr "Fant ikke produktet - kan ikke opprette bestilling"
+
+#: Vipps.class.php:1700
+msgid "Unknown product, cannot create order"
+msgstr "Ukjent produkt - kan ikke opprette bestilling"
+
+#: Vipps.class.php:1710
+msgid "Selected product variant is not available"
+msgstr "Valgte produktvariant er ikke tilgjengelig"
+
+#: Vipps.class.php:1722
+msgid "Selected product variant is not available for purchase"
+msgstr "Valgte produktvariant er ikke mulig å bestille"
+
+#: Vipps.class.php:1728
+msgid "Your product is temporarily no longer available for purchase"
+msgstr "Produktet ditt er midlertidig ikke tilgjengelig for bestliling"
+
+#: Vipps.class.php:1815 Vipps.class.php:1820
+msgid "Not an order"
+msgstr "Ikke en bestilling"
+
+#: Vipps.class.php:1825 Vipps.class.php:1839
+msgid "Waiting on order"
+msgstr "Venter på bestilling"
+
+#: Vipps.class.php:1830 Vipps.class.php:1852
+msgid "Order failed"
+msgstr "Bestilling mislyktes"
+
+#: Vipps.class.php:1843
+msgid "Payment authorized"
+msgstr "Betaling godkjent"
+
+#: Vipps.class.php:1847
+msgid "Payment captured"
+msgstr "Betaling trukket"
+
+#: Vipps.class.php:1855
+msgid "Unknown payment status"
+msgstr "Ukjent betalingsstatus"
+
+#: Vipps.class.php:1932
+msgid "Buy now with"
+msgstr "Kjøp nå med"
+
+#: Vipps.class.php:1933
+msgid "Buy now with Vipps"
+msgstr "Kjøp nå med Vipps"
+
+#: Vipps.class.php:2042
+msgid "Product is no longer available"
+msgstr "Produktet er ikke lenger tilgjengelig"
+
+#: Vipps.class.php:2043
+msgid ""
+"The link you have followed is for a product that is no longer available at "
+"this location. Please return to the store and try again"
+msgstr ""
+"Lenken du har fulgt er for et produkt som ikke lenger er tilgjengelig her. "
+"Vennligst gå tilbake til butikken og forsøk på nytt"
+
+#: Vipps.class.php:2070
+msgid "Your shopping cart is empty"
+msgstr "Handlekurven din er tom"
+
+#: Vipps.class.php:2127
+msgid ""
+"It seems a customer is trying to re-order product(s) recently bought in the "
+"same session, asking user for confirmation"
+msgstr ""
+"Det ser ut som om en kunde forsøker å kjøpe et eller flere produkter som de "
+"nettop har kjøpt i samme økt. Ber kunden om å bekrefte."
+
+#: Vipps.class.php:2200
+msgid "Are you sure?"
+msgstr "Er du sikker?"
+
+#: Vipps.class.php:2201
+msgid ""
+"You recently completed an order with exactly the same products as you are "
+"buying now. There should be an email in your inbox from the previous "
+"purchase. Are you sure you want to order again?"
+msgstr ""
+"Du har nylig fullført en bestilling med nøyaktig samme produkter som det du "
+"kjøper nå. Det bør være en epost i inboksen din fra forrige bestilling. Er "
+"du sikker på at du vil bestille igjen?"
+
+#: Vipps.class.php:2238
+msgid "Ready for express checkout - press the button"
+msgstr "Klar for Vipps Hurtigkasse - trykk på knappen"
+
+#: Vipps.class.php:2242
+msgid "Please wait while we are preparing your order"
+msgstr "Vennligst vent mens vi forbereder din bestilling"
+
+#: Vipps.class.php:2243 Vipps.class.php:2256
+msgid "To the Vipps app!"
+msgstr "Til Vipps-appen!"
+
+#: Vipps.class.php:2246
+msgid "Order in progress"
+msgstr "Bestilling underveis"
+
+#: Vipps.class.php:2346 Vipps.class.php:2349 Vipps.class.php:2391
+msgid "Order cancelled"
+msgstr "Bestilling avbrutt"
+
+#: Vipps.class.php:2347 Vipps.class.php:2384 Vipps.class.php:2392
+msgid "Continue shopping"
+msgstr "Fortsett å handle"
+
+#: Vipps.class.php:2367
+msgid "Waiting for confirmation of purchase from Vipps"
+msgstr "Venter på bekreftelse fra Vipps"
+
+#: Vipps.class.php:2382
+msgid "Error during order confirmation"
+msgstr "Feil under bekreftelse av bestillingen"
+
+#: Vipps.class.php:2383
+msgid ""
+"An error occured during order confirmation. The error has been logged. "
+"Please contact us to determine the status of your order"
+msgstr ""
+"En feil oppsto under bekreftelse av bestillingen. Feilen har blitt logget. "
+"Vær så vennlig å ta kontakt med oss for å se status på din bestilling"
+
+#: Vipps.class.php:2387
+msgid "Order confirmed"
+msgstr "Ordre bekreftet"
+
+#: Vipps.class.php:2388
+msgid "Continue"
+msgstr "Fortsett"
+
+#: Vipps.class.php:2397
+msgid "Waiting for your order confirmation"
+msgstr "Venter på bekreftelse av din bestilling"
+
+#: VippsApi.class.php:89 VippsApi.class.php:92
+msgid "Could not get Vipps access token"
+msgstr "Kunne ikke hente access token for Vipps"
+
+#: VippsApi.class.php:109 VippsApi.class.php:110 VippsApi.class.php:113
+#: VippsApi.class.php:114 VippsApi.class.php:196 VippsApi.class.php:197
+#: VippsApi.class.php:200 VippsApi.class.php:201 VippsApi.class.php:225
+#: VippsApi.class.php:226 VippsApi.class.php:229 VippsApi.class.php:230
+#: VippsApi.class.php:277 VippsApi.class.php:278 VippsApi.class.php:281
+#: VippsApi.class.php:282 VippsApi.class.php:314 VippsApi.class.php:315
+#: VippsApi.class.php:318 VippsApi.class.php:319 VippsApi.class.php:359
+#: VippsApi.class.php:360 VippsApi.class.php:363 VippsApi.class.php:364
+msgid "The Vipps gateway is not correctly configured."
+msgstr "Betal med Vipps for Woocommerce er ikke korrekt konfigurert"
+
+#: VippsApi.class.php:144
+msgid "Confirm your order from"
+msgstr "Bekreft din bestilling fra"
+
+#: VippsApi.class.php:151
+msgid "Confirm your order"
+msgstr "Bekreft din bestilling"
+
+#: VippsApi.class.php:246 VippsApi.class.php:252
+msgid "Order capture for order"
+msgstr "Belastning av betaling for bestilling"
+
+#: VippsApi.class.php:292
+msgid "Order cancel for order"
+msgstr "Kansellering av ordre"
+
+#: VippsApi.class.php:337
+msgid "Refund for order"
+msgstr "Refundering av bestilling"
+
+#: VippsApi.class.php:444
+msgid "No response from Vipps"
+msgstr "Manglende respons fra Vipps"
+
+#. Name of the plugin
+msgid "Checkout with Vipps for WooCommerce"
+msgstr "Betal med Vipps for WooCommerce"
+
+#. Description of the plugin
+msgid "Offer Vipps as a payment method for WooCommerce"
+msgstr "Tilby Vipps som betalingsmetode for WooCommerce"
+
+#. URI of the plugin
+msgid "https://wordpress.org/plugins/woo-vipps/"
+msgstr "https://wordpress.org/plugins/woo-vipps/"
+
+#. Author of the plugin
+msgid "WP Hosting"
+msgstr "WP Hosting"
+
+#. Author URI of the plugin
+msgid "https://www.wp-hosting.no/"
+msgstr "https://www.wp-hosting.no/"
