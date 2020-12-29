@@ -1915,7 +1915,7 @@ function embed_redirect_button()
                 jQuery('#logo').on('click',function(){
                     window.open(`${localStorage.url}`,'_self');
                 });
-                jQuery('#booking-widget-anchor').append(`<a onclick="window.open('https://gibbs.no${window.location.pathname}')" class="button fullwidth margin-top-5"><span>Redirect</span></a>`);
+                jQuery('#booking-widget-anchor').append(`<a onclick="window.open('https://gibbs.no${window.location.pathname}')" class="button fullwidth margin-top-5"><span>Book nå</span></a>`);
             }    
         });
 

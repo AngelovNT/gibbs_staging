@@ -28,6 +28,25 @@ $(document).ready(function(){
 	});
 
 	$('.listing-widget').on('click', 'a.book-now', function(e){
+
+		if(jQuery('.discount-input:checked').length == 0){
+			console.log('discount not selected');
+			$([document.documentElement, document.body]).animate({
+				scrollTop: $(".discount-dropdown").offset().top - 200
+			}, 2000);
+
+			$('.discount-dropdown a').css({border: '0 solid red'}).animate({
+				borderWidth: 4
+			}, 500);
+			
+            setTimeout(() => {
+                $('.discount-dropdown a').animate({
+					borderWidth: 0
+				}, 500);
+            }, 1500);
+			return;
+		}
+
 		var button = $(this);
 	
 		if(inputClicked == false){

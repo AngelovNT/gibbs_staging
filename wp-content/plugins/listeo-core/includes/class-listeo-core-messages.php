@@ -168,7 +168,7 @@ class Listeo_Core_Messages {
     public function send_message_ajax_chat() {
 
         $conversation_id = $_REQUEST['conversation_id'];
-        $message = $_REQUEST['message'];
+    	$message = $_REQUEST['message'];
         if(empty($message)){
             $result['type'] = 'error';
             $result['message'] = __( 'Empty message' , 'listeo_core' );
@@ -385,10 +385,10 @@ class Listeo_Core_Messages {
 
         global $wpdb;
 
-        $result  = $wpdb->update(
-            $wpdb->prefix . 'listeo_core_conversations',
-            array( 'last_update' => current_time( 'timestamp',1 ) ),
-            array( 'id' => $conversation )
+        $result  = $wpdb->update( 
+            $wpdb->prefix . 'listeo_core_conversations', 
+            array( 'last_update' => current_time( 'timestamp',1 ) ), 
+            array( 'id' => $conversation ) 
         );
 
         return $result;
