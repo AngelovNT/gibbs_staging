@@ -555,16 +555,16 @@ class Listeo_Core_Bookings_Calendar {
                     wp_send_json_success( $ajax_out );
                 }else{
                     wp_send_json_error( $error );
+                    
                 }
             }else{
-                
                 if($selected_amount <= $max_amount){
                     wp_send_json_success( $ajax_out );
     
                 }else{    
                     wp_send_json_error( $error );
+                    
                 }
-    
             }
     
         }else{
@@ -904,7 +904,7 @@ class Listeo_Core_Bookings_Calendar {
 
                 // mail for gibbs.no
                 $mail_to_gibbs_args = array(
-                    'email'     => 'klimentangelov1@gmail.com',
+                    'email'     => 'kontakt@gibbs.no',
                     'booking'  => $booking_data,
                 );
 

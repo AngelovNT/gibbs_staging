@@ -38,8 +38,8 @@ if ( ! defined( 'ABSPATH' ) ) {
                 if(isset($val[0]) && $val[0] != ""){?>
 					<table style="width:100%;">
 						<tr>
-							<th>Discount type</th>
-							<th>Discount percentage</th>
+                            <th>Målgruppe</th>
+                            <th>Rabatt %</th>
 						</tr>
 					
 						<tr>

@@ -2263,4 +2263,12 @@ function pre_get_posts_custom_filter($query) {
 }
 add_action('pre_get_posts', 'pre_get_posts_custom_filter');
 
+function asdf()
+{
+    ?>
+    <script>
+        console.log('asdadsdsadsa');
+    </script>
+    <?php
+}
 //master
