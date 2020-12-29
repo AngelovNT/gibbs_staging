@@ -289,11 +289,7 @@ if ( !is_user_logged_in() ) {
                 <?php }
 
                 echo "<p style=\"font-size:2rem;\"><a href=\"" . wp_logout_url(get_home_url()) . "\"><i class=\"im im-icon-Power-2 margin-right-15\"></i>Logg ut</a></p>";
-            } else if ($pagename == 'dashboard' && in_array($role, array(
-                    'administrator',
-                    'admin',
-                    'owner',
-                ))) :
+            } else if ($pagename == 'dashboard') :
 
                 $bookings_page = get_option('listeo_bookings_page'); ?>
 
