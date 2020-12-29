@@ -428,7 +428,7 @@ if ( ! function_exists( 'listeo_related_posts' ) ) :
 	        );
 	        $my_query = new wp_query( $args );
 	        if( $my_query->have_posts() ) { ?>
-	        <h4 class="headline margin-top-25"><?php esc_html_e('Andre innlegga','listeo'); ?></h4>
+	        <h4 class="headline margin-top-25"><?php esc_html_e('Andre innlegg','listeo'); ?></h4>
 			<div class="row listeo-related-posts">
 					
 	        <?php
