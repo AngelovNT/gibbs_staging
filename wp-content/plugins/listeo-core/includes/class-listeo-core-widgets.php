@@ -3777,7 +3777,9 @@ class Listeo_Core_Booking_Widget extends Listeo_Core_Widget {
                                 $userdata = get_userdata($user->ID);?>
                                 <input class="discount-input" style="float:left;" type="radio" name="discount" data-id="<?php echo $user;?>" value="<?php echo $user;?>"><label style="padding: 0px 0px 0px 15px; position: relative; bottom: 5px; font-size: 17px; overflow: hidden;" for="<?php echo $user;?>"><?php echo $user; echo ' ('.(get_post_meta ( $post_info->ID, $user))[0].'%)';?></label></input>
                             <?php }
-                        ?>      
+                            
+                        ?>  
+                        <input class="discount-input" style="float:left;" type="radio" name="discount" data-id="none" value="none"><label style="padding: 0px 0px 0px 15px; position: relative; bottom: 5px; font-size: 17px; overflow: hidden;" for="none">None (0%)</label></input>
                         </div>
                     </div>
                 </div>
