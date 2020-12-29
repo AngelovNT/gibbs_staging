@@ -2256,4 +2256,11 @@ function extend_radio_btn()
     <?php
 }
 
+function pre_get_posts_custom_filter($query) {
+    if( isset($_GET['authorid']) ) {
+        $query->set('author', $_GET['authorid']);
+    }
+}
+add_action('pre_get_posts', 'pre_get_posts_custom_filter');
+
 //master
