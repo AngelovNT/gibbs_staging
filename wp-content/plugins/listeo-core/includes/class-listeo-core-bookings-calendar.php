@@ -904,7 +904,7 @@ class Listeo_Core_Bookings_Calendar {
 
                 // mail for gibbs.no
                 $mail_to_gibbs_args = array(
-                    'email'     => 'kontakt@gibbs.no',
+                    'email'     => 'booking@gibbs.no',
                     'booking'  => $booking_data,
                 );
 
