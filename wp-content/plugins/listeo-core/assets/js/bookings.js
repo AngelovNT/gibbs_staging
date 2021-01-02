@@ -807,17 +807,43 @@ $(document).ready(function(){
 
 					} else {
 							$('a.book-now').data('freeplaces',0);
+							if(jQuery('.categoryName span').attr('data-cat') == 'utstr'){
+								jQuery([document.documentElement, document.body]).animate({
+									scrollTop: jQuery("#equipmentCalendar").offset().top - 200
+								}, 2000);
+					
+								jQuery('#equipmentCalendar').css({border: '0 solid red'}).animate({
+									borderWidth: 4
+								}, 500);
+								
+								setTimeout(() => {
+									jQuery('#equipmentCalendar').animate({
+										borderWidth: 0
+									}, 500);
+								}, 1500);
+							}
 							$('.booking-error-message').fadeIn();
-							
 							$('.booking-estimated-cost').fadeOut();
-
 							$('.booking-estimated-cost span').html('');
-
 						}
 					} else {
 						$('a.book-now').data('freeplaces',0);
-						$('.booking-error-message').fadeIn();
-						
+						if(jQuery('.categoryName span').attr('data-cat') == 'utstr'){
+							jQuery([document.documentElement, document.body]).animate({
+								scrollTop: jQuery("#equipmentCalendar").offset().top - 200
+							}, 2000);
+				
+							jQuery('#equipmentCalendar').css({border: '0 solid red'}).animate({
+								borderWidth: 4
+							}, 500);
+							
+							setTimeout(() => {
+								jQuery('#equipmentCalendar').animate({
+									borderWidth: 0
+								}, 500);
+							}, 1500);
+						}
+						$('.booking-error-message').fadeIn();			
 						$('.booking-estimated-cost').fadeOut();
 					}
 
