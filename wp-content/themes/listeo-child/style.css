@@ -194,22 +194,22 @@ Template:  listeo
     }
 }
 
-@media only screen and (min-width: 2560px){
+/*@media only screen and (min-width: 2560px){*/
 
-    .listing-slider {
-        height: 600px;
-    }
+/*    .listing-slider {*/
+/*        height: 600px;*/
+/*    }*/
 
-    .listing-slider .item {
-        height: 40vh;
-        min-height: 600px;
-    }
+/*    .listing-slider .item {*/
+/*        height: 40vh;*/
+/*        min-height: 600px;*/
+/*    }*/
 
-    .main-search-container{
-        height: 450px;
-    }
+/*    .main-search-container{*/
+/*        height: 450px;*/
+/*    }*/
 
-}
+/*}*/
 
 /* Media Query for Tablets Ipads portrait mode */
 @media (min-width: 990px) and (max-width: 1260px){
