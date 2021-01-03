@@ -106,20 +106,20 @@ Template:  listeo
 .halfbottom{
     position: relative;
     top: 14px;
-    right: 6px;
+    right: 11px;
     z-index: 1;
 }
 .halfbottom:after {
     content: "";
     display:block;
-    width:30%;
+    width:32%;
     height:1px;
     padding:0;
     margin:0;
     background-color:#C0C3C3;
     position: absolute;
-    left:27px;
-    bottom: 6.5px;
+    left:38px;
+    bottom: 7px;
 }
 
 
