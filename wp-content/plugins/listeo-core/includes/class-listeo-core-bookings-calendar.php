@@ -2022,6 +2022,7 @@ class Listeo_Core_Bookings_Calendar {
             $data['_hour_end'] = $hour_end;
         }
 
+        $data['normal_price'] = self :: calculate_normal_price( $data['listing_id'],  $data['date_start'], $data['date_end'],$multiply, $services);
         $template_loader->set_template_data( $data )->get_template_part( 'booking' );
 
 

@@ -431,6 +431,14 @@ foreach ( (array) $gallery as $attachment_id => $attachment_url )
                     </ul>
                 </li>
             <?php } ?>
+
+            <?php if($data->normal_price>0): ?>
+
+                <li class="total-costs"><?php esc_html_e('Valgt tid', 'listeo_core'); ?><span>
+						<?php if($currency_postion == 'before') { echo $currency_symbol.' '; } echo $data->normal_price; if($currency_postion == 'after') { echo ' '.$currency_symbol; } ?></span></li>
+            <?php endif; ?>
+
+
             <?php if($data->price>0): ?>
 
                 <li class="total-costs"><?php esc_html_e('Total Cost', 'listeo_core'); ?><span>
