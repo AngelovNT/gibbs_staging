@@ -1084,19 +1084,14 @@ function hide_price()
                 let x = 0;
                 jQuery('#listing-pricing-list .pricing-list-container ul li span').each(function(){
                     if(jQuery(this).text() == 'kr' || jQuery(this).text() == '0kr'){
-                        if(x == 0){
-                            jQuery(this).text("GRATIS");
-                        }else {
-                            jQuery(this).parent().hide();
-                        }
+                        jQuery(this).parent().hide();
                         x++;
-
                     }
                 });
 
-                // if(x == 3){
-                //     jQuery('.time-price').hide();
-                // }
+                if(x == 3){
+                    jQuery('.time-price').hide();
+                }
             }
         });
     </script>
