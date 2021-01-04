@@ -463,7 +463,6 @@ $(document).ready(function(){
 	// function when checking booking by widget
 	function check_booking() 
 	{
-
 		inputClicked = true;
 		if ( is_open === false ) { 
 			return 0;
