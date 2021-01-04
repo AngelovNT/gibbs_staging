@@ -1516,7 +1516,7 @@ class Listeo_Core_Bookings_Calendar {
             $totalPrice =  $_SESSION['test'];
         }
 
-        return intval($totalPrice);
+        return round(intval($totalPrice),2);
     }
 
 
