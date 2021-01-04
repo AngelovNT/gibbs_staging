@@ -555,16 +555,16 @@ class Listeo_Core_Bookings_Calendar {
                     wp_send_json_success( $ajax_out );
                 }else{
                     wp_send_json_error( $error );
+                    
                 }
             }else{
-                
                 if($selected_amount <= $max_amount){
                     wp_send_json_success( $ajax_out );
     
                 }else{    
                     wp_send_json_error( $error );
+                    
                 }
-    
             }
     
         }else{
@@ -901,6 +901,15 @@ class Listeo_Core_Bookings_Calendar {
                 );
 
                 do_action('listeo_mail_to_owner_new_reservation',$mail_to_owner_args);
+
+                // mail for gibbs.no
+                $mail_to_gibbs_args = array(
+                    'email'     => 'booking@gibbs.no',
+                    'booking'  => $booking_data,
+                );
+
+                do_action('listeo_mail_to_owner_new_reservation',$mail_to_gibbs_args);
+
                 // wp_mail( $owner_info->user_email, __( 'Welcome owner', 'listeo_core' ), __( 'In your panel waiting new reservation to be accepted!', 'listeo_core' ) );
 
                 break;

@@ -36,10 +36,10 @@ if ( ! defined( 'ABSPATH' ) ) {
                 $userdata = get_userdata($user->ID);
                 $val = get_post_meta($_REQUEST['listing_id'],$user);
                 if(isset($val[0]) && $val[0] != ""){?>
-					<table style="width:100%;">
+					<table class="<?php echo $user;?>-table" style="width:100%;">
 						<tr>
-							<th>Discount type</th>
-							<th>Discount percentage</th>
+                            <th>Målgruppe</th>
+                            <th>Rabatt %</th>
 						</tr>
 					
 						<tr>
@@ -59,7 +59,6 @@ if ( ! defined( 'ABSPATH' ) ) {
 <script>
     jQuery('.submit-discount').on('click', function(){
         if(jQuery('.selected-user').val()){
-            
             if(jQuery('#discount-percentage').val()){
                 var user = jQuery('.selected-user').val();
                 var discount = jQuery('#discount-percentage').val();
@@ -70,14 +69,32 @@ if ( ! defined( 'ABSPATH' ) ) {
 					'discount': discount,
                     'id': id
 				};
+                var newDiscountElement = 
+                    `<table class="${user}-table" style="width:100%;">`
+						+'<tr>'
+                            +'<th>Målgruppe</th>'
+                            +'<th>Rabatt %</th>'
+						+'</tr>'
+						+'<tr>'
+							+`<td style="padding:0px 5px 0px 5px;"><input style="pointer-events:none;" type="text" name="${user}" value="${user}" placeholder="${user}"></td>`
+							+`<td style="padding:0px 5px 0px 5px;"><input style="pointer-events:none;" type="text" name="${discount}" value="${discount}" placeholder="${discount}"></td>`
+							+`<td style="padding:0px 5px 0px 5px;"><div class="fm-close ${user}" data-name="${user}" ><a class="delete" ><i class="fa fa-remove" aria-hidden="true"></i></a></div></td>`
 
+						+'</tr>'
+                    +'</table>';
+                    
 				jQuery.ajax({
 					type: "POST",
 					url: listeo.ajaxurl,
 					data: ajax_data,
 					success: function () {
-                        console.log(';success ',user,id,discount);
-                        location.reload();
+                        if(jQuery(`.${user}-table`).length == 1){
+                            jQuery(`.${user}-table`).remove();
+                            jQuery('.form-field-_discount-container').append(newDiscountElement);
+                        }else{
+                            jQuery('.form-field-_discount-container').append(newDiscountElement);
+                        }
+                        
                     }
 				});
             }else{
@@ -90,7 +107,7 @@ if ( ! defined( 'ABSPATH' ) ) {
         }
     });
 
-	jQuery('.discounts .fm-close').on('click', function(){
+	jQuery(document).on('click','.discounts .fm-close', function(){
 		
 		var user = jQuery(this).attr('data-name');
         var id ='<?php echo $_REQUEST['listing_id']?>';
@@ -105,8 +122,8 @@ if ( ! defined( 'ABSPATH' ) ) {
 			url: listeo.ajaxurl,
 			data: ajax_data,
 			success: function () {
-                console.log(';success ',user,id);
-                location.reload();
+                jQuery(`.${user}-table`).remove();
+
             }
 		});
 	});
