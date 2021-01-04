@@ -581,22 +581,36 @@ $(document).ready(function(){
 				setTimeout(() => {
 					
 					if(firstProp == secondProp){
-						if(firstDateAvailableNumber == firstDateSelectedNumber){
-							if(_firstDate.getDay() == 6 || _firstDate.getDay() == 0){
-								totalPrice = weekendPrice;
-							}else{
-								totalPrice = dailyPrice;
+
+						if(weekendPrice == 0 && dailyPrice == 0){
+							totalPrice += is24 * hourPrice;
+						}else if(weekendPrice == 0 && hourPrice == 0){
+
+							decrease = Math.floor(is24 / 24);
+							totalPrice = decrease * dailyPrice;
+							is24 = is24%24
+							if(is24 > 0){
+								totalPrice += dailyPrice;
 							}
+
 						}else{
-							if(_firstDate.getDay() == 6 || _firstDate.getDay() == 0){
-								totalPrice = firstDateSelectedNumber * hourPrice;
-								if(totalPrice > weekendPrice){
+							if(firstDateAvailableNumber == firstDateSelectedNumber){
+								if(_firstDate.getDay() == 6 || _firstDate.getDay() == 0){
 									totalPrice = weekendPrice;
+								}else{
+									totalPrice = dailyPrice;
 								}
 							}else{
-								totalPrice = firstDateSelectedNumber * hourPrice;
-								if(totalPrice > dailyPrice){
-									totalPrice = dailyPrice;
+								if(_firstDate.getDay() == 6 || _firstDate.getDay() == 0){
+									totalPrice = firstDateSelectedNumber * hourPrice;
+									if(totalPrice > weekendPrice){
+										totalPrice = weekendPrice;
+									}
+								}else{
+									totalPrice = firstDateSelectedNumber * hourPrice;
+									if(totalPrice > dailyPrice){
+										totalPrice = dailyPrice;
+									}
 								}
 							}
 						}
