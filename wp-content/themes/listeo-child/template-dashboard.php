@@ -343,7 +343,7 @@ if ( !is_user_logged_in() ) {
                 <?php
                 global $wpdb;
                 $current_user = wp_get_current_user();
-                $numPosts = count(get_posts(['author' => $current_user->ID, 'post_type' => 'listing']));
+                $numPosts = count(get_posts(['author' => $current_user->ID, 'post_type' => 'listing', 'post_status' => array('publish', 'pending', 'draft', 'auto-draft', 'future', 'private', 'inherit', 'trash')]));
                 if($numPosts > 0):
                     ?>
 
