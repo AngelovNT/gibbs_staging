@@ -20,31 +20,9 @@ if( get_post_meta( $post->ID, '_gallery_style', true ) == 'top' && $count_galler
 }
 
 if ( have_posts() ) :
-if( $gallery_style == 'top' ) :
-    $template_loader->get_template_part( 'single-partials/single-listing','gallery' );
-else: ?>
-    <!-- Gradient-->
-    <div class="single-listing-page-titlebar"></div>
-<?php endif; ?>
-<?php
-
-
-
-// 		$d = DateTime::createFromFormat('d-m-Y', $expires);
-// 		echo $d->getTimestamp();
-?>
-<!-- Content
-================================================== -->
-<div class="container">
-    <div class="row sticky-wrapper">
-
-        <?php while ( have_posts() ) : the_post();  ?>
-        <div class="col-lg-8 col-md-8 col-lg-pull-4 padding-right-30">
-
-            <!-- Titlebar -->
-            <div id="titlebar" class="listing-titlebar">
-                <div class="listing-titlebar-title">
-                    <h2><a class="back-button-embed" onclick="window.history.back();" style="display:none; font-size: auto;line-height:40px;">
+if( $gallery_style == 'top' ) : ?>
+      <div class="listing-titlebar-title listing-titlebar" id="titlebar" style="text-align:center">
+          <h2 class="col-md-12"><a class="back-button-embed" onclick="window.history.back();" style="display:none; font-size: auto;line-height:40px;"></a>
                             <i class="fa fa-arrow-left" style="font-family:'Font Awesome Pro';font-size: 25px;" aria-hidden="true"></i>
                         </a><?php the_title(); ?>
                         <?php
@@ -128,6 +106,29 @@ else: ?>
                     </div>
 
                 </div>
+    <?php $template_loader->get_template_part( 'single-partials/single-listing','gallery' );
+else: ?>
+    <!-- Gradient-->
+    <div class="single-listing-page-titlebar"></div>
+<?php endif; ?>
+<?php
+
+
+
+// 		$d = DateTime::createFromFormat('d-m-Y', $expires);
+// 		echo $d->getTimestamp();
+?>
+<!-- Content
+================================================== -->
+<div class="container">
+    <div class="row sticky-wrapper">
+
+        <?php while ( have_posts() ) : the_post();  ?>
+        <div class="col-lg-8 col-md-8 col-lg-pull-4 padding-right-30">
+
+            <!-- Titlebar -->
+            <div id="titlebar" class="listing-titlebar">
+
                 <!-- Content
                 ================================================== -->
                 <?php
