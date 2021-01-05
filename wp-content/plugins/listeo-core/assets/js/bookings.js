@@ -1153,6 +1153,7 @@ $(document).ready(function(){
 /*  Bookings Dashboard Script
 /*----------------------------------------------------*/
 $(".booking-services").on("click", '.qtyInc', function() {
+	
 	  var $button = $(this);
 
       var oldValue = $button.parent().find("input").val();
