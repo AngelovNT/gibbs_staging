@@ -26,6 +26,10 @@ $days_list = array(
 
 $maxEquipmentAmount = get_post_meta($post_info->ID,'_max_guests', true);
 
+if ($maxEquipmentAmount == ''){
+    $maxEquipmentAmount = 1;
+}
+
 ?>
 <div id="equipmentCalendar">
     <table class="equipment-availability-table">
