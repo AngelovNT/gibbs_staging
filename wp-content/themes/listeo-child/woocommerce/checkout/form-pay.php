@@ -181,15 +181,15 @@ if(isset($_GET['invoice-success']) && $_GET['invoice-success'] == 1){
 						<div class="row user-info-form" style="visibility:none;">
 							<div class="col-xs-12 col-md-12">
 								<div style="font-weight: bold;" >Navn<span style="font-weight: lighter;color: red;">*</span></div>
-								<input style="height: 25px;font-size: 12px;" class="invoice-name" type="text" value="<?php if($user_company_name){echo $user_company_name;}else{ echo 'Bedrift';}?>">
+								<input style="line-height: inherit; height: 25px;font-size: 12px;" class="invoice-name" type="text" value="<?php if($user_company_name){echo $user_company_name;}else{ echo 'Bedrift';}?>">
 							</div>
 							<div class="col-xs-6 col-md-6">
 								<div style="font-weight: bold;">Adresse<span style="font-weight: lighter;color: red;">*</span></div>
-								<input style="height: 25px;font-size: 12px;" class="invoice-address" type="text" value="<?php if($user_address){echo $user_address;}else{ echo 'Address';}?>">
+								<input style="line-height: inherit; height: 25px;font-size: 12px;" class="invoice-address" type="text" value="<?php if($user_address){echo $user_address;}else{ echo 'Address';}?>">
 							</div>
 							<div class="col-xs-6 col-md-6">
 								<div class="invoice-number-change" style="font-weight: bold;">Personnumber<span style="font-weight: lighter;color: red;">*</span></div>
-								<input style="height: 25px;font-size: 12px;"	 class="invoice-number" type="text" value="<?php if($user_company_number){echo $user_company_number;}else{ echo 'Org nummer';}?>">
+								<input style="line-height: inherit; height: 25px;font-size: 12px;"	 class="invoice-number" type="text" value="<?php if($user_company_number){echo $user_company_number;}else{ echo 'Org nummer';}?>">
 							</div>
 						</div>
 					</div>
