@@ -546,19 +546,15 @@ $(document).ready(function(){
 				sdgd -= 1;
 			}
 			
-			for (let i = fdgd; i <= sdgd; i++) {
-				for (let j = 0; j < 24; j++){
-					jQuery(`.${i}.${j}${days[i]}`).filter(function () {
-						if(jQuery(this).hasClass('available')){
-							is24++;
-						}
-					});	
-				}
-				if(is24 == 0){
-					decrease++;
-				}
-				is24 = 0;			
-			}
+			// for (let i = fdgd; i <= sdgd; i++) {
+			// 	for (let j = 0; j < 24; j++){
+			// 		jQuery(`.${i}.${j}${days[i]}`).filter(function () {
+			// 			if(jQuery(this).hasClass('available')){
+			// 				is24++;
+			// 			}
+			// 		});
+			// 	}
+			// }
 			_numberOfDays -= decrease;
 				setTimeout(() => {
 					jQuery('.tests').filter(function(){
@@ -581,11 +577,20 @@ $(document).ready(function(){
 				setTimeout(() => {
 					
 					if(firstProp == secondProp){
-
+						for (let i = fdgd; i <= sdgd; i++) {
+							for (let j = 0; j < 24; j++){
+								jQuery(`.${i}.${j}${days[i]}`).filter(function () {
+									if(jQuery(this).hasClass('available')){
+										if(jQuery(this).find('label').css('background-color') == 'rgb(0, 132, 116)') {
+											is24++;
+										}
+									}
+								});
+							}
+						}
 						if(weekendPrice == 0 && dailyPrice == 0){
 							totalPrice += is24 * hourPrice;
 						}else if(weekendPrice == 0 && hourPrice == 0){
-
 							decrease = Math.floor(is24 / 24);
 							totalPrice = decrease * dailyPrice;
 							is24 = is24%24
@@ -593,7 +598,15 @@ $(document).ready(function(){
 								totalPrice += dailyPrice;
 							}
 
-						}else{
+						} else if(dailyPrice == 0 && hourPrice == 0){
+							decrease = Math.floor(is24 / 24);
+							totalPrice = decrease * weekendPrice;
+							is24 = is24%24
+							if(is24 > 0){
+								totalPrice += weekendPrice;
+							}
+
+						} else{
 							if(firstDateAvailableNumber == firstDateSelectedNumber){
 								if(_firstDate.getDay() == 6 || _firstDate.getDay() == 0){
 									totalPrice = weekendPrice;
@@ -637,6 +650,14 @@ $(document).ready(function(){
 							is24 = is24%24
 							if(is24 > 0){
 								totalPrice += dailyPrice;
+							}
+
+						} else if(dailyPrice == 0 && hourPrice == 0){
+							decrease = Math.floor(is24 / 24);
+							totalPrice = decrease * weekendPrice;
+							is24 = is24%24
+							if(is24 > 0){
+								totalPrice += weekendPrice;
 							}
 
 						}else {
@@ -785,7 +806,7 @@ $(document).ready(function(){
 
 							$('.booking-normal-price').fadeIn();
 						} else {
-							$('.booking-normal-price span').html('GRATIS');
+							// $('.booking-normal-price span').html('GRATIS');
 							$('.booking-normal-price').fadeIn();
 						}
 
@@ -799,7 +820,7 @@ $(document).ready(function(){
 
 							$('.booking-services-cost').fadeIn();
 						} else {
-							$('.booking-services-cost span').html( 'GRATIS');
+							//$('.booking-services-cost span').html( 'GRATIS');
 							$('.booking-services-cost').fadeOut();
 						}
 
@@ -864,19 +885,22 @@ $(document).ready(function(){
 					$('a.book-now').removeClass('loading');
 					$('a.book-now-notloggedin').removeClass('loading');
 					
-					if(jQuery('#divtoshow').is(':visible')){
-						jQuery('.booking-estimated-cost').hide();
+					if($('#divtoshow').is(':visible')){
+						$('.booking-estimated-cost').hide();
+						$('.booking-services-cost').hide();
+						$('.booking-normal-price').hide();
 					}else{
 						if(data.data.price > 0 ){
 							jQuery('.booking-estimated-cost').show();
 						}
 					}
 
-					if(data.data.price <= 0 && data.data.services_price <= 0 && data.data.normal_price <= 0){
-						$('.free-booking').fadeIn();
-					}else{
-						$('.free-booking').fadeOut();
-					}
+					// if(data.data.price <= 0 && data.data.services_price <= 0 && data.data.normal_price <= 0){
+					// 	$('.free-booking').fadeIn();
+					// }else{
+					// 	$('.free-booking').fadeOut();
+					// }
+					console.log(data.data.normal_price);
 				}
 			});
 		}, 2000);
