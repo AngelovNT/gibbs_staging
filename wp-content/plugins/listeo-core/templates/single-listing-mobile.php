@@ -21,10 +21,39 @@ if( get_post_meta( $post->ID, '_gallery_style', true ) == 'top' && $count_galler
 
 if ( have_posts() ) :
 if( $gallery_style == 'top' ) : ?>
-      <div class="listing-titlebar-title listing-titlebar" id="titlebar" style="text-align:center">
-          <h2 class="col-md-12"><a class="back-button-embed" onclick="window.history.back();" style="display:none; font-size: auto;line-height:40px;"></a>
-                            <i class="fa fa-arrow-left" style="font-family:'Font Awesome Pro';font-size: 25px;" aria-hidden="true"></i>
-                        </a><?php the_title(); ?>
+
+    					<div id="topKategoriDisplayer" style="flex-direction:row;height:45px;border-bottom:1px solid rgba(0,0,0,.09);">
+						<a style="z-index:500;float:left;padding:5px 20px 0px 20px;pointer-events:auto;line-height:40px;" onclick="window.history.back();"><i class="fa fa-chevron-left"></i></a>
+						<p  onclick="showChooseCategories()" style="height:100%;text-align:center;width:100%;margin-left:-50px;line-height:45px">
+                            <?php the_title(); ?>
+						</p>
+					</div>
+
+<?php     $template_loader->get_template_part( 'single-partials/single-listing','gallery' );
+else: ?>
+    <!-- Gradient-->
+    <div class="single-listing-page-titlebar"></div>
+<?php endif; ?>
+<?php
+
+
+
+// 		$d = DateTime::createFromFormat('d-m-Y', $expires);
+// 		echo $d->getTimestamp();
+?>
+<!-- Content
+================================================== -->
+<div class="container">
+    <div class="row sticky-wrapper">
+
+        <?php while ( have_posts() ) : the_post();  ?>
+        <div class="col-lg-8 col-md-8 col-lg-pull-4 padding-right-30">
+
+            <!-- Titlebar -->
+            <div id="titlebar" class="listing-titlebar">
+                <div class="listing-titlebar-title">
+                    <h2 class="col-md-12">
+                        <?php the_title(); ?>
                         <?php
                         $terms = get_the_terms( get_the_ID(), 'listing_category' );
                         if ( $terms && ! is_wp_error( $terms ) ) :
@@ -106,28 +135,7 @@ if( $gallery_style == 'top' ) : ?>
                     </div>
 
                 </div>
-    <?php $template_loader->get_template_part( 'single-partials/single-listing','gallery' );
-else: ?>
-    <!-- Gradient-->
-    <div class="single-listing-page-titlebar"></div>
-<?php endif; ?>
-<?php
 
-
-
-// 		$d = DateTime::createFromFormat('d-m-Y', $expires);
-// 		echo $d->getTimestamp();
-?>
-<!-- Content
-================================================== -->
-<div class="container">
-    <div class="row sticky-wrapper">
-
-        <?php while ( have_posts() ) : the_post();  ?>
-        <div class="col-lg-8 col-md-8 col-lg-pull-4 padding-right-30">
-
-            <!-- Titlebar -->
-            <div id="titlebar" class="listing-titlebar">
 
                 <!-- Content
                 ================================================== -->
