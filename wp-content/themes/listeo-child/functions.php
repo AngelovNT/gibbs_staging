@@ -1143,7 +1143,6 @@ function if_category()
                     }
                     //category is lokaler or utstyr
                     if(val == 314 || val == 324 || val == 82 || val == 297 || val == 164 || val == 165 || val == 166 || val == 305 || val == 169 || val == 173 || val == 168 || val == 171 || val == 172 || val == 223 || val == -1 || val == 244 || val == 245 || val == 246 || val == 247 || val == 249 || val == 250 || val == 251 || val == 253 || val == 254 || val == 158){
-                        console.log('ulava deka treba!');
                         if(jQuery('.booking').css('display') == 'none'){
                             jQuery('.details').show();
                         }else if(jQuery("#_booking_status").is(':checked') == false){
@@ -1152,7 +1151,6 @@ function if_category()
                             jQuery('.details').hide();
                         }
                     }else{
-                        console.log('ulava tuka!');
                         jQuery('.details').show();
                         jQuery('.booking').hide();
                         jQuery('.menu').hide();
@@ -1261,8 +1259,6 @@ function capacity_disable()
                 var cap = jQuery('.capacityDisable');
                 if(cap.css('visibility') == 'hidden'){
                     cap.css('visibility','visible');
-                    console.log('visible');
-
                 }
                 for (let u = 0; u < 8; u++) {
                     var a = jQuery(`.capacityClass input:eq(${u})`);
@@ -1329,23 +1325,27 @@ function repeated_booking()
                 // Opera 8.0+
                 let isOpera = (!!window.opr && !!opr.addons) || !!window.opera || navigator.userAgent.indexOf(' OPR/') >= 0;
 
+                function isIpadOS() {
+                    return navigator.maxTouchPoints &&
+                        navigator.maxTouchPoints > 2 &&
+                        /MacIntel/.test(navigator.platform);
+                }
+
                 if(mobileCheck()) {
                     let ua = navigator.userAgent;
 
                     if (/Android|webOS|iPhone|iPad|iPod|BlackBerry|IEMobile|Opera Mini|Mobile|mobile|CriOS/i.test(ua)) {
-                        console.log("Ulava prv if");
                         jQuery('#userAgentMessage').hide();
                     } else if (/Chrome/i.test(ua)) {
-                        console.log("vtor prv if");
                         jQuery('#userAgentMessage').hide();
                     }
                 }else {
                     if (isOpera) {
-                        console.log("opera if");
                         jQuery('#userAgentMessage').show();
                     } else if (!isFirefox && !isChrome && !isSafari) {
-                        console.log("ne e firefox chrome safari");
-                        jQuery('#userAgentMessage').show();
+                        if(!isIpadOS) {
+                            jQuery('#userAgentMessage').show();
+                        }
                     }
                 }
             }
@@ -2257,13 +2257,3 @@ function pre_get_posts_custom_filter($query) {
     }
 }
 add_action('pre_get_posts', 'pre_get_posts_custom_filter');
-
-function asdf()
-{
-    ?>
-    <script>
-        console.log('asdadsdsadsa');
-    </script>
-    <?php
-}
-//master
