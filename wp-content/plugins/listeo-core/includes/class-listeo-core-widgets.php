@@ -2436,6 +2436,7 @@ class Listeo_Core_Booking_Widget extends Listeo_Core_Widget {
                                 let nextHour = firstHour;
                                 var calendarAlert = false;
                                 var calendarAlertSupporter = false;
+                                var newCalendarUnavailableAlert = false;
 
                                 if(goToNextWeek2){
                                     jQuery('span:contains(Nullstill)').addClass('nextButtonIsClicked');
@@ -2452,7 +2453,10 @@ class Listeo_Core_Booking_Widget extends Listeo_Core_Widget {
                                         while(pom < 24){
                                             jQuery(`.tabela .${y}.${pom}${days[y]} .tests`).filter(function () {
                                                 if (jQuery(this).text() === `${pom}:00`) {
-                                                    if(jQuery(`.${y}.${pom}${days[y]} .booked`).length > 0){
+                                                    if(jQuery(`.${y}.${pom}${days[y]} .booked`).length > 0 || jQuery(`.${y}.${pom}${days[y]}`).hasClass('unavailable')){
+                                                        if(jQuery(`.${y}.${pom}${days[y]}`).hasClass('unavailable')){
+                                                            newCalendarUnavailableAlert = true;
+                                                        }
                                                         calendarAlert = true;
                                                     }else{
                                                         jQuery(this).parent().css("background", '#008474');
@@ -2469,7 +2473,10 @@ class Listeo_Core_Booking_Widget extends Listeo_Core_Widget {
                                     while(nextHour < secondHour){
                                         jQuery(`.${preEndDay}.${nextHour}${days[preEndDay]} .tests`).filter(function () {
                                             if (jQuery(this).text() === `${nextHour}:00`) {
-                                                if(jQuery(`.${preEndDay}.${nextHour}${days[preEndDay]} .booked`).length > 0){
+                                                if(jQuery(`.${preEndDay}.${nextHour}${days[preEndDay]} .booked`).length > 0 || jQuery(`.${preEndDay}.${nextHour}${days[preEndDay]}`).hasClass('unavailable')){
+                                                    if(jQuery(`.${preEndDay}.${nextHour}${days[preEndDay]}`).hasClass('unavailable')){
+                                                        newCalendarUnavailableAlert = true;
+                                                    }
                                                     calendarAlert = true;
                                                 }else{
                                                     jQuery(this).parent().css("background", '#008474');
@@ -2490,7 +2497,10 @@ class Listeo_Core_Booking_Widget extends Listeo_Core_Widget {
                                                 if(firstPropDay.getDay() == 0){
                                                     jQuery(`.6.${nextHour}sun .tests`).filter(function () {
                                                         if (jQuery(this).text() == `${nextHour}:00`) {
-                                                            if(jQuery(`.6.${nextHour}sun .booked`).length > 0){
+                                                            if(jQuery(`.6.${nextHour}sun .booked`).length > 0 || jQuery(`.6.${nextHour}sun`).hasClass('unavailable')){
+                                                                if(jQuery(`.6.${nextHour}sun`).hasClass('unavailable')){
+                                                                    newCalendarUnavailableAlert = true;
+                                                                }
                                                                 calendarAlert = true;
                                                             }else{
                                                                 jQuery(this).parent().css("background", '#008474');
@@ -2504,7 +2514,10 @@ class Listeo_Core_Booking_Widget extends Listeo_Core_Widget {
                                                     jQuery(`.${firstPropDay.getDay() - 1}.${nextHour}${days[firstPropDay.getDay() - 1]} .tests`).filter(function () {
                                                         if (jQuery(this).text() == `${nextHour}:00`) {
 
-                                                            if(jQuery(`.${firstPropDay.getDay() - 1}.${nextHour}${days[firstPropDay.getDay() - 1]} .booked`).length > 0){
+                                                            if(jQuery(`.${firstPropDay.getDay() - 1}.${nextHour}${days[firstPropDay.getDay() - 1]} .booked`).length > 0 || jQuery(`.${firstPropDay.getDay() - 1}.${nextHour}${days[firstPropDay.getDay() - 1]}`).hasClass('unavailable')){
+                                                                if(jQuery(`.${firstPropDay.getDay() - 1}.${nextHour}${days[firstPropDay.getDay() - 1]}`).hasClass('unavailable')){
+                                                                    newCalendarUnavailableAlert = true;
+                                                                }
                                                                 calendarAlert = true;
                                                             }else{
                                                                 jQuery(this).parent().css("background", '#008474');
@@ -2522,7 +2535,10 @@ class Listeo_Core_Booking_Widget extends Listeo_Core_Widget {
                                             if(firstPropDay.getDay() == 0){
                                                 jQuery(`.6.${nextHour}sun .tests`).filter(function () {
                                                     if (jQuery(this).text() == `${nextHour}:00`) {
-                                                        if(jQuery(`.6.${nextHour}sun .booked`).length > 0){
+                                                        if(jQuery(`.6.${nextHour}sun .booked`).length > 0 || jQuery(`.6.${nextHour}sun`).hasClass('unavailable')){
+                                                            if(jQuery(`.6.${nextHour}sun`).hasClass('unavailable')){
+                                                                newCalendarUnavailableAlert = true;
+                                                            }
                                                             calendarAlert = true;
                                                         }else{
                                                             jQuery(this).parent().css("background", '#008474');
@@ -2532,7 +2548,10 @@ class Listeo_Core_Booking_Widget extends Listeo_Core_Widget {
                                             }else{
                                                 jQuery(`.${firstPropDay.getDay() - 1}.${nextHour}${days[firstPropDay.getDay() - 1]} .tests`).filter(function () {
                                                     if (jQuery(this).text() == `${nextHour}:00`) {
-                                                        if(jQuery(`.${firstPropDay.getDay() - 1}.${nextHour}sun .booked`).length > 0){
+                                                        if(jQuery(`.${firstPropDay.getDay() - 1}.${nextHour}sun .booked`).length > 0 || jQuery(`.${firstPropDay.getDay() - 1}.${nextHour}sun`).hasClass('unavailable')){
+                                                            if(jQuery(`.${firstPropDay.getDay() - 1}.${nextHour}sun`).hasClass('unavailable')){
+                                                                newCalendarUnavailableAlert = true;
+                                                            }
                                                             calendarAlert = true;
                                                         }else{
                                                             jQuery(this).parent().css("background", '#008474');
@@ -2556,7 +2575,10 @@ class Listeo_Core_Booking_Widget extends Listeo_Core_Widget {
                                         while (nextHour <= 23) {
                                             jQuery(`.${asd}.${nextHour}${days[asd]} .tests`).filter(function () {
                                                 if (jQuery(this).text() === `${nextHour}:00`) {
-                                                    if(jQuery(`.${firstPropDay.getDay() - 1}.${nextHour}${days[asd]} .booked`).length > 0){
+                                                    if(jQuery(`.${firstPropDay.getDay() - 1}.${nextHour}${days[asd]} .booked`).length > 0 || jQuery(`.${firstPropDay.getDay() - 1}.${nextHour}${days[asd]}`).hasClass('unavailable')){
+                                                        if(jQuery(`.${firstPropDay.getDay() - 1}.${nextHour}${days[asd]}`).hasClass('unavailable')){
+                                                            newCalendarUnavailableAlert = true;
+                                                        }
                                                         calendarAlert = true;
                                                     }else if(calendarAlert == false){
                                                         var __par = jQuery(this).parent().parent().parent();
@@ -2583,6 +2605,9 @@ class Listeo_Core_Booking_Widget extends Listeo_Core_Widget {
                                                 jQuery(`.${y}.${pom}${days[y]} .tests`).filter(function () {
                                                     if (jQuery(this).text() === `${pom}:00`) {
                                                         if(jQuery(`.${y}.${pom}${days[y]} .booked`).length > 0){
+                                                            if(jQuery(`.${y}.${pom}${days[y]}`).hasClass('unavailable')){
+                                                                newCalendarUnavailableAlert = true;
+                                                            }
                                                             calendarAlert = true;
                                                         }else if(calendarAlert == false){
                                                             var _par = jQuery(this).parent().parent().parent();
@@ -2605,7 +2630,10 @@ class Listeo_Core_Booking_Widget extends Listeo_Core_Widget {
                                         while(nextHour < secondHour){
                                             jQuery(`.${preEndDay}.${nextHour}${days[preEndDay]} .tests`).filter(function () {
                                                 if (jQuery(this).text() === `${nextHour}:00`) {
-                                                    if(jQuery(`.${preEndDay}.${nextHour}${days[preEndDay]} .booked`).length > 0){
+                                                    if(jQuery(`.${preEndDay}.${nextHour}${days[preEndDay]} .booked`).length > 0 || jQuery(`.${preEndDay}.${nextHour}${days[preEndDay]}`).hasClass('unavailable')){
+                                                        if(jQuery(`.${preEndDay}.${nextHour}${days[preEndDay]}`).hasClass('unavailable')){
+                                                            newCalendarUnavailableAlert = true;
+                                                        }
                                                         calendarAlert = true;
                                                     }else if(calendarAlert == false){
                                                         var par = jQuery(this).parent().parent().parent();
@@ -2624,11 +2652,18 @@ class Listeo_Core_Booking_Widget extends Listeo_Core_Widget {
                                     }
                                 }
 
-                                if(calendarAlert){
+                                if(newCalendarUnavailableAlert){
+                                    var q = '<div class="col-xs-12 col-md-12 notAvailableUn" style="display:none;position:absolute; top:50%;z-index:10;text-align: center; margin: 10px 0 10px 0; padding: 10px; font-size: 15px; background: #ffebeb;color:#d83838"><span>Your request might be declined</span></div>';
+                                    jQuery('.tabela tbody').append(q);
+                                    jQuery('.notAvailableUn').fadeIn(2000);
+                                    jQuery('.notAvailableUn').fadeOut(2000);
+                                    setTimeout(() => {
+                                        jQuery('.notAvailableUn').remove();
+                                    }, 3000);
+                                }else if(calendarAlert){
                                     var p = '<div class="col-xs-12 col-md-12 notAvailable" style="display:none;position:absolute; top:50%;z-index:10;text-align: center; margin: 10px 0 10px 0; padding: 10px; font-size: 15px; background: #ffebeb;color:#d83838"><span>Selected times are not available</span></div>'
                                     jQuery('.startDate').removeClass('startDate');
                                     jQuery('.tabela tbody').append(p);
-
                                     if(!calendarAlertSupporter){
                                         jQuery('.notAvailable').fadeIn(2000);
                                         jQuery('.notAvailable').fadeOut(2000);
@@ -2636,7 +2671,6 @@ class Listeo_Core_Booking_Widget extends Listeo_Core_Widget {
                                             jQuery('.notAvailable').remove();
                                         }, 3000);
                                     }
-
 
                                     setTimeout(function () {
                                         jQuery('.endDate').parent()[0].click();
