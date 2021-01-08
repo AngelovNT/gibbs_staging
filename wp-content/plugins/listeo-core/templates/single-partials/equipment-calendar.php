@@ -362,9 +362,19 @@ if ($maxEquipmentAmount == ''){
             let startHour = unavailable[i][2];
             let endHour = unavailable[i][3];
             if (startDate === endDate) {
-                paintOneRowEquipment(startDate, startHour, endHour, 10, true);
+                paintOneRowEquipment(startDate, startHour, endHour, null, true);
             } else if (startDate < endDate) {
-                paintMoreRowsEquipment(startDate, endDate, startHour, endHour, 10, true);
+                paintMoreRowsEquipment(startDate, endDate, startHour, endHour, null, true);
+            }
+        }
+        //paint passed days
+        var startDate = new Date();
+        for (let i = 0; i < 7; i++) {
+            if(moment(jQuery(`#dateOverHoursEquipment${i}`).attr('over-date')).format('YYYY-MM-DD') <= moment(startDate).format('YYYY-MM-DD')) {
+                for (let j = 0; j < 24; j++) {
+                    jQuery(`.equipment-availability-table tbody td.${i}.${j}${daysArray[i]}`).css("background-color", '#9BA1A3');
+                    jQuery(`.equipment-availability-table tbody td.${i}.${j}${daysArray[i]}`).text('');
+                }
             }
         }
 
@@ -467,9 +477,19 @@ if ($maxEquipmentAmount == ''){
             let startHour = unavailable[i][2];
             let endHour = unavailable[i][3];
             if (startDate === endDate) {
-                paintOneRowEquipment(startDate, startHour, endHour, 10, true);
+                paintOneRowEquipment(startDate, startHour, endHour, null, true);
             } else if (startDate < endDate) {
-                paintMoreRowsEquipment(startDate, endDate, startHour, endHour, 10, true);
+                paintMoreRowsEquipment(startDate, endDate, startHour, endHour, null, true);
+            }
+        }
+        //paint passed days
+        var startDate = new Date();
+        for (let i = 0; i < 7; i++) {
+            if(moment(jQuery(`#dateOverHoursEquipment${i}`).attr('over-date')).format('YYYY-MM-DD') <= moment(startDate).format('YYYY-MM-DD')) {
+                for (let j = 0; j < 24; j++) {
+                    jQuery(`.equipment-availability-table tbody td.${i}.${j}${daysArray[i]}`).css("background-color", '#9BA1A3');
+                    jQuery(`.equipment-availability-table tbody td.${i}.${j}${daysArray[i]}`).text('');
+                }
             }
         }
     });
@@ -557,9 +577,19 @@ if ($maxEquipmentAmount == ''){
             let startHour = unavailable[i][2];
             let endHour = unavailable[i][3];
             if (startDate === endDate) {
-                paintOneRowEquipment(startDate, startHour, endHour, 10, true);
+                paintOneRowEquipment(startDate, startHour, endHour, null, true);
             } else if (startDate < endDate) {
-                paintMoreRowsEquipment(startDate, endDate, startHour, endHour, 10, true);
+                paintMoreRowsEquipment(startDate, endDate, startHour, endHour, null, true);
+            }
+        }
+        //paint passed days
+        var startDate = new Date();
+        for (let i = 0; i < 7; i++) {
+            if(moment(jQuery(`#dateOverHoursEquipment${i}`).attr('over-date')).format('YYYY-MM-DD') <= moment(startDate).format('YYYY-MM-DD')) {
+                for (let j = 0; j < 24; j++) {
+                    jQuery(`.equipment-availability-table tbody td.${i}.${j}${daysArray[i]}`).css("background-color", '#9BA1A3');
+                    jQuery(`.equipment-availability-table tbody td.${i}.${j}${daysArray[i]}`).text('');
+                }
             }
         }
 
@@ -635,9 +665,19 @@ if ($maxEquipmentAmount == ''){
             let startHour = unavailable[i][2];
             let endHour = unavailable[i][3];
             if (startDate === endDate) {
-                paintOneRowEquipment(startDate, startHour, endHour, 10, true);
+                paintOneRowEquipment(startDate, startHour, endHour, null, true);
             } else if (startDate < endDate) {
-                paintMoreRowsEquipment(startDate, endDate, startHour, endHour, 10, true);
+                paintMoreRowsEquipment(startDate, endDate, startHour, endHour, null, true);
+            }
+        }
+        //paint passed days
+        var startDate = new Date();
+        for (let i = 0; i < 7; i++) {
+            if(moment(jQuery(`#dateOverHoursEquipment${i}`).attr('over-date')).format('YYYY-MM-DD') <= moment(startDate).format('YYYY-MM-DD')) {
+                for (let j = 0; j < 24; j++) {
+                    jQuery(`.equipment-availability-table tbody td.${i}.${j}${daysArray[i]}`).css("background-color", '#9BA1A3');
+                    jQuery(`.equipment-availability-table tbody td.${i}.${j}${daysArray[i]}`).text('');
+                }
             }
         }
 
@@ -673,6 +713,7 @@ if ($maxEquipmentAmount == ''){
                             jQuery(`.tabela tbody td.6.${nextHour}${daysArray[6]}`).css('background-color', '#9BA1A3');
                             jQuery(`.tabela tbody td.6.${nextHour}${daysArray[6]} label`).css('background-color', '#9BA1A3');
                             jQuery(`.tabela tbody td.6.${nextHour}${daysArray[6]}`).css('border-bottom-color', '#9BA1A3');
+                            jQuery(`.tabela tbody td.6.${nextHour}${daysArray[6]}`).addClass('unavailable');
                             jQuery(`.equipment-availability-table tbody td.6.${nextHour}${daysArray[6]}`).text('');
                         }
                     }else {
@@ -681,6 +722,7 @@ if ($maxEquipmentAmount == ''){
                             jQuery(`.tabela tbody td.${firstPropDay.getDay() - 1}.${nextHour}${daysArray[firstPropDay.getDay() - 1]}`).css('background-color', '#9BA1A3');
                             jQuery(`.tabela tbody td.${firstPropDay.getDay() - 1}.${nextHour}${daysArray[firstPropDay.getDay() - 1]} label`).css('background-color', '#9BA1A3');
                             jQuery(`.tabela tbody td.${firstPropDay.getDay() - 1}.${nextHour}${daysArray[firstPropDay.getDay() - 1]}`).css('border-bottom-color', '#9BA1A3');
+                            jQuery(`.tabela tbody td.${firstPropDay.getDay() - 1}.${nextHour}${daysArray[firstPropDay.getDay() - 1]}`).addClass('unavailable');
                             jQuery(`.equipment-availability-table tbody td.${firstPropDay.getDay() - 1}.${nextHour}${daysArray[firstPropDay.getDay() - 1]}`).text('');
                         }
                     }
@@ -710,6 +752,7 @@ if ($maxEquipmentAmount == ''){
                         jQuery(`.tabela tbody td.6.${nextHour}${daysArray[6]}`).css('background-color', '#9BA1A3');
                         jQuery(`.tabela tbody td.6.${nextHour}${daysArray[6]} label`).css('background-color', '#9BA1A3');
                         jQuery(`.tabela tbody td.6.${nextHour}${daysArray[6]}`).css('border-bottom-color', '#9BA1A3');
+                        jQuery(`.tabela tbody td.6.${nextHour}${daysArray[6]}`).addClass('unavailable');
                         jQuery(`.equipment-availability-table tbody td.6.${nextHour}${daysArray[6]}`).text('');
                     }
                 }else {
@@ -718,6 +761,7 @@ if ($maxEquipmentAmount == ''){
                         jQuery(`.tabela tbody td.${firstPropDay.getDay() - 1}.${nextHour}${daysArray[firstPropDay.getDay() - 1]}`).css('background-color', '#9BA1A3');
                         jQuery(`.tabela tbody td.${firstPropDay.getDay() - 1}.${nextHour}${daysArray[firstPropDay.getDay() - 1]} label`).css('background-color', '#9BA1A3');
                         jQuery(`.tabela tbody td.${firstPropDay.getDay() - 1}.${nextHour}${daysArray[firstPropDay.getDay() - 1]}`).css('border-bottom-color', '#9BA1A3');
+                        jQuery(`.tabela tbody td.${firstPropDay.getDay() - 1}.${nextHour}${daysArray[firstPropDay.getDay() - 1]}`).addClass('unavailable');
                         jQuery(`.equipment-availability-table tbody td.${firstPropDay.getDay() - 1}.${nextHour}${daysArray[firstPropDay.getDay() - 1]}`).text('');
                     }
                 }
@@ -758,6 +802,7 @@ if ($maxEquipmentAmount == ''){
                         jQuery(`.tabela tbody td.6.${nextHour}${daysArray[6]}`).css('background-color', '#9BA1A3');
                         jQuery(`.tabela tbody td.6.${nextHour}${daysArray[6]} label`).css('background-color', '#9BA1A3');
                         jQuery(`.tabela tbody td.6.${nextHour}${daysArray[6]}`).css('border-bottom-color', '#9BA1A3');
+                        jQuery(`.tabela tbody td.6.${nextHour}${daysArray[6]}`).addClass('unavailable');
                         jQuery(`.equipment-availability-table tbody td.6.${nextHour}${daysArray[6]}`).text('');
                     }
                 }else {
@@ -766,6 +811,7 @@ if ($maxEquipmentAmount == ''){
                         jQuery(`.tabela tbody td.${firstPropDay.getDay() - 1}.${nextHour}${daysArray[firstPropDay.getDay() - 1]}`).css('background-color', '#9BA1A3');
                         jQuery(`.tabela tbody td.${firstPropDay.getDay() - 1}.${nextHour}${daysArray[firstPropDay.getDay() - 1]} label`).css('background-color', '#9BA1A3');
                         jQuery(`.tabela tbody td.${firstPropDay.getDay() - 1}.${nextHour}${daysArray[firstPropDay.getDay() - 1]}`).css('border-bottom-color', '#9BA1A3');
+                        jQuery(`.tabela tbody td.${firstPropDay.getDay() - 1}.${nextHour}${daysArray[firstPropDay.getDay() - 1]}`).addClass('unavailable');
                         jQuery(`.equipment-availability-table tbody td.${firstPropDay.getDay() - 1}.${nextHour}${daysArray[firstPropDay.getDay() - 1]}`).text('');
                     }
                 }
@@ -817,6 +863,7 @@ if ($maxEquipmentAmount == ''){
                                 jQuery(`.tabela tbody td.6.${pom}${daysArray[6]}`).css('background-color', '#9BA1A3');
                                 jQuery(`.tabela tbody td.6.${pom}${daysArray[6]} label`).css('background-color', '#9BA1A3');
                                 jQuery(`.tabela tbody td.6.${pom}${daysArray[6]}`).css('border-bottom-color', '#9BA1A3');
+                                jQuery(`.tabela tbody td.6.${pom}${daysArray[6]}`).addClass('unavailable');
                                 jQuery(`.equipment-availability-table tbody td.6.${pom}${daysArray[6]}`).text('');
                             }
                         }else {
@@ -825,6 +872,7 @@ if ($maxEquipmentAmount == ''){
                                 jQuery(`.tabela tbody td.${firstPropDay.getDay() - 1}.${pom}${daysArray[firstPropDay.getDay() - 1]}`).css('background-color', '#9BA1A3');
                                 jQuery(`.tabela tbody td.${firstPropDay.getDay() - 1}.${pom}${daysArray[firstPropDay.getDay() - 1]} label`).css('background-color', '#9BA1A3');
                                 jQuery(`.tabela tbody td.${firstPropDay.getDay() - 1}.${pom}${daysArray[firstPropDay.getDay() - 1]}`).css('border-bottom-color', '#9BA1A3');
+                                jQuery(`.tabela tbody td.${firstPropDay.getDay() - 1}.${pom}${daysArray[firstPropDay.getDay() - 1]}`).addClass('unavailable');
                                 jQuery(`.equipment-availability-table tbody td.${firstPropDay.getDay() - 1}.${pom}${daysArray[firstPropDay.getDay() - 1]}`).text('');
                             }
                         }
@@ -869,6 +917,7 @@ if ($maxEquipmentAmount == ''){
                                 jQuery(`.tabela tbody td.6.${pom}${daysArray[6]}`).css('background-color', '#9BA1A3');
                                 jQuery(`.tabela tbody td.6.${pom}${daysArray[6]} label`).css('background-color', '#9BA1A3');
                                 jQuery(`.tabela tbody td.6.${pom}${daysArray[6]}`).css('border-bottom-color', '#9BA1A3');
+                                jQuery(`.tabela tbody td.6.${pom}${daysArray[6]}`).addClass('unavailable');
                                 jQuery(`.equipment-availability-table tbody td.6.${pom}${daysArray[6]}`).text('');
                             }
                         }else {
@@ -877,6 +926,7 @@ if ($maxEquipmentAmount == ''){
                                 jQuery(`.tabela tbody td.${firstPropDay.getDay() - 1}.${pom}${daysArray[firstPropDay.getDay() - 1]}`).css('background-color', '#9BA1A3');
                                 jQuery(`.tabela tbody td.${firstPropDay.getDay() - 1}.${pom}${daysArray[firstPropDay.getDay() - 1]} label`).css('background-color', '#9BA1A3');
                                 jQuery(`.tabela tbody td.${firstPropDay.getDay() - 1}.${pom}${daysArray[firstPropDay.getDay() - 1]}`).css('border-bottom-color', '#9BA1A3');
+                                jQuery(`.tabela tbody td.${firstPropDay.getDay() - 1}.${pom}${daysArray[firstPropDay.getDay() - 1]}`).addClass('unavailable');
                                 jQuery(`.equipment-availability-table tbody td.${firstPropDay.getDay() - 1}.${pom}${daysArray[firstPropDay.getDay() - 1]}`).text('');
                             }
                         }
@@ -912,6 +962,7 @@ if ($maxEquipmentAmount == ''){
                                 jQuery(`.tabela tbody td.6.${pom}${daysArray[6]}`).css('background-color', '#9BA1A3');
                                 jQuery(`.tabela tbody td.6.${pom}${daysArray[6]} label`).css('background-color', '#9BA1A3');
                                 jQuery(`.tabela tbody td.6.${pom}${daysArray[6]}`).css('border-bottom-color', '#9BA1A3');
+                                jQuery(`.tabela tbody td.6.${pom}${daysArray[6]}`).addClass('unavailable');
                                 jQuery(`.equipment-availability-table tbody td.6.${pom}${daysArray[6]}`).text('');
                             }
                         }else {
@@ -920,6 +971,7 @@ if ($maxEquipmentAmount == ''){
                                 jQuery(`.tabela tbody td.${firstPropDay.getDay() - 1}.${pom}${daysArray[firstPropDay.getDay() - 1]}`).css('background-color', '#9BA1A3');
                                 jQuery(`.tabela tbody td.${firstPropDay.getDay() - 1}.${pom}${daysArray[firstPropDay.getDay() - 1]} label`).css('background-color', '#9BA1A3');
                                 jQuery(`.tabela tbody td.${firstPropDay.getDay() - 1}.${pom}${daysArray[firstPropDay.getDay() - 1]}`).css('border-bottom-color', '#9BA1A3');
+                                jQuery(`.tabela tbody td.${firstPropDay.getDay() - 1}.${pom}${daysArray[firstPropDay.getDay() - 1]}`).addClass('unavailable');
                                 jQuery(`.equipment-availability-table tbody td.${firstPropDay.getDay() - 1}.${pom}${daysArray[firstPropDay.getDay() - 1]}`).text('');
                             }
                         }
@@ -945,6 +997,7 @@ if ($maxEquipmentAmount == ''){
                         jQuery(`.tabela tbody td.6.${nextHour}${daysArray[6]}`).css('background-color', '#9BA1A3');
                         jQuery(`.tabela tbody td.6.${nextHour}${daysArray[6]} label`).css('background-color', '#9BA1A3');
                         jQuery(`.tabela tbody td.6.${nextHour}${daysArray[6]}`).css('border-bottom-color', '#9BA1A3');
+                        jQuery(`.tabela tbody td.6.${nextHour}${daysArray[6]}`).addClass('unavailable');
                         jQuery(`.equipment-availability-table tbody td.6.${nextHour}${daysArray[6]}`).text('');
                     }
                 }else {
@@ -953,6 +1006,7 @@ if ($maxEquipmentAmount == ''){
                         jQuery(`.tabela tbody td.${firstPropDay.getDay() - 1}.${nextHour}${daysArray[firstPropDay.getDay() - 1]}`).css('background-color', '#9BA1A3');
                         jQuery(`.tabela tbody td.${firstPropDay.getDay() - 1}.${nextHour}${daysArray[firstPropDay.getDay() - 1]} label`).css('background-color', '#9BA1A3');
                         jQuery(`.tabela tbody td.${firstPropDay.getDay() - 1}.${nextHour}${daysArray[firstPropDay.getDay() - 1]}`).css('border-bottom-color', '#9BA1A3');
+                        jQuery(`.tabela tbody td.${firstPropDay.getDay() - 1}.${nextHour}${daysArray[firstPropDay.getDay() - 1]}`).addClass('unavailable');
                         jQuery(`.equipment-availability-table tbody td.${firstPropDay.getDay() - 1}.${nextHour}${daysArray[firstPropDay.getDay() - 1]}`).text('');
                     }
                 }
@@ -1003,9 +1057,9 @@ if ($maxEquipmentAmount == ''){
         let startHour = unavailable[i][2];
         let endHour = unavailable[i][3];
         if (startDate === endDate) {
-            paintOneRowEquipment(startDate, startHour, endHour, 10, true);
+            paintOneRowEquipment(startDate, startHour, endHour, null, true);
         } else if (startDate < endDate) {
-            paintMoreRowsEquipment(startDate, endDate, startHour, endHour, 10, true);
+            paintMoreRowsEquipment(startDate, endDate, startHour, endHour, null, true);
         }
     }
 
@@ -1029,6 +1083,17 @@ if ($maxEquipmentAmount == ''){
                     }
                 }
             });
+        }
+    }
+
+    //paint passed days
+    var startDate = new Date();
+    for (let i = 0; i < 7; i++) {
+        if(moment(jQuery(`#dateOverHoursEquipment${i}`).attr('over-date')).format('YYYY-MM-DD') <= moment(startDate).format('YYYY-MM-DD')) {
+            for (let j = 0; j < 24; j++) {
+                jQuery(`.equipment-availability-table tbody td.${i}.${j}${daysArray[i]}`).css("background-color", '#9BA1A3');
+                jQuery(`.equipment-availability-table tbody td.${i}.${j}${daysArray[i]}`).text('');
+            }
         }
     }
 </script>

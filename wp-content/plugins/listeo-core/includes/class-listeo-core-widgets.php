@@ -1714,7 +1714,6 @@ class Listeo_Core_Booking_Widget extends Listeo_Core_Widget {
                         let nextDate = new Date();
                         var asdf = new Date();
                         jQuery('.tabela .nextbtn').click(function(){
-                            jQuery('.equipment-availability-table thead th.nextArrowEquipment').click();
                             loading(500);
                             jQuery('#divtoshow').hide();
                             jQuery('.tabela .available .time-slot label').each(function(){
@@ -1803,6 +1802,7 @@ class Listeo_Core_Booking_Widget extends Listeo_Core_Widget {
                             jQuery('.tabela .time-slot label').removeClass('booked');
                             jQuery('table.tabela tr td.available').css("background", 'white');
                             jQuery('table.tabela tr td.available').css("border-bottom-color", '#C0C3C3');
+                            jQuery('.equipment-availability-table thead th.nextArrowEquipment').click();
 
                             if(listingCategory != 'utstr') {
                                 for (var i = 0; i < waitingLength; i++) {
@@ -1834,9 +1834,9 @@ class Listeo_Core_Booking_Widget extends Listeo_Core_Widget {
                                     var startHour = unavailable[i][2];
                                     var endHour = unavailable[i][3];
                                     if (startDate === endDate) {
-                                        paintOneRow(startDate, startHour, endHour, color = 'rgb(155, 161, 163)', false);
+                                        paintOneRow(startDate, startHour, endHour, color = 'rgb(155, 161, 163)', true);
                                     } else if (startDate < endDate) {
-                                        paintMoreRows(startDate, endDate, startHour, endHour, color = 'rgb(155, 161, 163)', false);
+                                        paintMoreRows(startDate, endDate, startHour, endHour, color = 'rgb(155, 161, 163)', true);
                                     }
                                 }
 
@@ -1900,7 +1900,6 @@ class Listeo_Core_Booking_Widget extends Listeo_Core_Widget {
                         });
 
                         jQuery('.tabela .previousbtn').click(function(){
-                            jQuery('.equipment-availability-table thead th.prevArrowEquipment').click();
                             loading(500);
                             jQuery('#divtoshow').hide();
                             jQuery('.tabela .available .time-slot label').each(function(){
@@ -1985,6 +1984,8 @@ class Listeo_Core_Booking_Widget extends Listeo_Core_Widget {
                             jQuery('.tabela .time-slot label').css('background','white');
                             jQuery('.tabela .time-slot label').css('pointer-events','');
                             jQuery('.tabela .time-slot label').removeClass('booked');
+                            jQuery('.equipment-availability-table thead th.prevArrowEquipment').click();
+
                             if(listingCategory != 'utstr') {
                                 for (var i = 0; i < waitingLength; i++) {
 
@@ -2017,9 +2018,9 @@ class Listeo_Core_Booking_Widget extends Listeo_Core_Widget {
                                     var startHour = unavailable[i][2];
                                     var endHour = unavailable[i][3];
                                     if (startDate === endDate) {
-                                        paintOneRow(startDate, startHour, endHour, color = 'rgb(155, 161, 163)', false);
+                                        paintOneRow(startDate, startHour, endHour, color = 'rgb(155, 161, 163)', true);
                                     } else if (startDate < endDate) {
-                                        paintMoreRows(startDate, endDate, startHour, endHour, color = 'rgb(155, 161, 163)', false);
+                                        paintMoreRows(startDate, endDate, startHour, endHour, color = 'rgb(155, 161, 163)', true);
                                     }
                                 }
                             }
@@ -2218,9 +2219,9 @@ class Listeo_Core_Booking_Widget extends Listeo_Core_Widget {
                                         var startHour = unavailable[i][2];
                                         var endHour = unavailable[i][3];
                                         if (startDate === endDate) {
-                                            paintOneRow(startDate, startHour, endHour, color = 'rgb(155, 161, 163)', false);
+                                            paintOneRow(startDate, startHour, endHour, color = 'rgb(155, 161, 163)', true);
                                         } else if (startDate < endDate) {
-                                            paintMoreRows(startDate, endDate, startHour, endHour, color = 'rgb(155, 161, 163)', false);
+                                            paintMoreRows(startDate, endDate, startHour, endHour, color = 'rgb(155, 161, 163)', true);
                                         }
                                     }
                                 }
@@ -2779,9 +2780,9 @@ class Listeo_Core_Booking_Widget extends Listeo_Core_Widget {
                                         var startHour = unavailable[i][2];
                                         var endHour = unavailable[i][3];
                                         if (startDate === endDate) {
-                                            paintOneRow(startDate, startHour, endHour, color = 'rgb(155, 161, 163)', false);
+                                            paintOneRow(startDate, startHour, endHour, color = 'rgb(155, 161, 163)', true);
                                         } else if (startDate < endDate) {
-                                            paintMoreRows(startDate, endDate, startHour, endHour, color = 'rgb(155, 161, 163)', false);
+                                            paintMoreRows(startDate, endDate, startHour, endHour, color = 'rgb(155, 161, 163)', true);
                                         }
                                     }
                                 }
@@ -3066,9 +3067,9 @@ class Listeo_Core_Booking_Widget extends Listeo_Core_Widget {
                                 var startHour = unavailable[i][2];
                                 var endHour = unavailable[i][3];
                                 if (startDate === endDate) {
-                                    paintOneRow(startDate, startHour, endHour, color = 'rgb(155, 161, 163)', false);
+                                    paintOneRow(startDate, startHour, endHour, color = 'rgb(155, 161, 163)', true);
                                 } else if (startDate < endDate) {
-                                    paintMoreRows(startDate, endDate, startHour, endHour, color = 'rgb(155, 161, 163)', false);
+                                    paintMoreRows(startDate, endDate, startHour, endHour, color = 'rgb(155, 161, 163)', true);
                                 }
                             }
                         }
@@ -3087,8 +3088,12 @@ class Listeo_Core_Booking_Widget extends Listeo_Core_Widget {
                                                     jQuery(this).parent().parent().parent().css("background", `${color}`);
                                                     jQuery(this).parent().parent().parent().css("border-bottom-color", `${color}`);
                                                     if(clickable){
-                                                        jQuery(this).parent().css('pointer-events','none');
-                                                        jQuery(this).parent().addClass('booked');
+                                                        if(jQuery(this).parent().parent().parent().css("background-color") == 'rgb(155, 161, 163)'){
+                                                            jQuery(this).parent().parent().parent().addClass('unavailable');
+                                                        }else{
+                                                            jQuery(this).parent().css('pointer-events','none');
+                                                            jQuery(this).parent().addClass('booked');
+                                                        }
                                                     }
                                                 }
                                             }
@@ -3101,8 +3106,12 @@ class Listeo_Core_Booking_Widget extends Listeo_Core_Widget {
                                                     jQuery(this).parent().parent().parent().css("background", `${color}`);
                                                     jQuery(this).parent().parent().parent().css("border-bottom-color", `${color}`);
                                                     if(clickable){
-                                                        jQuery(this).parent().css('pointer-events','none');
-                                                        jQuery(this).parent().addClass('booked');
+                                                        if(jQuery(this).parent().parent().parent().css("background-color") == 'rgb(155, 161, 163)'){
+                                                            jQuery(this).parent().parent().parent().addClass('unavailable');
+                                                        }else{
+                                                            jQuery(this).parent().css('pointer-events','none');
+                                                            jQuery(this).parent().addClass('booked');
+                                                        }
                                                     }
 
                                                 }
@@ -3121,8 +3130,12 @@ class Listeo_Core_Booking_Widget extends Listeo_Core_Widget {
                                                 jQuery(this).parent().parent().parent().css("background", `${color}`);
                                                 jQuery(this).parent().parent().parent().css("border-bottom-color", `${color}`);
                                                 if(clickable){
-                                                    jQuery(this).parent().css('pointer-events','none');
-                                                    jQuery(this).parent().addClass('booked');
+                                                    if(jQuery(this).parent().parent().parent().css("background-color") == 'rgb(155, 161, 163)'){
+                                                        jQuery(this).parent().parent().parent().addClass('unavailable');
+                                                    }else{
+                                                        jQuery(this).parent().css('pointer-events','none');
+                                                        jQuery(this).parent().addClass('booked');
+                                                    }
                                                 }
                                             }
                                         }
@@ -3135,8 +3148,12 @@ class Listeo_Core_Booking_Widget extends Listeo_Core_Widget {
                                                 jQuery(this).parent().parent().parent().css("background", `${color}`);
                                                 jQuery(this).parent().parent().parent().css("border-bottom-color", `${color}`);
                                                 if(clickable){
-                                                    jQuery(this).parent().css('pointer-events','none');
-                                                    jQuery(this).parent().addClass('booked');
+                                                    if(jQuery(this).parent().parent().parent().css("background-color") == 'rgb(155, 161, 163)'){
+                                                        jQuery(this).parent().parent().parent().addClass('unavailable');
+                                                    }else{
+                                                        jQuery(this).parent().css('pointer-events','none');
+                                                        jQuery(this).parent().addClass('booked');
+                                                    }
                                                 }
                                             }
                                         }
@@ -3167,8 +3184,12 @@ class Listeo_Core_Booking_Widget extends Listeo_Core_Widget {
                                             jQuery(this).parent().parent().parent().css("background", `${color}`);
                                             jQuery(this).parent().parent().parent().css("border-bottom-color", `${color}`);
                                             if(clickable){
-                                                jQuery(this).parent().css('pointer-events','none');
-                                                jQuery(this).parent().addClass('booked');
+                                                if(jQuery(this).parent().parent().parent().css("background-color") == 'rgb(155, 161, 163)'){
+                                                    jQuery(this).parent().parent().parent().addClass('unavailable');
+                                                }else{
+                                                    jQuery(this).parent().css('pointer-events','none');
+                                                    jQuery(this).parent().addClass('booked');
+                                                }
                                             }
                                         }
                                     }
@@ -3211,8 +3232,12 @@ class Listeo_Core_Booking_Widget extends Listeo_Core_Widget {
                                                     jQuery(this).parent().parent().parent().css("background", `${color}`);
                                                     jQuery(this).parent().parent().parent().css("border-bottom-color", `${color}`);
                                                     if(clickable){
-                                                        jQuery(this).parent().css('pointer-events','none');
-                                                        jQuery(this).parent().addClass('booked');
+                                                        if(jQuery(this).parent().parent().parent().css("background-color") == 'rgb(155, 161, 163)'){
+                                                            jQuery(this).parent().parent().parent().addClass('unavailable');
+                                                        }else{
+                                                            jQuery(this).parent().css('pointer-events','none');
+                                                            jQuery(this).parent().addClass('booked');
+                                                        }
                                                     }
                                                 }
                                             }
@@ -3248,8 +3273,12 @@ class Listeo_Core_Booking_Widget extends Listeo_Core_Widget {
                                                     jQuery(this).parent().parent().parent().css("background", `${color}`);
                                                     jQuery(this).parent().parent().parent().css("border-bottom-color", `${color}`);
                                                     if(clickable){
-                                                        jQuery(this).parent().css('pointer-events','none');
-                                                        jQuery(this).parent().addClass('booked');
+                                                        if(jQuery(this).parent().parent().parent().css("background-color") == 'rgb(155, 161, 163)'){
+                                                            jQuery(this).parent().parent().parent().addClass('unavailable');
+                                                        }else{
+                                                            jQuery(this).parent().css('pointer-events','none');
+                                                            jQuery(this).parent().addClass('booked');
+                                                        }
                                                     }
                                                 }
                                             }
@@ -3276,8 +3305,12 @@ class Listeo_Core_Booking_Widget extends Listeo_Core_Widget {
                                                     jQuery(this).parent().parent().parent().css("background", `${color}`);
                                                     jQuery(this).parent().parent().parent().css("border-bottom-color", `${color}`);
                                                     if(clickable){
-                                                        jQuery(this).parent().css('pointer-events','none');
-                                                        jQuery(this).parent().addClass('booked');
+                                                        if(jQuery(this).parent().parent().parent().css("background-color") == 'rgb(155, 161, 163)'){
+                                                            jQuery(this).parent().parent().parent().addClass('unavailable');
+                                                        }else{
+                                                            jQuery(this).parent().css('pointer-events','none');
+                                                            jQuery(this).parent().addClass('booked');
+                                                        }
                                                     }
                                                 }
                                             }
@@ -3297,8 +3330,12 @@ class Listeo_Core_Booking_Widget extends Listeo_Core_Widget {
                                             jQuery(this).parent().parent().parent().css("background", `${color}`);
                                             jQuery(this).parent().parent().parent().css("border-bottom-color", `${color}`);
                                             if(clickable){
-                                                jQuery(this).parent().css('pointer-events','none');
-                                                jQuery(this).parent().addClass('booked');
+                                                if(jQuery(this).parent().parent().parent().css("background-color") == 'rgb(155, 161, 163)'){
+                                                    jQuery(this).parent().parent().parent().addClass('unavailable');
+                                                }else{
+                                                    jQuery(this).parent().css('pointer-events','none');
+                                                    jQuery(this).parent().addClass('booked');
+                                                }
                                             }
                                         }
                                     }
@@ -3403,9 +3440,9 @@ class Listeo_Core_Booking_Widget extends Listeo_Core_Widget {
                                     var startHour = unavailable[i][2];
                                     var endHour = unavailable[i][3];
                                     if (startDate === endDate) {
-                                        paintOneRow(startDate, startHour, endHour, color = 'rgb(155, 161, 163)', false);
+                                        paintOneRow(startDate, startHour, endHour, color = 'rgb(155, 161, 163)', true);
                                     } else if (startDate < endDate) {
-                                        paintMoreRows(startDate, endDate, startHour, endHour, color = 'rgb(155, 161, 163)', false);
+                                        paintMoreRows(startDate, endDate, startHour, endHour, color = 'rgb(155, 161, 163)', true);
                                     }
                                 }
                             }
