@@ -332,7 +332,7 @@ switch ($data->status) {
 
 			<?php 
 				$invoice = get_post_meta($data->listing_id,'_invoice', true); 
-					if($invoice = 'on'){?>				
+					if($invoice = 'on' && $data->status == 'paid'){?>				
 					<a  
 						data-id="<?php echo $data->order_id;?>"target="_blank" class="button gray download-invoice" ><i class="fa fa-download"></i> <?php esc_html_e('Last ned faktura utkast ', 'listeo_core'); ?></a>
 					
