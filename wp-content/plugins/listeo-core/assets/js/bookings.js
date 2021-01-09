@@ -31,7 +31,6 @@ $(document).ready(function(){
 
 		if(jQuery('.discount-dropdown').length == 1 ){
 			if(jQuery('.discount-input:checked').length == 0){
-				console.log('discount not selected');
 				$([document.documentElement, document.body]).animate({
 					scrollTop: $(".discount-dropdown").offset().top - 200
 				}, 2000);
@@ -588,6 +587,7 @@ $(document).ready(function(){
 								});
 							}
 						}
+
 						if(weekendPrice == 0 && dailyPrice == 0){
 							totalPrice += is24 * hourPrice;
 						}else if(weekendPrice == 0 && hourPrice == 0){
@@ -598,7 +598,7 @@ $(document).ready(function(){
 								totalPrice += dailyPrice;
 							}
 
-						} else if(dailyPrice == 0 && hourPrice == 0){
+						} else if((dailyPrice == 0 && hourPrice == 0) || (dailyPrice.toString() == 'NaN' && hourPrice.toString() == 'NaN') ){
 							decrease = Math.floor(is24 / 24);
 							totalPrice = decrease * weekendPrice;
 							is24 = is24%24
@@ -640,7 +640,6 @@ $(document).ready(function(){
 								});
 							}
 						}
-
 						if(weekendPrice == 0 && dailyPrice == 0){
 							totalPrice += is24 * hourPrice;
 						}else if(weekendPrice == 0 && hourPrice == 0){
@@ -652,7 +651,7 @@ $(document).ready(function(){
 								totalPrice += dailyPrice;
 							}
 
-						} else if(dailyPrice == 0 && hourPrice == 0){
+						} else if((dailyPrice == 0 && hourPrice == 0) || (dailyPrice.toString() == 'NaN' && hourPrice.toString() == 'NaN')){
 							decrease = Math.floor(is24 / 24);
 							totalPrice = decrease * weekendPrice;
 							is24 = is24%24
@@ -900,7 +899,6 @@ $(document).ready(function(){
 					// }else{
 					// 	$('.free-booking').fadeOut();
 					// }
-					console.log(data.data.normal_price);
 				}
 			});
 		}, 2000);
