@@ -200,7 +200,7 @@ if ($maxEquipmentAmount == ''){
     global $wpdb;
     $firstDate = date("Y-m-d", strtotime('monday this week'));
     $_currDate = date("m/d/Y");
-    $results = $wpdb->get_results("SELECT `date_start`, `date_end`, `comment` FROM `" . $wpdb->prefix . "bookings_calendar` WHERE `listing_id` = '$post->ID' AND (`status` IN ('confirmed','paid','icalimports')) AND ('{$firstDate}' BETWEEN `date_start` AND `date_end` OR '{$firstDate}' <= `date_start`)");
+    $results = $wpdb->get_results("SELECT `date_start`, `date_end`, `comment` FROM `" . $wpdb->prefix . "bookings_calendar` WHERE `listing_id` = '$post->ID' AND (`status` IN ('waiting','confirmed','paid','icalimports')) AND ('{$firstDate}' BETWEEN `date_start` AND `date_end` OR '{$firstDate}' <= `date_start`)");
     $unavailableResults = $wpdb->get_results("SELECT * FROM `" . $wpdb->prefix . "r` WHERE `listing_id` = '$post->ID' AND `status` = 'unavailable'");
     $reservations = array();
     foreach ($results as $item) {
