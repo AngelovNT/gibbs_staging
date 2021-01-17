@@ -2258,3 +2258,16 @@ function pre_get_posts_custom_filter($query) {
 }
 add_action('pre_get_posts', 'pre_get_posts_custom_filter');
 
+add_action('wp_head', 'equipment_default_val');
+function equipment_default_val()
+{
+    ?>
+    <script>
+        jQuery(document).ready(function(){
+            if(jQuery(".form-field-_max_guests-container input").val() == ""){
+                jQuery(".form-field-_max_guests-container input").val(1);
+            }
+        });
+    </script>
+    <?php
+}

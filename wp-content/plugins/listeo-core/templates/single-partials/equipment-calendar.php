@@ -775,10 +775,8 @@ if ($maxEquipmentAmount == ''){
         let maxEquipment = 0;
         let firstPropDay = new Date(moment(startDate).format('MM/DD/YYYY'));
         let secondPropDay = new Date(moment(endDate).format('MM/DD/YYYY'));
-
         let _stdt = firstPropDay.getWeek();
         let _endt = secondPropDay.getWeek();
-
 
         while (nextHour < 24) {
             if(!unavailable){
@@ -844,16 +842,16 @@ if ($maxEquipmentAmount == ''){
                 while (pom < 24) {
                     if(!unavailable){
                         if (firstPropDay.getDay() == 0) {
-                            if(moment(jQuery(`#dateOverHoursEquipment6`).attr('over-date')).format('YYYY-MM-DD') == startDate){
+                            if(moment(jQuery(`#dateOverHoursEquipment6`).attr('over-date')).format('YYYY-MM-DD') == moment(firstPropDay).format('YYYY-MM-DD')){
                                 maxEquipment = parseInt(jQuery(`.equipment-availability-table tbody td.${6}.${pom}${daysArray[6]}`).text());
                                 maxEquipment = maxEquipment - equipmentAmount;
                                 jQuery(`.equipment-availability-table tbody td.${6}.${pom}${daysArray[6]}`).text(`${maxEquipment}`);
                             }
                         } else {
-                            if(moment(jQuery(`#dateOverHoursEquipment${firstPropDay.getDay()-1}`).attr('over-date')).format('YYYY-MM-DD') == startDate) {
-                                maxEquipment = parseInt(jQuery(`.equipment-availability-table tbody td.${firstPropDay.getDay() - 1}.${pom}${daysArray[firstPropDay.getDay() - 1]}`).text());
+                            if(moment(jQuery(`#dateOverHoursEquipment${firstPropDay.getDay()-1}`).attr('over-date')).format('YYYY-MM-DD') == moment(firstPropDay).format('YYYY-MM-DD')) {
+                                maxEquipment = parseInt(jQuery(`.equipment-availability-table tbody td.${firstPropDay.getDay()}.${pom}${daysArray[firstPropDay.getDay()]}`).text());
                                 maxEquipment = maxEquipment - equipmentAmount;
-                                jQuery(`.equipment-availability-table tbody td.${firstPropDay.getDay() - 1}.${pom}${daysArray[firstPropDay.getDay() - 1]}`).text(`${maxEquipment}`);
+                                jQuery(`.equipment-availability-table tbody td.${firstPropDay.getDay()}.${pom}${daysArray[firstPropDay.getDay()]}`).text(`${maxEquipment}`);
                             }
                         }
                     }else {
@@ -867,21 +865,24 @@ if ($maxEquipmentAmount == ''){
                                 jQuery(`.equipment-availability-table tbody td.6.${pom}${daysArray[6]}`).text('');
                             }
                         }else {
-                            if(moment(jQuery(`#dateOverHoursEquipment${firstPropDay.getDay()-1}`).attr('over-date')).format('YYYY-MM-DD') == startDate) {
-                                jQuery(`.equipment-availability-table tbody td.${firstPropDay.getDay() - 1}.${pom}${daysArray[firstPropDay.getDay() - 1]}`).css('background-color', '#9BA1A3');
-                                jQuery(`.tabela tbody td.${firstPropDay.getDay() - 1}.${pom}${daysArray[firstPropDay.getDay() - 1]}`).css('background-color', '#9BA1A3');
-                                jQuery(`.tabela tbody td.${firstPropDay.getDay() - 1}.${pom}${daysArray[firstPropDay.getDay() - 1]} label`).css('background-color', '#9BA1A3');
-                                jQuery(`.tabela tbody td.${firstPropDay.getDay() - 1}.${pom}${daysArray[firstPropDay.getDay() - 1]}`).css('border-bottom-color', '#9BA1A3');
-                                jQuery(`.tabela tbody td.${firstPropDay.getDay() - 1}.${pom}${daysArray[firstPropDay.getDay() - 1]}`).addClass('unavailable');
-                                jQuery(`.equipment-availability-table tbody td.${firstPropDay.getDay() - 1}.${pom}${daysArray[firstPropDay.getDay() - 1]}`).text('');
+                            if(moment(jQuery(`#dateOverHoursEquipment${firstPropDay.getDay()}`).attr('over-date')).format('YYYY-MM-DD') == startDate) {
+                                jQuery(`.equipment-availability-table tbody td.${firstPropDay.getDay()}.${pom}${daysArray[firstPropDay.getDay()]}`).css('background-color', '#9BA1A3');
+                                jQuery(`.tabela tbody td.${firstPropDay.getDay()}.${pom}${daysArray[firstPropDay.getDay()]}`).css('background-color', '#9BA1A3');
+                                jQuery(`.tabela tbody td.${firstPropDay.getDay()}.${pom}${daysArray[firstPropDay.getDay()]} label`).css('background-color', '#9BA1A3');
+                                jQuery(`.tabela tbody td.${firstPropDay.getDay()}.${pom}${daysArray[firstPropDay.getDay()]}`).css('border-bottom-color', '#9BA1A3');
+                                jQuery(`.tabela tbody td.${firstPropDay.getDay()}.${pom}${daysArray[firstPropDay.getDay()]}`).addClass('unavailable');
+                                jQuery(`.equipment-availability-table tbody td.${firstPropDay.getDay()}.${pom}${daysArray[firstPropDay.getDay()]}`).text('');
                             }
                         }
                     }
                     pom++;
                 }
+
+                firstPropDay = new Date(firstPropDay.setDate(firstPropDay.getDate() + 1));
                 fpd = new Date(fpd.setDate(fpd.getDate() + 1));
             }
-        } else {
+        }
+        else {
             let preEndDay;
             if (secondPropDay.getDay() == 0) {
                 preEndDay = 6;
@@ -982,17 +983,26 @@ if ($maxEquipmentAmount == ''){
             }
         }
 
+        firstPropDay = new Date(firstPropDay.setDate(firstPropDay.getDate() + 1));
         nextHour = 0;
         while (nextHour < endHour - 1) {
             if(!unavailable){
-                if(moment(jQuery(`#dateOverHoursEquipment${firstPropDay.getDay()-1}`).attr('over-date')).format('YYYY-MM-DD') == startDate) {
-                    maxEquipment = parseInt(jQuery(`.equipment-availability-table tbody td.${preEndDay}.${nextHour}${daysArray[preEndDay]}`).text());
-                    maxEquipment = maxEquipment - equipmentAmount;
-                    jQuery(`.equipment-availability-table tbody td.${preEndDay}.${nextHour}${daysArray[preEndDay]}`).text(`${maxEquipment}`);
+                if (firstPropDay.getDay() == 0) {
+                    if(moment(jQuery(`#dateOverHoursEquipment6`).attr('over-date')).format('YYYY-MM-DD') == endDate) {
+                        maxEquipment = parseInt(jQuery(`.equipment-availability-table tbody td.6.${nextHour}${daysArray[6]}`).text());
+                        maxEquipment = maxEquipment - equipmentAmount;
+                        jQuery(`.equipment-availability-table tbody td.6.${nextHour}${daysArray[6]}`).text(`${maxEquipment}`);
+                    }
+                } else {
+                    if(moment(jQuery(`#dateOverHoursEquipment${firstPropDay.getDay()-1}`).attr('over-date')).format('YYYY-MM-DD') == endDate) {
+                        maxEquipment = parseInt(jQuery(`.equipment-availability-table tbody td.${preEndDay}.${nextHour}${daysArray[preEndDay]}`).text());
+                        maxEquipment = maxEquipment - equipmentAmount;
+                        jQuery(`.equipment-availability-table tbody td.${preEndDay}.${nextHour}${daysArray[preEndDay]}`).text(`${maxEquipment}`);
+                    }
                 }
             }else {
                 if (firstPropDay.getDay() == 0) {
-                    if(moment(jQuery(`#dateOverHoursEquipment6`).attr('over-date')).format('YYYY-MM-DD') == startDate) {
+                    if(moment(jQuery(`#dateOverHoursEquipment6`).attr('over-date')).format('YYYY-MM-DD') == endDate) {
                         jQuery(`.equipment-availability-table tbody td.6.${nextHour}${daysArray[6]}`).css('background-color', '#9BA1A3');
                         jQuery(`.tabela tbody td.6.${nextHour}${daysArray[6]}`).css('background-color', '#9BA1A3');
                         jQuery(`.tabela tbody td.6.${nextHour}${daysArray[6]} label`).css('background-color', '#9BA1A3');
@@ -1001,7 +1011,7 @@ if ($maxEquipmentAmount == ''){
                         jQuery(`.equipment-availability-table tbody td.6.${nextHour}${daysArray[6]}`).text('');
                     }
                 }else {
-                    if(moment(jQuery(`#dateOverHoursEquipment${firstPropDay.getDay()-1}`).attr('over-date')).format('YYYY-MM-DD') == startDate) {
+                    if(moment(jQuery(`#dateOverHoursEquipment${firstPropDay.getDay()-1}`).attr('over-date')).format('YYYY-MM-DD') == endDate) {
                         jQuery(`.equipment-availability-table tbody td.${firstPropDay.getDay() - 1}.${nextHour}${daysArray[firstPropDay.getDay() - 1]}`).css('background-color', '#9BA1A3');
                         jQuery(`.tabela tbody td.${firstPropDay.getDay() - 1}.${nextHour}${daysArray[firstPropDay.getDay() - 1]}`).css('background-color', '#9BA1A3');
                         jQuery(`.tabela tbody td.${firstPropDay.getDay() - 1}.${nextHour}${daysArray[firstPropDay.getDay() - 1]} label`).css('background-color', '#9BA1A3');

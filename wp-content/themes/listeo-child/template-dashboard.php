@@ -293,7 +293,7 @@ if ( !is_user_logged_in() ) {
 
                 $bookings_page = get_option('listeo_bookings_page'); ?>
 
-                <p style="font-size:2rem;">
+                <p style="display: none; font-size:2rem;">
                     <?php
                     $args=array(
                         'post_type' => 'listing',
