@@ -416,7 +416,6 @@ $(document).ready(function(){
 			data: ajax_data,
 			
             success: function(data){
-				console.log(data,' success ');
 						$('#negative-feedback').fadeOut();
 						$('a.book-now').removeClass('inactive');
 						if(data.data.normal_price > 0 ) {
@@ -806,7 +805,7 @@ $(document).ready(function(){
 							$('.booking-normal-price').fadeIn();
 						} else {
 							// $('.booking-normal-price span').html('GRATIS');
-							$('.booking-normal-price').fadeIn();
+							$('.booking-normal-price').fadeOut();
 						}
 
 						if(data.data.services_price > 0 ) {
