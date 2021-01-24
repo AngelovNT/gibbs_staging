@@ -806,6 +806,7 @@ $(document).ready(function(){
 						} else {
 							// $('.booking-normal-price span').html('GRATIS');
 							$('.booking-normal-price').fadeOut();
+							$('.free-booking').fadeIn();
 						}
 
 						if(data.data.services_price > 0 ) {
