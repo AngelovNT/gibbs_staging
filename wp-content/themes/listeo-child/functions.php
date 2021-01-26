@@ -2271,3 +2271,30 @@ function equipment_default_val()
     </script>
     <?php
 }
+
+add_action('wp_head','pdf_error');
+function pdf_error(){
+    ?>
+    <script>
+        jQuery('.new_pdf_upload_for_stuff .col-md-4 input').on('change', function(){
+            file = jQuery(this);
+            fileSize = jQuery(this)[0].files[0].size;
+            fileSize = (fileSize / 1024) /1024;
+            if(fileSize > 10){
+                alert('File need to be less then 10MB');
+                jQuery(this).replaceWith(file.val('').clone(true));
+            }
+        });
+
+        jQuery('.pdf_documents .col-md-4 input').on('change', function(){
+            file = jQuery(this);
+            fileSize = jQuery(this)[0].files[0].size;
+            fileSize = (fileSize / 1024) /1024;
+            if(fileSize > 10){
+                alert('File need to be less then 10MB');
+                jQuery(this).replaceWith(file.val('').clone(true));
+            }
+        });
+    </script>
+<?php
+}
