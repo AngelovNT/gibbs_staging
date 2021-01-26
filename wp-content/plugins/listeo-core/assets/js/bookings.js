@@ -803,8 +803,8 @@ $(document).ready(function(){
 							}
 
 							$('.booking-normal-price').fadeIn();
+							$('.free-booking').fadeOut();
 						} else {
-							// $('.booking-normal-price span').html('GRATIS');
 							$('.booking-normal-price').fadeOut();
 							$('.free-booking').fadeIn();
 						}
@@ -888,6 +888,7 @@ $(document).ready(function(){
 						$('.booking-estimated-cost').hide();
 						$('.booking-services-cost').hide();
 						$('.booking-normal-price').hide();
+						$('.free-booking').fadeOut();
 					}else{
 						if(data.data.price > 0 ){
 							jQuery('.booking-estimated-cost').show();
