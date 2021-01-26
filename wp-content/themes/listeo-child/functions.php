@@ -2283,6 +2283,8 @@ function pdf_error(){
             if(fileSize > 10){
                 alert('File need to be less then 10MB');
                 jQuery(this).replaceWith(file.val('').clone(true));
+            }else if(fileSize > 1){
+                alert('Filen du har valgt er litt stor, og den trenger litt ekstra tid så den rekker å laste seg opp.');
             }
         });
 
@@ -2293,6 +2295,8 @@ function pdf_error(){
             if(fileSize > 10){
                 alert('File need to be less then 10MB');
                 jQuery(this).replaceWith(file.val('').clone(true));
+            }else if(fileSize > 1){
+                alert('Filen du har valgt er litt stor, og den trenger litt ekstra tid så den rekker å laste seg opp.');
             }
         });
     </script>
