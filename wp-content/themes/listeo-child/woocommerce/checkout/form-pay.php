@@ -20,17 +20,27 @@ if(isset($_GET['invoice-success']) && $_GET['invoice-success'] == 1){
     include('invoice-success.php');
 }else{
 
-
 	$totals = $order->get_order_item_totals();
+
 	$user = wp_get_current_user();
 	$user_name = get_user_meta( intval($user), 'billing_first_name',true);
-	$user_company_name = get_user_meta( intval($user), 'billing_company',true);
+
+    $user_last_name = get_user_meta( intval($user), 'billing_last_name',true);
+    $user_city = get_user_meta( intval($user), 'billing_city',true);
+    $user_postcode = get_user_meta( intval($user), 'billing_postcode',true);
+    $user_country = get_user_meta( intval($user), 'billing_country',true);
+    $user_phone = get_user_meta( intval($user), 'billing_phone',true);
+    $user_email = get_user_meta( intval($user), 'billing_email',true);
+
+
+    $user_company_name = get_user_meta( intval($user), 'billing_company',true);
 	$user_address = get_user_meta(intval($user), 'billing_address_1',true);
 	$user_personal_number = get_user_meta(intval($user),'personal_number',true);
 	$user_company_number = get_user_meta(intval($user),'company_number',true);
 	?>
 
 <form id="order_review" class="listeo-pay-form" method="post">
+
 	<table class="shop_table">
 		<thead>
 			<tr>
@@ -156,6 +166,50 @@ if(isset($_GET['invoice-success']) && $_GET['invoice-success'] == 1){
 					if ( ! empty( $available_gateways ) ) {
 						foreach ( $available_gateways as $gateway ) {
 							wc_get_template( 'checkout/payment-method.php', array( 'gateway' => $gateway ) );
+                            if(esc_attr( $gateway->id ) == 'dibs_easy' ):
+                                ?>
+                                <div class="dibs-easy-form">
+                                    <p>Utleier vil sende faktura til deg utenfor gibbs.</p>
+                                    <div class="row user-info-form" style="">
+                                        <div class="col-xs-3 col-md-3">
+                                            <div style="font-weight: bold;" >first name<span style="font-weight: lighter;color: red;">*</span></div>
+                                            <input style="line-height: inherit; height: 25px;font-size: 12px;" class="dibs-first-name" type="text" value="<?php if($user_name){echo $user_name;}else{ echo 'first';}?>">
+                                        </div>
+                                        <div class="col-xs-3 col-md-3">
+                                            <div style="font-weight: bold;">last_name<span style="font-weight: lighter;color: red;">*</span></div>
+                                            <input style="line-height: inherit; height: 25px;font-size: 12px;" class="dibs-last-name" type="text" value="<?php if($user_last_name){echo $user_last_name;}else{ echo 'last';}?>">
+                                        </div>
+                                        <div class="col-xs-3 col-md-3">
+                                            <div class="invoice-number-change" style="font-weight: bold;">email<span style="font-weight: lighter;color: red;">*</span></div>
+                                            <input style="line-height: inherit; height: 25px;font-size: 12px;"	 class="dibs-email" type="text" value="<?php if($user_email){echo $user_email;}else{ echo 'email';}?>">
+                                        </div>
+                                        <div class="col-xs-3 col-md-3">
+                                            <div class="invoice-number-change" style="font-weight: bold;">phone<span style="font-weight: lighter;color: red;">*</span></div>
+                                            <input style="line-height: inherit; height: 25px;font-size: 12px;"	 class="dibs-phone" type="text" value="<?php if($user_phone){echo $user_phone;}else{ echo 'phone';}?>">
+                                        </div>
+                                    </div>
+                                    <div class="row user-info-form" style="">
+                                        <div class="col-xs-3 col-md-3">
+                                            <div style="font-weight: bold;" >Adresse<span style="font-weight: lighter;color: red;">*</span></div>
+                                            <input style="line-height: inherit; height: 25px;font-size: 12px;" class="dibs-address" type="text" value="<?php if($user_address){echo $user_address;}else{ echo 'address';}?>">
+                                        </div>
+                                        <div class="col-xs-3 col-md-3">
+                                            <div style="font-weight: bold;">zipcode<span style="font-weight: lighter;color: red;">*</span></div>
+                                            <input style="line-height: inherit; height: 25px;font-size: 12px;" class="dibs-postcode" type="text" value="<?php if($user_postcode){echo $user_postcode;}else{ echo 'postcode';}?>">
+                                        </div>
+                                        <div class="col-xs-3 col-md-3">
+                                            <div class="invoice-number-change" style="font-weight: bold;">city<span style="font-weight: lighter;color: red;">*</span></div>
+                                            <input style="line-height: inherit; height: 25px;font-size: 12px;"	 class="dibs-city" type="text" value="<?php if($user_city){echo $user_city;}else{ echo 'city';}?>">
+                                        </div>
+                                        <div class="col-xs-3 col-md-3">
+                                            <div class="invoice-number-change" style="font-weight: bold;">country<span style="font-weight: lighter;color: red;">*</span></div>
+                                            <input style="line-height: inherit; height: 25px;font-size: 12px;"	 class="dibs-country" type="text" value="<?php if($user_country){echo $user_country;}else{ echo 'country';}?>">
+                                        </div>
+                                    </div>
+                                </div>
+
+                            <?php
+                            endif;
 						}
 					} else {
 						echo '<li class="woocommerce-notice woocommerce-notice--info woocommerce-info">' . apply_filters( 'woocommerce_no_available_payment_methods_message', esc_html__( 'Sorry, it seems that there are no available payment methods for your location. Please contact us if you require assistance or wish to make alternate arrangements.', 'listeo' ) ) . '</li>'; // @codingStandardsIgnoreLine
@@ -211,7 +265,10 @@ if(isset($_GET['invoice-success']) && $_GET['invoice-success'] == 1){
 		</div>
 	</form>
 	<button class="button alt" type="submit" style="display:none;"  id="invoice_pay_button" value="Pay using invoice" data-value="Pay using invoice">Betal med faktura</button>
+    <button class="button alt" type="submit" style="display:none;"  id="dibs_pay_button" value="Pay using invoice" data-value="Pay using invoice">Betal for ordren</button>
+    <?php
 
+    ?>
 
 	<div class='invoice-success' style="display: none; box-shadow: grey 0px 0px 100px 5px; z-index: 1000; text-align: center; background: white; position: absolute; top: 60%; width: 100%;">
 		<?php include('invoice-success.php');?>
@@ -222,22 +279,37 @@ if(isset($_GET['invoice-success']) && $_GET['invoice-success'] == 1){
 ?>
 <script>
 	jQuery(document).ready(function(){
+
+
 		jQuery('#payment_method_invoice').on('click', function(){
 			jQuery('.payment_method_invoice').slideDown("slow");
 			jQuery('.payment_box.payment_method_paypal').hide();
 			jQuery('.payment_box.payment_method_vipps').hide();
 			jQuery('.payment_box.payment_method_stripe').hide();
+			jQuery('.dibs-easy-form').hide();
 			jQuery('#invoice_pay_button').show();
-			jQuery('#place_order').hide();
+            jQuery('#dibs_pay_button').hide();
+
+            jQuery('#place_order').hide();
 			console.log('invoice radio clicked');
 
 		});
+
+        jQuery('.payment_method_paypal').on('click', function(){
+            jQuery('.payment_box.payment_method_vipps').hide();
+            jQuery('.payment_box.payment_method_stripe').hide();
+            jQuery('.dibs-easy-form').hide();
+            jQuery('#invoice_pay_button').hide();
+            jQuery('#place_order').show();
+            jQuery('#dibs_pay_button').hide();
+
+
+        });
 
 		jQuery('.wc_payment_method').on('click', function(){
 			jQuery('#payment_method_invoice').prop('checked', false);
 			jQuery('.payment_method_invoice').hide();
 			jQuery('#invoice_pay_button').hide();
-			jQuery('#place_order').show();
 
 		});
 
@@ -265,19 +337,11 @@ if(isset($_GET['invoice-success']) && $_GET['invoice-success'] == 1){
 			}
 		});
 
-		jQuery('.submit-invoice').click(function (e) {
-
-
-		});
-
-		var downloadInvoice = '<?php
-							$pdf_url = wp_nonce_url( admin_url( 'admin-ajax.php?action=generate_wpo_wcpdf&template_type=invoice&order_ids=' . $order->get_id() . '&my-account'), 'generate_wpo_wcpdf' );
-							$text = esc_attr($pdf_url);
-							echo $text;
-							?>';
 
 		jQuery('#invoice_pay_button').on('click', function(){
-			var origin = window.location.origin;
+            jQuery('#dibs_pay_button').hide();
+
+            var origin = window.location.origin;
 			var _name = jQuery('.invoice-name').val();
 			var _number = jQuery('.invoice-number').val();
 			var _address = jQuery('.invoice-address').val();
@@ -328,5 +392,63 @@ if(isset($_GET['invoice-success']) && $_GET['invoice-success'] == 1){
 			}
 
 		});
+
+
+        jQuery('#payment_method_dibs_easy').on('click', function(){
+            jQuery('.dibs-easy-form').slideDown('slow');
+            jQuery('.payment_box.payment_method_paypal').hide();
+            jQuery('.payment_box.payment_method_vipps').hide();
+            jQuery('.payment_box.payment_method_stripe').hide();
+            jQuery('.payment_box.payment_method_invoice').hide();
+            jQuery('#dibs_pay_button').show();
+            jQuery('#place_order').hide();
+            console.log('nets radio clicked');
+
+        });
+
+        jQuery('#dibs_pay_button').on('click', function(){
+
+            var _name = jQuery('.dibs-first-name').val();
+            var _last_name = jQuery('.dibs-last-name').val();
+            var _email = jQuery('.dibs-email').val();
+            var _phone = jQuery('.dibs-phone').val();
+            var _address = jQuery('.dibs-address').val();
+            var _postcode = jQuery('.dibs-postcode').val();
+            var _city = jQuery('.dibs-city').val();
+            var _country = jQuery('.dibs-country').val();
+
+
+            if(_name == 'first' || _last_name == 'last'){
+                alert('Fill the empty fields!');
+                return false;
+            }else{
+                var ajax_data = {
+                    'action': 'nets_user_form',
+                    'name': _name,
+                    'last_name' : _last_name,
+                    'email': _email,
+                    'phone' : _phone,
+                    'address': _address,
+                    'postcode': _postcode,
+                    'city' : _city,
+                    'country' : _country,
+                    'order_id': <?php echo $order->get_id()?>
+                };
+
+                jQuery.ajax({
+                    type: "POST",
+                    url: listeo.ajaxurl,
+                    data: ajax_data,
+                    success: function (data) {
+                        console.log('NETS SUCCESS');
+                        setTimeout(function(){
+                            jQuery('#place_order').click();
+
+                        }, 2000);
+                    }
+                });
+            }
+
+        });
 	});
 </script>

@@ -545,7 +545,7 @@ ul#listOfAvailableDates {
 
 /* TBODY END */
 
-#invoice_pay_button{
+#invoice_pay_button,#dibs_pay_button{
     background-color: #80AD25 !important;
     width: 100%;
     display: block;
@@ -555,6 +555,8 @@ ul#listOfAvailableDates {
     margin-top: 25px;
     font-size: 18px;
 }
+
+
 
 .services-counter-discount {
     width: auto;
@@ -652,3 +654,19 @@ ul#listOfAvailableDates {
 }
 
 /* TBODY END */
+
+.dibs-easy-form{
+
+    display: none;
+    box-shadow: none;
+    background-color: #e8f7ff;
+    color: #5091b2;
+    border: none;
+    position: relative;
+    width: 100%;
+    padding: 22px;
+    margin: 10px 0;
+    font-size: 13px;
+    line-height: 1.5em;
+    border-radius: 2px;
+}

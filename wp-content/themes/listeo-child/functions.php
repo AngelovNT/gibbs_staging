@@ -2302,3 +2302,58 @@ function pdf_error(){
     </script>
 <?php
 }
+
+add_action('wp_ajax_nets_user_form', 'nets_user_form');
+function nets_user_form()
+{
+    $user_id = wp_get_current_user();
+    $user_id = $user_id->id;
+
+    $order_id = $_POST['order_id'];
+    $name = $_POST['name'];
+    $last_name = $_POST['last_name'];
+    $email = $_POST['email'];
+    $phone = $_POST['phone'];
+    $address = $_POST['address'];
+    $postcode = $_POST['postcode'];
+    $city = $_POST['city'];
+    $country = $_POST['country'];
+
+//    update_user_meta( intval($user_id), 'billing_first_name', $name );
+//    update_user_meta( intval($user_id), 'billing_last_name', $last_name );
+//    update_user_meta( intval($user_id), 'billing_email', $email );
+//    update_user_meta( intval($user_id), 'billing_phone', $phone );
+//    update_user_meta( intval($user_id), 'billing_address_1', $address );
+//    update_user_meta( intval($user_id), 'billing_postcode', $postcode );
+//    update_user_meta( intval($user_id), 'billing_city', $city );
+//    update_user_meta( intval($user_id), 'billing_country', $country );
+//
+//    update_user_meta( intval($user_id), 'shipping_first_name', $name );
+//    update_user_meta( intval($user_id), 'shipping_last_name', $last_name );
+//    update_user_meta( intval($user_id), 'shipping_email', $email );
+//    update_user_meta( intval($user_id), 'shipping_phone', $phone );
+//    update_user_meta( intval($user_id), 'shipping_address_1', $address );
+//    update_user_meta( intval($user_id), 'shipping_postcode', $postcode );
+//    update_user_meta( intval($user_id), 'shipping_city', $city );
+//    update_user_meta( intval($user_id), 'shipping_country', $country );
+
+    update_post_meta( $order_id, '_billing_first_name', $name );
+    update_post_meta( $order_id, '_billing_last_name', $last_name );
+    update_post_meta( $order_id, '_billing_email', $email );
+    update_post_meta( $order_id, '_billing_phone', $phone );
+    update_post_meta( $order_id, '_billing_address_1', $address );
+    update_post_meta( $order_id, '_billing_postcode', $postcode );
+    update_post_meta( $order_id, '_billing_city', $city );
+    update_post_meta( $order_id, '_billing_country', $country );
+
+    update_post_meta( $order_id, '_shipping_first_name', $name );
+    update_post_meta( $order_id, '_shipping_last_name', $last_name );
+    update_post_meta( $order_id, '_shipping_email', $email );
+    update_post_meta( $order_id, '_shipping_phone', $phone );
+    update_post_meta( $order_id, '_shipping_address_1', $address );
+    update_post_meta( $order_id, '_shipping_postcode', $postcode );
+    update_post_meta( $order_id, '_shipping_city', $city );
+    update_post_meta( $order_id, '_shipping_country', $country );
+
+    wp_die();
+}
