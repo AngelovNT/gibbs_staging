@@ -354,7 +354,7 @@ class Listeo_Core_Bookings_Calendar {
                 $value = esc_sql( $value );
 
                 if ( $value == 'waiting' ){
-                    $WHERE .= " AND (status IN ('attention','waiting')) OR (status IN ('confirmed') AND `expiring` > NOW())";
+                    $WHERE .= " AND ((status IN ('attention','waiting')) OR (status IN ('confirmed')) AND `expiring` > NOW())";
                 } elseif($value == 'cancelled'){
                     $WHERE .= " AND status IN ('confirmed','$value') AND `expiring` < NOW()";
                 } else{
