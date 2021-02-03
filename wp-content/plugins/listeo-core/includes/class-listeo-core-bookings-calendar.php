@@ -507,6 +507,13 @@ class Listeo_Core_Bookings_Calendar {
 
         }
         $ajax_out['price'] = self :: calculate_price( $_POST['listing_id'],  $_POST['date_start'], $_POST['date_end'],$multiply, $services, $ajax_out['normal_price'], $_POST['totalDays']  );
+
+        $taxPercentage = get_post_meta ( $_POST['listing_id'], '_tax', true);
+        $tax = ($taxPercentage / 100) * round($ajax_out['price'],2);
+        $ajax_out['taxprice'] = $tax;
+
+        $ajax_out['price'] = $ajax_out['price'] + $tax;
+
         $_SESSION['discountedprice'] = $ajax_out['price'];
 
         $arr = explode(",", $_POST['slot']);
@@ -1341,7 +1348,9 @@ class Listeo_Core_Bookings_Calendar {
             $price = ($totalPrice) + $services_price;
         }
         //apply_filters('listeo_booking_price_calc',$endprice, $listing_id, $date_start, $date_end, $multiply , $services);
+
         $endprice = round($price,2);
+
         return apply_filters('listeo_booking_price_calc',$endprice, $listing_id, $date_start, $date_end, $multiply , $services);
     }
 
@@ -2009,7 +2018,8 @@ class Listeo_Core_Bookings_Calendar {
         if(isset($data['adults'])) $multiply = $data['adults'];
         if(isset($data['tickets'])) $multiply = $data['tickets'];
 
-        $data['price'] = self :: calculate_price( $data['listing_id'], $data['date_start'], $data['date_end'], $multiply, $services   );
+        $data['price'] = self :: calculate_price( $data['listing_id'], $data['date_start'], $data['date_end'], $multiply, $services);
+
         // } else {
 
         //     $data['price'] = self :: calculate_price( $data['listing_id'], $data['date_start'], $data['date_end'], 1, $services  );
@@ -2023,6 +2033,10 @@ class Listeo_Core_Bookings_Calendar {
         }
 
         $data['normal_price'] = self :: calculate_normal_price( $data['listing_id'],  $data['date_start'], $data['date_end'],$multiply, $services);
+        $data['services_price'] = self :: calculate_price_services($data['listing_id'],  $data['date_start'], $data['date_end'],$multiply, $services, $totalPrice = 1, $totalDays = 1 );
+        $taxPercentage = get_post_meta ( $data['listing_id'], '_tax', true);
+        $tax = ($taxPercentage / 100) * ($data['normal_price'] + $data['services_price']);
+        $data['taxprice'] = $tax;
         $template_loader->set_template_data( $data )->get_template_part( 'booking' );
 
 

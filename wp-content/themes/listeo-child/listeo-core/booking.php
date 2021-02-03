@@ -7,6 +7,8 @@ function isMobile() {
     return preg_match("/(android|avantgo|blackberry|bolt|boost|cricket|docomo|fone|hiptop|mini|mobi|palm|phone|pie|tablet|up\.browser|up\.link|webos|wos)/i", $_SERVER["HTTP_USER_AGENT"]);
 }
 
+var_dump($data);
+
 $email = $current_user->user_email;
 $first_name =  $current_user->first_name;
 $last_name =  $current_user->last_name;
@@ -443,6 +445,12 @@ foreach ( (array) $gallery as $attachment_id => $attachment_url )
 
                 <li class="total-costs"><?php esc_html_e('Total Cost', 'listeo_core'); ?><span>
 						<?php if($currency_postion == 'before') { echo $currency_symbol.' '; } echo $data->price; if($currency_postion == 'after') { echo ' '.$currency_symbol; } ?></span></li>
+            <?php endif; ?>
+
+            <?php if($data->price>0): ?>
+
+                <li class="total-costs"><?php esc_html_e('Tax Cost', 'listeo_core'); ?><span>
+						<?php if($currency_postion == 'before') { echo $currency_symbol.' '; } echo $data->taxprice; if($currency_postion == 'after') { echo ' '.$currency_symbol; } ?></span></li>
             <?php endif; ?>
         </ul>
 

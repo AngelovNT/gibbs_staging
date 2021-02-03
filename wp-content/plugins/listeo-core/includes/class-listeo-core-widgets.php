@@ -3945,6 +3945,11 @@ class Listeo_Core_Booking_Widget extends Listeo_Core_Widget {
                         <?php if($currency_postion == 'after') { echo $currency_symbol; } ?></span>
         </div>
 
+        <div class="booking-estimated-cost our" <?php if ($post_meta['_listing_type'][0] != 'event' ) { ?>style="display: none;"<?php } ?>>
+            <strong class="asd">Tax Cost</strong>
+            <div class="tax-span"></div>
+        </div>
+
         <div class="free-booking" <?php if ($post_meta['_listing_type'][0] != 'event' ) { ?>style="display: none;"<?php } ?>>
             <strong><?php esc_html_e('Total Cost','listeo_core'); ?></strong>
             <span>GRATIS</span>

@@ -827,8 +827,10 @@ $(document).ready(function(){
 
 							if(listeo_core.currency_position=='before'){
 								$('.booking-estimated-cost span').html(listeo_core.currency_symbol+' '+data.data.price);
+								$('.booking-estimated-cost div.tax-span').html(listeo_core.currency_symbol+' '+data.data.taxprice);
 							} else {
 								$('.booking-estimated-cost span').html(data.data.price+' '+listeo_core.currency_symbol);
+								$('.booking-estimated-cost div.tax-span').html(data.data.taxprice+' '+listeo_core.currency_symbol);
 							}
 
 							$('.booking-estimated-cost').fadeIn();
@@ -837,7 +839,6 @@ $(document).ready(function(){
 
 							$('.booking-estimated-cost').fadeOut();
 						}
-							
 
 					} else {
 							$('a.book-now').data('freeplaces',0);

@@ -670,3 +670,12 @@ ul#listOfAvailableDates {
     line-height: 1.5em;
     border-radius: 2px;
 }
+
+.tax-span{
+    text-align: right;
+    float: right;
+    color: #008474;
+    font-weight: 600;
+    font-size: 16px;
+    position: relative;
+}
