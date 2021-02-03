@@ -20,6 +20,256 @@ if(isset($_GET['invoice-success']) && $_GET['invoice-success'] == 1){
     include('invoice-success.php');
 }else{
 
+    $countries = array
+    (
+        'AF' => 'Afghanistan',
+        'AX' => 'Aland Islands',
+        'AL' => 'Albania',
+        'DZ' => 'Algeria',
+        'AS' => 'American Samoa',
+        'AD' => 'Andorra',
+        'AO' => 'Angola',
+        'AI' => 'Anguilla',
+        'AQ' => 'Antarctica',
+        'AG' => 'Antigua And Barbuda',
+        'AR' => 'Argentina',
+        'AM' => 'Armenia',
+        'AW' => 'Aruba',
+        'AU' => 'Australia',
+        'AT' => 'Austria',
+        'AZ' => 'Azerbaijan',
+        'BS' => 'Bahamas',
+        'BH' => 'Bahrain',
+        'BD' => 'Bangladesh',
+        'BB' => 'Barbados',
+        'BY' => 'Belarus',
+        'BE' => 'Belgium',
+        'BZ' => 'Belize',
+        'BJ' => 'Benin',
+        'BM' => 'Bermuda',
+        'BT' => 'Bhutan',
+        'BO' => 'Bolivia',
+        'BA' => 'Bosnia And Herzegovina',
+        'BW' => 'Botswana',
+        'BV' => 'Bouvet Island',
+        'BR' => 'Brazil',
+        'IO' => 'British Indian Ocean Territory',
+        'BN' => 'Brunei Darussalam',
+        'BG' => 'Bulgaria',
+        'BF' => 'Burkina Faso',
+        'BI' => 'Burundi',
+        'KH' => 'Cambodia',
+        'CM' => 'Cameroon',
+        'CA' => 'Canada',
+        'CV' => 'Cape Verde',
+        'KY' => 'Cayman Islands',
+        'CF' => 'Central African Republic',
+        'TD' => 'Chad',
+        'CL' => 'Chile',
+        'CN' => 'China',
+        'CX' => 'Christmas Island',
+        'CC' => 'Cocos (Keeling) Islands',
+        'CO' => 'Colombia',
+        'KM' => 'Comoros',
+        'CG' => 'Congo',
+        'CD' => 'Congo, Democratic Republic',
+        'CK' => 'Cook Islands',
+        'CR' => 'Costa Rica',
+        'CI' => 'Cote D\'Ivoire',
+        'HR' => 'Croatia',
+        'CU' => 'Cuba',
+        'CY' => 'Cyprus',
+        'CZ' => 'Czech Republic',
+        'DK' => 'Denmark',
+        'DJ' => 'Djibouti',
+        'DM' => 'Dominica',
+        'DO' => 'Dominican Republic',
+        'EC' => 'Ecuador',
+        'EG' => 'Egypt',
+        'SV' => 'El Salvador',
+        'GQ' => 'Equatorial Guinea',
+        'ER' => 'Eritrea',
+        'EE' => 'Estonia',
+        'ET' => 'Ethiopia',
+        'FK' => 'Falkland Islands (Malvinas)',
+        'FO' => 'Faroe Islands',
+        'FJ' => 'Fiji',
+        'FI' => 'Finland',
+        'FR' => 'France',
+        'GF' => 'French Guiana',
+        'PF' => 'French Polynesia',
+        'TF' => 'French Southern Territories',
+        'GA' => 'Gabon',
+        'GM' => 'Gambia',
+        'GE' => 'Georgia',
+        'DE' => 'Germany',
+        'GH' => 'Ghana',
+        'GI' => 'Gibraltar',
+        'GR' => 'Greece',
+        'GL' => 'Greenland',
+        'GD' => 'Grenada',
+        'GP' => 'Guadeloupe',
+        'GU' => 'Guam',
+        'GT' => 'Guatemala',
+        'GG' => 'Guernsey',
+        'GN' => 'Guinea',
+        'GW' => 'Guinea-Bissau',
+        'GY' => 'Guyana',
+        'HT' => 'Haiti',
+        'HM' => 'Heard Island & Mcdonald Islands',
+        'VA' => 'Holy See (Vatican City State)',
+        'HN' => 'Honduras',
+        'HK' => 'Hong Kong',
+        'HU' => 'Hungary',
+        'IS' => 'Iceland',
+        'IN' => 'India',
+        'ID' => 'Indonesia',
+        'IR' => 'Iran, Islamic Republic Of',
+        'IQ' => 'Iraq',
+        'IE' => 'Ireland',
+        'IM' => 'Isle Of Man',
+        'IL' => 'Israel',
+        'IT' => 'Italy',
+        'JM' => 'Jamaica',
+        'JP' => 'Japan',
+        'JE' => 'Jersey',
+        'JO' => 'Jordan',
+        'KZ' => 'Kazakhstan',
+        'KE' => 'Kenya',
+        'KI' => 'Kiribati',
+        'KR' => 'Korea',
+        'KW' => 'Kuwait',
+        'KG' => 'Kyrgyzstan',
+        'LA' => 'Lao People\'s Democratic Republic',
+        'LV' => 'Latvia',
+        'LB' => 'Lebanon',
+        'LS' => 'Lesotho',
+        'LR' => 'Liberia',
+        'LY' => 'Libyan Arab Jamahiriya',
+        'LI' => 'Liechtenstein',
+        'LT' => 'Lithuania',
+        'LU' => 'Luxembourg',
+        'MO' => 'Macao',
+        'MK' => 'Macedonia',
+        'MG' => 'Madagascar',
+        'MW' => 'Malawi',
+        'MY' => 'Malaysia',
+        'MV' => 'Maldives',
+        'ML' => 'Mali',
+        'MT' => 'Malta',
+        'MH' => 'Marshall Islands',
+        'MQ' => 'Martinique',
+        'MR' => 'Mauritania',
+        'MU' => 'Mauritius',
+        'YT' => 'Mayotte',
+        'MX' => 'Mexico',
+        'FM' => 'Micronesia, Federated States Of',
+        'MD' => 'Moldova',
+        'MC' => 'Monaco',
+        'MN' => 'Mongolia',
+        'ME' => 'Montenegro',
+        'MS' => 'Montserrat',
+        'MA' => 'Morocco',
+        'MZ' => 'Mozambique',
+        'MM' => 'Myanmar',
+        'NA' => 'Namibia',
+        'NR' => 'Nauru',
+        'NP' => 'Nepal',
+        'NL' => 'Netherlands',
+        'AN' => 'Netherlands Antilles',
+        'NC' => 'New Caledonia',
+        'NZ' => 'New Zealand',
+        'NI' => 'Nicaragua',
+        'NE' => 'Niger',
+        'NG' => 'Nigeria',
+        'NU' => 'Niue',
+        'NF' => 'Norfolk Island',
+        'MP' => 'Northern Mariana Islands',
+        'NO' => 'Norway',
+        'OM' => 'Oman',
+        'PK' => 'Pakistan',
+        'PW' => 'Palau',
+        'PS' => 'Palestinian Territory, Occupied',
+        'PA' => 'Panama',
+        'PG' => 'Papua New Guinea',
+        'PY' => 'Paraguay',
+        'PE' => 'Peru',
+        'PH' => 'Philippines',
+        'PN' => 'Pitcairn',
+        'PL' => 'Poland',
+        'PT' => 'Portugal',
+        'PR' => 'Puerto Rico',
+        'QA' => 'Qatar',
+        'RE' => 'Reunion',
+        'RO' => 'Romania',
+        'RU' => 'Russian Federation',
+        'RW' => 'Rwanda',
+        'BL' => 'Saint Barthelemy',
+        'SH' => 'Saint Helena',
+        'KN' => 'Saint Kitts And Nevis',
+        'LC' => 'Saint Lucia',
+        'MF' => 'Saint Martin',
+        'PM' => 'Saint Pierre And Miquelon',
+        'VC' => 'Saint Vincent And Grenadines',
+        'WS' => 'Samoa',
+        'SM' => 'San Marino',
+        'ST' => 'Sao Tome And Principe',
+        'SA' => 'Saudi Arabia',
+        'SN' => 'Senegal',
+        'RS' => 'Serbia',
+        'SC' => 'Seychelles',
+        'SL' => 'Sierra Leone',
+        'SG' => 'Singapore',
+        'SK' => 'Slovakia',
+        'SI' => 'Slovenia',
+        'SB' => 'Solomon Islands',
+        'SO' => 'Somalia',
+        'ZA' => 'South Africa',
+        'GS' => 'South Georgia And Sandwich Isl.',
+        'ES' => 'Spain',
+        'LK' => 'Sri Lanka',
+        'SD' => 'Sudan',
+        'SR' => 'Suriname',
+        'SJ' => 'Svalbard And Jan Mayen',
+        'SZ' => 'Swaziland',
+        'SE' => 'Sweden',
+        'CH' => 'Switzerland',
+        'SY' => 'Syrian Arab Republic',
+        'TW' => 'Taiwan',
+        'TJ' => 'Tajikistan',
+        'TZ' => 'Tanzania',
+        'TH' => 'Thailand',
+        'TL' => 'Timor-Leste',
+        'TG' => 'Togo',
+        'TK' => 'Tokelau',
+        'TO' => 'Tonga',
+        'TT' => 'Trinidad And Tobago',
+        'TN' => 'Tunisia',
+        'TR' => 'Turkey',
+        'TM' => 'Turkmenistan',
+        'TC' => 'Turks And Caicos Islands',
+        'TV' => 'Tuvalu',
+        'UG' => 'Uganda',
+        'UA' => 'Ukraine',
+        'AE' => 'United Arab Emirates',
+        'GB' => 'United Kingdom',
+        'US' => 'United States',
+        'UM' => 'United States Outlying Islands',
+        'UY' => 'Uruguay',
+        'UZ' => 'Uzbekistan',
+        'VU' => 'Vanuatu',
+        'VE' => 'Venezuela',
+        'VN' => 'Viet Nam',
+        'VG' => 'Virgin Islands, British',
+        'VI' => 'Virgin Islands, U.S.',
+        'WF' => 'Wallis And Futuna',
+        'EH' => 'Western Sahara',
+        'YE' => 'Yemen',
+        'ZM' => 'Zambia',
+        'ZW' => 'Zimbabwe',
+    );
+    $key_country = null;
+
 	$totals = $order->get_order_item_totals();
 
 	$user = wp_get_current_user();
@@ -29,6 +279,10 @@ if(isset($_GET['invoice-success']) && $_GET['invoice-success'] == 1){
     $user_city = get_user_meta( intval($user), 'billing_city',true);
     $user_postcode = get_user_meta( intval($user), 'billing_postcode',true);
     $user_country = get_user_meta( intval($user), 'billing_country',true);
+    if (in_array($user_country, $countries)){
+        $set_user_country = $user_country;
+        $key_country = array_search($user_country, $countries);
+    }
     $user_phone = get_user_meta( intval($user), 'billing_phone',true);
     $user_email = get_user_meta( intval($user), 'billing_email',true);
 
@@ -170,40 +424,60 @@ if(isset($_GET['invoice-success']) && $_GET['invoice-success'] == 1){
                                 ?>
                                 <div class="dibs-easy-form">
                                     <p>Utleier vil sende faktura til deg utenfor gibbs.</p>
-                                    <div class="row user-info-form" style="">
-                                        <div class="col-xs-3 col-md-3">
-                                            <div style="font-weight: bold;" >first name<span style="font-weight: lighter;color: red;">*</span></div>
-                                            <input style="line-height: inherit; height: 25px;font-size: 12px;" class="dibs-first-name" type="text" value="<?php if($user_name){echo $user_name;}else{ echo 'first';}?>">
+                                    <div class="row dibs-radio-buttons" style="padding: 10px 10px 0px 10px;">
+                                        <div class="col-xs-12 col-md-12">
+                                            <input style="float:left;" type="radio" id="dibs-company-radio" name="type-radio" value="gibs-company">
+                                            <label style="margin-left: 20px;" for="dibs-company-radio">Betal som organisasjon</label>
+
                                         </div>
-                                        <div class="col-xs-3 col-md-3">
-                                            <div style="font-weight: bold;">last_name<span style="font-weight: lighter;color: red;">*</span></div>
-                                            <input style="line-height: inherit; height: 25px;font-size: 12px;" class="dibs-last-name" type="text" value="<?php if($user_last_name){echo $user_last_name;}else{ echo 'last';}?>">
-                                        </div>
-                                        <div class="col-xs-3 col-md-3">
-                                            <div class="invoice-number-change" style="font-weight: bold;">email<span style="font-weight: lighter;color: red;">*</span></div>
-                                            <input style="line-height: inherit; height: 25px;font-size: 12px;"	 class="dibs-email" type="text" value="<?php if($user_email){echo $user_email;}else{ echo 'email';}?>">
-                                        </div>
-                                        <div class="col-xs-3 col-md-3">
-                                            <div class="invoice-number-change" style="font-weight: bold;">phone<span style="font-weight: lighter;color: red;">*</span></div>
-                                            <input style="line-height: inherit; height: 25px;font-size: 12px;"	 class="dibs-phone" type="text" value="<?php if($user_phone){echo $user_phone;}else{ echo 'phone';}?>">
+                                        <div class="col-xs-12 col-md-12">
+                                            <input style="float:left;" type="radio" id="dibs-person-radio" name="type-radio" value="gibs-person">
+                                            <label style="margin-left: 20px;" for="dibs-person-radio">Betal som privat person</label>
                                         </div>
                                     </div>
                                     <div class="row user-info-form" style="">
                                         <div class="col-xs-3 col-md-3">
-                                            <div style="font-weight: bold;" >Adresse<span style="font-weight: lighter;color: red;">*</span></div>
-                                            <input style="line-height: inherit; height: 25px;font-size: 12px;" class="dibs-address" type="text" value="<?php if($user_address){echo $user_address;}else{ echo 'address';}?>">
+                                            <div style="font-weight: bold;" >Fornavn<span style="font-weight: lighter;color: red;">*</span></div>
+                                            <input style="line-height: inherit; height: 25px;font-size: 12px;" class="dibs-first-name" type="text" value="<?php if($user_name){echo $user_name;}else{ echo 'Fornavn';}?>">
                                         </div>
                                         <div class="col-xs-3 col-md-3">
-                                            <div style="font-weight: bold;">zipcode<span style="font-weight: lighter;color: red;">*</span></div>
-                                            <input style="line-height: inherit; height: 25px;font-size: 12px;" class="dibs-postcode" type="text" value="<?php if($user_postcode){echo $user_postcode;}else{ echo 'postcode';}?>">
+                                            <div style="font-weight: bold;">Etternavn<span style="font-weight: lighter;color: red;">*</span></div>
+                                            <input style="line-height: inherit; height: 25px;font-size: 12px;" class="dibs-last-name" type="text" value="<?php if($user_last_name){echo $user_last_name;}else{ echo 'Etternavn';}?>">
                                         </div>
                                         <div class="col-xs-3 col-md-3">
-                                            <div class="invoice-number-change" style="font-weight: bold;">city<span style="font-weight: lighter;color: red;">*</span></div>
-                                            <input style="line-height: inherit; height: 25px;font-size: 12px;"	 class="dibs-city" type="text" value="<?php if($user_city){echo $user_city;}else{ echo 'city';}?>">
+                                            <div class="invoice-number-change" style="font-weight: bold;">E-post<span style="font-weight: lighter;color: red;">*</span></div>
+                                            <input style="line-height: inherit; height: 25px;font-size: 12px;"	 class="dibs-email" type="text" value="<?php if($user_email){echo $user_email;}else{ echo 'E-post';}?>">
                                         </div>
                                         <div class="col-xs-3 col-md-3">
-                                            <div class="invoice-number-change" style="font-weight: bold;">country<span style="font-weight: lighter;color: red;">*</span></div>
-                                            <input style="line-height: inherit; height: 25px;font-size: 12px;"	 class="dibs-country" type="text" value="<?php if($user_country){echo $user_country;}else{ echo 'country';}?>">
+                                            <div class="invoice-number-change" style="font-weight: bold;">Telefon (add +47)<span style="font-weight: lighter;color: red;">*</span></div>
+                                            <input style="line-height: inherit; height: 25px;font-size: 12px;"	 class="dibs-phone" type="text" value="<?php if($user_phone){echo $user_phone;}else{ echo '+47';}?>">
+                                        </div>
+                                    </div>
+                                    <div class="row user-info-form" style="">
+                                        <div class="col-xs-3 col-md-3">
+                                            <div style="font-weight: bold;" >Addresse<span style="font-weight: lighter;color: red;">*</span></div>
+                                            <input style="line-height: inherit; height: 25px;font-size: 12px;" class="dibs-address" type="text" value="<?php if($user_address){echo $user_address;}else{ echo 'Addresse';}?>">
+                                        </div>
+                                        <div class="col-xs-3 col-md-3">
+                                            <div style="font-weight: bold;">Postnummer<span style="font-weight: lighter;color: red;">*</span></div>
+                                            <input style="line-height: inherit; height: 25px;font-size: 12px;" class="dibs-postcode" type="text" value="<?php if($user_postcode){echo $user_postcode;}else{ echo 'Postnummer';}?>">
+                                        </div>
+                                        <div class="col-xs-3 col-md-3">
+                                            <div class="invoice-number-change" style="font-weight: bold;">By<span style="font-weight: lighter;color: red;">*</span></div>
+                                            <input style="line-height: inherit; height: 25px;font-size: 12px;"	 class="dibs-city" type="text" value="<?php if($user_city){echo $user_city;}else{ echo 'By';}?>">
+                                        </div>
+                                        <div class="col-xs-3 col-md-3">
+                                            <div class="dibs-country-change" style="font-weight: bold;">Land<span style="font-weight: lighter;color: red;">*</span></div>
+                                            <select style="line-height: inherit; height: 25px;font-size: 12px;padding: 0 15px;" name="country-name" id="dibs-country-change">
+                                                <option class="dibs-country" value="None">-------</option>
+                                                <?php
+                                                    foreach ($countries as $key=>$country){
+                                                        ?>
+                                                        <option class="dibs-country" value="<?php echo $key ?>"><?php echo $country ?></option>
+                                                <?php
+                                                    }
+                                                ?>
+                                            </select>
                                         </div>
                                     </div>
                                 </div>
@@ -281,6 +555,11 @@ if(isset($_GET['invoice-success']) && $_GET['invoice-success'] == 1){
 	jQuery(document).ready(function(){
 
 
+	    if( '<?php echo $key_country?>' !== ''){
+	        var aaa = '<?php echo $key_country; ?>';
+
+            jQuery(`#dibs-country-change option[value=${aaa}]`).prop("selected",true);
+        }
 		jQuery('#payment_method_invoice').on('click', function(){
 			jQuery('.payment_method_invoice').slideDown("slow");
 			jQuery('.payment_box.payment_method_paypal').hide();
@@ -302,8 +581,6 @@ if(isset($_GET['invoice-success']) && $_GET['invoice-success'] == 1){
             jQuery('#invoice_pay_button').hide();
             jQuery('#place_order').show();
             jQuery('#dibs_pay_button').hide();
-
-
         });
 
 		jQuery('.wc_payment_method').on('click', function(){
@@ -402,7 +679,6 @@ if(isset($_GET['invoice-success']) && $_GET['invoice-success'] == 1){
             jQuery('.payment_box.payment_method_invoice').hide();
             jQuery('#dibs_pay_button').show();
             jQuery('#place_order').hide();
-            console.log('nets radio clicked');
 
         });
 
@@ -415,10 +691,10 @@ if(isset($_GET['invoice-success']) && $_GET['invoice-success'] == 1){
             var _address = jQuery('.dibs-address').val();
             var _postcode = jQuery('.dibs-postcode').val();
             var _city = jQuery('.dibs-city').val();
-            var _country = jQuery('.dibs-country').val();
+            var _country = jQuery('select .dibs-country').val();
 
 
-            if(_name == 'first' || _last_name == 'last'){
+            if(_name == 'Fornavn' || _last_name == 'Etternavn '){
                 alert('Fill the empty fields!');
                 return false;
             }else{
