@@ -436,13 +436,13 @@ if(isset($_GET['invoice-success']) && $_GET['invoice-success'] == 1){
                                         </div>
                                         <div class="col-xs-12 col-md-12">
                                             <input style="float:left;" type="radio" id="dibs-person-radio" name="type-radio" value="gibs-person">
-                                            <label style="margin-left: 20px;" for="dibs-person-radio">Betal som privat person</label>
+                                            <label style="margin-left: 20px;" for="dibs-person-radio">Betal som privatperson</label>
                                         </div>
                                     </div>
                                     <div class="row user-info-form" style="">
                                         <div class="col-xs-3 col-md-3">
                                             <div style="font-weight: bold;" class="dibs-first-name" ><span class="change-text">Fornavn</span><span style="font-weight: lighter;color: red;">*</span></div>
-                                            <input style="line-height: inherit; height: 25px;font-size: 12px;" class="dibs-first-name" type="text" value="<?php if($user_name){echo $user_name;}else{ echo 'Fornavn';}?>">
+                                            <input style="line-height: inherit; height: 25px;font-size: 12px;" class="dibs-first-name" type="text" value="<?php if(isset($user_name)){echo $user_name;}else{ echo 'Fornavn';}?>">
                                         </div>
                                         <div class="col-xs-3 col-md-3">
                                             <div style="font-weight: bold;" class="dibs-last-name"><span class="change-text">Etternavn</span><span style="font-weight: lighter;color: red;">*</span></div>
@@ -683,7 +683,7 @@ if(isset($_GET['invoice-success']) && $_GET['invoice-success'] == 1){
             jQuery('.payment_box.payment_method_invoice').hide();
             jQuery('#dibs_pay_button').show();
             jQuery('#place_order').hide();
-
+            jQuery('.dibs-radio-buttons input#dibs-person-radio').prop("checked",true);
         });
 
         jQuery('.dibs-radio-buttons').on('click', function(){
@@ -708,17 +708,18 @@ if(isset($_GET['invoice-success']) && $_GET['invoice-success'] == 1){
 
         jQuery('#dibs_pay_button').on('click', function(){
 
-            let _name = jQuery('.dibs-first-name').val();
-            let _last_name = jQuery('.dibs-last-name').val();
-            let _email = jQuery('.dibs-email').val();
-            let _phone = jQuery('.dibs-phone').val();
-            let _address = jQuery('.dibs-address').val();
-            let _postcode = jQuery('.dibs-postcode').val();
-            let _city = jQuery('.dibs-city').val();
-            let _country = jQuery('select .dibs-country').val();
+            let _name = jQuery('input.dibs-first-name').val();
+            let _last_name = jQuery('input.dibs-last-name').val();
+            let _email = jQuery('input.dibs-email').val();
+            let _phone = jQuery('input.dibs-phone').val();
+            let _address = jQuery('input.dibs-address').val();
+            let _postcode = jQuery('input.dibs-postcode').val();
+            let _city = jQuery('input.dibs-city').val();
+            let _country = jQuery('#dibs-country-change option:checked').val();
             let _personOrCompany = jQuery('.dibs-radio-buttons input[name=type-radio]:checked').val();
 
-            if(_name == 'Fornavn' || _last_name == 'Etternavn '){
+            if((_name, _last_name, _email, _phone, _address, _postcode, _city) === '' || _name == 'Fornavn' || _last_name == 'Etternavn ' || _country == "None"
+                || _email == 'E-post' || _phone == '+47' || _address == 'Addresse' || _postcode == "Postnummer" || _city == 'By'){
                 alert('Fill the empty fields!');
                 return false;
             }else{

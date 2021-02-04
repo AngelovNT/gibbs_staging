@@ -2319,17 +2319,17 @@ function nets_user_form()
     $city = $_POST['city'];
     $country = $_POST['country'];
     $personOrCompany = $_POST['personOrCompany'];
-    
-    // if($personOrCompany == 'dibs-company') {
-    //     update_user_meta( $user_id, 'company_number', $last_name );
-    //     update_user_meta( $user_id, 'billing_company', $name );
-    // }else {
+
+    if($personOrCompany == 'dibs-company') {
+        update_user_meta( $user_id, 'billing_company', $name );
+        update_user_meta( $user_id, 'company_number', $last_name );
+        update_user_meta( $order_id, 'company_number', $last_name );
+    }else {
         update_post_meta($order_id, '_billing_first_name', $name);
         update_post_meta($order_id, '_billing_last_name', $last_name);
         update_post_meta($order_id, '_shipping_first_name', $name);
         update_post_meta($order_id, '_shipping_last_name', $last_name);
-    // }
-
+    }
 
     update_post_meta( $order_id, '_billing_email', $email );
     update_post_meta( $order_id, '_billing_phone', $phone );
