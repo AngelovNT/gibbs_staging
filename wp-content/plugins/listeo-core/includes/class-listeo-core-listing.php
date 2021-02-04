@@ -90,11 +90,6 @@ class Listeo_Core_Listing {
 		if(isset($ordering_args['meta_key']) && $ordering_args['meta_key'] != '_featured' ){
 			$query_args['meta_key'] = $ordering_args['meta_key'];
 		}
-
-		if(isset($args['author'])) {
-			$query_args['author'] = $args['author'];
-		}
-
 		$keywords_post_ids = array();
 		$location_post_ids = array();
 

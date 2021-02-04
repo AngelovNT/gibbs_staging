@@ -227,7 +227,7 @@ switch ($data->status) {
 				$discountType = get_post_meta($data->ID, 'discount-type')[0];		
 				if(!empty($discountType)): ?>
 				<div class="inner-booking-list">
-					<h5><?php esc_html_e('Målgruppe:', 'listeo_core'); ?></h5>
+					<h5><?php esc_html_e('Discount type:', 'listeo_core'); ?></h5>
 					<ul class="booking-list">
 						<li class="highlighted" id="discount-type">
 							<?php echo $discountType; ?> 

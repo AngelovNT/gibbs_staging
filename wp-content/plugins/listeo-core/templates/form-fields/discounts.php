@@ -10,7 +10,7 @@ if ( ! defined( 'ABSPATH' ) ) {
 <div class="row" style="padding: 30px 0px 80px 0px;">
 
     <div class="col-md-12 asdf">
-        <input placeholder="Målgruppe" class="selected-user" list="brow">
+        <input placeholder="Discount type" class="selected-user" list="brow">
         <datalist id="brow">
             <?php
                 $users = ['Barn', 'Funksjonshemmede', 'Senior', 'Idrettslag', 'Ungdom', 'Medlem', 'Lag og foreninger', 'Trening (for organiserte)', 'Kamp (for organiserte)', 'Private', 'Bedrifter', 'Ansatte'];
@@ -22,10 +22,10 @@ if ( ! defined( 'ABSPATH' ) ) {
         </datalist>  
     </div>
     <div class="col-md-6">
-        <input id="discount-percentage" type="number" placeholder="Rabatt %" min="0" max="100">
+        <input id="discount-percentage" type="number" placeholder="%" min="0" max="100">
     </div>
     <div class="col-md-6">
-        <input class="button submit-discount" type="button" placeholder="%" min="0" max="100" value="Legg til">
+        <input class="button submit-discount" type="button" placeholder="%" min="0" max="100" value="Submit">
     </div>
 </div>
 
@@ -36,10 +36,10 @@ if ( ! defined( 'ABSPATH' ) ) {
                 $userdata = get_userdata($user->ID);
                 $val = get_post_meta($_REQUEST['listing_id'],$user);
                 if(isset($val[0]) && $val[0] != ""){?>
-					<table class="<?php echo $user;?>-table" style="width:100%;">
+					<table style="width:100%;">
 						<tr>
-                            <th>Målgruppe</th>
-                            <th>Rabatt %</th>
+							<th>Discount type</th>
+							<th>Discount percentage</th>
 						</tr>
 					
 						<tr>
@@ -59,6 +59,7 @@ if ( ! defined( 'ABSPATH' ) ) {
 <script>
     jQuery('.submit-discount').on('click', function(){
         if(jQuery('.selected-user').val()){
+            
             if(jQuery('#discount-percentage').val()){
                 var user = jQuery('.selected-user').val();
                 var discount = jQuery('#discount-percentage').val();
@@ -69,32 +70,14 @@ if ( ! defined( 'ABSPATH' ) ) {
 					'discount': discount,
                     'id': id
 				};
-                var newDiscountElement = 
-                    `<table class="${user}-table" style="width:100%;">`
-						+'<tr>'
-                            +'<th>Målgruppe</th>'
-                            +'<th>Rabatt %</th>'
-						+'</tr>'
-						+'<tr>'
-							+`<td style="padding:0px 5px 0px 5px;"><input style="pointer-events:none;" type="text" name="${user}" value="${user}" placeholder="${user}"></td>`
-							+`<td style="padding:0px 5px 0px 5px;"><input style="pointer-events:none;" type="text" name="${discount}" value="${discount}" placeholder="${discount}"></td>`
-							+`<td style="padding:0px 5px 0px 5px;"><div class="fm-close ${user}" data-name="${user}" ><a class="delete" ><i class="fa fa-remove" aria-hidden="true"></i></a></div></td>`
 
-						+'</tr>'
-                    +'</table>';
-                    
 				jQuery.ajax({
 					type: "POST",
 					url: listeo.ajaxurl,
 					data: ajax_data,
 					success: function () {
-                        if(jQuery(`.${user}-table`).length == 1){
-                            jQuery(`.${user}-table`).remove();
-                            jQuery('.form-field-_discount-container').append(newDiscountElement);
-                        }else{
-                            jQuery('.form-field-_discount-container').append(newDiscountElement);
-                        }
-                        
+                        console.log(';success ',user,id,discount);
+                        location.reload();
                     }
 				});
             }else{
@@ -107,7 +90,7 @@ if ( ! defined( 'ABSPATH' ) ) {
         }
     });
 
-	jQuery(document).on('click','.discounts .fm-close', function(){
+	jQuery('.discounts .fm-close').on('click', function(){
 		
 		var user = jQuery(this).attr('data-name');
         var id ='<?php echo $_REQUEST['listing_id']?>';
@@ -122,8 +105,8 @@ if ( ! defined( 'ABSPATH' ) ) {
 			url: listeo.ajaxurl,
 			data: ajax_data,
 			success: function () {
-                jQuery(`.${user}-table`).remove();
-
+                console.log(';success ',user,id);
+                location.reload();
             }
 		});
 	});

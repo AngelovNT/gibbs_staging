@@ -1142,8 +1142,7 @@ function if_category()
                         jQuery('.label-_friendly_address').html('Hvor leverer du til?<i class="tip" data-tip-content="Skriv hvor du leverer dine tjenester. Eksempel 1: Leverer til Hele Norge. Eksempel 2: Leverer kun til Østfold."><div class="tip-content">Skriv hvor du leverer dine tjenester. Eksempel 1: Leverer til Hele Norge. Eksempel 2: Leverer kun til Østfold.</div></i>')
                     }
                     //category is lokaler or utstyr
-                    if(val == 314 || val == 324 || val == 82 || val == 297 || val == 164 || val == 165 || val == 166 || val == 305 || val == 169 || val == 173 || val == 168 || val == 171 || val == 172 || val == 223 || val == -1 || val == 244 || val == 245 || val == 246 || val == 247 || val == 249 || val == 250 || val == 251 || val == 253 || val == 254 || val == 158){
-                        console.log('ulava deka treba!');
+                    if(val == 314 || val == 324 || val == 82 || val == 297 || val == 164 || val == 165 || val == 166 || val == 305 || val == 169 || val == 173 || val == 168 || val == 171 || val == 172 || val == 223 || val == -1 || val == 244 || val == 245 || val == 246 || val == 247 || val == 249 || val == 250 || val == 251 || val == 253 || val == 254 || val == 158 || val == 343){
                         if(jQuery('.booking').css('display') == 'none'){
                             jQuery('.details').show();
                         }else if(jQuery("#_booking_status").is(':checked') == false){
@@ -1152,13 +1151,12 @@ function if_category()
                             jQuery('.details').hide();
                         }
                     }else{
-                        console.log('ulava tuka!');
                         jQuery('.details').show();
                         jQuery('.booking').hide();
                         jQuery('.menu').hide();
                     }
                     //category utstyr
-                    if(val == 166 || val == 305 || val == 169 || val == 173 || val == 168 || val == 171 || val == 172 || val == 223 || val == -1){
+                    if(val == 166 || val == 305 || val == 169 || val == 173 || val == 168 || val == 171 || val == 172 || val == 223 || val == 343 || val == -1){
                         jQuery('#_category').val('utstr');
                         if(jQuery("#_booking_status").is(':checked')){
                             jQuery('#_count_per_guest').click();
@@ -1261,8 +1259,6 @@ function capacity_disable()
                 var cap = jQuery('.capacityDisable');
                 if(cap.css('visibility') == 'hidden'){
                     cap.css('visibility','visible');
-                    console.log('visible');
-
                 }
                 for (let u = 0; u < 8; u++) {
                     var a = jQuery(`.capacityClass input:eq(${u})`);
@@ -1329,23 +1325,27 @@ function repeated_booking()
                 // Opera 8.0+
                 let isOpera = (!!window.opr && !!opr.addons) || !!window.opera || navigator.userAgent.indexOf(' OPR/') >= 0;
 
+                function isIpadOS() {
+                    return navigator.maxTouchPoints &&
+                        navigator.maxTouchPoints > 2 &&
+                        /MacIntel/.test(navigator.platform);
+                }
+
                 if(mobileCheck()) {
                     let ua = navigator.userAgent;
 
                     if (/Android|webOS|iPhone|iPad|iPod|BlackBerry|IEMobile|Opera Mini|Mobile|mobile|CriOS/i.test(ua)) {
-                        console.log("Ulava prv if");
                         jQuery('#userAgentMessage').hide();
                     } else if (/Chrome/i.test(ua)) {
-                        console.log("vtor prv if");
                         jQuery('#userAgentMessage').hide();
                     }
                 }else {
                     if (isOpera) {
-                        console.log("opera if");
                         jQuery('#userAgentMessage').show();
                     } else if (!isFirefox && !isChrome && !isSafari) {
-                        console.log("ne e firefox chrome safari");
-                        jQuery('#userAgentMessage').show();
+                        if(!isIpadOS) {
+                            jQuery('#userAgentMessage').show();
+                        }
                     }
                 }
             }
@@ -2258,12 +2258,90 @@ function pre_get_posts_custom_filter($query) {
 }
 add_action('pre_get_posts', 'pre_get_posts_custom_filter');
 
-function asdf()
+add_action('wp_head', 'equipment_default_val');
+function equipment_default_val()
 {
     ?>
     <script>
-        console.log('asdadsdsadsa');
+        jQuery(document).ready(function(){
+            if(jQuery(".form-field-_max_guests-container input").val() == ""){
+                jQuery(".form-field-_max_guests-container input").val(1);
+            }
+        });
     </script>
     <?php
 }
-//master
+
+add_action('wp_head','pdf_error');
+function pdf_error(){
+    ?>
+    <script>
+        jQuery('.new_pdf_upload_for_stuff .col-md-4 input').on('change', function(){
+            file = jQuery(this);
+            fileSize = jQuery(this)[0].files[0].size;
+            fileSize = (fileSize / 1024) /1024;
+            if(fileSize > 10){
+                alert('File need to be less then 10MB');
+                jQuery(this).replaceWith(file.val('').clone(true));
+            }else if(fileSize > 1){
+                alert('Filen du har valgt er litt stor, og den trenger litt ekstra tid så den rekker å laste seg opp.');
+            }
+        });
+
+        jQuery('.pdf_documents .col-md-4 input').on('change', function(){
+            file = jQuery(this);
+            fileSize = jQuery(this)[0].files[0].size;
+            fileSize = (fileSize / 1024) /1024;
+            if(fileSize > 10){
+                alert('File need to be less then 10MB');
+                jQuery(this).replaceWith(file.val('').clone(true));
+            }else if(fileSize > 1){
+                alert('Filen du har valgt er litt stor, og den trenger litt ekstra tid så den rekker å laste seg opp.');
+            }
+        });
+    </script>
+<?php
+}
+
+add_action('wp_ajax_nets_user_form', 'nets_user_form');
+function nets_user_form()
+{
+    $user_id = wp_get_current_user();
+    $user_id = $user_id->id;
+
+    $order_id = $_POST['order_id'];
+    $name = $_POST['name'];
+    $last_name = $_POST['last_name'];
+    $email = $_POST['email'];
+    $phone = $_POST['phone'];
+    $address = $_POST['address'];
+    $postcode = $_POST['postcode'];
+    $city = $_POST['city'];
+    $country = $_POST['country'];
+    $personOrCompany = $_POST['personOrCompany'];
+
+    if($personOrCompany == 'dibs-company') {
+        update_user_meta( $user_id, 'company_number', $last_name );
+        update_user_meta( $user_id, 'billing_company', $name );
+    }else {
+        update_post_meta($order_id, '_billing_first_name', $name);
+        update_post_meta($order_id, '_billing_last_name', $last_name);
+        update_post_meta($order_id, '_shipping_first_name', $name);
+        update_post_meta($order_id, '_shipping_last_name', $last_name);
+    }
+
+
+    update_post_meta( $order_id, '_billing_email', $email );
+    update_post_meta( $order_id, '_billing_phone', $phone );
+    update_post_meta( $order_id, '_billing_address_1', $address );
+    update_post_meta( $order_id, '_billing_postcode', $postcode );
+    update_post_meta( $order_id, '_billing_city', $city );
+    update_post_meta( $order_id, '_billing_country', $country );
+
+    update_post_meta( $order_id, '_shipping_email', $email );
+    update_post_meta( $order_id, '_shipping_phone', $phone );
+    update_post_meta( $order_id, '_shipping_address_1', $address );
+    update_post_meta( $order_id, '_shipping_postcode', $postcode );
+    update_post_meta( $order_id, '_shipping_city', $city );
+    update_post_meta( $order_id, '_shipping_country', $country );
+}

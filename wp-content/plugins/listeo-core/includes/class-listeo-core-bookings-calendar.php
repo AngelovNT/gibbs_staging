@@ -555,16 +555,16 @@ class Listeo_Core_Bookings_Calendar {
                     wp_send_json_success( $ajax_out );
                 }else{
                     wp_send_json_error( $error );
-                    
                 }
             }else{
+                
                 if($selected_amount <= $max_amount){
                     wp_send_json_success( $ajax_out );
     
                 }else{    
                     wp_send_json_error( $error );
-                    
                 }
+    
             }
     
         }else{
@@ -901,15 +901,6 @@ class Listeo_Core_Bookings_Calendar {
                 );
 
                 do_action('listeo_mail_to_owner_new_reservation',$mail_to_owner_args);
-
-                // mail for gibbs.no
-                $mail_to_gibbs_args = array(
-                    'email'     => 'booking@gibbs.no',
-                    'booking'  => $booking_data,
-                );
-
-                do_action('listeo_mail_to_owner_new_reservation',$mail_to_gibbs_args);
-
                 // wp_mail( $owner_info->user_email, __( 'Welcome owner', 'listeo_core' ), __( 'In your panel waiting new reservation to be accepted!', 'listeo_core' ) );
 
                 break;
@@ -1516,7 +1507,7 @@ class Listeo_Core_Bookings_Calendar {
             $totalPrice =  $_SESSION['test'];
         }
 
-        return round(intval($totalPrice),2);
+        return intval($totalPrice);
     }
 
 
@@ -2022,7 +2013,6 @@ class Listeo_Core_Bookings_Calendar {
             $data['_hour_end'] = $hour_end;
         }
 
-        $data['normal_price'] = self :: calculate_normal_price( $data['listing_id'],  $data['date_start'], $data['date_end'],$multiply, $services);
         $template_loader->set_template_data( $data )->get_template_part( 'booking' );
 
 

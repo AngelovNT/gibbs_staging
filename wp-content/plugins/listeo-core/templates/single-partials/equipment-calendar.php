@@ -26,10 +26,6 @@ $days_list = array(
 
 $maxEquipmentAmount = get_post_meta($post_info->ID,'_max_guests', true);
 
-if ($maxEquipmentAmount == ''){
-    $maxEquipmentAmount = 1;
-}
-
 ?>
 <div id="equipmentCalendar">
     <table class="equipment-availability-table">
@@ -336,21 +332,16 @@ if ($maxEquipmentAmount == ''){
                     jQuery(`.tabela td.${classesEqCalendarTd} label`).css('background-color','#FFFFFF');
                     jQuery(this).css('background','#008474');
                 }else if(parseInt(jQuery(this).text()) > 0 ){
-                    setTimeout(function(){
-                        jQuery(`.tabela td.${classesEqCalendarTd}`).css('background-color','#FF9900');
-                        jQuery(`.tabela td.${classesEqCalendarTd}`).css('border-bottom-color','#FF9900');
-                        jQuery(`.tabela td.${classesEqCalendarTd} label`).css('background-color','#FF9900');
-                    }, 100);
-
+                    jQuery(`.tabela td.${classesEqCalendarTd}`).css('background-color','#FF9900');
+                    jQuery(`.tabela td.${classesEqCalendarTd}`).css('border-bottom-color','#FF9900');
+                    jQuery(`.tabela td.${classesEqCalendarTd} label`).css('background-color','#FF9900');
                     jQuery(this).css('background','#008474');
                 }else {
-                    setTimeout(function(){
-                        jQuery(`.tabela td.${classesEqCalendarTd}`).css('background-color','#DA697A');
-                        jQuery(`.tabela td.${classesEqCalendarTd}`).css('border-bottom-color','#DA697A');
-                        jQuery(`.tabela td.${classesEqCalendarTd} label`).css('background-color','#DA697A');
-                        jQuery(`.tabela td.${classesEqCalendarTd} label`).css('pointer-events','none');
-                        jQuery(`.tabela td.${classesEqCalendarTd} label`).addClass('booked');
-                    }, 100);
+                    jQuery(`.tabela td.${classesEqCalendarTd}`).css('background-color','#DA697A');
+                    jQuery(`.tabela td.${classesEqCalendarTd}`).css('border-bottom-color','#DA697A');
+                    jQuery(`.tabela td.${classesEqCalendarTd} label`).css('background-color','#DA697A');
+                    jQuery(`.tabela td.${classesEqCalendarTd} label`).css('pointer-events','none');
+                    jQuery(`.tabela td.${classesEqCalendarTd} label`).addClass('booked');
                     jQuery(this).css('background','#DA697A');
                 }
             }
@@ -441,21 +432,16 @@ if ($maxEquipmentAmount == ''){
                     jQuery(`.tabela td.${classesEqCalendarTd} label`).css('background-color','#FFFFFF');
                     jQuery(this).css('background','#008474');
                 }else if(parseInt(jQuery(this).text()) > 0 ){
-                    setTimeout(function(){
-                        jQuery(`.tabela td.${classesEqCalendarTd}`).css('background-color','#FF9900');
-                        jQuery(`.tabela td.${classesEqCalendarTd}`).css('border-bottom-color','#FF9900');
-                        jQuery(`.tabela td.${classesEqCalendarTd} label`).css('background-color','#FF9900');
-                    }, 100);
-
+                    jQuery(`.tabela td.${classesEqCalendarTd}`).css('background-color','#FF9900');
+                    jQuery(`.tabela td.${classesEqCalendarTd}`).css('border-bottom-color','#FF9900');
+                    jQuery(`.tabela td.${classesEqCalendarTd} label`).css('background-color','#FF9900');
                     jQuery(this).css('background','#008474');
                 }else {
-                    setTimeout(function(){
-                        jQuery(`.tabela td.${classesEqCalendarTd}`).css('background-color','#DA697A');
-                        jQuery(`.tabela td.${classesEqCalendarTd}`).css('border-bottom-color','#DA697A');
-                        jQuery(`.tabela td.${classesEqCalendarTd} label`).css('background-color','#DA697A');
-                        jQuery(`.tabela td.${classesEqCalendarTd} label`).css('pointer-events','none');
-                        jQuery(`.tabela td.${classesEqCalendarTd} label`).addClass('booked');
-                    }, 100);
+                    jQuery(`.tabela td.${classesEqCalendarTd}`).css('background-color','#DA697A');
+                    jQuery(`.tabela td.${classesEqCalendarTd}`).css('border-bottom-color','#DA697A');
+                    jQuery(`.tabela td.${classesEqCalendarTd} label`).css('background-color','#DA697A');
+                    jQuery(`.tabela td.${classesEqCalendarTd} label`).css('pointer-events','none');
+                    jQuery(`.tabela td.${classesEqCalendarTd} label`).addClass('booked');
                     jQuery(this).css('background','#DA697A');
                 }
             }
@@ -531,21 +517,16 @@ if ($maxEquipmentAmount == ''){
                     jQuery(`.tabela td.${classesEqCalendarTd} label`).css('background-color','#FFFFFF');
                     jQuery(this).css('background','#008474');
                 }else if(parseInt(jQuery(this).text()) > 0 ){
-                    setTimeout(function(){
-                        jQuery(`.tabela td.${classesEqCalendarTd}`).css('background-color','#FF9900');
-                        jQuery(`.tabela td.${classesEqCalendarTd}`).css('border-bottom-color','#FF9900');
-                        jQuery(`.tabela td.${classesEqCalendarTd} label`).css('background-color','#FF9900');
-                    }, 100);
-
+                    jQuery(`.tabela td.${classesEqCalendarTd}`).css('background-color','#FF9900');
+                    jQuery(`.tabela td.${classesEqCalendarTd}`).css('border-bottom-color','#FF9900');
+                    jQuery(`.tabela td.${classesEqCalendarTd} label`).css('background-color','#FF9900');
                     jQuery(this).css('background','#008474');
                 }else {
-                    setTimeout(function(){
-                        jQuery(`.tabela td.${classesEqCalendarTd}`).css('background-color','#DA697A');
-                        jQuery(`.tabela td.${classesEqCalendarTd}`).css('border-bottom-color','#DA697A');
-                        jQuery(`.tabela td.${classesEqCalendarTd} label`).css('background-color','#DA697A');
-                        jQuery(`.tabela td.${classesEqCalendarTd} label`).css('pointer-events','none');
-                        jQuery(`.tabela td.${classesEqCalendarTd} label`).addClass('booked');
-                    }, 100);
+                    jQuery(`.tabela td.${classesEqCalendarTd}`).css('background-color','#DA697A');
+                    jQuery(`.tabela td.${classesEqCalendarTd}`).css('border-bottom-color','#DA697A');
+                    jQuery(`.tabela td.${classesEqCalendarTd} label`).css('background-color','#DA697A');
+                    jQuery(`.tabela td.${classesEqCalendarTd} label`).css('pointer-events','none');
+                    jQuery(`.tabela td.${classesEqCalendarTd} label`).addClass('booked');
                     jQuery(this).css('background','#DA697A');
                 }
             }
@@ -609,21 +590,16 @@ if ($maxEquipmentAmount == ''){
                     jQuery(`.tabela td.${classesEqCalendarTd} label`).css('background-color','#FFFFFF');
                     jQuery(this).css('background','#008474');
                 }else if(parseInt(jQuery(this).text()) > 0 ){
-                    setTimeout(function(){
-                        jQuery(`.tabela td.${classesEqCalendarTd}`).css('background-color','#FF9900');
-                        jQuery(`.tabela td.${classesEqCalendarTd}`).css('border-bottom-color','#FF9900');
-                        jQuery(`.tabela td.${classesEqCalendarTd} label`).css('background-color','#FF9900');
-                    }, 100);
-
+                    jQuery(`.tabela td.${classesEqCalendarTd}`).css('background-color','#FF9900');
+                    jQuery(`.tabela td.${classesEqCalendarTd}`).css('border-bottom-color','#FF9900');
+                    jQuery(`.tabela td.${classesEqCalendarTd} label`).css('background-color','#FF9900');
                     jQuery(this).css('background','#008474');
                 }else {
-                    setTimeout(function(){
-                        jQuery(`.tabela td.${classesEqCalendarTd}`).css('background-color','#DA697A');
-                        jQuery(`.tabela td.${classesEqCalendarTd}`).css('border-bottom-color','#DA697A');
-                        jQuery(`.tabela td.${classesEqCalendarTd} label`).css('background-color','#DA697A');
-                        jQuery(`.tabela td.${classesEqCalendarTd} label`).css('pointer-events','none');
-                        jQuery(`.tabela td.${classesEqCalendarTd} label`).addClass('booked');
-                    }, 100);
+                    jQuery(`.tabela td.${classesEqCalendarTd}`).css('background-color','#DA697A');
+                    jQuery(`.tabela td.${classesEqCalendarTd}`).css('border-bottom-color','#DA697A');
+                    jQuery(`.tabela td.${classesEqCalendarTd} label`).css('background-color','#DA697A');
+                    jQuery(`.tabela td.${classesEqCalendarTd} label`).css('pointer-events','none');
+                    jQuery(`.tabela td.${classesEqCalendarTd} label`).addClass('booked');
                     jQuery(this).css('background','#DA697A');
                 }
             }
@@ -974,21 +950,16 @@ if ($maxEquipmentAmount == ''){
                 jQuery(`.tabela td.${classesEqCalendarTd} label`).css('background-color','#FFFFFF');
                 jQuery(this).css('background','#008474');
             }else if(parseInt(jQuery(this).text()) > 0 ){
-                setTimeout(function(){
-                    jQuery(`.tabela td.${classesEqCalendarTd}`).css('background-color','#FF9900');
-                    jQuery(`.tabela td.${classesEqCalendarTd}`).css('border-bottom-color','#FF9900');
-                    jQuery(`.tabela td.${classesEqCalendarTd} label`).css('background-color','#FF9900');
-                }, 100);
-
+                jQuery(`.tabela td.${classesEqCalendarTd}`).css('background-color','#FF9900');
+                jQuery(`.tabela td.${classesEqCalendarTd}`).css('border-bottom-color','#FF9900');
+                jQuery(`.tabela td.${classesEqCalendarTd} label`).css('background-color','#FF9900');
                 jQuery(this).css('background','#008474');
             }else {
-                setTimeout(function(){
-                    jQuery(`.tabela td.${classesEqCalendarTd}`).css('background-color','#DA697A');
-                    jQuery(`.tabela td.${classesEqCalendarTd}`).css('border-bottom-color','#DA697A');
-                    jQuery(`.tabela td.${classesEqCalendarTd} label`).css('background-color','#DA697A');
-                    jQuery(`.tabela td.${classesEqCalendarTd} label`).css('pointer-events','none');
-                    jQuery(`.tabela td.${classesEqCalendarTd} label`).addClass('booked');
-                }, 100);
+                jQuery(`.tabela td.${classesEqCalendarTd}`).css('background-color','#DA697A');
+                jQuery(`.tabela td.${classesEqCalendarTd}`).css('border-bottom-color','#DA697A');
+                jQuery(`.tabela td.${classesEqCalendarTd} label`).css('background-color','#DA697A');
+                jQuery(`.tabela td.${classesEqCalendarTd} label`).css('pointer-events','none');
+                jQuery(`.tabela td.${classesEqCalendarTd} label`).addClass('booked');
                 jQuery(this).css('background','#DA697A');
             }
         }
@@ -1012,24 +983,6 @@ if ($maxEquipmentAmount == ''){
     let prevDisable = new Date();
     if(nextDateEquipment.getWeek() == prevDisable.getWeek()){
         jQuery('.equipment-availability-table thead th.prevArrowEquipment').css('pointer-events','none');
-    }
-
-    for (var b = 0; b < 7; b++) {
-        for (var i = 0; i < 24; i++) {
-            jQuery(`.tabela .${b}.${i}${days[b]} .tests`).filter(function () {
-                if (jQuery(this).text() === `${i}:00`) {
-                    let atrdate = new Date(jQuery(this).attr('date'));
-                    if (atrdate < prevDisable) {
-                        jQuery(this).parent().css("pointer-events", 'none');
-                        jQuery(this).parent().css("opacity", '0');
-                        jQuery(this).parent().parent().parent().css("background", '#9BA1A3');
-                        jQuery(this).parent().parent().parent().css("border-bottom-color", '#9BA1A3');
-                    } else {
-                        jQuery(this).parent().css("opacity", '1');
-                    }
-                }
-            });
-        }
     }
 </script>
 

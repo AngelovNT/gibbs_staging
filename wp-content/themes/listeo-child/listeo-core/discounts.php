@@ -54,8 +54,8 @@ tr:nth-child(even) {
 
     <table>
         <tr>
-            <th>Målgruppe</th>
-            <th>Rabatt %</th>
+            <th>Discount type</th>
+            <th>Discount percentage</th>
         </tr>
      
         <?php

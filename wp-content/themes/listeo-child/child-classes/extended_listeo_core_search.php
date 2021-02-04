@@ -188,9 +188,7 @@ class ExtendedSearch extends Listeo_Core_Search {
                 <?php }
             }
             ?>
-            <?php if(isset($_GET['authorid'])): ?>
-            <input type="hidden" value="<?php echo $_GET['authorid'] ?>" name="authorid">
-            <?php endif ?>
+
             <?php if($more_trigger == 'yes') : ?>
                 <!-- More Search Options -->
                 <a href="#" class="more-search-options-trigger <?php echo esc_attr($more_custom_class) ?>" data-open-title="<?php echo esc_attr($more_text_open) ?>" data-close-title="<?php echo esc_attr($more_text_close) ?>"></a>

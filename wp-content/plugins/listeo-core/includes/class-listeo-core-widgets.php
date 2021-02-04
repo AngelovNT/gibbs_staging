@@ -897,9 +897,7 @@ class Listeo_Core_Booking_Widget extends Listeo_Core_Widget {
                             <tr>
                                 <th class="firstArrow"><input style="background: #F9F9F9; color:black; width: 35px;height: 35px;margin: auto;padding: inherit;" value="<" type='button' class="previousbtn"></th>
                                 <th></th>
-                                <th colspan="2">
-                                    <div class="col-md-12" style="padding: 0px;">
-                                        <select id="getMonthWidget" style="background: #F9F9F9;float:right; text-align-last: center;margin: 0;height: 30px;font-size: small;border:0;padding: 1px 15px 1px 0px;appearance: none;">
+                                <th colspan="2"><select id="getMonthWidget" style="text-align-last: center;margin: 0;height: 30px;font-size: small;border:0;padding:inherit;appearance: auto;">
                                         <option value='1'>Januar</option>
                                         <option value='2'>Februar</option>
                                         <option value='3'>Mars</option>
@@ -912,40 +910,10 @@ class Listeo_Core_Booking_Widget extends Listeo_Core_Widget {
                                         <option value='10'>Oktober</option>
                                         <option value='11'>November</option>
                                         <option value='12'>Desember</option>
-                                    </select><i style="position: absolute; right:  5%; top: 1em; font-size: x-small;" class="fa fa-chevron-down" aria-hidden="true"></i>
-                                    </div>
-                                </th>
-                                <th colspan="2">
+                                    </select></th>
+                                <th colspan="2"><select id="getYearWidget" style="text-align-last: center;margin: 0;height: 30px;font-size: small;border:0;padding: inherit;appearance: auto;">
 
-<!--                                    <div class="col-lg-12 months-dropdown" style="padding:0px;">-->
-<!--                                        <div class="panel-dropdown booking-services">-->
-<!--                                            <a href="#">Januar </a>-->
-<!--                                            <div class="panel-dropdown-content padding-reset" style="width: 100px;">-->
-<!--                                                <div class="panel-dropdown-scrollable">-->
-<!--                                                    <div class="bookable-services">-->
-<!--                                                        <option value='1'>Januar</option>-->
-<!--                                                        <option value='2'>Februar</option>-->
-<!--                                                        <option value='3'>Mars</option>-->
-<!--                                                        <option value='4'>April</option>-->
-<!--                                                        <option value='5'>Mai</option>-->
-<!--                                                        <option value='6'>Juni</option>-->
-<!--                                                        <option value='7'>Juli</option>-->
-<!--                                                        <option value='8'>August</option>-->
-<!--                                                        <option value='9'>September</option>-->
-<!--                                                        <option value='10'>Oktober</option>-->
-<!--                                                        <option value='11'>November</option>-->
-<!--                                                        <option value='12'>Desember</option>-->
-<!--                                                    </div>-->
-<!--                                                </div>-->
-<!--                                            </div>-->
-<!--                                        </div>-->
-<!--                                    </div>-->
-                                    <div class="col-md-12" style="padding: 0px;">
-                                        <select id="getYearWidget" style="background: #F9F9F9; float:right; text-align-last: center;margin: 0;height: 30px;font-size: small;border:0;padding: 1px 15px 1px 0px;appearance: none;"></select>
-                                        <i style="position: absolute; right: 5%; top: 1em; font-size: x-small;" class="fa fa-chevron-down" aria-hidden="true"></i>
-                                    </div>
-                                </th>
-
+                                    </select></th>
                                 <th></th>
                                 <th class="secondArrow"><input style="background: #F9F9F9; color:black; width: 35px;height: 35px;margin: auto;padding: inherit;"  value=">" type="button" class="btn btn-warning nextbtn"></th>
                             </tr>
@@ -982,7 +950,8 @@ class Listeo_Core_Booking_Widget extends Listeo_Core_Widget {
                                     <th class='halfright'><span class='halfright1'>0<?php echo $i;?>:00</span></th>
                                     <?php
                                 }else{?>
-                                    <th class='halfright'><span class='halfright1' <?php if($i == 23): ?> style="left: 26px;" <?php endif; ?> > <?php echo $i;?>:00</span></th>
+                                    <th class='halfright'><span class='halfright1'><?php echo $i;?>:00</span></th>
+
                                     <?php
                                 }
                                 for ($j = 0; $j < 7; $j++){
@@ -1584,12 +1553,12 @@ class Listeo_Core_Booking_Widget extends Listeo_Core_Widget {
 
                         //append last hour
                         if(biggest == 24){
-                            jQuery(`.tabela .${biggest-1} .halfright`).append(`<span class="halfbottom">24:00</span>`);
+                            jQuery(`.tabela .${biggest-1} .halfright`).append(`<span class="halfbottom" style="color:black;">24:00</span>`);
                         }else if (biggest > 9){
-                            jQuery(`.tabela .${biggest} .halfright`).append(`<span class="halfbottom" >${biggest+1}:00</span>`);
+                            jQuery(`.tabela .${biggest} .halfright`).append(`<span class="halfbottom" style="color:black;">${biggest+1}:00</span>`);
 
                         }else{
-                            jQuery(`.tabela .${biggest} .halfright`).append(`<span class="halfbottom" >0${biggest+1}:00</span>`);
+                            jQuery(`.tabela .${biggest} .halfright`).append(`<span class="halfbottom" style="color:black;">0${biggest+1}:00</span>`);
                         }
                         //css for 2nd last
                         if(biggest < 23){
@@ -2411,7 +2380,7 @@ class Listeo_Core_Booking_Widget extends Listeo_Core_Widget {
                                 });
 
                                 setTimeout(function(){
-                                    jQuery(`#${toId} option`).each(function(){
+                                    jQuery(`.tabela #${toId} option`).each(function(){
                                         if(jQuery('.endDate').length > 0) {
                                             let x = jQuery('.endDate').parent().parent().parent().attr('class');
                                             if (jQuery(this).attr('data-cl') == x) {
@@ -2745,8 +2714,7 @@ class Listeo_Core_Booking_Widget extends Listeo_Core_Widget {
                                     });
                                 }, 600);
 
-                            }
-                            else if(clicks == 0){
+                            }else if(clicks == 0){
                                 loading(2000);
                                 if(listingCategory != 'utstr') {
                                     for (var i = 0; i < waitingLength; i++) {
@@ -3766,7 +3734,7 @@ class Listeo_Core_Booking_Widget extends Listeo_Core_Widget {
         <?php if(get_post_meta($post_info->ID,'_discount',true) == 'on'){?>
         <div class="col-lg-12 discount-dropdown" style="padding:0px;">
             <div class="panel-dropdown booking-services">
-                <a href="#">Målgruppe rabatt <span class="services-counter-discount">%</span></a>
+                <a href="#">Discount <span class="services-counter-discount">%</span></a>
                 <div class="panel-dropdown-content padding-reset" style="width: 100px;">
                     <div class="panel-dropdown-scrollable">
                         <div class="bookable-services">
@@ -3776,9 +3744,7 @@ class Listeo_Core_Booking_Widget extends Listeo_Core_Widget {
                                 $userdata = get_userdata($user->ID);?>
                                 <input class="discount-input" style="float:left;" type="radio" name="discount" data-id="<?php echo $user;?>" value="<?php echo $user;?>"><label style="padding: 0px 0px 0px 15px; position: relative; bottom: 5px; font-size: 17px; overflow: hidden;" for="<?php echo $user;?>"><?php echo $user; echo ' ('.(get_post_meta ( $post_info->ID, $user))[0].'%)';?></label></input>
                             <?php }
-                            
-                        ?>  
-                        <input class="discount-input" style="float:left;" type="radio" name="discount" data-id="none" value="none"><label style="padding: 0px 0px 0px 15px; position: relative; bottom: 5px; font-size: 17px; overflow: hidden;" for="none">None (0%)</label></input>
+                        ?>      
                         </div>
                     </div>
                 </div>
