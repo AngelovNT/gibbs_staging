@@ -191,7 +191,7 @@ $days_list = array(
     </div>
     <div class="row margin-top-35">
         <div class="col-lg-12" style="text-align: center;color: black;">
-            <span class="col-md-4 h1">Availability for</span>
+            <span class="col-md-4 h1">Tilgjengelighet for</span>
             <select id="selectPost" style="appearance: auto;font-size: x-large;padding: inherit;" class="panel-dropdown col-md-8 margin-top-15">
                 <?php
                 global $current_user;

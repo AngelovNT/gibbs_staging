@@ -2222,9 +2222,17 @@ function listeo_calculate_service_price($service, $guests, $days, $countable ){
 				$price = $service['price'];
 				break;
 		}
-		return $price * (int)$countable;
+		if(is_integer($price)){
+            return $price * (int)$countable;
+        }else{
+            return (int)$price * (int)$countable;
+        }
 	} else {
-		return $service['price'] * (int)$countable;
+        if(is_integer($service['price'])){
+            return $service['price'] * (int)$countable;
+        }else{
+            return (int)$service['price'] * (int)$countable;
+        }
 	}
 }
 
@@ -2243,7 +2251,7 @@ function listeo_get_extra_services_html($arr) {
 
 			}
 			
-			$output .= '<li>'.$booked_service->service->name.' <span class="services-list-price-tag">'.$price.'</span></li>';
+			$output .= '<li>'.$booked_service->service->name.' <span class="services-list-price-tag">'.$price.' (+'.$booked_service->service->tax.'% tax fee)</span></li>';
 			
 			# code...
 		}
