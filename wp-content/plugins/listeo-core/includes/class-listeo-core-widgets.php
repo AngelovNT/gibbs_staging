@@ -3938,7 +3938,7 @@ class Listeo_Core_Booking_Widget extends Listeo_Core_Widget {
             $currency_postion = get_option( 'listeo_currency_postion' );
             $currency_symbol = Listeo_Core_Listing::get_currency_symbol($currency_abbr);
             ?>
-            <strong><?php esc_html_e('Total Cost (ink. mva)','listeo_core'); ?></strong>
+            <strong><?php esc_html_e('Totalsum (ink. mva)','listeo_core'); ?></strong>
             <span>
 						<?php if($currency_postion == 'before') { echo $currency_symbol; } ?>
                         <?php
