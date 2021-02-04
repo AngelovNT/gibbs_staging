@@ -1,6 +1,6 @@
 
 <!-- Blog Post Item -->
-<div class="col-md-6">
+<div class="col-md-6" style="z-index: 1000">
   <a href="<?php the_permalink(); ?>" class="blog-compact-item-container">
     <div class="blog-compact-item">
       <?php 

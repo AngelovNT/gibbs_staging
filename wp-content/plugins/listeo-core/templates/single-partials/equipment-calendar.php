@@ -26,6 +26,10 @@ $days_list = array(
 
 $maxEquipmentAmount = get_post_meta($post_info->ID,'_max_guests', true);
 
+if ($maxEquipmentAmount == ''){
+    $maxEquipmentAmount = 1;
+}
+
 ?>
 <div id="equipmentCalendar">
     <table class="equipment-availability-table">
@@ -196,7 +200,7 @@ $maxEquipmentAmount = get_post_meta($post_info->ID,'_max_guests', true);
     global $wpdb;
     $firstDate = date("Y-m-d", strtotime('monday this week'));
     $_currDate = date("m/d/Y");
-    $results = $wpdb->get_results("SELECT `date_start`, `date_end`, `comment` FROM `" . $wpdb->prefix . "bookings_calendar` WHERE `listing_id` = '$post->ID' AND (`status` IN ('confirmed','paid','icalimports')) AND ('{$firstDate}' BETWEEN `date_start` AND `date_end` OR '{$firstDate}' <= `date_start`)");
+    $results = $wpdb->get_results("SELECT `date_start`, `date_end`, `comment` FROM `" . $wpdb->prefix . "bookings_calendar` WHERE `listing_id` = '$post->ID' AND (`status` IN ('waiting','confirmed','paid','icalimports')) AND ('{$firstDate}' BETWEEN `date_start` AND `date_end` OR '{$firstDate}' <= `date_start`)");
     $unavailableResults = $wpdb->get_results("SELECT * FROM `" . $wpdb->prefix . "r` WHERE `listing_id` = '$post->ID' AND `status` = 'unavailable'");
     $reservations = array();
     foreach ($results as $item) {
@@ -332,16 +336,21 @@ $maxEquipmentAmount = get_post_meta($post_info->ID,'_max_guests', true);
                     jQuery(`.tabela td.${classesEqCalendarTd} label`).css('background-color','#FFFFFF');
                     jQuery(this).css('background','#008474');
                 }else if(parseInt(jQuery(this).text()) > 0 ){
-                    jQuery(`.tabela td.${classesEqCalendarTd}`).css('background-color','#FF9900');
-                    jQuery(`.tabela td.${classesEqCalendarTd}`).css('border-bottom-color','#FF9900');
-                    jQuery(`.tabela td.${classesEqCalendarTd} label`).css('background-color','#FF9900');
+                    setTimeout(function(){
+                        jQuery(`.tabela td.${classesEqCalendarTd}`).css('background-color','#FF9900');
+                        jQuery(`.tabela td.${classesEqCalendarTd}`).css('border-bottom-color','#FF9900');
+                        jQuery(`.tabela td.${classesEqCalendarTd} label`).css('background-color','#FF9900');
+                    }, 100);
+
                     jQuery(this).css('background','#008474');
                 }else {
-                    jQuery(`.tabela td.${classesEqCalendarTd}`).css('background-color','#DA697A');
-                    jQuery(`.tabela td.${classesEqCalendarTd}`).css('border-bottom-color','#DA697A');
-                    jQuery(`.tabela td.${classesEqCalendarTd} label`).css('background-color','#DA697A');
-                    jQuery(`.tabela td.${classesEqCalendarTd} label`).css('pointer-events','none');
-                    jQuery(`.tabela td.${classesEqCalendarTd} label`).addClass('booked');
+                    setTimeout(function(){
+                        jQuery(`.tabela td.${classesEqCalendarTd}`).css('background-color','#DA697A');
+                        jQuery(`.tabela td.${classesEqCalendarTd}`).css('border-bottom-color','#DA697A');
+                        jQuery(`.tabela td.${classesEqCalendarTd} label`).css('background-color','#DA697A');
+                        jQuery(`.tabela td.${classesEqCalendarTd} label`).css('pointer-events','none');
+                        jQuery(`.tabela td.${classesEqCalendarTd} label`).addClass('booked');
+                    }, 100);
                     jQuery(this).css('background','#DA697A');
                 }
             }
@@ -353,9 +362,19 @@ $maxEquipmentAmount = get_post_meta($post_info->ID,'_max_guests', true);
             let startHour = unavailable[i][2];
             let endHour = unavailable[i][3];
             if (startDate === endDate) {
-                paintOneRowEquipment(startDate, startHour, endHour, 10, true);
+                paintOneRowEquipment(startDate, startHour, endHour, null, true);
             } else if (startDate < endDate) {
-                paintMoreRowsEquipment(startDate, endDate, startHour, endHour, 10, true);
+                paintMoreRowsEquipment(startDate, endDate, startHour, endHour, null, true);
+            }
+        }
+        //paint passed days
+        var startDate = new Date();
+        for (let i = 0; i < 7; i++) {
+            if(moment(jQuery(`#dateOverHoursEquipment${i}`).attr('over-date')).format('YYYY-MM-DD') <= moment(startDate).format('YYYY-MM-DD')) {
+                for (let j = 0; j < 24; j++) {
+                    jQuery(`.equipment-availability-table tbody td.${i}.${j}${daysArray[i]}`).css("background-color", '#9BA1A3');
+                    jQuery(`.equipment-availability-table tbody td.${i}.${j}${daysArray[i]}`).text('');
+                }
             }
         }
 
@@ -432,16 +451,21 @@ $maxEquipmentAmount = get_post_meta($post_info->ID,'_max_guests', true);
                     jQuery(`.tabela td.${classesEqCalendarTd} label`).css('background-color','#FFFFFF');
                     jQuery(this).css('background','#008474');
                 }else if(parseInt(jQuery(this).text()) > 0 ){
-                    jQuery(`.tabela td.${classesEqCalendarTd}`).css('background-color','#FF9900');
-                    jQuery(`.tabela td.${classesEqCalendarTd}`).css('border-bottom-color','#FF9900');
-                    jQuery(`.tabela td.${classesEqCalendarTd} label`).css('background-color','#FF9900');
+                    setTimeout(function(){
+                        jQuery(`.tabela td.${classesEqCalendarTd}`).css('background-color','#FF9900');
+                        jQuery(`.tabela td.${classesEqCalendarTd}`).css('border-bottom-color','#FF9900');
+                        jQuery(`.tabela td.${classesEqCalendarTd} label`).css('background-color','#FF9900');
+                    }, 100);
+
                     jQuery(this).css('background','#008474');
                 }else {
-                    jQuery(`.tabela td.${classesEqCalendarTd}`).css('background-color','#DA697A');
-                    jQuery(`.tabela td.${classesEqCalendarTd}`).css('border-bottom-color','#DA697A');
-                    jQuery(`.tabela td.${classesEqCalendarTd} label`).css('background-color','#DA697A');
-                    jQuery(`.tabela td.${classesEqCalendarTd} label`).css('pointer-events','none');
-                    jQuery(`.tabela td.${classesEqCalendarTd} label`).addClass('booked');
+                    setTimeout(function(){
+                        jQuery(`.tabela td.${classesEqCalendarTd}`).css('background-color','#DA697A');
+                        jQuery(`.tabela td.${classesEqCalendarTd}`).css('border-bottom-color','#DA697A');
+                        jQuery(`.tabela td.${classesEqCalendarTd} label`).css('background-color','#DA697A');
+                        jQuery(`.tabela td.${classesEqCalendarTd} label`).css('pointer-events','none');
+                        jQuery(`.tabela td.${classesEqCalendarTd} label`).addClass('booked');
+                    }, 100);
                     jQuery(this).css('background','#DA697A');
                 }
             }
@@ -453,9 +477,19 @@ $maxEquipmentAmount = get_post_meta($post_info->ID,'_max_guests', true);
             let startHour = unavailable[i][2];
             let endHour = unavailable[i][3];
             if (startDate === endDate) {
-                paintOneRowEquipment(startDate, startHour, endHour, 10, true);
+                paintOneRowEquipment(startDate, startHour, endHour, null, true);
             } else if (startDate < endDate) {
-                paintMoreRowsEquipment(startDate, endDate, startHour, endHour, 10, true);
+                paintMoreRowsEquipment(startDate, endDate, startHour, endHour, null, true);
+            }
+        }
+        //paint passed days
+        var startDate = new Date();
+        for (let i = 0; i < 7; i++) {
+            if(moment(jQuery(`#dateOverHoursEquipment${i}`).attr('over-date')).format('YYYY-MM-DD') <= moment(startDate).format('YYYY-MM-DD')) {
+                for (let j = 0; j < 24; j++) {
+                    jQuery(`.equipment-availability-table tbody td.${i}.${j}${daysArray[i]}`).css("background-color", '#9BA1A3');
+                    jQuery(`.equipment-availability-table tbody td.${i}.${j}${daysArray[i]}`).text('');
+                }
             }
         }
     });
@@ -517,16 +551,21 @@ $maxEquipmentAmount = get_post_meta($post_info->ID,'_max_guests', true);
                     jQuery(`.tabela td.${classesEqCalendarTd} label`).css('background-color','#FFFFFF');
                     jQuery(this).css('background','#008474');
                 }else if(parseInt(jQuery(this).text()) > 0 ){
-                    jQuery(`.tabela td.${classesEqCalendarTd}`).css('background-color','#FF9900');
-                    jQuery(`.tabela td.${classesEqCalendarTd}`).css('border-bottom-color','#FF9900');
-                    jQuery(`.tabela td.${classesEqCalendarTd} label`).css('background-color','#FF9900');
+                    setTimeout(function(){
+                        jQuery(`.tabela td.${classesEqCalendarTd}`).css('background-color','#FF9900');
+                        jQuery(`.tabela td.${classesEqCalendarTd}`).css('border-bottom-color','#FF9900');
+                        jQuery(`.tabela td.${classesEqCalendarTd} label`).css('background-color','#FF9900');
+                    }, 100);
+
                     jQuery(this).css('background','#008474');
                 }else {
-                    jQuery(`.tabela td.${classesEqCalendarTd}`).css('background-color','#DA697A');
-                    jQuery(`.tabela td.${classesEqCalendarTd}`).css('border-bottom-color','#DA697A');
-                    jQuery(`.tabela td.${classesEqCalendarTd} label`).css('background-color','#DA697A');
-                    jQuery(`.tabela td.${classesEqCalendarTd} label`).css('pointer-events','none');
-                    jQuery(`.tabela td.${classesEqCalendarTd} label`).addClass('booked');
+                    setTimeout(function(){
+                        jQuery(`.tabela td.${classesEqCalendarTd}`).css('background-color','#DA697A');
+                        jQuery(`.tabela td.${classesEqCalendarTd}`).css('border-bottom-color','#DA697A');
+                        jQuery(`.tabela td.${classesEqCalendarTd} label`).css('background-color','#DA697A');
+                        jQuery(`.tabela td.${classesEqCalendarTd} label`).css('pointer-events','none');
+                        jQuery(`.tabela td.${classesEqCalendarTd} label`).addClass('booked');
+                    }, 100);
                     jQuery(this).css('background','#DA697A');
                 }
             }
@@ -538,9 +577,19 @@ $maxEquipmentAmount = get_post_meta($post_info->ID,'_max_guests', true);
             let startHour = unavailable[i][2];
             let endHour = unavailable[i][3];
             if (startDate === endDate) {
-                paintOneRowEquipment(startDate, startHour, endHour, 10, true);
+                paintOneRowEquipment(startDate, startHour, endHour, null, true);
             } else if (startDate < endDate) {
-                paintMoreRowsEquipment(startDate, endDate, startHour, endHour, 10, true);
+                paintMoreRowsEquipment(startDate, endDate, startHour, endHour, null, true);
+            }
+        }
+        //paint passed days
+        var startDate = new Date();
+        for (let i = 0; i < 7; i++) {
+            if(moment(jQuery(`#dateOverHoursEquipment${i}`).attr('over-date')).format('YYYY-MM-DD') <= moment(startDate).format('YYYY-MM-DD')) {
+                for (let j = 0; j < 24; j++) {
+                    jQuery(`.equipment-availability-table tbody td.${i}.${j}${daysArray[i]}`).css("background-color", '#9BA1A3');
+                    jQuery(`.equipment-availability-table tbody td.${i}.${j}${daysArray[i]}`).text('');
+                }
             }
         }
 
@@ -590,16 +639,21 @@ $maxEquipmentAmount = get_post_meta($post_info->ID,'_max_guests', true);
                     jQuery(`.tabela td.${classesEqCalendarTd} label`).css('background-color','#FFFFFF');
                     jQuery(this).css('background','#008474');
                 }else if(parseInt(jQuery(this).text()) > 0 ){
-                    jQuery(`.tabela td.${classesEqCalendarTd}`).css('background-color','#FF9900');
-                    jQuery(`.tabela td.${classesEqCalendarTd}`).css('border-bottom-color','#FF9900');
-                    jQuery(`.tabela td.${classesEqCalendarTd} label`).css('background-color','#FF9900');
+                    setTimeout(function(){
+                        jQuery(`.tabela td.${classesEqCalendarTd}`).css('background-color','#FF9900');
+                        jQuery(`.tabela td.${classesEqCalendarTd}`).css('border-bottom-color','#FF9900');
+                        jQuery(`.tabela td.${classesEqCalendarTd} label`).css('background-color','#FF9900');
+                    }, 100);
+
                     jQuery(this).css('background','#008474');
                 }else {
-                    jQuery(`.tabela td.${classesEqCalendarTd}`).css('background-color','#DA697A');
-                    jQuery(`.tabela td.${classesEqCalendarTd}`).css('border-bottom-color','#DA697A');
-                    jQuery(`.tabela td.${classesEqCalendarTd} label`).css('background-color','#DA697A');
-                    jQuery(`.tabela td.${classesEqCalendarTd} label`).css('pointer-events','none');
-                    jQuery(`.tabela td.${classesEqCalendarTd} label`).addClass('booked');
+                    setTimeout(function(){
+                        jQuery(`.tabela td.${classesEqCalendarTd}`).css('background-color','#DA697A');
+                        jQuery(`.tabela td.${classesEqCalendarTd}`).css('border-bottom-color','#DA697A');
+                        jQuery(`.tabela td.${classesEqCalendarTd} label`).css('background-color','#DA697A');
+                        jQuery(`.tabela td.${classesEqCalendarTd} label`).css('pointer-events','none');
+                        jQuery(`.tabela td.${classesEqCalendarTd} label`).addClass('booked');
+                    }, 100);
                     jQuery(this).css('background','#DA697A');
                 }
             }
@@ -611,9 +665,19 @@ $maxEquipmentAmount = get_post_meta($post_info->ID,'_max_guests', true);
             let startHour = unavailable[i][2];
             let endHour = unavailable[i][3];
             if (startDate === endDate) {
-                paintOneRowEquipment(startDate, startHour, endHour, 10, true);
+                paintOneRowEquipment(startDate, startHour, endHour, null, true);
             } else if (startDate < endDate) {
-                paintMoreRowsEquipment(startDate, endDate, startHour, endHour, 10, true);
+                paintMoreRowsEquipment(startDate, endDate, startHour, endHour, null, true);
+            }
+        }
+        //paint passed days
+        var startDate = new Date();
+        for (let i = 0; i < 7; i++) {
+            if(moment(jQuery(`#dateOverHoursEquipment${i}`).attr('over-date')).format('YYYY-MM-DD') <= moment(startDate).format('YYYY-MM-DD')) {
+                for (let j = 0; j < 24; j++) {
+                    jQuery(`.equipment-availability-table tbody td.${i}.${j}${daysArray[i]}`).css("background-color", '#9BA1A3');
+                    jQuery(`.equipment-availability-table tbody td.${i}.${j}${daysArray[i]}`).text('');
+                }
             }
         }
 
@@ -649,6 +713,7 @@ $maxEquipmentAmount = get_post_meta($post_info->ID,'_max_guests', true);
                             jQuery(`.tabela tbody td.6.${nextHour}${daysArray[6]}`).css('background-color', '#9BA1A3');
                             jQuery(`.tabela tbody td.6.${nextHour}${daysArray[6]} label`).css('background-color', '#9BA1A3');
                             jQuery(`.tabela tbody td.6.${nextHour}${daysArray[6]}`).css('border-bottom-color', '#9BA1A3');
+                            jQuery(`.tabela tbody td.6.${nextHour}${daysArray[6]}`).addClass('unavailable');
                             jQuery(`.equipment-availability-table tbody td.6.${nextHour}${daysArray[6]}`).text('');
                         }
                     }else {
@@ -657,6 +722,7 @@ $maxEquipmentAmount = get_post_meta($post_info->ID,'_max_guests', true);
                             jQuery(`.tabela tbody td.${firstPropDay.getDay() - 1}.${nextHour}${daysArray[firstPropDay.getDay() - 1]}`).css('background-color', '#9BA1A3');
                             jQuery(`.tabela tbody td.${firstPropDay.getDay() - 1}.${nextHour}${daysArray[firstPropDay.getDay() - 1]} label`).css('background-color', '#9BA1A3');
                             jQuery(`.tabela tbody td.${firstPropDay.getDay() - 1}.${nextHour}${daysArray[firstPropDay.getDay() - 1]}`).css('border-bottom-color', '#9BA1A3');
+                            jQuery(`.tabela tbody td.${firstPropDay.getDay() - 1}.${nextHour}${daysArray[firstPropDay.getDay() - 1]}`).addClass('unavailable');
                             jQuery(`.equipment-availability-table tbody td.${firstPropDay.getDay() - 1}.${nextHour}${daysArray[firstPropDay.getDay() - 1]}`).text('');
                         }
                     }
@@ -686,6 +752,7 @@ $maxEquipmentAmount = get_post_meta($post_info->ID,'_max_guests', true);
                         jQuery(`.tabela tbody td.6.${nextHour}${daysArray[6]}`).css('background-color', '#9BA1A3');
                         jQuery(`.tabela tbody td.6.${nextHour}${daysArray[6]} label`).css('background-color', '#9BA1A3');
                         jQuery(`.tabela tbody td.6.${nextHour}${daysArray[6]}`).css('border-bottom-color', '#9BA1A3');
+                        jQuery(`.tabela tbody td.6.${nextHour}${daysArray[6]}`).addClass('unavailable');
                         jQuery(`.equipment-availability-table tbody td.6.${nextHour}${daysArray[6]}`).text('');
                     }
                 }else {
@@ -694,6 +761,7 @@ $maxEquipmentAmount = get_post_meta($post_info->ID,'_max_guests', true);
                         jQuery(`.tabela tbody td.${firstPropDay.getDay() - 1}.${nextHour}${daysArray[firstPropDay.getDay() - 1]}`).css('background-color', '#9BA1A3');
                         jQuery(`.tabela tbody td.${firstPropDay.getDay() - 1}.${nextHour}${daysArray[firstPropDay.getDay() - 1]} label`).css('background-color', '#9BA1A3');
                         jQuery(`.tabela tbody td.${firstPropDay.getDay() - 1}.${nextHour}${daysArray[firstPropDay.getDay() - 1]}`).css('border-bottom-color', '#9BA1A3');
+                        jQuery(`.tabela tbody td.${firstPropDay.getDay() - 1}.${nextHour}${daysArray[firstPropDay.getDay() - 1]}`).addClass('unavailable');
                         jQuery(`.equipment-availability-table tbody td.${firstPropDay.getDay() - 1}.${nextHour}${daysArray[firstPropDay.getDay() - 1]}`).text('');
                     }
                 }
@@ -707,10 +775,8 @@ $maxEquipmentAmount = get_post_meta($post_info->ID,'_max_guests', true);
         let maxEquipment = 0;
         let firstPropDay = new Date(moment(startDate).format('MM/DD/YYYY'));
         let secondPropDay = new Date(moment(endDate).format('MM/DD/YYYY'));
-
         let _stdt = firstPropDay.getWeek();
         let _endt = secondPropDay.getWeek();
-
 
         while (nextHour < 24) {
             if(!unavailable){
@@ -734,6 +800,7 @@ $maxEquipmentAmount = get_post_meta($post_info->ID,'_max_guests', true);
                         jQuery(`.tabela tbody td.6.${nextHour}${daysArray[6]}`).css('background-color', '#9BA1A3');
                         jQuery(`.tabela tbody td.6.${nextHour}${daysArray[6]} label`).css('background-color', '#9BA1A3');
                         jQuery(`.tabela tbody td.6.${nextHour}${daysArray[6]}`).css('border-bottom-color', '#9BA1A3');
+                        jQuery(`.tabela tbody td.6.${nextHour}${daysArray[6]}`).addClass('unavailable');
                         jQuery(`.equipment-availability-table tbody td.6.${nextHour}${daysArray[6]}`).text('');
                     }
                 }else {
@@ -742,6 +809,7 @@ $maxEquipmentAmount = get_post_meta($post_info->ID,'_max_guests', true);
                         jQuery(`.tabela tbody td.${firstPropDay.getDay() - 1}.${nextHour}${daysArray[firstPropDay.getDay() - 1]}`).css('background-color', '#9BA1A3');
                         jQuery(`.tabela tbody td.${firstPropDay.getDay() - 1}.${nextHour}${daysArray[firstPropDay.getDay() - 1]} label`).css('background-color', '#9BA1A3');
                         jQuery(`.tabela tbody td.${firstPropDay.getDay() - 1}.${nextHour}${daysArray[firstPropDay.getDay() - 1]}`).css('border-bottom-color', '#9BA1A3');
+                        jQuery(`.tabela tbody td.${firstPropDay.getDay() - 1}.${nextHour}${daysArray[firstPropDay.getDay() - 1]}`).addClass('unavailable');
                         jQuery(`.equipment-availability-table tbody td.${firstPropDay.getDay() - 1}.${nextHour}${daysArray[firstPropDay.getDay() - 1]}`).text('');
                     }
                 }
@@ -774,16 +842,16 @@ $maxEquipmentAmount = get_post_meta($post_info->ID,'_max_guests', true);
                 while (pom < 24) {
                     if(!unavailable){
                         if (firstPropDay.getDay() == 0) {
-                            if(moment(jQuery(`#dateOverHoursEquipment6`).attr('over-date')).format('YYYY-MM-DD') == startDate){
+                            if(moment(jQuery(`#dateOverHoursEquipment6`).attr('over-date')).format('YYYY-MM-DD') == moment(firstPropDay).format('YYYY-MM-DD')){
                                 maxEquipment = parseInt(jQuery(`.equipment-availability-table tbody td.${6}.${pom}${daysArray[6]}`).text());
                                 maxEquipment = maxEquipment - equipmentAmount;
                                 jQuery(`.equipment-availability-table tbody td.${6}.${pom}${daysArray[6]}`).text(`${maxEquipment}`);
                             }
                         } else {
-                            if(moment(jQuery(`#dateOverHoursEquipment${firstPropDay.getDay()-1}`).attr('over-date')).format('YYYY-MM-DD') == startDate) {
-                                maxEquipment = parseInt(jQuery(`.equipment-availability-table tbody td.${firstPropDay.getDay() - 1}.${pom}${daysArray[firstPropDay.getDay() - 1]}`).text());
+                            if(moment(jQuery(`#dateOverHoursEquipment${firstPropDay.getDay()-1}`).attr('over-date')).format('YYYY-MM-DD') == moment(firstPropDay).format('YYYY-MM-DD')) {
+                                maxEquipment = parseInt(jQuery(`.equipment-availability-table tbody td.${firstPropDay.getDay()}.${pom}${daysArray[firstPropDay.getDay()]}`).text());
                                 maxEquipment = maxEquipment - equipmentAmount;
-                                jQuery(`.equipment-availability-table tbody td.${firstPropDay.getDay() - 1}.${pom}${daysArray[firstPropDay.getDay() - 1]}`).text(`${maxEquipment}`);
+                                jQuery(`.equipment-availability-table tbody td.${firstPropDay.getDay()}.${pom}${daysArray[firstPropDay.getDay()]}`).text(`${maxEquipment}`);
                             }
                         }
                     }else {
@@ -793,23 +861,28 @@ $maxEquipmentAmount = get_post_meta($post_info->ID,'_max_guests', true);
                                 jQuery(`.tabela tbody td.6.${pom}${daysArray[6]}`).css('background-color', '#9BA1A3');
                                 jQuery(`.tabela tbody td.6.${pom}${daysArray[6]} label`).css('background-color', '#9BA1A3');
                                 jQuery(`.tabela tbody td.6.${pom}${daysArray[6]}`).css('border-bottom-color', '#9BA1A3');
+                                jQuery(`.tabela tbody td.6.${pom}${daysArray[6]}`).addClass('unavailable');
                                 jQuery(`.equipment-availability-table tbody td.6.${pom}${daysArray[6]}`).text('');
                             }
                         }else {
-                            if(moment(jQuery(`#dateOverHoursEquipment${firstPropDay.getDay()-1}`).attr('over-date')).format('YYYY-MM-DD') == startDate) {
-                                jQuery(`.equipment-availability-table tbody td.${firstPropDay.getDay() - 1}.${pom}${daysArray[firstPropDay.getDay() - 1]}`).css('background-color', '#9BA1A3');
-                                jQuery(`.tabela tbody td.${firstPropDay.getDay() - 1}.${pom}${daysArray[firstPropDay.getDay() - 1]}`).css('background-color', '#9BA1A3');
-                                jQuery(`.tabela tbody td.${firstPropDay.getDay() - 1}.${pom}${daysArray[firstPropDay.getDay() - 1]} label`).css('background-color', '#9BA1A3');
-                                jQuery(`.tabela tbody td.${firstPropDay.getDay() - 1}.${pom}${daysArray[firstPropDay.getDay() - 1]}`).css('border-bottom-color', '#9BA1A3');
-                                jQuery(`.equipment-availability-table tbody td.${firstPropDay.getDay() - 1}.${pom}${daysArray[firstPropDay.getDay() - 1]}`).text('');
+                            if(moment(jQuery(`#dateOverHoursEquipment${firstPropDay.getDay()}`).attr('over-date')).format('YYYY-MM-DD') == startDate) {
+                                jQuery(`.equipment-availability-table tbody td.${firstPropDay.getDay()}.${pom}${daysArray[firstPropDay.getDay()]}`).css('background-color', '#9BA1A3');
+                                jQuery(`.tabela tbody td.${firstPropDay.getDay()}.${pom}${daysArray[firstPropDay.getDay()]}`).css('background-color', '#9BA1A3');
+                                jQuery(`.tabela tbody td.${firstPropDay.getDay()}.${pom}${daysArray[firstPropDay.getDay()]} label`).css('background-color', '#9BA1A3');
+                                jQuery(`.tabela tbody td.${firstPropDay.getDay()}.${pom}${daysArray[firstPropDay.getDay()]}`).css('border-bottom-color', '#9BA1A3');
+                                jQuery(`.tabela tbody td.${firstPropDay.getDay()}.${pom}${daysArray[firstPropDay.getDay()]}`).addClass('unavailable');
+                                jQuery(`.equipment-availability-table tbody td.${firstPropDay.getDay()}.${pom}${daysArray[firstPropDay.getDay()]}`).text('');
                             }
                         }
                     }
                     pom++;
                 }
+
+                firstPropDay = new Date(firstPropDay.setDate(firstPropDay.getDate() + 1));
                 fpd = new Date(fpd.setDate(fpd.getDate() + 1));
             }
-        } else {
+        }
+        else {
             let preEndDay;
             if (secondPropDay.getDay() == 0) {
                 preEndDay = 6;
@@ -845,6 +918,7 @@ $maxEquipmentAmount = get_post_meta($post_info->ID,'_max_guests', true);
                                 jQuery(`.tabela tbody td.6.${pom}${daysArray[6]}`).css('background-color', '#9BA1A3');
                                 jQuery(`.tabela tbody td.6.${pom}${daysArray[6]} label`).css('background-color', '#9BA1A3');
                                 jQuery(`.tabela tbody td.6.${pom}${daysArray[6]}`).css('border-bottom-color', '#9BA1A3');
+                                jQuery(`.tabela tbody td.6.${pom}${daysArray[6]}`).addClass('unavailable');
                                 jQuery(`.equipment-availability-table tbody td.6.${pom}${daysArray[6]}`).text('');
                             }
                         }else {
@@ -853,6 +927,7 @@ $maxEquipmentAmount = get_post_meta($post_info->ID,'_max_guests', true);
                                 jQuery(`.tabela tbody td.${firstPropDay.getDay() - 1}.${pom}${daysArray[firstPropDay.getDay() - 1]}`).css('background-color', '#9BA1A3');
                                 jQuery(`.tabela tbody td.${firstPropDay.getDay() - 1}.${pom}${daysArray[firstPropDay.getDay() - 1]} label`).css('background-color', '#9BA1A3');
                                 jQuery(`.tabela tbody td.${firstPropDay.getDay() - 1}.${pom}${daysArray[firstPropDay.getDay() - 1]}`).css('border-bottom-color', '#9BA1A3');
+                                jQuery(`.tabela tbody td.${firstPropDay.getDay() - 1}.${pom}${daysArray[firstPropDay.getDay() - 1]}`).addClass('unavailable');
                                 jQuery(`.equipment-availability-table tbody td.${firstPropDay.getDay() - 1}.${pom}${daysArray[firstPropDay.getDay() - 1]}`).text('');
                             }
                         }
@@ -888,6 +963,7 @@ $maxEquipmentAmount = get_post_meta($post_info->ID,'_max_guests', true);
                                 jQuery(`.tabela tbody td.6.${pom}${daysArray[6]}`).css('background-color', '#9BA1A3');
                                 jQuery(`.tabela tbody td.6.${pom}${daysArray[6]} label`).css('background-color', '#9BA1A3');
                                 jQuery(`.tabela tbody td.6.${pom}${daysArray[6]}`).css('border-bottom-color', '#9BA1A3');
+                                jQuery(`.tabela tbody td.6.${pom}${daysArray[6]}`).addClass('unavailable');
                                 jQuery(`.equipment-availability-table tbody td.6.${pom}${daysArray[6]}`).text('');
                             }
                         }else {
@@ -896,6 +972,7 @@ $maxEquipmentAmount = get_post_meta($post_info->ID,'_max_guests', true);
                                 jQuery(`.tabela tbody td.${firstPropDay.getDay() - 1}.${pom}${daysArray[firstPropDay.getDay() - 1]}`).css('background-color', '#9BA1A3');
                                 jQuery(`.tabela tbody td.${firstPropDay.getDay() - 1}.${pom}${daysArray[firstPropDay.getDay() - 1]} label`).css('background-color', '#9BA1A3');
                                 jQuery(`.tabela tbody td.${firstPropDay.getDay() - 1}.${pom}${daysArray[firstPropDay.getDay() - 1]}`).css('border-bottom-color', '#9BA1A3');
+                                jQuery(`.tabela tbody td.${firstPropDay.getDay() - 1}.${pom}${daysArray[firstPropDay.getDay() - 1]}`).addClass('unavailable');
                                 jQuery(`.equipment-availability-table tbody td.${firstPropDay.getDay() - 1}.${pom}${daysArray[firstPropDay.getDay() - 1]}`).text('');
                             }
                         }
@@ -906,29 +983,40 @@ $maxEquipmentAmount = get_post_meta($post_info->ID,'_max_guests', true);
             }
         }
 
+        firstPropDay = new Date(firstPropDay.setDate(firstPropDay.getDate() + 1));
         nextHour = 0;
         while (nextHour < endHour - 1) {
             if(!unavailable){
-                if(moment(jQuery(`#dateOverHoursEquipment${firstPropDay.getDay()-1}`).attr('over-date')).format('YYYY-MM-DD') == startDate) {
-                    maxEquipment = parseInt(jQuery(`.equipment-availability-table tbody td.${preEndDay}.${nextHour}${daysArray[preEndDay]}`).text());
-                    maxEquipment = maxEquipment - equipmentAmount;
-                    jQuery(`.equipment-availability-table tbody td.${preEndDay}.${nextHour}${daysArray[preEndDay]}`).text(`${maxEquipment}`);
+                if (firstPropDay.getDay() == 0) {
+                    if(moment(jQuery(`#dateOverHoursEquipment6`).attr('over-date')).format('YYYY-MM-DD') == endDate) {
+                        maxEquipment = parseInt(jQuery(`.equipment-availability-table tbody td.6.${nextHour}${daysArray[6]}`).text());
+                        maxEquipment = maxEquipment - equipmentAmount;
+                        jQuery(`.equipment-availability-table tbody td.6.${nextHour}${daysArray[6]}`).text(`${maxEquipment}`);
+                    }
+                } else {
+                    if(moment(jQuery(`#dateOverHoursEquipment${firstPropDay.getDay()-1}`).attr('over-date')).format('YYYY-MM-DD') == endDate) {
+                        maxEquipment = parseInt(jQuery(`.equipment-availability-table tbody td.${preEndDay}.${nextHour}${daysArray[preEndDay]}`).text());
+                        maxEquipment = maxEquipment - equipmentAmount;
+                        jQuery(`.equipment-availability-table tbody td.${preEndDay}.${nextHour}${daysArray[preEndDay]}`).text(`${maxEquipment}`);
+                    }
                 }
             }else {
                 if (firstPropDay.getDay() == 0) {
-                    if(moment(jQuery(`#dateOverHoursEquipment6`).attr('over-date')).format('YYYY-MM-DD') == startDate) {
+                    if(moment(jQuery(`#dateOverHoursEquipment6`).attr('over-date')).format('YYYY-MM-DD') == endDate) {
                         jQuery(`.equipment-availability-table tbody td.6.${nextHour}${daysArray[6]}`).css('background-color', '#9BA1A3');
                         jQuery(`.tabela tbody td.6.${nextHour}${daysArray[6]}`).css('background-color', '#9BA1A3');
                         jQuery(`.tabela tbody td.6.${nextHour}${daysArray[6]} label`).css('background-color', '#9BA1A3');
                         jQuery(`.tabela tbody td.6.${nextHour}${daysArray[6]}`).css('border-bottom-color', '#9BA1A3');
+                        jQuery(`.tabela tbody td.6.${nextHour}${daysArray[6]}`).addClass('unavailable');
                         jQuery(`.equipment-availability-table tbody td.6.${nextHour}${daysArray[6]}`).text('');
                     }
                 }else {
-                    if(moment(jQuery(`#dateOverHoursEquipment${firstPropDay.getDay()-1}`).attr('over-date')).format('YYYY-MM-DD') == startDate) {
+                    if(moment(jQuery(`#dateOverHoursEquipment${firstPropDay.getDay()-1}`).attr('over-date')).format('YYYY-MM-DD') == endDate) {
                         jQuery(`.equipment-availability-table tbody td.${firstPropDay.getDay() - 1}.${nextHour}${daysArray[firstPropDay.getDay() - 1]}`).css('background-color', '#9BA1A3');
                         jQuery(`.tabela tbody td.${firstPropDay.getDay() - 1}.${nextHour}${daysArray[firstPropDay.getDay() - 1]}`).css('background-color', '#9BA1A3');
                         jQuery(`.tabela tbody td.${firstPropDay.getDay() - 1}.${nextHour}${daysArray[firstPropDay.getDay() - 1]} label`).css('background-color', '#9BA1A3');
                         jQuery(`.tabela tbody td.${firstPropDay.getDay() - 1}.${nextHour}${daysArray[firstPropDay.getDay() - 1]}`).css('border-bottom-color', '#9BA1A3');
+                        jQuery(`.tabela tbody td.${firstPropDay.getDay() - 1}.${nextHour}${daysArray[firstPropDay.getDay() - 1]}`).addClass('unavailable');
                         jQuery(`.equipment-availability-table tbody td.${firstPropDay.getDay() - 1}.${nextHour}${daysArray[firstPropDay.getDay() - 1]}`).text('');
                     }
                 }
@@ -950,16 +1038,21 @@ $maxEquipmentAmount = get_post_meta($post_info->ID,'_max_guests', true);
                 jQuery(`.tabela td.${classesEqCalendarTd} label`).css('background-color','#FFFFFF');
                 jQuery(this).css('background','#008474');
             }else if(parseInt(jQuery(this).text()) > 0 ){
-                jQuery(`.tabela td.${classesEqCalendarTd}`).css('background-color','#FF9900');
-                jQuery(`.tabela td.${classesEqCalendarTd}`).css('border-bottom-color','#FF9900');
-                jQuery(`.tabela td.${classesEqCalendarTd} label`).css('background-color','#FF9900');
+                setTimeout(function(){
+                    jQuery(`.tabela td.${classesEqCalendarTd}`).css('background-color','#FF9900');
+                    jQuery(`.tabela td.${classesEqCalendarTd}`).css('border-bottom-color','#FF9900');
+                    jQuery(`.tabela td.${classesEqCalendarTd} label`).css('background-color','#FF9900');
+                }, 100);
+
                 jQuery(this).css('background','#008474');
             }else {
-                jQuery(`.tabela td.${classesEqCalendarTd}`).css('background-color','#DA697A');
-                jQuery(`.tabela td.${classesEqCalendarTd}`).css('border-bottom-color','#DA697A');
-                jQuery(`.tabela td.${classesEqCalendarTd} label`).css('background-color','#DA697A');
-                jQuery(`.tabela td.${classesEqCalendarTd} label`).css('pointer-events','none');
-                jQuery(`.tabela td.${classesEqCalendarTd} label`).addClass('booked');
+                setTimeout(function(){
+                    jQuery(`.tabela td.${classesEqCalendarTd}`).css('background-color','#DA697A');
+                    jQuery(`.tabela td.${classesEqCalendarTd}`).css('border-bottom-color','#DA697A');
+                    jQuery(`.tabela td.${classesEqCalendarTd} label`).css('background-color','#DA697A');
+                    jQuery(`.tabela td.${classesEqCalendarTd} label`).css('pointer-events','none');
+                    jQuery(`.tabela td.${classesEqCalendarTd} label`).addClass('booked');
+                }, 100);
                 jQuery(this).css('background','#DA697A');
             }
         }
@@ -974,15 +1067,44 @@ $maxEquipmentAmount = get_post_meta($post_info->ID,'_max_guests', true);
         let startHour = unavailable[i][2];
         let endHour = unavailable[i][3];
         if (startDate === endDate) {
-            paintOneRowEquipment(startDate, startHour, endHour, 10, true);
+            paintOneRowEquipment(startDate, startHour, endHour, null, true);
         } else if (startDate < endDate) {
-            paintMoreRowsEquipment(startDate, endDate, startHour, endHour, 10, true);
+            paintMoreRowsEquipment(startDate, endDate, startHour, endHour, null, true);
         }
     }
 
     let prevDisable = new Date();
     if(nextDateEquipment.getWeek() == prevDisable.getWeek()){
         jQuery('.equipment-availability-table thead th.prevArrowEquipment').css('pointer-events','none');
+    }
+
+    for (var b = 0; b < 7; b++) {
+        for (var i = 0; i < 24; i++) {
+            jQuery(`.tabela .${b}.${i}${days[b]} .tests`).filter(function () {
+                if (jQuery(this).text() === `${i}:00`) {
+                    let atrdate = new Date(jQuery(this).attr('date'));
+                    if (atrdate < prevDisable) {
+                        jQuery(this).parent().css("pointer-events", 'none');
+                        jQuery(this).parent().css("opacity", '0');
+                        jQuery(this).parent().parent().parent().css("background", '#9BA1A3');
+                        jQuery(this).parent().parent().parent().css("border-bottom-color", '#9BA1A3');
+                    } else {
+                        jQuery(this).parent().css("opacity", '1');
+                    }
+                }
+            });
+        }
+    }
+
+    //paint passed days
+    var startDate = new Date();
+    for (let i = 0; i < 7; i++) {
+        if(moment(jQuery(`#dateOverHoursEquipment${i}`).attr('over-date')).format('YYYY-MM-DD') <= moment(startDate).format('YYYY-MM-DD')) {
+            for (let j = 0; j < 24; j++) {
+                jQuery(`.equipment-availability-table tbody td.${i}.${j}${daysArray[i]}`).css("background-color", '#9BA1A3');
+                jQuery(`.equipment-availability-table tbody td.${i}.${j}${daysArray[i]}`).text('');
+            }
+        }
     }
 </script>
 
