@@ -2251,7 +2251,7 @@ function listeo_get_extra_services_html($arr) {
 
 			}
 			
-			$output .= '<li>'.$booked_service->service->name.' <span class="services-list-price-tag">'.$price.'</span></li>';
+			$output .= '<li>'.$booked_service->service->name.' <span class="services-list-price-tag">'.$price.' (+'.$booked_service->service->tax.'% tax fee)</span></li>';
 			
 			# code...
 		}

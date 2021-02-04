@@ -410,6 +410,10 @@ if(isset($_GET['invoice-success']) && $_GET['invoice-success'] == 1){
 					</tr>
 				<?php endforeach; ?>
 			<?php endif; ?>
+			<tr>
+				<th scope="row" colspan="2"><?php echo 'Mva Cost'; ?></th><?php // @codingStandardsIgnoreLine ?>
+				<td class="product-tax"><?php echo get_post_meta($listing_id,'_tax',true ).'%'; ?></td><?php // @codingStandardsIgnoreLine ?>
+			</tr>
 		</tfoot>
 	</table>
 
