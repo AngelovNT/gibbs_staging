@@ -43,7 +43,8 @@ $i=0;
 									</div>
 
 									<div class="fm-input pricing-tax">
-										<input type="number" step="0.01" name="<?php echo esc_attr($key); ?>[<?php echo esc_attr($i); ?>][menu_elements][<?php echo esc_attr($z); ?>][tax]" value="<?php echo $menu_el['tax']; ?>" placeholder="<?php esc_html_e('Mva (optional)','listeo_core'); ?>" />
+										<i class="data-unit" style="padding: 0 0 0 23px;">%</i>
+										<input type="number" step="0.01" name="<?php echo esc_attr($key); ?>[<?php echo esc_attr($i); ?>][menu_elements][<?php echo esc_attr($z); ?>][tax]" value="<?php echo $menu_el['tax']; ?>" placeholder="<?php esc_html_e('Mva (optional)','listeo_core'); ?>" data-unit="%" />
 									</div>
 
 									<div class="fm-input pricing-bookable" >

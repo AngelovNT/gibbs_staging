@@ -513,6 +513,7 @@ class Listeo_Core_Bookings_Calendar {
         $ajax_out['taxprice'] = $tax;
 
 
+        $ajax_out['services_tax_price'] = self :: calculate_tax_services( $_POST['listing_id'],  $_POST['date_start'], $_POST['date_end'],$multiply, $services, $_POST['totalPrice'], $_POST['totalDays']  );
         $ajax_out['price'] = $ajax_out['price'] + $tax + $ajax_out['services_price'];
 
         $_SESSION['discountedprice'] = $ajax_out['price'];
@@ -1441,6 +1442,90 @@ class Listeo_Core_Bookings_Calendar {
                     $sstax = (intval($service['tax']) / 100) * intval($single_service_price);
                    
                     $services_price +=  $single_service_price + $sstax;
+
+                    $i++;
+                }
+            }
+        }
+        return $services_price;
+    }
+
+    public static function calculate_tax_services( $listing_id, $date_start, $date_end, $multiply, $services, $totalPrice = 1, $totalDays = 1 ) {
+        // get all special prices between two dates from listeo settings special prices
+        $special_prices_results = self :: get_bookings( $date_start, $date_end, array( 'listing_id' => $listing_id, 'type' => 'special_price' ) );
+
+        // prepare special prices to nice array
+        foreach ($special_prices_results as $result)
+        {
+            $special_prices[ $result['date_start'] ] = $result['comment'];
+        }
+
+        // get normal prices from listeo listing settings
+        $normal_price = (float) get_post_meta ( $listing_id, '_normal_price', true);
+        $weekend_price = (float)  get_post_meta ( $listing_id, '_weekday_price', true);
+        if(empty($weekend_price)){
+            $weekend_price = $normal_price;
+        }
+        $reservation_price  =  (float) get_post_meta ( $listing_id, '_reservation_price', true);
+        $_count_per_guest  = get_post_meta ( $listing_id, '_count_per_guest', true);
+        $services_price = 0;
+        $listing_type = get_post_meta( $listing_id, '_listing_type', true);
+
+        $firstDay = new DateTime( $date_start );
+        $lastDay = new DateTime( $date_end . '23:59:59') ;
+
+        $days_between = $lastDay->diff($firstDay)->format("%a");
+        $days_count = ($days_between == 0) ? 1 : $days_between ;
+        //fix for not calculating last day of leaving
+        if ( $date_start != $date_end ) $lastDay -> modify('-1 day');
+
+        $interval = DateInterval::createFromDateString('1 day');
+        $period = new DatePeriod( $firstDay, $interval, $lastDay );
+
+        // at start we have reservation price
+        $price = 0;
+        foreach ( $period as $current_day ) {
+
+            // get current date in sql format
+            $date = $current_day->format("Y-m-d 00:00:00");
+            $day = $current_day->format("N");
+
+            if ( isset( $special_prices[$date] ) )
+            {
+                $price += $special_prices[$date];
+            }
+            else {
+                $start_of_week = intval( get_option( 'start_of_week' ) ); // 0 - sunday, 1- monday
+                // when we have weekends
+                if($start_of_week == 0 ) {
+                    if ( isset( $weekend_price ) && $day == 5 || $day == 6) {
+                        $price += $weekend_price;
+                    }  else { $price += $normal_price; }
+                } else {
+                    if ( isset( $weekend_price ) && $day == 6 || $day == 7) {
+                        $price += $weekend_price;
+                    }  else { $price += $normal_price; }
+                }
+
+            }
+
+        }
+        if($_count_per_guest){
+            $price = $price * (int) $multiply;
+        }
+        $services_price = 0;
+        if(isset($services) && !empty($services)){
+            $bookable_services = listeo_get_bookable_services($listing_id);
+            $countable = array_column($services,'value');
+
+            $i = 0;
+            foreach ($bookable_services as $key => $service) {
+
+                if(in_array(sanitize_title($service['name']),array_column($services,'service'))) {
+                    //$services_price += (float) preg_replace("/[^0-9\.]/", '', $service['price']);                 
+                    $single_service_price = listeo_calculate_service_price($service, $multiply, $totalDays, $countable[$i] );
+                    $sstax = (intval($service['tax']) / 100) * intval($single_service_price);
+                    $services_price += $sstax;
 
                     $i++;
                 }
