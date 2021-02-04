@@ -597,7 +597,7 @@ public function ajax_get_listings() {
 		$location  	= (isset($_REQUEST['location_search'])) ? sanitize_text_field( stripslashes( $_REQUEST['location_search'] ) ) : '';
 		$keyword   	= (isset($_REQUEST['keyword_search'])) ? sanitize_text_field( stripslashes( $_REQUEST['keyword_search'] ) ) : '';
 		$radius   	= (isset($_REQUEST['search_radius'])) ?  sanitize_text_field( stripslashes( $_REQUEST['search_radius'] ) ) : '';
-
+        $author     = (isset($_REQUEST['authorid'])) ?  sanitize_text_field( stripslashes( $_REQUEST['authorid'] ) ) : false;
 
 		$orderby   	= (isset($_REQUEST['orderby'])) ?  sanitize_text_field( stripslashes( $_REQUEST['orderby'] ) ) : '';
 		$order   	= (isset($_REQUEST['order'])) ?  sanitize_text_field( stripslashes( $_REQUEST['order'] ) ) : '';
@@ -678,6 +678,10 @@ public function ajax_get_listings() {
 			'tax-listing_category'  => $category,
 
 		);
+
+		if($author) {
+		    $query_args['post_author'] = $author;
+        }
 
 		$query_args['listeo_orderby'] = (isset($_REQUEST['listeo_core_order'])) ? sanitize_text_field( $_REQUEST['listeo_core_order'] ) : false;
 
