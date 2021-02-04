@@ -1,0 +1,68 @@
+<?php
+session_start();
+
+if(isset($data->order_id) && $data->order_id ) {
+	
+	$order = wc_get_order( $data->order_id );
+	$payment_url = $order->get_checkout_payment_url();
+}
+$data->error = false;
+//echo '<div class="notification closeable success">' . $data->message . '</div>';
+if(isset($data->error) && $data->error == true){  ?>
+	<div class="booking-confirmation-page booking-confrimation-error">
+	<i class="fa fa-exclamation-circle"></i>
+	<h2 class="margin-top-30"><?php esc_html_e('Oops, we have some problem.','listeo_core'); ?></h2>
+	<p><?php echo  $data->message  ?></p>
+	<p>data ->error<?php echo  $data->error  ?></p>
+</div>
+
+<?php } else { ?>
+<div class="booking-confirmation-page">
+
+
+<?php
+global $wpdb;
+$resultss = $wpdb->get_results("SELECT ID FROM ptn_bookings_calendar");
+$status = $_SESSION['status'];
+$ds = $_SESSION['date_start'];
+$de = $_SESSION['date_end'];
+$listing_id = $_SESSION['id'];
+$reservation_id = end($resultss)->ID;
+
+$time = $_SESSION['time'];
+$startHour = strtok($time, ':');
+$endHour = strstr($time, '-');
+$endHour = strstr($endHour, ' ');
+$endHour = strtok($endHour, ':');
+
+
+
+db_insert($reservation_id,$status,$ds,$de,$startHour,$endHour,$listing_id);
+
+?>
+
+
+<?php 
+	global $wpdb;
+	$resultss = $wpdb->get_results("SELECT ID FROM ptn_bookings_calendar");
+?>
+
+
+	<i class="fa fa-check-circle"></i>
+	<h2 class="margin-top-30"><?php esc_html_e('Thank you for your booking!','listeo_core'); ?></h2>
+	<p><?php echo  $data->message  ?></p>
+
+	<?php 
+	if(isset($payment_url)) { 
+		if(!get_option('listeo_disable_payments')){?>
+		<a href="<?php echo esc_url($payment_url); ?>" class="button color"><?php esc_html_e('Pay now','listeo_core'); ?></a>
+	<?php } 
+	}?>
+
+	<?php $user_bookings_page = get_option('listeo_user_bookings_page');  
+	if( $user_bookings_page ) : ?>
+	<a href="<?php echo esc_url(get_permalink($user_bookings_page)); ?>" class="button"><?php esc_html_e('Go to My Bookings','listeo_core'); ?></a>
+	<?php endif; ?>
+</div>
+<?php } ?>
+
