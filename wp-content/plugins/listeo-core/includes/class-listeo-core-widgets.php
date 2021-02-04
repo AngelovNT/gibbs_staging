@@ -3693,7 +3693,7 @@ class Listeo_Core_Booking_Widget extends Listeo_Core_Widget {
                                                             echo esc_html($service['price']);
                                                             if($currency_postion == 'after') { echo ' '.$currency_symbol; }
                                                         }
-                                                        ?></span>
+                                                        ?> (+<?php echo $service['tax']; ?>% tax fee)</span>
                                                 </label>
 
                                                 <?php if(isset($service['bookable_quantity'])) : ?>
@@ -3946,7 +3946,7 @@ class Listeo_Core_Booking_Widget extends Listeo_Core_Widget {
         </div>
 
         <div class="booking-estimated-cost our" <?php if ($post_meta['_listing_type'][0] != 'event' ) { ?>style="display: none;"<?php } ?>>
-            <strong class="asd">Tax Cost</strong>
+            <strong class="asd">Mva Cost</strong>
             <div class="tax-span"></div>
         </div>
 

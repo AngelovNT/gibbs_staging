@@ -214,7 +214,7 @@ foreach ( (array) $gallery as $attachment_id => $attachment_url )
 										
 											if($currency_postion == 'after') { echo ' '.$currency_symbol; }
 										}
-										?></span>
+										?>
 										<?php echo esc_html(  $service['name'] ); 
 											if( isset($countable[$i]) && $countable[$i] > 1 ) { ?>
 												<em>(*<?php echo $countable[$i];?>)</em>

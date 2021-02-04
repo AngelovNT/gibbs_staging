@@ -506,13 +506,14 @@ class Listeo_Core_Bookings_Calendar {
             $ajax_out['normal_price'] = $ajax_out['normal_price'] - ($ajax_out['normal_price'] * $percentInDecimal);
 
         }
-        $ajax_out['price'] = self :: calculate_price( $_POST['listing_id'],  $_POST['date_start'], $_POST['date_end'],$multiply, $services, $ajax_out['normal_price'], $_POST['totalDays']  );
+        $ajax_out['price'] = self :: calculate_price( $_POST['listing_id'],  $_POST['date_start'], $_POST['date_end'],$multiply,0, $ajax_out['normal_price'], $_POST['totalDays']  );
 
         $taxPercentage = get_post_meta ( $_POST['listing_id'], '_tax', true);
-        $tax = ($taxPercentage / 100) * round($ajax_out['price'],2);
+        $tax = ($taxPercentage / 100) * round($ajax_out['normal_price'],2);
         $ajax_out['taxprice'] = $tax;
 
-        $ajax_out['price'] = $ajax_out['price'] + $tax;
+
+        $ajax_out['price'] = $ajax_out['price'] + $tax + $ajax_out['services_price'];
 
         $_SESSION['discountedprice'] = $ajax_out['price'];
 
@@ -1435,16 +1436,16 @@ class Listeo_Core_Bookings_Calendar {
             foreach ($bookable_services as $key => $service) {
 
                 if(in_array(sanitize_title($service['name']),array_column($services,'service'))) {
-                    //$services_price += (float) preg_replace("/[^0-9\.]/", '', $service['price']);
-                    $services_price +=  listeo_calculate_service_price($service, $multiply, $totalDays, $countable[$i] );
+                    //$services_price += (float) preg_replace("/[^0-9\.]/", '', $service['price']);                 
+                    $single_service_price = listeo_calculate_service_price($service, $multiply, $totalDays, $countable[$i] );
+                    $sstax = (intval($service['tax']) / 100) * intval($single_service_price);
+                   
+                    $services_price +=  $single_service_price + $sstax;
 
                     $i++;
                 }
-
-
             }
         }
-
         return $services_price;
     }
 
@@ -2035,7 +2036,7 @@ class Listeo_Core_Bookings_Calendar {
         $data['normal_price'] = self :: calculate_normal_price( $data['listing_id'],  $data['date_start'], $data['date_end'],$multiply, $services);
         $data['services_price'] = self :: calculate_price_services($data['listing_id'],  $data['date_start'], $data['date_end'],$multiply, $services, $totalPrice = 1, $totalDays = 1 );
         $taxPercentage = get_post_meta ( $data['listing_id'], '_tax', true);
-        $tax = ($taxPercentage / 100) * ($data['normal_price'] + $data['services_price']);
+        $tax = ($taxPercentage / 100) * ($data['normal_price']);
         $data['taxprice'] = $tax;
         $template_loader->set_template_data( $data )->get_template_part( 'booking' );
 
