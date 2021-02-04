@@ -106,20 +106,20 @@ Template:  listeo
 .halfbottom{
     position: relative;
     top: 14px;
-    right: 11px;
+    right: 6px;
     z-index: 1;
 }
 .halfbottom:after {
     content: "";
     display:block;
-    width:32%;
+    width:30%;
     height:1px;
     padding:0;
     margin:0;
     background-color:#C0C3C3;
     position: absolute;
-    left:38px;
-    bottom: 7px;
+    left:27px;
+    bottom: 6.5px;
 }
 
 
@@ -194,22 +194,22 @@ Template:  listeo
     }
 }
 
-/*@media only screen and (min-width: 2560px){*/
+@media only screen and (min-width: 2560px){
 
-/*    .listing-slider {*/
-/*        height: 600px;*/
-/*    }*/
+    .listing-slider {
+        height: 600px;
+    }
 
-/*    .listing-slider .item {*/
-/*        height: 40vh;*/
-/*        min-height: 600px;*/
-/*    }*/
+    .listing-slider .item {
+        height: 40vh;
+        min-height: 600px;
+    }
 
-/*    .main-search-container{*/
-/*        height: 450px;*/
-/*    }*/
+    .main-search-container{
+        height: 450px;
+    }
 
-/*}*/
+}
 
 /* Media Query for Tablets Ipads portrait mode */
 @media (min-width: 990px) and (max-width: 1260px){
@@ -545,7 +545,7 @@ ul#listOfAvailableDates {
 
 /* TBODY END */
 
-#invoice_pay_button,#dibs_pay_button{
+#invoice_pay_button{
     background-color: #80AD25 !important;
     width: 100%;
     display: block;
@@ -555,8 +555,6 @@ ul#listOfAvailableDates {
     margin-top: 25px;
     font-size: 18px;
 }
-
-
 
 .services-counter-discount {
     width: auto;
@@ -568,7 +566,7 @@ ul#listOfAvailableDates {
 
 /* discount in edit lising */
 
-.discount-opacity {
+.discount-opacity { 
     opacity: 0.4;
     pointer-events: none;
     transition: all 0.4s ease 0s;
@@ -654,35 +652,3 @@ ul#listOfAvailableDates {
 }
 
 /* TBODY END */
-
-.dibs-easy-form{
-
-    display: none;
-    box-shadow: none;
-    background-color: #e8f7ff;
-    color: #5091b2;
-    border: none;
-    position: relative;
-    width: 100%;
-    padding: 22px;
-    margin: 10px 0;
-    font-size: 13px;
-    line-height: 1.5em;
-    border-radius: 2px;
-}
-
-.tax-span{
-    text-align: right;
-    float: right;
-    color: #008474;
-    font-weight: 600;
-    font-size: 16px;
-    position: relative;
-}
-
-
-
-.pricing-tax{
-    max-width: 100px;
-    padding: 0px 10px 0px 10px;
-}

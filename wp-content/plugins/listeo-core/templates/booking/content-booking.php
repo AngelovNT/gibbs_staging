@@ -227,7 +227,7 @@ switch ($data->status) {
 				$discountType = get_post_meta($data->ID, 'discount-type')[0];		
 				if(!empty($discountType)): ?>
 				<div class="inner-booking-list">
-					<h5><?php esc_html_e('Målgruppe:', 'listeo_core'); ?></h5>
+					<h5><?php esc_html_e('Discount type:', 'listeo_core'); ?></h5>
 					<ul class="booking-list">
 						<li class="highlighted" id="discount-type">
 							<?php echo $discountType; ?> 
@@ -332,7 +332,7 @@ switch ($data->status) {
 
 			<?php 
 				$invoice = get_post_meta($data->listing_id,'_invoice', true); 
-					if($invoice = 'on' && $data->status == 'paid'){?>				
+					if($invoice = 'on'){?>				
 					<a  
 						data-id="<?php echo $data->order_id;?>"target="_blank" class="button gray download-invoice" ><i class="fa fa-download"></i> <?php esc_html_e('Last ned faktura utkast ', 'listeo_core'); ?></a>
 					

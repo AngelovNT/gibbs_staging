@@ -3,8 +3,6 @@
 <?php $gallery = get_post_meta( $post->ID, '_gallery', true );
 $count_gallery = listeo_count_gallery_items($post->ID);
 
-
-
 if(!empty($gallery)) : ?>
     <!-- Slider -->
     <div id="listing-gallery" class="listing-section">
@@ -23,7 +21,7 @@ if(!empty($gallery)) : ?>
                 $counter = 1 ?>
                 <?php foreach ( (array) $gallery as $attachment_id => $attachment_url ) {
                     $image = wp_get_attachment_image_src( $attachment_id, 'listeo-gallery' );?>
-                    <div class="col-md-4 col-xs-4" style="padding: 0">
+                    <div class="col-md-4" style="padding: 0">
                         <img class="demo cursor" style="width:100%" src="<?php echo esc_url($image[0])?>" onclick="currentSlide(<?php echo $counter?>)">
                     </div>
                     <?php $counter++; } ?>
@@ -31,7 +29,7 @@ if(!empty($gallery)) : ?>
                 $counter = 1 ?>
                 <?php foreach ( (array) $gallery as $attachment_id => $attachment_url ) {
                     $image = wp_get_attachment_image_src( $attachment_id, 'listeo-gallery' );?>
-                    <div class="col-md-4 col-xs-4" style="padding: 0">
+                    <div class="col-md-4" style="padding: 0">
                         <img class="demo cursor" style="width:100%" src="<?php echo esc_url($image[0])?>" onclick="currentSlide(<?php echo $counter?>)">
                     </div>
                     <?php $counter++; } ?>

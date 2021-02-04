@@ -283,17 +283,21 @@ if ( !is_user_logged_in() ) {
             if ($pagename == 'min-gibbs'){
 
                 if (  !get_user_meta( intval($user_id), $verified,  true )) { ?>
-                    <p style="font-size: 2rem;"><a href="<?php echo $url ?>/bankid-verification/"><i class="im im-icon-Checked-User margin-right-15"></i>Verifiser din bruker med BankID!</a></p>
+                    <p style="font-size: 2rem;"><a href="<?php echo $url ?>/bankid-verification/"><i class="im im-icon-Checked-User margin-right-15"></i>BankID verifisering -Page</a></p>
                 <?php }else{ ?>
-                    <p style="font-size: 2rem;"><a href="#" style="pointer-events: none;"><i class="im im-icon-Security-Check margin-right-15"></i>Du er verifisert med BankID!</a></p>
+                    <p style="font-size: 2rem;"><a href="#" style="pointer-events: none;"><i class="im im-icon-Security-Check margin-right-15"></i>User is already verified</a></p>
                 <?php }
 
                 echo "<p style=\"font-size:2rem;\"><a href=\"" . wp_logout_url(get_home_url()) . "\"><i class=\"im im-icon-Power-2 margin-right-15\"></i>Logg ut</a></p>";
-            } else if ($pagename == 'dashboard') :
+            } else if ($pagename == 'dashboard' && in_array($role, array(
+                    'administrator',
+                    'admin',
+                    'owner',
+                ))) :
 
                 $bookings_page = get_option('listeo_bookings_page'); ?>
 
-                <p style="display: none; font-size:2rem;">
+                <p style="font-size:2rem;">
                     <?php
                     $args=array(
                         'post_type' => 'listing',
@@ -313,7 +317,7 @@ if ( !is_user_logged_in() ) {
 
                     if(isset($current_user_posts)): ?>
                     <a href="<?php echo get_permalink($current_user_posts) ?>?check_availability=1">
-                        <i class="im im-icon-Calendar-4 margin-right-15"></i>Tilgjengelighets kalender
+                        <i class="im im-icon-Calendar-4 margin-right-15"></i>Availability Calendar
                     </a>
                     <?php endif; ?>
                 </p>
@@ -343,7 +347,7 @@ if ( !is_user_logged_in() ) {
                 <?php
                 global $wpdb;
                 $current_user = wp_get_current_user();
-                $numPosts = count(get_posts(['author' => $current_user->ID, 'post_type' => 'listing', 'post_status' => array('publish', 'pending', 'draft', 'auto-draft', 'future', 'private', 'inherit', 'trash')]));
+                $numPosts = count(get_posts(['author' => $current_user->ID, 'post_type' => 'listing']));
                 if($numPosts > 0):
                     ?>
 
