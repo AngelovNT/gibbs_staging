@@ -493,7 +493,7 @@ if(isset($_GET['invoice-success']) && $_GET['invoice-success'] == 1){
                         echo '<li class="woocommerce-notice woocommerce-notice--info woocommerce-info">' . apply_filters( 'woocommerce_no_available_payment_methods_message', esc_html__( 'Sorry, it seems that there are no available payment methods for your location. Please contact us if you require assistance or wish to make alternate arrangements.', 'listeo' ) ) . '</li>'; // @codingStandardsIgnoreLine
                     }
                     ?>
-                    <li class="invoice-method">
+                    <li style="display: none;" class="invoice-method">
                         <input id="payment_method_invoice" type="radio" class="input-radio" name="payment_method" value="invoice" data-order_button_text="">
                         <label> Få tilsendt faktura fra utleier </label>
                     </li>
@@ -741,11 +741,11 @@ if(isset($_GET['invoice-success']) && $_GET['invoice-success'] == 1){
                     url: listeo.ajaxurl,
                     data: ajax_data,
                     success: function (data) {
-                        console.log('NETS SUCCESS');
+						console.log('NETS SUCCESS');
                         setTimeout(function(){
                             jQuery('#place_order').click();
 
-                        }, 2000);
+                        }, 4000);
                     }
                 });
             }

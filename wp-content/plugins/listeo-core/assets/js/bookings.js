@@ -72,7 +72,6 @@ $(document).ready(function(){
 			{
 
 					// preparing data for ajax
-					console.log('freeplaces > 0');
 					var firstday = localStorage.getItem('firstDate');
 					var secondday;
 					window.setTimeout(function(){
@@ -810,7 +809,6 @@ $(document).ready(function(){
 						}
 
 						if(data.data.services_price > 0 ) {
-
 							if(listeo_core.currency_position=='before'){
 								$('.booking-services-cost span').html(listeo_core.currency_symbol+' '+data.data.services_price);
 							} else {
@@ -824,13 +822,13 @@ $(document).ready(function(){
 						}
 
 						if(data.data.price > 0 ) {
-
+						
 							if(listeo_core.currency_position=='before'){
 								$('.booking-estimated-cost span').html(listeo_core.currency_symbol+' '+data.data.price);
-								$('.booking-estimated-cost div.tax-span').html(listeo_core.currency_symbol+' '+data.data.taxprice);
+								$('.booking-estimated-cost div.tax-span').html(listeo_core.currency_symbol+' '+data.data.taxprice+data.data.services_tax_price);
 							} else {
 								$('.booking-estimated-cost span').html(data.data.price+' '+listeo_core.currency_symbol);
-								$('.booking-estimated-cost div.tax-span').html(data.data.taxprice+' '+listeo_core.currency_symbol);
+								$('.booking-estimated-cost div.tax-span').html(data.data.taxprice+data.data.services_tax_price+' '+listeo_core.currency_symbol);
 							}
 
 							$('.booking-estimated-cost').fadeIn();

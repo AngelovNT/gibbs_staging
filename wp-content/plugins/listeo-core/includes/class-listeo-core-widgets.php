@@ -3689,11 +3689,12 @@ class Listeo_Core_Booking_Widget extends Listeo_Core_Widget {
                                                         if(empty($service['price']) || $service['price'] == 0) {
                                                             esc_html_e('Free','listeo_core');
                                                         } else {
+                                                            $service['price'] +=  (intval($service['tax']) / 100) * intval($service['price']);
                                                             if($currency_postion == 'before') { echo $currency_symbol.' '; }
                                                             echo esc_html($service['price']);
                                                             if($currency_postion == 'after') { echo ' '.$currency_symbol; }
                                                         }
-                                                        ?> (+<?php echo $service['tax']; ?>% tax fee)</span>
+                                                        ?> (ink. mva)</span>
                                                 </label>
 
                                                 <?php if(isset($service['bookable_quantity'])) : ?>
@@ -3919,20 +3920,25 @@ class Listeo_Core_Booking_Widget extends Listeo_Core_Widget {
             $currency_postion = get_option( 'listeo_currency_postion' );
             $currency_symbol = Listeo_Core_Listing::get_currency_symbol($currency_abbr);
             ?>
-            <strong><?php esc_html_e('Tilleggstjenester','listeo_core'); ?></strong>
+            <strong><?php esc_html_e('Tilleggstjenester (ink. mva)','listeo_core'); ?></strong>
             <span>
                 <?php if($currency_postion == 'before') { echo $currency_symbol; } ?>
                 <?php if($currency_postion == 'after') { echo $currency_symbol; } ?>
             </span>
         </div>
 
+        <div class="booking-estimated-cost our" <?php if ($post_meta['_listing_type'][0] != 'event' ) { ?>style="display: none;"<?php } ?>>
+            <strong class="asd">Total mva</strong>
+            <div class="tax-span"></div>
+        </div>
+        
         <div class="booking-estimated-cost" <?php if ($post_meta['_listing_type'][0] != 'event' ) { ?>style="display: none;"<?php } ?>>
             <?php
             $currency_abbr = get_option( 'listeo_currency' );
             $currency_postion = get_option( 'listeo_currency_postion' );
             $currency_symbol = Listeo_Core_Listing::get_currency_symbol($currency_abbr);
             ?>
-            <strong><?php esc_html_e('Total Cost','listeo_core'); ?></strong>
+            <strong><?php esc_html_e('Total Cost (ink. mva)','listeo_core'); ?></strong>
             <span>
 						<?php if($currency_postion == 'before') { echo $currency_symbol; } ?>
                         <?php
@@ -3943,11 +3949,6 @@ class Listeo_Core_Booking_Widget extends Listeo_Core_Widget {
                             echo $reservation_fee+$normal_price;
                         } else echo '0' ?>
                         <?php if($currency_postion == 'after') { echo $currency_symbol; } ?></span>
-        </div>
-
-        <div class="booking-estimated-cost our" <?php if ($post_meta['_listing_type'][0] != 'event' ) { ?>style="display: none;"<?php } ?>>
-            <strong class="asd">Mva Cost</strong>
-            <div class="tax-span"></div>
         </div>
 
         <div class="free-booking" <?php if ($post_meta['_listing_type'][0] != 'event' ) { ?>style="display: none;"<?php } ?>>
