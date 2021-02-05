@@ -509,11 +509,11 @@ class Listeo_Core_Bookings_Calendar {
         $ajax_out['price'] = self :: calculate_price( $_POST['listing_id'],  $_POST['date_start'], $_POST['date_end'],$multiply,0, $ajax_out['normal_price'], $_POST['totalDays']  );
 
         $taxPercentage = get_post_meta ( $_POST['listing_id'], '_tax', true);
-        $tax = ($taxPercentage / 100) * round($ajax_out['normal_price'],2);
-        $ajax_out['taxprice'] = $tax;
+        $tax = ($taxPercentage / 100) * ceil($ajax_out['normal_price']);
+        $ajax_out['taxprice'] = ceil($tax);
 
         $ajax_out['services_tax_price'] = self :: calculate_tax_services( $_POST['listing_id'],  $_POST['date_start'], $_POST['date_end'],$multiply, $services, $_POST['totalPrice'], $_POST['totalDays']  );
-        $ajax_out['price'] = $ajax_out['price'] + $tax + $ajax_out['services_price'];
+        $ajax_out['price'] = ceil($ajax_out['price'] + $tax + $ajax_out['services_price']);
 
         $_SESSION['discountedprice'] = $ajax_out['price'];
 
@@ -2125,8 +2125,8 @@ class Listeo_Core_Bookings_Calendar {
         $data['services_price'] = self :: calculate_price_services($data['listing_id'],  $data['date_start'], $data['date_end'],$multiply, $services, $totalPrice = 1, $totalDays = 1 );
 
         $taxPercentage = get_post_meta ( $data['listing_id'], '_tax', true);
-        $tax = ($taxPercentage / 100) * ($data['normal_price']) ;
-        $data['taxprice'] = $tax;
+        $tax = ($taxPercentage / 100) * ceil($data['normal_price']) ;
+        $data['taxprice'] = ceil($tax);
         $template_loader->set_template_data( $data )->get_template_part( 'booking' );
 
 

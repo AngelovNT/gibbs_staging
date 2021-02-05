@@ -417,7 +417,7 @@ if(isset($_GET['invoice-success']) && $_GET['invoice-success'] == 1){
             <?php endif; ?>
             <tr>
                 <th scope="row" colspan="2"><?php echo 'Mva Cost' ?></th><?php // @codingStandardsIgnoreLine ?>
-                <td class="product-tax"><?php echo 'kr '.$totalTaxPrice; ?></td><?php // @codingStandardsIgnoreLine ?>
+                <td class="product-tax"><?php echo 'kr '.$totalTaxPrice.'.00'; ?></td><?php // @codingStandardsIgnoreLine ?>
             </tr>
             </tfoot>
         </table>
