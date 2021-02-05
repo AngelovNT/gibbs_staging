@@ -512,7 +512,6 @@ class Listeo_Core_Bookings_Calendar {
         $tax = ($taxPercentage / 100) * round($ajax_out['normal_price'],2);
         $ajax_out['taxprice'] = $tax;
 
-
         $ajax_out['services_tax_price'] = self :: calculate_tax_services( $_POST['listing_id'],  $_POST['date_start'], $_POST['date_end'],$multiply, $services, $_POST['totalPrice'], $_POST['totalDays']  );
         $ajax_out['price'] = $ajax_out['price'] + $tax + $ajax_out['services_price'];
 
@@ -1014,6 +1013,8 @@ class Listeo_Core_Bookings_Calendar {
 
                 $args['totals']['subtotal'] = $booking_data['price'];
                 $args['totals']['total'] = $booking_data['price'];
+                
+
                 $comment = json_decode($booking_data['comment']);
 
                 $order->add_product( wc_get_product( $product_id ), 1, $args );
@@ -1798,7 +1799,6 @@ class Listeo_Core_Bookings_Calendar {
             $billing_city = (isset($_POST['billing_city'])) ? $_POST['billing_city'] : false ;
             $billing_country = (isset($_POST['billing_country'])) ? $_POST['billing_country'] : false ;
 
-
             switch ( $listing_meta['_listing_type'][0] )
             {
                 case 'event' :
@@ -1814,7 +1814,8 @@ class Listeo_Core_Bookings_Calendar {
                         'billing_address_1' => $billing_address_1,
                         'billing_postcode'  => $billing_postcode,
                         'billing_city'      => $billing_city,
-                        'billing_country'   => $billing_country
+                        'billing_country'   => $billing_country,
+                        'total_tax'         => $_POST['taxPrice']
                     );
 
                     $booking_id = self :: insert_booking ( array (
@@ -1936,7 +1937,8 @@ class Listeo_Core_Bookings_Calendar {
                                 'billing_address_1' => $billing_address_1,
                                 'billing_postcode'  => $billing_postcode,
                                 'billing_city'      => $billing_city,
-                                'billing_country'   => $billing_country
+                                'billing_country'   => $billing_country,
+                                'total_tax'         => $_POST['taxPrice']
 
                             )),
                             'type' =>  'reservation',
@@ -1990,7 +1992,8 @@ class Listeo_Core_Bookings_Calendar {
                                     'billing_address_1' => $billing_address_1,
                                     'billing_postcode'  => $billing_postcode,
                                     'billing_city'      => $billing_city,
-                                    'billing_country'   => $billing_country
+                                    'billing_country'   => $billing_country,
+                                    'total_tax'         => $_POST['taxPrice']
 
                                 )),
                                 'type' =>  'reservation',

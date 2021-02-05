@@ -19,7 +19,6 @@ defined( 'ABSPATH' ) || exit;
 if(isset($_GET['invoice-success']) && $_GET['invoice-success'] == 1){
     include('invoice-success.php');
 }else{
-
     $countries = array
     (
         'AF' => 'Afghanistan',
@@ -291,6 +290,12 @@ if(isset($_GET['invoice-success']) && $_GET['invoice-success'] == 1){
     $user_address = get_user_meta(intval($user), 'billing_address_1',true);
     $user_personal_number = get_user_meta(intval($user),'personal_number',true);
     $user_company_number = get_user_meta(intval($user),'company_number',true);
+
+    $order_id = $order->get_id();
+    global $wpdb;
+    $dbcomment  = $wpdb -> get_results( "SELECT comment FROM `" . $wpdb->prefix . "bookings_calendar` WHERE `order_id` = '$order_id'")[0];
+    $commentJson = json_decode($dbcomment->comment);
+    $totalTaxPrice = $commentJson->total_tax;
     ?>
 
     <form id="order_review" class="listeo-pay-form" method="post">
@@ -411,8 +416,8 @@ if(isset($_GET['invoice-success']) && $_GET['invoice-success'] == 1){
                 <?php endforeach; ?>
             <?php endif; ?>
             <tr>
-                <th scope="row" colspan="2"><?php echo 'Mva Cost'; ?></th><?php // @codingStandardsIgnoreLine ?>
-                <td class="product-tax"><?php echo get_post_meta($listing_id,'_tax',true ).'%'; ?></td><?php // @codingStandardsIgnoreLine ?>
+                <th scope="row" colspan="2"><?php echo 'Mva Cost' ?></th><?php // @codingStandardsIgnoreLine ?>
+                <td class="product-tax"><?php echo 'kr '.$totalTaxPrice; ?></td><?php // @codingStandardsIgnoreLine ?>
             </tr>
             </tfoot>
         </table>
@@ -558,7 +563,7 @@ if(isset($_GET['invoice-success']) && $_GET['invoice-success'] == 1){
 <script>
     jQuery(document).ready(function(){
 
-
+        
         if( '<?php echo $key_country?>' !== ''){
             var aaa = '<?php echo $key_country; ?>';
 

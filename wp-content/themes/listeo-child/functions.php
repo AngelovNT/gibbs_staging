@@ -345,7 +345,6 @@ function db_update_test()
     $data = array(
         'status' => $status,
     );
-
     $wpdb->update($table_name, $data, $where);
     wp_die();
 }

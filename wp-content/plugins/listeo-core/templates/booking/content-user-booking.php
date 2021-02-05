@@ -88,6 +88,7 @@ if(isset($data->order_id) && !empty($data->order_id) && $data->status == 'confir
 	}
 }
 
+
 ?>
 
 <li class="user-booking <?php echo implode(' ',$class); ?>" id="booking-list-<?php echo esc_attr($data->ID);?>">
