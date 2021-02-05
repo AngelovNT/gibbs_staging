@@ -42,6 +42,34 @@ foreach ( (array) $gallery as $attachment_id => $attachment_url )
             <input type="hidden" name="confirmed" value="yessir" />
             <input type="hidden" name="discount-type" value="<?php echo $_POST['discount'];?>" />
             <input type="hidden" name="value" value="<?php echo $data->submitteddata; ?>" />
+            <?php
+            $servicesTax = 0;
+            $bookable_services = listeo_get_bookable_services($data->listing_id);
+            $i = 0;
+            foreach ($bookable_services as $key => $service) {
+
+                $countable = array_column($data->services,'value');
+                if(in_array(sanitize_title($service['name']),array_column($data->services,'service'))) {
+                    if($service['tax'] > 0){
+                        $servicesTax += (($service['tax']/100) * $service['price'])*$countable[$i];
+                    }
+                    $i++;
+                }
+
+            }  ?>
+            <input type="hidden" name="taxPrice" value="<?php echo ($servicesTax + $data->taxprice); ?>" />
+            <?php
+            $bookable_services = listeo_get_bookable_services($data->listing_id);
+            foreach ($bookable_services as $key => $service) {
+                $countable = array_column($data->services,'value');
+                $i = 0;
+                if(in_array(sanitize_title($service['name']),array_column($data->services,'service'))) {
+                    if($service['tax'] > 0){
+                        $servicesTax += (($service['tax']/100) * $service['price'])*$countable[$i];
+                    }
+                    $i++;
+                }
+            } ?>
             <div class="row">
 
                 <div class="col-md-6">
@@ -422,11 +450,12 @@ foreach ( (array) $gallery as $attachment_id => $attachment_url )
                                                 esc_html_e('Free','listeo_core');
                                             } else {
                                                 if($currency_postion == 'before') { echo $currency_symbol.' '; }
-                                                echo listeo_calculate_service_price($service, $guests, $days, $countable[$i] );
-
+                                                $s_price = listeo_calculate_service_price($service, $guests, $days, $countable[$i] );
+                                                $s_price += (($service['tax']/100) * $s_price);
+                                                echo $s_price;
                                                 if($currency_postion == 'after') { echo ' '.$currency_symbol; }
                                             }
-                                            ?>(+<?php echo $service['tax']; ?>% tax fee)</span>
+                                            ?> (ink. mva)</span>
                                     <?php echo esc_html(  $service['name'] );
                                     if( isset($countable[$i]) && $countable[$i] > 1 ) { ?>
                                         <em>(*<?php echo $countable[$i];?>)</em>
@@ -445,7 +474,6 @@ foreach ( (array) $gallery as $attachment_id => $attachment_url )
             <?php } ?>
 
             <?php if($data->price>0): ?>
-
                 <li class="total-costs"><?php esc_html_e('Total mva', 'listeo_core'); ?><span>
 						<?php if($currency_postion == 'before') { echo $currency_symbol.' '; } echo
                         ($data->taxprice + $servicesTax); if($currency_postion == 'after') { echo ' '.$currency_symbol; } ?></span></li>
@@ -457,7 +485,6 @@ foreach ( (array) $gallery as $attachment_id => $attachment_url )
 						<?php if($currency_postion == 'before') { echo $currency_symbol.' '; } echo $data->price; if($currency_postion == 'after') { echo ' '.$currency_symbol; } ?></span></li>
             <?php endif; ?>
         </ul>
-
     </div>
     <!-- Booking Summary / End -->
 

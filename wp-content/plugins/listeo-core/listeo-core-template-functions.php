@@ -2250,8 +2250,9 @@ function listeo_get_extra_services_html($arr) {
 				}
 
 			}
-			
-			$output .= '<li>'.$booked_service->service->name.' <span class="services-list-price-tag">'.$price.' (+'.$booked_service->service->tax.'% tax fee)</span></li>';
+			$total = ($booked_service->service->tax / 100) * $price;
+			$total += $price;
+			$output .= '<li>'.$booked_service->service->name.' <span class="services-list-price-tag">'.$total.' (ink. mva)<div class="sprice" style="display:none;">'.$total.'</div><div class="stax" style="display:none;">'.$booked_service->service->tax.'</div></span></li>';
 			
 			# code...
 		}

@@ -6,6 +6,7 @@ if(isset($data->order_id) && $data->order_id ) {
 	$order = wc_get_order( $data->order_id );
 	$payment_url = $order->get_checkout_payment_url();
 }
+
 $data->error = false;
 //echo '<div class="notification closeable success">' . $data->message . '</div>';
 if(isset($data->error) && $data->error == true){  ?>
