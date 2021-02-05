@@ -386,19 +386,19 @@ $taxPrice = get_post_meta($post->ID,'_tax')[0]/100;
                                 <h5>Timepris</h5>
                                 <span class="js-hour-price" data-price="<?php
                                 $timePriceWithTax = ($taxPrice * get_post_custom_values($key = '_hour_price')[0])+get_post_custom_values($key = '_hour_price')[0];
-                                echo $timePriceWithTax; ?>"><?php echo $timePriceWithTax; ?>kr ink. mva</span>
+                                echo $timePriceWithTax; ?>"><?php echo $timePriceWithTax; ?> kr ink. mva</span>
                             </li>
                             <li>
                                 <h5>Dagspris Man-Fre</h5>
                                     <span class="js-daily-price" data-price="<?php
                                     $dailyPriceWithTax = ($taxPrice * get_post_custom_values($key = '_normal_price')[0])+get_post_custom_values($key = '_normal_price')[0];
-                                    echo $dailyPriceWithTax; ?>"><?php echo $dailyPriceWithTax; ?>kr ink. mva</span>
+                                    echo $dailyPriceWithTax; ?>"><?php echo $dailyPriceWithTax; ?> kr ink. mva</span>
                             </li>
                             <li>
                                 <h5>Dagspris Lør-Søn</h5>
                                     <span class="js-weekly-price" data-price="<?php
                                     $weeklyPriceWithTax = ($taxPrice * get_post_custom_values($key = '_weekday_price')[0])+get_post_custom_values($key = '_weekday_price')[0];
-                                    echo $weeklyPriceWithTax; ?>"><?php echo $weeklyPriceWithTax; ?>kr ink. mva</span>
+                                    echo $weeklyPriceWithTax; ?>"><?php echo $weeklyPriceWithTax; ?> kr ink. mva</span>
                             </li>
                         </ul>
                     </div>
