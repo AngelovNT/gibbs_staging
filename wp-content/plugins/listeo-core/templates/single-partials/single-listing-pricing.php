@@ -55,9 +55,17 @@ if(isset($_menu[0]['menu_elements']) && !empty($_menu[0]['menu_elements'])) { ?>
 										if(empty($item['price']) || $item['price'] == 0) {
 											esc_html_e('Free','listeo_core');
 										} else {
-										 	if($currency_postion == 'before') { echo $currency_symbol.' '; } 
-											echo esc_html($item['price']); 
-											if($currency_postion == 'after') { echo ' '.$currency_symbol; } 
+										 	if($item['tax'] != '' || $item['tax'] > 0) {
+                                                if($currency_postion == 'before') { echo $currency_symbol.' '.'ink. mva'; }
+                                                $itemTax = $item['tax'] / 100;
+                                                $itemPriceTax = ($itemTax * esc_html($item['price']))+esc_html($item['price']);
+                                                echo $itemPriceTax;
+                                                if($currency_postion == 'after') { echo $currency_symbol.' '.'ink. mva'; }
+                                            }else{
+                                                if($currency_postion == 'before') { echo $currency_symbol.' '; }
+                                                echo esc_html($item['price']);
+                                                if($currency_postion == 'after') { echo $currency_symbol.' '; }
+                                            }
 										}
 										?>
 									</span><?php } 

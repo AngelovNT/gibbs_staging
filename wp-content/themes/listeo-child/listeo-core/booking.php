@@ -372,11 +372,18 @@ foreach ( (array) $gallery as $attachment_id => $attachment_url )
                 </li>
             <?php } ?>
 
+            <?php if($data->normal_price>0 && $data->price>0): ?>
+
+                <li class="total-costs"><?php esc_html_e('Valgt tid', 'listeo_core'); ?><span>
+						<?php if($currency_postion == 'before') { echo $currency_symbol.' '; } echo $data->normal_price; if($currency_postion == 'after') { echo ' '.$currency_symbol; } ?></span></li>
+            <?php endif; ?>
+
             <?php if( isset($data->services) && !empty($data->services)) { ?>
                 <li id='booking-confirmation-summary-services'>
                     <h5 id="summary-services"><?php esc_html_e('Additional Services','listeo_core'); ?></h5>
                     <ul>
                         <?php
+                        $servicesTax = 0;
                         $bookable_services = listeo_get_bookable_services($data->listing_id);
                         $i = 0;
                         if($listing_type == 'rental') {
@@ -425,7 +432,11 @@ foreach ( (array) $gallery as $attachment_id => $attachment_url )
                                         <em>(*<?php echo $countable[$i];?>)</em>
                                     <?php } ?>
                                 </li>
-                                <?php  $i++;
+                                <?php
+                                    if($service['tax'] > 0){
+                                        $servicesTax += (($service['tax']/100) * $service['price'])*$countable[$i];
+                                    }
+                                    $i++;
                             }
 
                         }  ?>
@@ -433,23 +444,17 @@ foreach ( (array) $gallery as $attachment_id => $attachment_url )
                 </li>
             <?php } ?>
 
-            <?php if($data->normal_price>0 && $data->price>0): ?>
+            <?php if($data->price>0): ?>
 
-                <li class="total-costs"><?php esc_html_e('Valgt tid', 'listeo_core'); ?><span>
-						<?php if($currency_postion == 'before') { echo $currency_symbol.' '; } echo $data->normal_price; if($currency_postion == 'after') { echo ' '.$currency_symbol; } ?></span></li>
+                <li class="total-costs"><?php esc_html_e('Total mva', 'listeo_core'); ?><span>
+						<?php if($currency_postion == 'before') { echo $currency_symbol.' '; } echo
+                        ($data->taxprice + $servicesTax); if($currency_postion == 'after') { echo ' '.$currency_symbol; } ?></span></li>
             <?php endif; ?>
-
 
             <?php if($data->price>0): ?>
 
-                <li class="total-costs"><?php esc_html_e('Total Cost', 'listeo_core'); ?><span>
+                <li class="total-costs"><?php esc_html_e('Totalsum (ink. mva)', 'listeo_core'); ?><span>
 						<?php if($currency_postion == 'before') { echo $currency_symbol.' '; } echo $data->price; if($currency_postion == 'after') { echo ' '.$currency_symbol; } ?></span></li>
-            <?php endif; ?>
-
-            <?php if($data->price>0): ?>
-
-                <li class="total-costs"><?php esc_html_e('Mva Cost', 'listeo_core'); ?><span>
-						<?php if($currency_postion == 'before') { echo $currency_symbol.' '; } echo $data->taxprice; if($currency_postion == 'after') { echo ' '.$currency_symbol; } ?></span></li>
             <?php endif; ?>
         </ul>
 
