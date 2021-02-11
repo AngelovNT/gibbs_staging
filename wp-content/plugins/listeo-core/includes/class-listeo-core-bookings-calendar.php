@@ -2124,6 +2124,12 @@ class Listeo_Core_Bookings_Calendar {
         $data['normal_price'] = self :: calculate_normal_price( $data['listing_id'],  $data['date_start'], $data['date_end'],$multiply, $services);
         $data['services_price'] = self :: calculate_price_services($data['listing_id'],  $data['date_start'], $data['date_end'],$multiply, $services, $totalPrice = 1, $totalDays = 1 );
 
+        $discount_percentage = get_post_meta($_POST['listing_id'],$_POST['discount'],true);
+        $percentInDecimal = intval($discount_percentage) / 100;
+        if(is_numeric($discount_percentage)){
+            $data['normal_price'] = $data['normal_price'] - ($data['normal_price'] * $percentInDecimal);
+        }
+
         $taxPercentage = get_post_meta ( $data['listing_id'], '_tax', true);
         $tax = ($taxPercentage / 100) * ceil($data['normal_price']) ;
         $data['taxprice'] = ceil($tax);
