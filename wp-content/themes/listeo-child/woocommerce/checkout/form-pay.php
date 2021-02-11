@@ -435,12 +435,12 @@ if(isset($_GET['invoice-success']) && $_GET['invoice-success'] == 1){
                                     <p>Utleier vil sende faktura til deg utenfor gibbs.</p>
                                     <div class="row dibs-radio-buttons" style="padding: 10px 10px 0px 10px;">
                                         <div class="col-xs-12 col-md-12">
-                                            <input style="float:left;" type="radio" id="dibs-company-radio" name="type-radio" value="gibs-company">
+                                            <input style="float:left;" type="radio" id="dibs-company-radio" name="type-radio" value="dibs-company">
                                             <label style="margin-left: 20px;" for="dibs-company-radio">Betal som organisasjon</label>
 
                                         </div>
                                         <div class="col-xs-12 col-md-12">
-                                            <input style="float:left;" type="radio" id="dibs-person-radio" name="type-radio" value="gibs-person">
+                                            <input style="float:left;" type="radio" id="dibs-person-radio" name="type-radio" value="dibs-person">
                                             <label style="margin-left: 20px;" for="dibs-person-radio">Betal som privatperson</label>
                                         </div>
                                     </div>
@@ -579,7 +579,6 @@ if(isset($_GET['invoice-success']) && $_GET['invoice-success'] == 1){
             jQuery('#dibs_pay_button').hide();
 
             jQuery('#place_order').hide();
-            console.log('invoice radio clicked');
 
         });
 
@@ -698,7 +697,7 @@ if(isset($_GET['invoice-success']) && $_GET['invoice-success'] == 1){
             let userName = '<?php if($user_name){echo $user_name;}else{echo 'Fornavn';}?>';
             let userLastname = '<?php if($user_last_name){echo $user_last_name;}else{echo 'Etternavn';}?>';
 
-            if(jQuery('.dibs-radio-buttons input[name=type-radio]:checked').val() =='gibs-company'){
+            if(jQuery('.dibs-radio-buttons input[name=type-radio]:checked').val() =='dibs-company'){
                 jQuery('div.dibs-first-name span.change-text').text("Bedriftsnavn");
                 jQuery('div.dibs-last-name span.change-text').text('Organisasjons nummer');
                 jQuery('input.dibs-first-name').val(companyName);

@@ -2320,9 +2320,12 @@ function nets_user_form()
     $personOrCompany = $_POST['personOrCompany'];
 
     if($personOrCompany == 'dibs-company') {
-        update_user_meta( $user_id, 'billing_company', $name );
-        update_user_meta( $user_id, 'company_number', $last_name );
-        update_user_meta( $order_id, 'company_number', $last_name );
+        update_user_meta( $user_id, '_billing_company', $name );
+        update_post_meta( $order_id, '_billing_company', $name );
+        update_user_meta( $user_id, '_company_number', $last_name );
+        update_post_meta( $order_id, '_company_number', $last_name );
+        update_user_meta( $user_id, '_shipping_company', $name );
+        update_post_meta( $order_id, '_shipping_company', $name );
     }else {
         update_post_meta($order_id, '_billing_first_name', $name);
         update_post_meta($order_id, '_billing_last_name', $last_name);
