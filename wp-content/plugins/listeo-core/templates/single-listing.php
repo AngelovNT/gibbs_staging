@@ -460,8 +460,15 @@ $taxPrice = get_post_meta($post->ID,'_tax')[0]/100;
     </div>
 
 
+    <div class="container" style="margin-bottom: 10%;">
+        <?php
+            $template_loader->set_template_data( $post )->get_template_part( 'listing-cards','listing-cards' );
+        ?>
+    </div>
 
-    <?php else : ?>
+
+
+        <?php else : ?>
 
         <?php get_template_part( 'content', 'none' ); ?>
 

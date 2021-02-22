@@ -122,7 +122,7 @@ if($_SERVER['SERVER_NAME'] != 'gibbs.no'){
                                 <?php endif; ?>
                                 <?php if(isset(get_post_custom_values($key = '_coronares')[0]) || isset(get_post_custom_values($key = '_standing')[0])){ ?>
                                     <div class="row" style="margin: 5px 0 5px 0px">
-                                        <?php if(isset(get_post_custom_values($key = '_standing')[0])){?>
+                                        <?php if(isset(get_post_custom_values($key = '_standing')[0]) and !empty(get_post_custom_values($key = '_standing')[0])){?>
                                             <div class="col-md-12 listing-small-badge pricing-badge">
                                                 <i style="font-style: normal;color: white;background: #008474" class="fa fa-users"></i>
                                                 <span style="font-size: 12px;"><?php echo get_post_custom_values($key = '_standing')[0] ?> - maks kapasitet</span>
@@ -130,7 +130,7 @@ if($_SERVER['SERVER_NAME'] != 'gibbs.no'){
                                         <?php } ?>
                                     </div>
                                     <div class="row" style="margin: 5px 0 5px 0px">
-                                        <?php if(isset(get_post_custom_values($key = '_coronares')[0])){ ?>
+                                        <?php if(isset(get_post_custom_values($key = '_coronares')[0]) and !empty(get_post_custom_values($key = '_coronares')[0])){ ?>
                                             <div class="col-md-12 listing-small-badge pricing-badge" style="padding: 0">
                                                 <img style="width: 20px;height: 20px;margin: 2px 0 6px 3px;" src="https://www.gibbs.no/wp-content/uploads/2020/10/coronares2.png" alt="coronares">
                                                 <span style="font-size: 12px;padding-left: 5px;"><?php echo get_post_custom_values($key = '_coronares')[0] ?> - korona kapasitet</span>
@@ -321,7 +321,7 @@ if($_SERVER['SERVER_NAME'] != 'gibbs.no'){
                             <?php endif; ?>
                             <?php if(isset(get_post_custom_values($key = '_coronares')[0]) || isset(get_post_custom_values($key = '_standing')[0])){ ?>
                             <div class="row" style="margin: 5px 0 5px 0px">
-                                <?php if(isset(get_post_custom_values($key = '_standing')[0])){?>
+                                <?php if(isset(get_post_custom_values($key = '_standing')[0]) and !empty(get_post_custom_values($key = '_standing')[0])){?>
                                     <div class="col-md-12 listing-small-badge pricing-badge">
                                         <i style="font-style: normal;color: white;background: #008474" class="fa fa-users"></i>
                                         <span style="font-size: 12px;"><?php echo get_post_custom_values($key = '_standing')[0] ?> - maks kapasitet</span>
@@ -329,7 +329,7 @@ if($_SERVER['SERVER_NAME'] != 'gibbs.no'){
                                 <?php } ?>
                             </div>
                             <div class="row" style="margin: 5px 0 5px 0px">
-                                <?php if(isset(get_post_custom_values($key = '_coronares')[0])){ ?>
+                                <?php if(isset(get_post_custom_values($key = '_coronares')[0]) and !empty(get_post_custom_values($key = '_coronares')[0])){ ?>
                                     <div class="col-md-12 listing-small-badge pricing-badge" style="padding: 0">
                                         <img style="width: 20px;height: 20px;margin: 2px 0 6px 3px;" src="https://www.gibbs.no/wp-content/uploads/2020/10/coronares2.png" alt="coronares">
                                         <span style="font-size: 12px;padding-left: 5px;"><?php echo get_post_custom_values($key = '_coronares')[0] ?> - korona kapasitet</span>
@@ -519,7 +519,7 @@ if($_SERVER['SERVER_NAME'] != 'gibbs.no'){
                 <?php endif; ?>
                 <?php if(isset(get_post_custom_values($key = '_coronares')[0]) || isset(get_post_custom_values($key = '_standing')[0])){ ?>
                     <div class="row" style="margin: 5px 0 5px 0px">
-                        <?php if(isset(get_post_custom_values($key = '_standing')[0])){?>
+                        <?php if(isset(get_post_custom_values($key = '_standing')[0]) and !empty(get_post_custom_values($key = '_standing')[0])){?>
                             <div class="col-md-12 listing-small-badge pricing-badge">
                                 <i style="font-style: normal;color: white;background: #008474" class="fa fa-users"></i>
                                 <span style="font-size: 12px;"><?php echo get_post_custom_values($key = '_standing')[0] ?> - maks kapasitet</span>
@@ -527,7 +527,7 @@ if($_SERVER['SERVER_NAME'] != 'gibbs.no'){
                         <?php } ?>
                     </div>
                     <div class="row" style="margin: 5px 0 5px 0px">
-                        <?php if(isset(get_post_custom_values($key = '_coronares')[0])){ ?>
+                        <?php if(isset(get_post_custom_values($key = '_coronares')[0]) and !empty(get_post_custom_values($key = '_coronares')[0])){ ?>
                             <div class="col-md-12 listing-small-badge pricing-badge" style="padding: 0">
                                 <img style="width: 20px;height: 20px;margin: 2px 0 6px 3px;" src="https://www.gibbs.no/wp-content/uploads/2020/10/coronares2.png" alt="coronares">
                                 <span style="font-size: 12px;padding-left: 5px;"><?php echo get_post_custom_values($key = '_coronares')[0] ?> - korona kapasitet</span>
