@@ -461,6 +461,9 @@ $taxPrice = get_post_meta($post->ID,'_tax')[0]/100;
 
 
     <div class="container" style="margin-bottom: 10%;">
+        <div class="row text-center margin-bottom-30">
+            <h3>Andre annonser av samme bruker</h3>
+        </div>
         <?php
             $template_loader->set_template_data( $post )->get_template_part( 'listing-cards','listing-cards' );
         ?>
