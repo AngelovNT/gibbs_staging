@@ -391,7 +391,7 @@ $taxPrice = get_post_meta($post->ID,'_tax')[0]/100;
                             <li>
                                 <h5>Dagspris Man-Fre</h5>
                                     <span class="js-daily-price" data-price="<?php
-                                    $dailyPriceWithTax = (get_post_custom_values($key = '_normal_price')[0])+get_post_custom_values($key = '_normal_price')[0];
+                                    $dailyPriceWithTax = ($taxPrice * get_post_custom_values($key = '_normal_price')[0])+get_post_custom_values($key = '_normal_price')[0];
                                     echo get_post_custom_values($key = '_normal_price')[0]; ?>"><?php echo $dailyPriceWithTax; ?> kr ink. mva</span>
                             </li>
                             <li>
