@@ -260,24 +260,30 @@ $taxPrice = get_post_meta($post->ID,'_tax')[0]/100;
                     <h3 class="listing-desc-headline margin-bottom-30">Standard priser</h3>
                     <div class="pricing-list-container">
                         <ul class="pricing-menu-no-title">
+                            <?php if( (get_post_custom_values($key = '_hour_price')[0] !== '') && (get_post_custom_values($key = '_hour_price')[0] !== '0')):?>
                             <li>
                                 <h5>Timepris</h5>
                                 <span class="js-hour-price" data-price="<?php
                                 $timePriceWithTax = ($taxPrice * get_post_custom_values($key = '_hour_price')[0])+get_post_custom_values($key = '_hour_price')[0];
                                 echo get_post_custom_values($key = '_hour_price')[0]; ?>"><?php echo $timePriceWithTax; ?> kr ink. mva</span>
                             </li>
-                            <li>
+                            <?php endif;
+                            if( (get_post_custom_values($key = '_normal_price')[0] !== '') && (get_post_custom_values($key = '_normal_price')[0] !== '0')):?>
+                                <li>
                                 <h5>Dagspris Man-Fre</h5>
                                 <span class="js-daily-price" data-price="<?php
                                 $dailyPriceWithTax = ($taxPrice * get_post_custom_values($key = '_normal_price')[0])+get_post_custom_values($key = '_normal_price')[0];
                                 echo get_post_custom_values($key = '_normal_price')[0]; ?>"><?php echo $dailyPriceWithTax; ?> kr ink. mva</span>
                             </li>
+                            <?php endif;
+                            if( (get_post_custom_values($key = '_weekday_price')[0] !== '') && (get_post_custom_values($key = '_weekday_price')[0] !== '0')):?>
                             <li>
                                 <h5>Dagspris Lør-Søn</h5>
                                 <span class="js-weekly-price" data-price="<?php
                                 $weeklyPriceWithTax = ($taxPrice * get_post_custom_values($key = '_weekday_price')[0])+get_post_custom_values($key = '_weekday_price')[0];
                                 echo get_post_custom_values($key = '_weekday_price')[0]; ?>"><?php echo $weeklyPriceWithTax; ?> kr ink. mva</span>
                             </li>
+                            <?php endif; ?>
                         </ul>
                     </div>
                     <?php $template_loader->get_template_part( 'single-partials/single-listing','pricing' );  ?>
